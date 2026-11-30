@@ -2767,14 +2767,32 @@ const NU_COL = {in:'#5B8DEF', gasto:'#F2C94C'};
      gasto ≈ ingesta media − pendiente del peso (kg/día) × 7.700
    No hace falta estimar basal, ejercicio, sueño ni actividad: se mide el resultado. Solo se da con datos suficientes:
    al menos 14 días, 3 de cada 4 días con comidas registradas y 6 pesadas (alguna en la primera y en la última semana).
-   El gasto de cada día es el de sus 28 días anteriores (incluido él). El de Sparky (basal + quemado) queda como referencia. */
-const KCAL_KG = 7700, G_VENTANA = 28, G_MIN = 14;
+   Para que sea un dato estable en el que apoyarse (30-11-2026):
+     - solo cuentan días cerrados: hoy (comida a medias y la pesada de esta mañana) no entra hasta mañana;
+     - el gasto de cada día se suaviza con los anteriores (media exponencial, G_ALFA): un salto de 200 kcal en el
+       cálculo de 28 días solo mueve la cifra unos 20 kcal ese día, y un cambio real se va notando en 1–2 semanas. */
+const KCAL_KG = 7700, G_VENTANA = 28, G_MIN = 14, G_ALFA = 0.1, G_HUECO = 14;
 let gCache = null;
-function gBase(){ // pesos por día y comida por día, calculados una vez por cada versión de los datos
-  const H = S.health;
-  if (gCache && gCache.w === H.weight && gCache.wl === H.weight.length && gCache.n === H.nutri && gCache.nl === (H.nutri || []).length && gCache.del === H.del) return gCache;
-  const kc = new Map((H.nutri || []).filter(n => n.kcal > 0).map(n => [n.d, n.kcal]));
-  return gCache = {w:H.weight, wl:H.weight.length, n:H.nutri, nl:(H.nutri || []).length, del:H.del, dw:dayWeights(), kc, dia:new Map()};
+const AYER = () => iso(addDays(parseISO(TODAY()), -1));
+function gBase(){ // pesos por día y comida por día (solo días cerrados), calculados una vez por cada versión de los datos y cada día
+  const H = S.health, hoy = TODAY();
+  if (gCache && gCache.hoy === hoy && gCache.w === H.weight && gCache.wl === H.weight.length && gCache.n === H.nutri && gCache.nl === (H.nutri || []).length && gCache.del === H.del) return gCache;
+  const kc = new Map((H.nutri || []).filter(n => n.kcal > 0 && n.d < hoy).map(n => [n.d, n.kcal]));
+  return gCache = {hoy, w:H.weight, wl:H.weight.length, n:H.nutri, nl:(H.nutri || []).length, del:H.del, dw:dayWeights().filter(p => p.d < hoy), kc, serie:null};
+}
+/* Serie del gasto real suavizado, de un día a otro hasta ayer: v = v + G_ALFA × (gasto de los 28 días − v).
+   Un día sin datos suficientes conserva el valor anterior; si pasan más de G_HUECO días así, se corta. */
+function serieGasto(B){
+  const out = new Map(), dias = [...B.kc.keys()].sort(), fin = AYER();
+  if (!dias.length) return out;
+  let v = null, ult = null;
+  for (let d = dias[0]; d <= fin; d = iso(addDays(parseISO(d), 1))){
+    const g = gastoPeriodo(iso(addDays(parseISO(d), -(G_VENTANA - 1))), d);
+    if (g){ v = v == null ? g.kcal : v + G_ALFA * (g.kcal - v); ult = d; }
+    else if (ult && daysBetween(ult, d) > G_HUECO){ v = null; ult = null; }
+    if (v != null) out.set(d, v);
+  }
+  return out;
 }
 /* Tendencia del peso del periodo = pendiente de la recta que mejor se ajusta a TODAS sus pesadas (mínimos cuadrados,
    un valor por día). Es mucho más estable que comparar dos semanas: una pesada con agua o sal apenas la mueve.
@@ -2792,10 +2810,10 @@ function gastoPeriodo(from, to){
   const kin = sum / cnt;
   return {kcal:kin - pend * KCAL_KG, kin, pend, kgSemana:pend * 7, dkg:pend * (L - 1), pesadas:ps.length, dias:cnt, L};
 }
-function gastoDia(d){ // gasto real de los 28 días que acaban en d (memorizado)
-  const B = gBase(); if (B.dia.has(d)) return B.dia.get(d);
-  const g = gastoPeriodo(iso(addDays(parseISO(d), -(G_VENTANA - 1))), d), v = g ? g.kcal : null;
-  B.dia.set(d, v); return v;
+function gastoDia(d){ // gasto real suavizado de d; hoy (o un día futuro) lleva el de ayer, el último día cerrado
+  const B = gBase(); if (!B.serie) B.serie = serieGasto(B);
+  const k = d > AYER() ? AYER() : d, v = B.serie.get(k);
+  return v == null ? null : v;
 }
 const nuGasto = n => n ? gastoDia(n.d) : null;
 const nuBal = n => { const g = nuGasto(n); return g != null && n.kcal ? n.kcal - g : null; };
@@ -2816,7 +2834,7 @@ function nutriPeriod(a, b){
   const com = nutriIn(a, b), gl = com.filter(n => nuGasto(n) != null);
   if (!com.length) return null;
   const tr = trend7(a, b), dw = tr.length > 1 ? tr[tr.length - 1].kg - tr[0].kg : null;
-  const kin = avgOf(com, n => n.kcal), gp = gastoPeriodo(a, b < TODAY() ? b : TODAY());
+  const kin = avgOf(com, n => n.kcal), gp = gastoPeriodo(a, b < TODAY() ? b : AYER());
   const kout = gp ? gp.kcal : avgOf(gl, nuGasto), bal = kout != null ? kin - kout : null;
   return {days:com.length, kin, kout, gPropio:!!gp, ks:avgOf(com, nuGastoSparky), bal, balSum:bal != null ? bal * com.length : 0, balDays:bal != null ? com.length : 0,
     p:avgOf(com, n => n.p), c:avgOf(com, n => n.c), g:avgOf(com, n => n.g),
@@ -2911,7 +2929,7 @@ function nutriEtapas(){
 function paintNutriTools(open){
   const sh = $('#sheet'), H = S.health;
   if (!open && !(sh.classList.contains('open') && sh.querySelector('.nu-tools'))) return;
-  const body = toolTg(H.nuReal !== false, 'nuTogReal', 'Gasto real (por tu peso)', 'Lo comido menos lo que cambia tu peso, en las 4 semanas anteriores a cada día', '<i class="sw-line sw-yel"></i>')
+  const body = toolTg(H.nuReal !== false, 'nuTogReal', 'Gasto real (por tu peso)', 'Lo comido menos lo que cambia tu peso, en las 4 semanas anteriores a cada día, solo con días cerrados y suavizado', '<i class="sw-line sw-yel"></i>')
     + (H.macros.length ? toolTg(H.nuBands, 'nuTogBands', 'Fondo por macros', 'Una franja de color por cada etapa de macros', swMacros()) : '')
     + `<div class="sw-leg"><span><i class="sw-bar in"></i>Ingesta dentro del plan (±5 %) <b class="ok">✓</b></span><span><i class="sw-bar"></i>Ingesta fuera del plan</span>${H.macros.length ? '<span><i class="sw-line sw-yel sw-dash"></i>Kcal planificadas</span>' : ''}</div>`;
   const box = sh.querySelector('.nu-tools');
@@ -3119,7 +3137,7 @@ function healthHelpBody(){
     + importar
     + sec('Planes de macros', `<p class="hint">Pulsa + junto a las tarjetas para añadir un plan nuevo y toca una tarjeta para editarla, cambiar su color o borrarla. ${"Toca una etapa para editarla o cambiar su color. «Peso a 30 días»: cuánto habría cambiado tu peso en 30 días si se hubiera mantenido el ritmo de esa etapa; en verde si va hacia el objetivo de su ciclo (subir en volumen, bajar en definición, quedarse en su rango en mantenimiento) y en amarillo si no. El gasto real y el balance salen de lo comido (Sparky) y de tus pesadas."}</p>`)
     + sec('Kcal recomendadas', '<p class="hint">Tu gasto real más lo que hace falta para que el peso cambie al ritmo que elijas (7.700 kcal ≈ 1 kg). Toca la línea de «Kcal recomendadas» para cambiar el ritmo; al crear un plan de macros, el botón «Usar estas kcal» las pone en el plan.</p>')
-    + sec('¿Cómo se calcula el gasto?', "<p class=\"hint\"><b>Gasto real (por tu peso):</b> lo que comes de media menos lo que cambia tu peso, pasado a kcal (7.700 kcal ≈ 1 kg). El cambio de peso es la pendiente de la recta que mejor encaja con todas tus pesadas de las 4 semanas anteriores a cada día: una pesada suelta con agua o sal apenas lo mueve. Hace falta comer registrado 3 de cada 4 días y 6 pesadas (alguna en la primera y en la última semana). El balance se calcula con este gasto.</p>")
+    + sec('¿Cómo se calcula el gasto?', "<p class=\"hint\"><b>Gasto real (por tu peso):</b> lo que comes de media menos lo que cambia tu peso, pasado a kcal (7.700 kcal ≈ 1 kg). El cambio de peso es la pendiente de la recta que mejor encaja con todas tus pesadas de las 4 semanas anteriores a cada día: una pesada suelta con agua o sal apenas lo mueve. Hace falta comer registrado 3 de cada 4 días y 6 pesadas (alguna en la primera y en la última semana). Solo cuentan días cerrados: hoy usa el gasto de ayer, porque la comida va a medias y la pesada de la mañana movería la cifra. Además, cada día se suaviza con los anteriores, así que cambia poco a poco (unas decenas de kcal) y un cambio real se nota en 1–2 semanas: es la cifra para decidir si subir o bajar macros. El balance se calcula con este gasto.</p>")
     + sec('La gráfica', '<p class="hint">Azul oscuro con un punto verde: días a ±5 % de las kcal planificadas en tu etapa de macros. Azul claro: días fuera de ese margen. Las etapas de macros de debajo se deslizan a izquierda o derecha.</p>')
     + colores;
   return (VIS ? '' : sec('Conexión con RENPHO', AND ? healthAndroidNote() : `<div class="note ${weights().some(w => w.src === 'renpho') ? 'on' : ''}" style="margin-top:0"><b>La báscula se conecta desde la app Android</b>
