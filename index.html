@@ -2882,6 +2882,7 @@ const NU_COL = {in:'#5B8DEF', gasto:'#F2C94C'};
      gasto ≈ ingesta media − pendiente del peso (kg/día) × 7.700
    No hace falta estimar basal, ejercicio, sueño ni actividad: se mide el resultado. Solo se da con datos suficientes:
    al menos 14 días, 3 de cada 4 días con comidas registradas y 6 pesadas (alguna en la primera y en la última semana).
+   Los días sin comida que cuente (marcados «No cuenta» o sin apuntar) no entran ni por lo comido ni por lo que hizo el peso.
    Para que sea un dato estable en el que apoyarse (30-11-2026):
      - solo cuentan días cerrados: hoy (comida a medias y la pesada de esta mañana) no entra hasta mañana;
      - el gasto de cada día se suaviza con los anteriores (media exponencial, G_ALFA): un salto de 200 kcal en el
@@ -2920,11 +2921,23 @@ function gastoPeriodo(from, to){
   if (ps.length < 6 || ps[0].d > iso(addDays(parseISO(from), 6)) || ps[ps.length - 1].d < iso(addDays(parseISO(to), -6))) return null;
   let sum = 0, cnt = 0; for (const [d, k] of B.kc) if (d >= from && d <= to){ sum += k; cnt++; }
   if (cnt < L * .75) return null;
-  const xs = ps.map(p => daysBetween(from, p.d)), mx = xs.reduce((s, x) => s + x, 0) / xs.length, my = ps.reduce((s, p) => s + p.kg, 0) / ps.length;
-  const sxx = xs.reduce((s, x) => s + (x - mx) ** 2, 0); if (!sxx) return null;
-  const pend = xs.reduce((s, x, i) => s + (x - mx) * (ps[i].kg - my), 0) / sxx;    // kg por día
+  /* Días sin comida que cuente (marcados «No cuenta» o sin apuntar) (08-12-2026): no se sabe qué se comió, así que
+     tampoco se usa lo que hizo el peso por ellos. Cada uno corta las pesadas en tramos, y la pendiente sale solo de
+     dentro de los tramos (todos con la misma pendiente; cada tramo con su propio nivel). Así, si un día sin apuntar
+     comiste más y la báscula sube, ese salto no baja el gasto. */
+  const tramo = new Map(); let k = 0;
+  for (let d = from, i = 0; i < L; i++, d = iso(addDays(parseISO(d), 1))){ tramo.set(d, k); if (!B.kc.has(d)) k++; }
+  const grp = new Map(); ps.forEach(p => { const t = tramo.get(p.d); if (!grp.has(t)) grp.set(t, []); grp.get(t).push(p); });
+  let sxx = 0, sxy = 0, usadas = 0;
+  for (const l of grp.values()){
+    if (l.length < 2) continue;
+    const xs = l.map(p => daysBetween(from, p.d)), mx = xs.reduce((s, x) => s + x, 0) / xs.length, my = l.reduce((s, p) => s + p.kg, 0) / l.length;
+    xs.forEach((x, i) => { sxx += (x - mx) ** 2; sxy += (x - mx) * (l[i].kg - my); }); usadas += l.length;
+  }
+  if (usadas < 6 || sxx < 120) return null;   // tramos demasiado cortos: mejor sin dato (se mantiene el anterior) que un dato raro
+  const pend = sxy / sxx;    // kg por día con comida contada
   const kin = sum / cnt;
-  return {kcal:kin - pend * KCAL_KG, kin, pend, kgSemana:pend * 7, dkg:pend * (L - 1), pesadas:ps.length, dias:cnt, L};
+  return {kcal:kin - pend * KCAL_KG, kin, pend, kgSemana:pend * 7, dkg:pend * (L - 1), pesadas:ps.length, usadas, cortes:k, dias:cnt, L};
 }
 function gastoDia(d){ // gasto real suavizado de d; hoy (o un día futuro) lleva el de ayer, el último día cerrado
   const B = gBase(); if (!B.serie) B.serie = serieGasto(B);
@@ -2942,7 +2955,7 @@ function gastoInfoSheet(){
       <div class="gi-row"><span>… en kcal al día</span><b>${fmtBal(-x.pend * KCAL_KG)}</b></div>
       <div class="gi-row"><span>Gasto de estos 28 días</span><b>${fmtKcal(x.kcal)}</b></div>
       <div class="gi-row gi-main"><span>Gasto real (suavizado)</span><b>${fmtKcal(gs)}</b></div>
-      <small>${x.dias} de ${x.L} días con comidas · ${x.pesadas} pesadas</small></div>` : '<div class="gi-col"><p class="hint">Faltan datos en esa ventana.</p></div>';
+      <small>${x.dias} de ${x.L} días con comidas · ${x.pesadas} pesadas${x.cortes ? ` · ${x.cortes} día${x.cortes === 1 ? '' : 's'} sin comida que cuente: ni su comida ni su cambio de peso entran` : ''}</small></div>` : '<div class="gi-col"><p class="hint">Faltan datos en esa ventana.</p></div>';
   let por = '';
   if (A && B){
     const dIn = A.kin - B.kin, dPeso = -(A.pend - B.pend) * KCAL_KG;
@@ -2960,7 +2973,7 @@ function gastoInfoSheet(){
     ${por}
     ${bajos.length ? `<div class="rm-sub" style="margin-top:16px">Días muy por debajo de lo normal (¿sin terminar de apuntar en Sparky?)</div>
       <div class="hl-list">${bajos.map(n => `<div class="hl-row"><div><b class="cap">${fmtLong(n.d)}</b><small>la mitad de tus días: ${fmtKcal(med)} kcal o más</small></div><b class="hl-kg">${fmtKcal(n.kcal)} kcal</b><button class="nu-ign" data-act="nutriIgn" data-d="${n.d}">Cuenta</button></div>`).join('')}</div>
-      <p class="muted small">Si alguno no lo terminaste de apuntar, ponlo en «No cuenta»: baja la media de lo comido y, con ella, el gasto.</p>` : ''}
+      <p class="muted small">Si alguno no lo terminaste de apuntar, ponlo en «No cuenta»: ese día deja de contar entero, tanto lo comido como lo que hizo el peso por él.</p>` : ''}
   </div>`;
   sh.classList.add('open'); document.body.classList.add('locked');
 }
