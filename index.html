@@ -1633,6 +1633,10 @@ b.ok,.hl-d.ok{color:var(--ok)} b.off,.hl-d.off{color:var(--off)}
 .dn-busca-w .btn{flex-shrink:0}
 .dn-selbar{position:sticky;top:calc(var(--tb,56px) + 4px);z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;margin-bottom:4px;border-radius:14px;background:color-mix(in srgb,var(--brand) 16%,var(--surface));border:1px solid color-mix(in srgb,var(--brand) 40%,var(--line));box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .dn-selbar-b{display:flex;flex-wrap:wrap;gap:6px}
+.dn-selinfo{display:flex;flex-direction:column;gap:2px;min-width:0}
+.dn-selsum{display:flex;flex-direction:column;font-variant-numeric:tabular-nums}
+.dn-selsum b{font-size:18px} .dn-selsum b.ok,.dn-selsum .ok{color:var(--ok)}
+.dn-selsum small,small.dn-selsum{font-size:12px;color:var(--muted)}
 .dn-selbar-b .btn .i{width:15px;height:15px}
 .dn-pendc{margin-top:10px}
 .dn-pendc small{color:var(--muted);font-weight:500}
@@ -4059,6 +4063,18 @@ function viewDnCuentas(){
 }
 /* Selección de varios movimientos: cambiar su categoría, marcarlos cobrados o pendientes, o borrarlos */
 let dnSelOn = false, dnVis = [];
+// Agregado de lo seleccionado: neto (ingresos − gastos) y desglose; las transferencias van aparte.
+function dnSelResumen(){
+  let ing = 0, gas = 0, tr = 0, n = 0;
+  for (const m of S.dinero.movs){ if (!dnSelSet.has(m.id)) continue; n++;
+    if (m.tipo === 'ingreso') ing += m.imp; else if (m.tipo === 'gasto') gas += m.imp; else tr += m.imp; }
+  if (!n) return `<small class="dn-selsum muted">Toca movimientos para sumarlos</small>`;
+  const net = dnRed(ing - gas), p = [];
+  if (ing) p.push(`<span class="ok">+${dnNum(ing)} €</span>`);
+  if (gas) p.push(`<span>−${dnNum(gas)} €</span>`);
+  if (tr) p.push(`<span class="muted">⇄ ${dnNum(tr)} €</span>`);
+  return `<span class="dn-selsum"><b class="${net > 0 ? 'ok' : ''}">${ing || gas ? fmtEur(net, true) : fmtEur(tr)}</b>${p.length > 1 ? `<small>${p.join(' · ')}</small>` : ''}</span>`;
+}
 const dnSelSet = new Set();
 function dnFilaMov(m){
   const c = dnCat(m.cat), o = dnCta(m.cta), d = dnCta(m.dest), tr = m.tipo === 'trans', sel = dnSelOn && dnSelSet.has(m.id);
@@ -4077,7 +4093,7 @@ function viewDnMovs(){
     <div class="dn-res"><span><small>Ingresos</small><b class="ok">${fmtEur(M.ing)}</b></span><span><small>Gastos</small><b>${fmtEur(M.gas)}</b></span><span><small>Balance</small><b class="${M.ing - M.gas >= 0 ? 'ok' : 'off'}">${fmtEur(M.ing - M.gas, true)}</b></span></div>
     <div class="pills dn-fcta"><button class="pill ${!fc && !pf ? 'on' : ''}" data-act="dnFiltro" data-id="">Todas</button>${np ? `<button class="pill ${pf ? 'on' : ''}" data-act="dnPendF">⏳ Pendientes (${np})</button>` : ''}${D.cuentas.length > 1 ? D.cuentas.filter(c => !c.arch || c.id === fc).map(c => `<button class="pill ${fc === c.id ? 'on' : ''}" data-act="dnFiltro" data-id="${c.id}">${c.ico || ''} ${esc(c.n)}</button>`).join('') : ''}</div>
     <div class="dn-busca-w"><input class="co-busca" id="dnBusca" placeholder="Buscar en nota, categoría o cuenta…" value="${esc(S.ui.dnBusca || '')}" autocomplete="off"><button class="btn ${dnSelOn ? '' : 'ghost'} sm" data-act="dnSel">${dnSelOn ? 'Listo' : 'Seleccionar'}</button></div>
-    ${dnSelOn ? `<div class="dn-selbar"><b id="dnSelN">${dnSelSet.size} seleccionado${dnSelSet.size === 1 ? '' : 's'}</b><div class="dn-selbar-b"><button class="btn ghost sm" data-act="dnSelTodo">Todos</button><button class="btn sm" data-act="dnSelCatHoja">Categoría</button><button class="btn ghost sm" data-act="dnSelPend" data-v="0">✓ Cobrado</button><button class="btn ghost sm" data-act="dnSelPend" data-v="1">⏳ Pendiente</button><button class="btn ghost sm danger" data-act="dnSelBorrar" aria-label="Borrar los seleccionados">${ic('trash')}</button></div></div>` : ''}
+    ${dnSelOn ? `<div class="dn-selbar"><div class="dn-selinfo"><b id="dnSelN">${dnSelSet.size} seleccionado${dnSelSet.size === 1 ? '' : 's'}</b><span id="dnSelSum">${dnSelResumen()}</span></div><div class="dn-selbar-b"><button class="btn ghost sm" data-act="dnSelTodo">Todos</button><button class="btn sm" data-act="dnSelCatHoja">Categoría</button><button class="btn ghost sm" data-act="dnSelPend" data-v="0">✓ Cobrado</button><button class="btn ghost sm" data-act="dnSelPend" data-v="1">⏳ Pendiente</button><button class="btn ghost sm danger" data-act="dnSelBorrar" aria-label="Borrar los seleccionados">${ic('trash')}</button></div></div>` : ''}
     <div id="dnLista">${dnListaHTML()}</div>`;
 }
 function dnListaHTML(){
@@ -4339,7 +4355,8 @@ const DINERO_ACTS = {
   dnPendF(){ S.ui.dnPendF = !S.ui.dnPendF; dnSelSet.clear(); if (S.ui.dnPendF) S.ui.dnCta = ''; render(); },
   dnSel(){ dnSelOn = !dnSelOn; dnSelSet.clear(); render(); },
   dnSelTog(el){ const id = el.dataset.id; if (dnSelSet.has(id)) dnSelSet.delete(id); else dnSelSet.add(id); el.classList.toggle('sel', dnSelSet.has(id));
-    const n = $('#dnSelN'); if (n) n.textContent = dnSelSet.size + ' seleccionado' + (dnSelSet.size === 1 ? '' : 's'); },
+    const n = $('#dnSelN'); if (n) n.textContent = dnSelSet.size + ' seleccionado' + (dnSelSet.size === 1 ? '' : 's');
+    const s = $('#dnSelSum'); if (s) s.innerHTML = dnSelResumen(); },
   dnSelTodo(){ const todos = dnVis.length && dnVis.every(id => dnSelSet.has(id)); if (todos) dnVis.forEach(id => dnSelSet.delete(id)); else dnVis.forEach(id => dnSelSet.add(id)); render(); },
   dnSelCatHoja(){ dnSelCatHoja(); },
   dnSelCat(el){ const k = dnCat(el.dataset.id); if (!k) return; let n = 0, otro = 0;
