@@ -19,6 +19,8 @@
        ajustes/<clave>      cualquier otra clave de S      → {valor: …}
          ajustes/health       el resto de S.health (objetivo, pesadas borradas, vista…)
          ajustes/comida       S.comida: diario de comidas, alimentos, comidas, planes y planes semanales (Nutrición → Diario / Planes)
+         ajustes/dinero       S.dinero: cuentas, categorías, movimientos, presupuesto, reparto del ahorro y hucha (apartado Dinero);
+                              los adjuntos de los movimientos se quedan en el dispositivo (IndexedDB), aquí solo su id
          ajustes/orden        el orden de cada lista (perfiles, proyectos…) → {valor:{profiles:[ids], …}}
          ajustes/sinid-<k>    elementos sin id (no debería haber; así no se pierden)
    Lo que es de cada dispositivo (S.ui: vista, pestaña…; S.device) no se guarda en Nextcloud.
