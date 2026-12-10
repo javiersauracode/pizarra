@@ -1649,6 +1649,8 @@ b.ok,.hl-d.ok{color:var(--ok)} b.off,.hl-d.off{color:var(--off)}
 .dn-remm-b{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:9px 6px 9px 12px;border:0;background:none;color:var(--text);font-family:inherit;text-align:left}
 .dn-remm-b > div{flex:1;min-width:0} .dn-remm-b b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .dn-remm-b small{display:block;font-size:12px;color:var(--muted)}
 .dn-fcw[hidden]{display:none}
+.dn-mov small.dn-fc{color:var(--ok);font-weight:600}
+.dn-fcnota{margin:6px 2px 0;font-size:12px;color:var(--muted)}
 .dn-recm{font-size:11px;margin-right:4px;vertical-align:1px}
 .dn-ingc{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .dn-ingc label{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;border:1px solid var(--line);font-size:13.5px;font-weight:600;cursor:pointer}
@@ -4320,8 +4322,8 @@ function dnFilaMov(m){
   const tit = esc(m.nota || (tr ? 'Transferencia' : c ? c.n : 'Sin categoría'));
   const sub = tr ? `${esc(o ? o.n : '?')} → ${esc(d ? d.n : '?')}` : `${c && m.nota ? esc(c.n) + ' · ' : ''}${esc(o ? o.n : 'Sin cuenta')}`;
   const v = m.tipo === 'gasto' ? -m.imp : m.imp, rm = m.rem && dnRem(m.rem);
-  const sub2 = `${rm ? ` · 📦 ${esc(rm.n)}` : ''}${m.fc && m.fc !== m.f ? ` · apuntado ${fmtShort(m.f)}` : ''}`;
-  return `<button class="dn-mov ${m.pend ? 'pend' : ''} ${sel ? 'sel' : ''}" data-act="${dnSelOn ? 'dnSelTog' : 'dnMovEditar'}" data-id="${m.id}">${dnSelOn ? `<span class="dn-chk">${ic('check')}</span>` : ''}${ico}<div><b>${m.rec ? '<span class="dn-recm" title="Recurrente">🔁</span>' : ''}${tit}</b><small>${m.pend ? `<em class="dn-pend-t">⏳ ${m.tipo === 'ingreso' ? 'pendiente de cobro' : 'pendiente de pago'}</em> · ` : ''}${sub}${sub2}${(m.adj || []).length ? ` · 📎 ${m.adj.length}` : ''}</small></div><b class="dn-imp ${m.tipo}">${tr ? fmtEur(m.imp) : fmtEur(v, true)}</b></button>`;
+  const sub2 = `${rm ? ` · 📦 ${esc(rm.n)}` : ''}`, cob = m.fc && m.fc !== m.f ? `<small class="dn-fc">✓ ${m.tipo === 'gasto' ? 'pagado' : 'cobrado'} el ${fmtShort(m.fc)}</small>` : '';
+  return `<button class="dn-mov ${m.pend ? 'pend' : ''} ${sel ? 'sel' : ''}" data-act="${dnSelOn ? 'dnSelTog' : 'dnMovEditar'}" data-id="${m.id}">${dnSelOn ? `<span class="dn-chk">${ic('check')}</span>` : ''}${ico}<div><b>${m.rec ? '<span class="dn-recm" title="Recurrente">🔁</span>' : ''}${tit}</b><small>${m.pend ? `<em class="dn-pend-t">⏳ ${m.tipo === 'ingreso' ? 'pendiente de cobro' : 'pendiente de pago'}</em> · ` : ''}${sub}${sub2}${(m.adj || []).length ? ` · 📎 ${m.adj.length}` : ''}</small>${cob}</div><b class="dn-imp ${m.tipo}">${tr ? fmtEur(m.imp) : fmtEur(v, true)}</b></button>`;
 }
 function viewDnMovs(){
   const D = dnD(), anio = dnPer() === 'anio', pre = dnPre(), fc = S.ui.dnCta || '', pf = !!S.ui.dnPendF, M = dnPerDatos(pre), np = D.movs.filter(m => m.pend).length;
@@ -4330,6 +4332,8 @@ function viewDnMovs(){
       <button class="icon-btn" data-act="dnMes" data-v="1" aria-label="${anio ? 'Año' : 'Mes'} siguiente">${ic('chev')}</button></div>
     <div class="dn-navper">${dnPerSeg()}</div>
     <div class="dn-res"><span><small>Ingresos</small><b class="ok">${fmtEur(M.ing)}</b></span><span><small>Gastos</small><b>${fmtEur(M.gas)}</b></span><span><small>Balance</small><b class="${M.ing - M.gas >= 0 ? 'ok' : 'off'}">${fmtEur(M.ing - M.gas, true)}</b></span></div>
+    ${(() => { const fuera = D.movs.filter(m => m.f && m.f.startsWith(pre) && m.fc && !m.fc.startsWith(pre)).length, dentro = D.movs.filter(m => m.fc && m.fc.startsWith(pre) && m.f && !m.f.startsWith(pre)).length;
+      return fuera || dentro ? `<p class="dn-fcnota">Los totales van por la fecha de cobro o pago.${fuera ? ` ${fuera} apuntado${fuera === 1 ? '' : 's'} aquí cuenta${fuera === 1 ? '' : 'n'} en otro ${anio ? 'año' : 'mes'}.` : ''}${dentro ? ` ${dentro} de otro${dentro === 1 ? '' : 's'} ${anio ? 'años' : 'meses'} cuenta${dentro === 1 ? '' : 'n'} en este.` : ''}</p>` : ''; })()}
     <div class="pills dn-fcta"><button class="pill ${!fc && !pf ? 'on' : ''}" data-act="dnFiltro" data-id="">Todas</button>${np ? `<button class="pill ${pf ? 'on' : ''}" data-act="dnPendF">⏳ Pendientes (${np})</button>` : ''}${D.remesas.length ? `<button class="pill" data-act="dnRemesas">📦 Remesas${D.remesas.filter(r => !r.fc).length ? ` (${D.remesas.filter(r => !r.fc).length})` : ''}</button>` : ''}${D.cuentas.length > 1 ? D.cuentas.filter(c => !c.arch || c.id === fc).map(c => `<button class="pill ${fc === c.id ? 'on' : ''}" data-act="dnFiltro" data-id="${c.id}">${c.ico || ''} ${esc(c.n)}</button>`).join('') : ''}</div>
     <div class="dn-busca-w"><input class="co-busca" id="dnBusca" placeholder="Buscar en nota, categoría o cuenta…" value="${esc(S.ui.dnBusca || '')}" autocomplete="off"><button class="btn ${dnSelOn ? '' : 'ghost'} sm" data-act="dnSel">${dnSelOn ? 'Listo' : 'Seleccionar'}</button></div>
     ${dnSelOn ? '' : `<button class="dn-recbtn" data-act="dnRecLista">🔁 <b>Pagos recurrentes</b><small>${(D.recur || []).filter(dnRecProx).length ? (D.recur || []).filter(dnRecProx).length + ' activos · fijos al mes ' + fmtEur0(dnRecMes()) : 'Configura tus pagos e ingresos fijos'}</small>${ic('chev')}</button>`}
@@ -4338,14 +4342,16 @@ function viewDnMovs(){
 }
 function dnListaHTML(){
   const D = dnD(), anio = dnPer() === 'anio', pre = dnPre(), fc = S.ui.dnCta || '', pf = !!S.ui.dnPendF, q = (S.ui.dnBusca || '').trim().toLowerCase();
-  const gf = dnGrupo(fc); let l = D.movs.filter(m => dnF(m) && (pf ? m.pend : dnF(m).startsWith(pre)) && (!fc || gf.includes(m.cta) || gf.includes(m.dest)));
+  // La lista va por la fecha apuntada (a la que pertenece cada movimiento); los totales del año, por la fecha de cobro o pago
+  const gf = dnGrupo(fc), deCta = m => !fc || gf.includes(m.cta) || gf.includes(m.dest);
+  if (anio && !q && !pf && !dnSelOn){ const lc = D.movs.filter(m => dnF(m) && dnF(m).startsWith(pre) && deCta(m)); dnVis = lc.map(m => m.id); return dnAnioHTML(lc, pre, fc); }
+  let l = D.movs.filter(m => m.f && (pf ? m.pend : m.f.startsWith(pre)) && deCta(m));
   if (q) l = l.filter(m => [m.nota, (dnCat(m.cat) || {}).n, (dnCta(m.cta) || {}).n, (dnCta(m.dest) || {}).n].some(s => (s || '').toLowerCase().includes(q)));
-  l.sort((a, b) => dnF(b).localeCompare(dnF(a)) || (b.ts || 0) - (a.ts || 0));
+  l.sort((a, b) => b.f.localeCompare(a.f) || (b.ts || 0) - (a.ts || 0));
   dnVis = l.map(m => m.id);
-  if (anio && !q && !pf && !dnSelOn) return dnAnioHTML(l, pre, fc);
-  const dias = [...new Set(l.map(m => dnF(m)))];
-  const net = d => l.filter(m => dnF(m) === d && !m.pend).reduce((s, m) => s + (m.tipo === 'ingreso' ? m.imp : m.tipo === 'gasto' ? -m.imp : 0), 0);
-  return dias.length ? dias.map(d => `<div class="dn-dia"><span class="cap">${fmtLong(d)}</span><span class="${net(d) > 0 ? 'ok' : ''}">${net(d) ? fmtEur(net(d), true) : ''}</span></div><div class="dn-movs">${l.filter(m => dnF(m) === d).map(dnFilaMov).join('')}</div>`).join('')
+  const dias = [...new Set(l.map(m => m.f))];
+  const net = d => l.filter(m => m.f === d && !m.pend).reduce((s, m) => s + (m.tipo === 'ingreso' ? m.imp : m.tipo === 'gasto' ? -m.imp : 0), 0);
+  return dias.length ? dias.map(d => `<div class="dn-dia"><span class="cap">${fmtLong(d)}</span><span class="${net(d) > 0 ? 'ok' : ''}">${net(d) ? fmtEur(net(d), true) : ''}</span></div><div class="dn-movs">${l.filter(m => m.f === d).map(dnFilaMov).join('')}</div>`).join('')
     : `<div class="empty"><b>${q ? 'Nada que coincida' : pf ? 'Nada pendiente' : 'Nada en ' + (anio ? pre : dnMesTxt(pre))}</b>${q || pf ? '' : D.cuentas.length ? 'Añade un gasto, un ingreso o una transferencia con el botón +.' : 'Primero crea una cuenta (pestaña Cuentas).'}</div>`;
 }
 /* Año: ingresos y gastos de cada mes (toca uno para ver sus movimientos) y el total por categoría */
