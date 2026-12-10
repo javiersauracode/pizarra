@@ -1910,12 +1910,12 @@ ICONS.wallet = '<path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a2 2 0 0 1 2 2v
 const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
 // Apartados de la barra lateral (el orden por defecto es este)
 const NAV_DEFS = {
-  calendario:{l:'Calendario', i:'cal'},
-  contenido:{l:'Contenido', i:'layers'},
-  habitos:{l:'Hábitos', i:'flame'},
-  health:{l:'Health', i:'heart'},
-  dinero:{l:'Dinero', i:'wallet'},
-  proyectos:{l:'Proyectos', i:'route'},
+  calendario:{l:'CALENDARIO', i:'cal'},
+  contenido:{l:'CONTENIDO', i:'layers'},
+  habitos:{l:'HÁBITOS', i:'flame'},
+  health:{l:'HEALTH', i:'heart'},
+  dinero:{l:'FINANZAS', i:'wallet'},
+  proyectos:{l:'PROYECTOS', i:'route'},
 };
 const navOn = k => (S.navCfg.find(x => x.k === k) || {on:true}).on;
 
@@ -2311,13 +2311,13 @@ function sideHTML(){
   // Los apartados salen en el orden y con la visibilidad de Configuración → Barra
   const last = lastWeight();
   const item = {
-    calendario: () => navItem('calendario', 'Calendario', 'cal', upcoming ? `<span class="count">${upcoming}</span>` : ''),
-    contenido: () => navItem('contenido', 'Contenido', 'layers'),
-    habitos: () => navItem('habitos', 'Hábitos', 'flame', (() => { const td = habitList().filter(h => scheduled(h.r, new Date())); return td.length ? `<span class="count">${td.filter(h => h.log.has(TODAY())).length}/${td.length}</span>` : ''; })()),
-    health: () => navItem('health', 'Health', 'heart', last ? `<span class="count">${fmtKg(last.kg)}</span>` : ''),
-    dinero: () => navItem('dinero', 'Dinero', 'wallet'),
+    calendario: () => navItem('calendario', 'CALENDARIO', 'cal', upcoming ? `<span class="count">${upcoming}</span>` : ''),
+    contenido: () => navItem('contenido', 'CONTENIDO', 'layers'),
+    habitos: () => navItem('habitos', 'HÁBITOS', 'flame', (() => { const td = habitList().filter(h => scheduled(h.r, new Date())); return td.length ? `<span class="count">${td.filter(h => h.log.has(TODAY())).length}/${td.length}</span>` : ''; })()),
+    health: () => navItem('health', 'HEALTH', 'heart', last ? `<span class="count">${fmtKg(last.kg)}</span>` : ''),
+    dinero: () => navItem('dinero', 'FINANZAS', 'wallet'),
     proyectos: () => `<div class="group">
-      <button class="group-h ${g.proyectos ? 'open' : ''}" data-act="group" data-g="proyectos">${ic('chev')}<span>Proyectos</span><span class="add" data-act="newProject" title="Nuevo proyecto">${ic('plus')}</span></button>
+      <button class="group-h ${g.proyectos ? 'open' : ''}" data-act="group" data-g="proyectos">${ic('chev')}<span>PROYECTOS</span><span class="add" data-act="newProject" title="Nuevo proyecto">${ic('plus')}</span></button>
       ${g.proyectos ? projs : ''}
     </div>`,
   };
@@ -2470,7 +2470,7 @@ function monthHTML(ym, byDay){
 function viewCal(){
   const byDay = calIndex();
   return `
-    <div class="calhead"><h1>Calendario</h1><button class="btn ghost sm" data-act="todayMonth">Hoy</button></div>
+    <div class="calhead"><h1>CALENDARIO</h1><button class="btn ghost sm" data-act="todayMonth">Hoy</button></div>
     ${profileChips()}
     <div class="legend"><span><i></i>Publicación</span><span><i class="sq"></i>Paso</span><span><i class="dia"></i>Hito</span>${NC && S.calendario.activo !== false ? '<span><i class="ev"></i>Evento</span>' : ''}<span><i class="on"></i>relleno = hecho</span></div>
     <div class="calwrap">
@@ -2636,7 +2636,7 @@ function viewContenido(){
     body = list.filter(c => c.status === f).sort(byDate).map(c => contentRow(c, {date:true})).join('') || empty('Nada en este estado');
   }
   return `
-    <div class="sec-h"><h1>Contenido</h1><button class="btn sm" data-act="newContent">${ic('plus')} Nueva idea</button></div>
+    <div class="sec-h"><h1>CONTENIDO</h1><button class="btn sm" data-act="newContent">${ic('plus')} Nueva idea</button></div>
     ${profileChips()}
     <div class="pills">${pills.map(p => `<button class="pill ${f === p.k ? 'on' : ''}" data-act="statusFilter" data-s="${p.k}">${p.l}<b>${p.n}</b></button>`).join('')}</div>
     ${body}`;
@@ -3048,7 +3048,7 @@ function viewHealth(){
   const acts = ((t === 'metricas' || t === 'pasos') && !VIS ? `<button class="btn ghost sm" data-act="${t === 'pasos' ? 'stepsGoal' : 'healthGoal'}">${ic('flag')} Objetivo</button>` : '')
     + (imp ? `<button class="icon-btn hl-hbtn" data-act="${imp[1]}" aria-label="Añadir o importar ${imp[2]}" title="Añadir a mano o importar">${ic('upload')}</button>
       <button class="btn sm hl-paste" data-act="${imp[0]}" aria-label="Pegar ${imp[2]} del portapapeles">${ic('paste')} Pegar</button>` : '');
-  const head = `<div class="sec-h"><h1>Health</h1>${acts ? `<div class="hl-acts">${acts}</div>` : ''}</div>${who}
+  const head = `<div class="sec-h"><h1>HEALTH</h1>${acts ? `<div class="hl-acts">${acts}</div>` : ''}</div>${who}
     <div class="seg" role="tablist" style="margin-top:8px">${healthTabs().map(([k, l]) => `<button class="${t === k ? 'on' : ''}" data-act="healthTab" data-t="${k}" role="tab">${l}</button>`).join('')}</div>`; // quién: justo bajo el título (va en ${who})
   if (t === 'nutricion') return head + viewNutricion();
   if (t === 'pasos') return head + viewPasos();
@@ -3717,7 +3717,7 @@ function coTomaCard(d, t, D, obj){
   const itsSec = reg ? coSec('Lo que has comido', `<small>${items.length} ${items.length === 1 ? 'cosa' : 'cosas'}</small>`) : plan ? coSec(`Plan «${esc(plan.n || 'sin nombre')}»`, deTxt ? `<small>${deTxt}</small>` : '') : '';
   const otro = `<button class="btn ghost sm" data-act="coElegirPlan" ${a}>${coK('p', 'xs')} ${plan ? 'Otro plan' : 'Elegir plan'}</button>`;
   const pie = reg
-    ? `<button class="btn sm" data-act="coAnadir" ${a}>${ic('plus')} Añadir algo</button>${plan ? `<button class="btn ghost sm" data-act="coReplan" ${a}>Volver al plan</button>` : reg.length ? '' : `<button class="btn ghost sm" data-act="coReplan" ${a}>Quitar</button>`}`
+    ? `<button class="btn sm" data-act="coAnadir" ${a}>${ic('plus')} Añadir algo</button>${reg.length ? `<button class="btn ghost sm" data-act="coGuardarPlan" ${a}>${coK('p', 'xs')} Guardar como plan</button>` : ''}${plan ? `<button class="btn ghost sm" data-act="coReplan" ${a}>Volver al plan</button>` : reg.length ? '' : `<button class="btn ghost sm" data-act="coReplan" ${a}>Quitar</button>`}`
     : plan ? `<button class="btn sm co-comi" data-act="coComi" ${a}>${ic('check')} Lo he comido</button><button class="btn ghost sm" data-act="coCambiar" ${a}>Cambiar algo</button>${otro}`
     : `<button class="btn sm" data-act="coAnadir" ${a}>${ic('plus')} Apuntar lo comido</button>${ops.length ? '' : otro}`;
   const hr = coHoraDe(d, t.id);
@@ -3907,6 +3907,20 @@ function coElegirPlan(d, tid){
       ${cur.de === 'semana' ? `<button class="btn ghost sm" data-act="coPlanDia" data-d="${d}" data-t="${tid}" data-id="">Sin plan este día</button>` : ''}
       <button class="btn ghost sm" data-act="coPlanEditar" data-v="nuevo">${ic('plus')} Nuevo plan</button></div>`);
 }
+/* Guardar lo apuntado en una toma como un plan nuevo o en uno que ya existe (sus alimentos se sustituyen) */
+function coGuardarPlanHoja(d, tid){
+  const C = S.comida, its = ((C.diario[d] || {})[tid]) || [], t = coToma(tid) || {}, tot = coTotal(its);
+  if (!its.length){ toast('Esta toma está vacía'); return; }
+  const ps = C.planes.slice().sort((x, y) => (y.toma === tid) - (x.toma === tid));
+  coHoja(`${coCab(coK('p', 'hd') + 'Guardar como plan')}
+    <p class="muted small" style="margin:-4px 0 10px">Lo apuntado en ${esc(t.n || 'esta toma')} ${d === TODAY() ? 'hoy' : 'el ' + fmtShort(d)}: ${its.length} ${its.length === 1 ? 'cosa' : 'cosas'} · ${coMacTxt(tot)}</p>
+    <div class="co-sec"><span>Plan nuevo</span></div>
+    <div class="fields"><div class="field"><label for="coGpN">Nombre</label><input id="coGpN" value="${esc(t.n ? 'Mi ' + t.n.toLowerCase() : '')}" placeholder="p. ej. Desayuno de avena" autocomplete="off"></div></div>
+    <button class="btn" style="margin-top:10px;width:100%;justify-content:center" data-act="coGpNuevo" data-d="${d}" data-t="${tid}">${ic('plus')} Crear plan para ${esc(t.n || 'esta toma')}</button>
+    ${ps.length ? `<div class="co-sec" style="margin-top:20px"><span>O sustituir uno que ya tienes</span><small>sus alimentos pasan a ser estos</small></div>
+      <div class="hl-list">${ps.map(p => `<button class="hl-row co-row" data-act="coGpExiste" data-d="${d}" data-t="${tid}" data-id="${p.id}">${coK('p')}<div><b>${esc(p.n || 'Plan sin nombre')}</b><small>${p.toma && coToma(p.toma) ? esc(coToma(p.toma).n) + ' · ' : ''}${coMacTxt(coTotal(p.items))}</small></div>${ic('chev')}</button>`).join('')}</div>` : ''}`, 'co-ed');
+  setTimeout(() => { const i = $('#coGpN'); if (i){ i.focus(); i.select(); } }, 280);
+}
 function coHoraHoja(d, tid){
   const hr = coHoraDe(d, tid), p = coPlanDe(d, tid).plan, t = coToma(tid) || {};
   coHoja(`${coCab('Hora de ' + esc(t.n || '') + ' · ' + fmtShort(d))}
@@ -4011,6 +4025,13 @@ const COMIDA_ACTS = {
     const p = coPaso(it), q = numES(it.q) || 0, n = +el.dataset.v > 0 ? Math.floor(q / p + 1e-9) * p + p : Math.ceil(q / p - 1e-9) * p - p;
     it.q = Math.max(0, Math.round(n * 100) / 100); const inp = document.querySelector(`.co-eit[data-i="${i}"] .co-q`); if (inp) inp.value = fmtQ(it.q); coEdFilaRepintar(i); },
   coOpcion(el){ const {d, t, id} = el.dataset, C = S.comida; (C.dias[d] = C.dias[d] || {})[t] = id; coTocar(); render(); },
+  coGuardarPlan(el){ coGuardarPlanHoja(el.dataset.d, el.dataset.t); },
+  coGpNuevo(el){ const {d, t} = el.dataset, C = S.comida, its = ((C.diario[d] || {})[t]) || [], n = ($('#coGpN').value || '').trim();
+    if (!n){ toast('Ponle un nombre'); $('#coGpN').focus(); return; }
+    C.planes.push({id:uid(), n, toma:t, items:JSON.parse(JSON.stringify(its))}); coTocar(); closeSheet(); render(); toast(`Plan «${n}» creado`); },
+  coGpExiste(el){ const {d, t, id} = el.dataset, C = S.comida, p = coPlan(id), its = ((C.diario[d] || {})[t]) || []; if (!p) return;
+    if (!confirm(`¿Sustituir los alimentos de «${p.n || 'Plan'}» por los de esta toma?`)) return;
+    p.items = JSON.parse(JSON.stringify(its)); if (!p.toma) p.toma = t; coTocar(); closeSheet(); render(); toast(`Plan «${p.n || 'Plan'}» actualizado`); },
   coRepIgual(){ const l = coEd.obj, n = l.length, v = Math.round(1000 / n) / 10; l.forEach(t => { t.rep = {p:v, c:v, g:v}; }); paintCoTomas(); },
   coSemCopiar(el){ coEdLeer(); const o = coEd.obj, src = (o.dias || {})[el.dataset.v] || {}; o.dias = {}; for (let n = 1; n <= 7; n++) o.dias[n] = {...src}; paintCoSem(); toast(`${DSEM[el.dataset.v]} copiado a toda la semana`); },
   coEdGuardar(){
@@ -4472,7 +4493,7 @@ function dnRecHoja(){
   const D = dnD(), l = (D.recur || []).slice().sort((a, b) => (dnRecProx(a) || '9') .localeCompare(dnRecProx(b) || '9'));
   const fila = r => { const c = dnCat(r.cat), p = dnRecProx(r), o = dnCta(r.cta), d = dnCta(r.dest);
     return `<button class="hl-row co-row ${p ? '' : 'dn-rec-off'}" data-act="dnRecEditar" data-id="${r.id}">${r.tipo === 'trans' ? '<span class="dn-ico" style="--c:#2F80ED">⇄</span>' : dnIco(c || {ico:'🔁', color:'#6B7280'})}<div><b>${esc(r.nota || (c ? c.n : r.tipo === 'trans' ? 'Transferencia' : 'Sin concepto'))}</b><small>${DN_CADA[r.cada]} · ${r.tipo === 'trans' ? `${esc(o ? o.n : '?')} → ${esc(d ? d.n : '?')}` : esc(o ? o.n : '?')} · ${p ? 'próximo ' + fmtShort(p) : 'terminado'}</small></div><b class="dn-imp ${r.tipo}">${r.tipo === 'gasto' ? '−' : r.tipo === 'ingreso' ? '+' : ''}${fmtEur(r.imp)}</b></button>`; };
-  coHoja(`${coCab('🔁 Pagos recurrentes')}<p class="muted small" style="margin:-4px 0 10px">Se apuntan solos el día que toca al abrir Dinero. Para crear uno, apunta un movimiento y elige «Repetir».${dnRecMes() ? ` Tus gastos fijos suman <b>${fmtEur0(dnRecMes())}</b> al mes.` : ''}</p>
+  coHoja(`${coCab('🔁 Pagos recurrentes')}<p class="muted small" style="margin:-4px 0 10px">Se apuntan solos el día que toca al abrir FINANZAS. Para crear uno, apunta un movimiento y elige «Repetir».${dnRecMes() ? ` Tus gastos fijos suman <b>${fmtEur0(dnRecMes())}</b> al mes.` : ''}</p>
     ${l.length ? `<div class="hl-list">${l.map(fila).join('')}</div>` : '<div class="empty"><b>Sin pagos recurrentes</b>Alquiler, gimnasio, suscripciones, nómina… apúntalos una vez y elige cada cuánto se repiten.</div>'}
     <div class="row-btns" style="margin-top:12px"><button class="btn sm" data-act="dnRecNuevo">${ic('plus')} Nuevo pago recurrente</button></div>`, 'dn-sheet');
 }
@@ -4840,7 +4861,7 @@ function paintHealthHelp(open){
   if (!open && !(sh.classList.contains('open') && sh.querySelector('.hp-body'))) return;
   const box = sh.querySelector('.hp-body');
   if (box && sh.classList.contains('open')){ box.innerHTML = healthHelpBody(); return; }   // ya abierta: se refresca (p. ej. tras conectar)
-  const tit = {metricas:'Métricas', pasos:'Pasos', macros:'Macros', nutricion:'Nutrición'}[S.health.tab] || 'Health';
+  const tit = {metricas:'Métricas', pasos:'Pasos', macros:'Macros', nutricion:'Nutrición'}[S.health.tab] || 'HEALTH';
   delete sh.dataset.day; sh.classList.remove('has-pv');
   sh.innerHTML = `<div class="sheet-bg" data-act="closeSheet"></div><div class="sheet"><div class="grab"></div>
     <div class="sheet-h"><h2>${tit} · cómo funciona</h2><button type="button" class="icon-btn" data-act="closeSheet" aria-label="Cerrar">${ic('x')}</button></div>
@@ -5779,12 +5800,12 @@ function viewHabitos(){
   const today = all.filter(h => scheduled(h.r, now)), doneToday = today.filter(h => h.log.has(t)).length;
   const pct = today.length ? Math.round(doneToday / today.length * 100) : 0;
   const pop = hbPop; hbPop = '';
-  if (!all.length) return `<div class="sec-h"><h1>Hábitos</h1></div>${empty('Aún no tienes hábitos', 'Se crean dentro de la hoja de ruta de cada proyecto (Ruta → Editar hoja → Nuevo hábito), o con el +.')}`;
+  if (!all.length) return `<div class="sec-h"><h1>HÁBITOS</h1></div>${empty('Aún no tienes hábitos', 'Se crean dentro de la hoja de ruta de cada proyecto (Ruta → Editar hoja → Nuevo hábito), o con el +.')}`;
   const bestRun = Math.max(0, ...all.map(h => streak(h.p, h.r)));
   const week = Array.from({length:7}, (_, i) => addDays(now, i - 6));
   const msg = !today.length ? 'Hoy no toca ningún hábito. Día libre.' : doneToday === today.length ? '¡Día completo! Todo hecho 🎉' : `Te ${today.length - doneToday === 1 ? 'queda 1' : 'quedan ' + (today.length - doneToday)} para cerrar el día`;
   return `
-    <div class="sec-h"><h1>Hábitos</h1></div>
+    <div class="sec-h"><h1>HÁBITOS</h1></div>
     <div class="hb-hero ${today.length && doneToday === today.length ? 'full' : ''}">
       <div class="ring big" style="--p:${pct}"><span>${doneToday}/${today.length}</span></div>
       <div><b>${msg}</b><div class="muted small cap">${now.toLocaleDateString('es-ES', {weekday:'long', day:'numeric', month:'long'})}</div>
@@ -6426,12 +6447,12 @@ function render(){
   let title, html;
   if (v === 'calendario'){
     if (lastView !== 'calendario') S.ui.selDay = TODAY(); // al entrar: hoy seleccionado
-    title = 'Calendario'; html = viewCal();
+    title = 'CALENDARIO'; html = viewCal();
   }
-  else if (v === 'contenido'){ title = 'Contenido'; html = viewContenido(); }
-  else if (v === 'habitos'){ title = 'Hábitos'; html = viewHabitos(); }
-  else if (v === 'health'){ title = 'Health'; html = viewHealth(); }
-  else if (v === 'dinero'){ title = 'Dinero'; html = viewDinero(); }
+  else if (v === 'contenido'){ title = 'CONTENIDO'; html = viewContenido(); }
+  else if (v === 'habitos'){ title = 'HÁBITOS'; html = viewHabitos(); }
+  else if (v === 'health'){ title = 'HEALTH'; html = viewHealth(); }
+  else if (v === 'dinero'){ title = 'FINANZAS'; html = viewDinero(); }
   else if (v === 'ajustes' || v === 'perfiles' || v === 'avisos'){ S.ui.view = 'ajustes'; title = 'Configuración'; html = viewAjustes(); }
   else if (v === 'proyecto'){
     const p = project(S.ui.projectId);
