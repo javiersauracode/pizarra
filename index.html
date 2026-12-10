@@ -1625,6 +1625,12 @@ b.ok,.hl-d.ok{color:var(--ok)} b.off,.hl-d.off{color:var(--off)}
 .dn-inv-l button span{color:var(--muted)}
 .dn-flujo .btn{margin-top:10px}
 .dn-hist{padding:10px 12px}
+.dn-pbar{display:flex;position:relative;height:12px;margin:10px 0 8px;border-radius:6px;overflow:hidden;background:color-mix(in srgb,var(--line) 70%,transparent)}
+.dn-pbar.sm{height:9px;margin:0;flex-direction:row !important;gap:0 !important;background:none;border-radius:5px}
+.dn-pbar.sm s{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:color-mix(in srgb,var(--line) 70%,transparent)}
+.dn-hist .dn-pbar em,.dn-flujo .dn-pbar em{display:block;flex:none;height:100%;position:relative;min-width:0;border-radius:0}
+.dn-hist .dn-pbar em.g,.dn-flujo .dn-pbar em.g{background:#2F80ED} .dn-hist .dn-pbar em.a,.dn-flujo .dn-pbar em.a{background:#F2A7C3} .dn-hist .dn-pbar em.x,.dn-flujo .dn-pbar em.x{background:var(--hl-yel)} .dn-flujo .dn-pbar em.v{flex:1;background:var(--line)}
+.dn-hist .dn-hist-l i.g{background:#2F80ED} .dn-hist .dn-hist-l i.a{background:#F2A7C3} .dn-hist .dn-hist-l i.x{background:var(--hl-yel)}
 .dn-hist-l{display:flex;gap:14px;font-size:11.5px;color:var(--muted);margin-bottom:6px}
 .dn-hist-l i{display:inline-block;width:12px;height:7px;border-radius:3px;margin-right:5px;vertical-align:middle;background:#F2A7C3} .dn-hist-l i.a{background:var(--ok)}
 .dn-hrow{display:grid;grid-template-columns:40px minmax(0,1fr) 104px;align-items:center;gap:8px;width:100%;padding:6px 4px;border:0;border-radius:10px;background:none;color:var(--text);font-family:inherit;text-align:left}
@@ -1988,6 +1994,7 @@ function ensureDefaults(d){
   if (!Array.isArray(d.dinero.cats) || !d.dinero.cats.length) d.dinero.cats = DN_CATS.map(([id, n, ico, color, tipo]) => ({id, n, ico, color, tipo}));
   if (!Array.isArray(d.dinero.recur)) d.dinero.recur = [];
   if (!Array.isArray(d.dinero.remesas)) d.dinero.remesas = [];
+  if (!Array.isArray(d.dinero.presuH)) d.dinero.presuH = [];
   d.dinero.reparto = Object.assign({inv:{modo:'%', v:''}, aho:{modo:'resto', v:''}, ctaMain:'', ctaAho:'', ctaInv:'', desde:'', invIni:''}, d.dinero.reparto || {});
   if (!Array.isArray(d.dinero.reparto.estr)) d.dinero.reparto.estr = [];
   if (d.dinero.reparto.aho && d.dinero.reparto.aho.modo !== 'resto' && (d.dinero.reparto.aho.v === '' || d.dinero.reparto.aho.v == null)) d.dinero.reparto.aho = {modo:'resto', v:''}; // ahorro sin cifra = lo que sobra
@@ -4101,7 +4108,10 @@ const COMIDA_ACTS = {
        Movimientos, año, ahorro y presupuesto. Sus gastos no suman como gastos ni en las categorías del presupuesto.
      Por invertir = invIni + Σ (lo que toca invertir de cada mes desde «desde») − Σ transferencias a la cuenta de inversión desde «desde».
      Ahorro de un mes = ingresos (de las cuentas de ingresos) − lo que toca invertir − gastos; % ahorrado = ahorro / ingresos.
-     presu:{catId:importe al mes},
+     presu:{catId:importe al mes}  → presupuesto de base (antes del primer cambio);
+     presuH:[{desde:'AAAA-MM', p:{catId:importe}}] → versiones del presupuesto por fecha (dnPresu(ym) = la última que empieza en ese mes o antes).
+       Cambiar el presupuesto «desde» un mes guarda una versión nueva y no toca los meses anteriores ni las versiones posteriores.
+     Ahorro (pestaña): por presupuesto, sin ingresos: ahorro del mes = presupuesto asignado − gastado (dnAhoP).
      movs[].fc?:'AAAA-MM-DD' → fecha en que se cobró o pagó de verdad (al marcar cobrado un pendiente, solo o en remesa).
        Solo se muestra («✓ cobrado el X»): los cálculos usan la fecha del movimiento, dnF(m) = f. Los ingresos aún pendientes
        generan inversión «pendiente de cobro» (dnInv().pendCobro), que no se suma a «Por invertir» hasta cobrarlos.
@@ -4250,6 +4260,19 @@ function dnInv(){
   return {desde, ini, meses, gen:dnRed(gen), hecho:dnRed(hecho), pend:dnRed(ini + gen - hecho), pendCobro:dnRed(pendCobro)};
 }
 /* % ahorrado medio: ahorro total / ingresos totales de los meses cerrados con ingresos (si aún no hay ninguno, este mes) */
+/* Presupuesto vigente en un mes (con su histórico) y el ahorro frente a él: asignado − gastado */
+const dnPresu = ym => { const D = S.dinero, l = (D.presuH || []).filter(v => v.desde <= (ym || TODAY().slice(0, 7))); return l.length ? l[l.length - 1].p : D.presu || {}; };
+const dnPresuTot = ym => dnRed(Object.values(dnPresu(ym)).reduce((s, v) => s + (dnParse(v) || 0), 0));
+function dnAhoP(ym){
+  const M = dnMesDatos(ym), asig = dnPresuTot(ym), gas = dnRed(M.gas), aho = dnRed(asig - gas);
+  return {ym, M, asig, gas, aho, pct:asig > 0 ? aho / asig : null, falta:asig > 0 ? dnRed(Math.max(0, aho - M.aho)) : 0};
+}
+function dnAhorroMedioP(n){ // ahorro medio frente al presupuesto: meses cerrados con presupuesto (si aún no hay, este)
+  const h = TODAY().slice(0, 7); let l = dnMeses().map(dnAhoP).filter(x => x.asig > 0);
+  const cer = l.filter(x => x.ym < h); if (cer.length) l = cer; if (n) l = l.slice(-n);
+  const asig = l.reduce((s, x) => s + x.asig, 0), aho = l.reduce((s, x) => s + x.aho, 0);
+  return {pct:asig > 0 ? aho / asig : null, meses:l.length, aho:dnRed(aho), asig:dnRed(asig)};
+}
 function dnAhorroMedio(n){
   const h = TODAY().slice(0, 7); let l = dnMeses().map(ym => ({ym, ...dnReparto(ym)})).filter(x => x.M.ing > 0);
   const cer = l.filter(x => x.ym < h); if (cer.length) l = cer; if (n) l = l.slice(-n);
@@ -4263,7 +4286,7 @@ function dnHucha(){ // nivel de la hucha: saldo de la cuenta de ahorro frente al
 }
 function dnRacha(){ // meses seguidos (hasta este) ahorrando (o apartando lo que tocaba, si el ahorro es una cifra fija)
   let n = 0, ym = TODAY().slice(0, 7);
-  const ok = y => { const r = dnReparto(y); return r.resto ? r.M.ing > 0 && r.ahorrado > 0 : r.aho > 0 && r.M.aho >= r.aho - .01; };
+  const ok = y => { const x = dnAhoP(y); return x.asig > 0 && x.aho > 0; }; // meses ahorrando frente al presupuesto
   if (!ok(ym)) ym = dnMesMas(ym, -1);
   while (ok(ym) && n < 120){ n++; ym = dnMesMas(ym, -1); }
   return n;
@@ -4416,9 +4439,9 @@ function dnSelCatHoja(){
 }
 function viewDnPresu(){
   const D = dnD(), ym = dnYM(), r = dnReparto(ym), M = r.M;
-  const cats = D.cats.filter(c => c.tipo === 'gasto'), asig = cats.reduce((s, c) => s + (dnParse(D.presu[c.id]) || 0), 0);
+  const P = dnPresu(ym), cats = D.cats.filter(c => c.tipo === 'gasto'), asig = cats.reduce((s, c) => s + (dnParse(P[c.id]) || 0), 0);
   const base = M.ing > 0 ? r.gastar : asig, libre = dnRed(base - asig);
-  const filas = cats.map(c => ({c, p:dnParse(D.presu[c.id]) || 0, g:M.cat.get(c.id) || 0})).filter(x => x.p || x.g).sort((a, b) => b.p - a.p || b.g - a.g);
+  const filas = cats.map(c => ({c, p:dnParse(P[c.id]) || 0, g:M.cat.get(c.id) || 0})).filter(x => x.p || x.g).sort((a, b) => b.p - a.p || b.g - a.g);
   const sin = M.cat.get('') || 0;
   const barra = x => { const pct = x.p ? Math.min(100, x.g / x.p * 100) : 100, over = x.p && x.g > x.p;
     return `<div class="dn-pre"><div class="dn-pre-h">${dnIco(x.c)}<b>${esc(x.c.n)}</b><span class="${over ? 'off' : x.p ? 'ok' : ''}">${fmtEur0(x.g)}${x.p ? ` / ${fmtEur0(x.p)}` : ' · sin presupuesto'}</span></div>
@@ -4427,7 +4450,7 @@ function viewDnPresu(){
     <div class="hl-card dn-flujo"><div class="dn-flujo-l"><span><small>Ingresos</small><b class="ok">${fmtEur0(M.ing)}</b></span><span><small>→ Inversión</small><b>${fmtEur0(r.inv)}</b></span><span><small>${r.resto ? 'Ahorrado' : '→ Ahorro'}</small><b class="${r.resto && r.ahorrado < 0 ? 'off' : ''}">${fmtEur0(r.resto ? r.ahorrado : r.aho)}</b></span><span><small>= Para gastar</small><b>${fmtEur0(r.gastar)}</b></span></div>
       <div class="dn-flujo-b">${M.ing > 0 ? `<em style="flex:${r.inv};--c:#9B51E0"></em><em style="flex:${r.aho};--c:#F2A7C3"></em><em style="flex:${Math.min(r.gastar, M.gas)};--c:#2F80ED"></em><em style="flex:${Math.max(0, r.gastar - M.gas)};--c:color-mix(in srgb,#2F80ED 30%,transparent)"></em>` : '<em style="flex:1;--c:var(--line)"></em>'}</div>
       <small class="muted">${M.ing > 0 ? `Gastado ${fmtEur0(M.gas)} de ${fmtEur0(r.gastar)} · ${M.gas <= r.gastar ? `te quedan <b class="ok">${fmtEur0(r.gastar - M.gas)}</b>` : `te has pasado <b class="off">${fmtEur0(M.gas - r.gastar)}</b>`}` : 'Aún no hay ingresos este mes: el reparto sale en cuanto apuntes uno.'}</small></div>
-    <div class="et-head"><div class="rm-sub">Presupuesto por categoría</div><button class="icon-btn et-add" data-act="dnPresuEditar" aria-label="Editar presupuesto" title="Editar presupuesto">${ic('edit')}</button></div>
+    <div class="et-head"><div class="rm-sub">Presupuesto por categoría${(() => { const v = (D.presuH || []).filter(x => x.desde <= ym).pop(); return v ? `<small class="dn-pver"> · desde ${dnMesTxt(v.desde)}</small>` : ''; })()}</div><button class="icon-btn et-add" data-act="dnPresuEditar" aria-label="Editar presupuesto" title="Editar presupuesto">${ic('edit')}</button></div>
     ${asig ? `<p class="muted small" style="margin:0 2px 8px">Asignado ${fmtEur0(asig)}${M.ing > 0 ? ` de ${fmtEur0(r.gastar)} · ${libre >= 0 ? `sin asignar ${fmtEur0(libre)}` : `<b class="off">${fmtEur0(-libre)} más de lo que tienes para gastar</b>`}` : ''}</p>` : ''}
     ${filas.length || sin ? `<div class="dn-pres">${filas.map(barra).join('')}${sin ? barra({c:{n:'Sin categoría', ico:'📦', color:'#6B7280'}, p:0, g:sin}) : ''}</div>` : '<div class="empty"><b>Sin presupuesto</b>Pon cuánto quieres gastar al mes en cada categoría y aquí verás lo que llevas.</div>'}`;
 }
@@ -4454,14 +4477,13 @@ function dnCerdito(pct){
 }
 function viewDnAhorro(){
   const D = dnD(), R = D.reparto, H = D.hucha, hoy = TODAY().slice(0, 7), ym = S.ui.dnAhMes && S.ui.dnAhMes <= hoy ? S.ui.dnAhMes : hoy;
-  const r = dnReparto(ym), h = dnHucha(), racha = dnRacha(), I = dnInv(), med = dnAhorroMedio(), med12 = dnAhorroMedio(12);
+  const r = dnAhoP(ym), h = dnHucha(), racha = dnRacha(), I = dnInv(), med = dnAhorroMedioP(), med12 = dnAhorroMedioP(12);
   const listo = R.ctaAho && dnCta(R.ctaAho), cInv = dnCta(R.ctaInv), mesN = y => parseISO(y + '-01').toLocaleDateString('es-ES', {month:'long'});
   const pctTxt = Math.round(h.pct * 100), hitos = [25, 50, 75, 100];
   const sig = hitos.find(x => x > pctTxt), falta = h.obj && h.saldo != null ? Math.max(0, h.obj - h.saldo) : null;
   const pc = v => v == null ? '–' : Math.round(v * 100) + ' %';
   const Eh = dnEstr(hoy), invOn = Eh.inv && Eh.inv.modo !== 'no' && dnParse(Eh.inv.v);
   const regla = !invOn ? 'Inversión apagada desde ' + dnMesTxt(Eh.desde || hoy) : Eh.inv.modo === 'eur' ? fmtEur0(dnParse(Eh.inv.v) || 0) + ' al mes' : (dnParse(Eh.inv.v) || 0) + ' % de cada ingreso';
-  const ingCtas = D.cuentas.filter(c => c.ing);
   // Bolsa de inversión
   const gInv = dnGrupo(R.ctaInv), ultInv = R.ctaInv ? D.movs.filter(m => m.tipo === 'trans' && !m.pend && gInv.includes(m.dest) && !gInv.includes(m.cta) && dnF(m) >= I.desde).sort((a, b) => dnF(b).localeCompare(dnF(a))).slice(0, 3) : [];
   const inv = `<div class="dn-inv"><div class="dn-inv-h"><span>📈</span><div><small>Por invertir</small><b class="${I.pend < 0 ? 'ok' : ''}">${I.pend < 0 ? fmtEur(-I.pend) + ' adelantado' : fmtEur(I.pend)}</b></div></div>
@@ -4470,18 +4492,19 @@ function viewDnAhorro(){
       ${cInv ? `<button class="btn sm dn-apartar" data-act="dnInvertir">📈 Marcar inversión</button>` : '<button class="btn ghost sm" data-act="dnRepartoEditar">Elige tu cuenta de inversión</button>'}
       ${ultInv.length ? `<div class="dn-inv-l">${ultInv.map(m => `<button data-act="dnMovEditar" data-id="${m.id}"><span>${fmtShort(dnF(m))}</span><b>${fmtEur(m.imp)}</b></button>`).join('')}</div>` : ''}</div>`;
   // El mes elegido
-  const segs = r.M.ing > 0 ? [[r.inv, '#9B51E0'], [Math.min(r.gasResto, Math.max(0, r.M.ing - r.inv)), '#2F80ED'], [Math.max(0, r.ahorrado), '#F2A7C3']] : [];
+  // Barra del mes: lo gastado (azul) y el resto de lo asignado, ahorrado (rosa); si te pasas, el exceso en amarillo
+  const barraP = (x, mx) => x.asig > 0 ? `<em class="g" style="width:${(Math.min(x.gas, x.asig) / mx * 100).toFixed(1)}%"></em>${x.aho > 0 ? `<em class="a" style="width:${(x.aho / mx * 100).toFixed(1)}%"></em>` : `<em class="x" style="width:${(Math.min(-x.aho, mx) / mx * 100).toFixed(1)}%"></em>`}` : '';
   const mes = `<div class="co-nav"><button class="icon-btn" data-act="dnAhMes" data-v="-1" aria-label="Mes anterior">${ic('left')}</button><b class="cap dn-mes">${dnMesTxt(ym)}</b><button class="icon-btn" data-act="dnAhMes" data-v="1" aria-label="Mes siguiente" ${ym >= hoy ? 'disabled' : ''}>${ic('chev')}</button></div>
-    <div class="hl-card dn-flujo"><div class="dn-flujo-l"><span><small>Ingresos</small><b class="ok">${fmtEur0(r.M.ing)}</b></span><span><small>Inversión</small><b>${fmtEur0(r.inv)}</b></span><span><small>${r.gasNeto ? 'Otros gastos' : 'Gastado'}</small><b>${fmtEur0(r.gasResto)}</b></span><span><small>Ahorrado</small><b class="${r.ahorrado < 0 ? 'off' : ''}">${r.M.ing > 0 ? fmtEur0(r.ahorrado) : '–'}</b></span></div>
-      <div class="dn-flujo-b">${segs.length ? segs.map(([v, c]) => `<em style="flex:${Math.max(0, v)};--c:${c}"></em>`).join('') : '<em style="flex:1;--c:var(--line)"></em>'}</div>
-      <small class="muted">${r.M.ing > 0 ? `Has ahorrado el <b class="${r.ahorrado >= 0 ? 'ok' : 'off'}">${pc(r.pct)}</b> de tus ingresos${ym === hoy ? ' (mes en curso)' : ''}${r.M.aho ? ` · 🐷 ${fmtEur0(r.M.aho)} a la hucha` : ''}` : 'Sin ingresos este mes.'}${ingCtas.length ? ` · ingresos de ${ingCtas.map(c => esc(c.n) + (c.neto ? ' (neto)' : '')).join(', ')}` : ''}${r.gasNeto ? ` · ${fmtEur0(r.gasNeto)} de gastos ya restados en el neto` : ''}${r.ingPend > 0 ? ` · ⏳ ${fmtEur0(r.ingPend)} de ingresos pendientes de cobro${r.invPend > 0 ? ` (${fmtEur0(r.invPend)} a invertir cuando lleguen)` : ''}` : ''} · ${dnEstrTxt(r.E)}</small>
-      ${listo && r.faltaAho > 0 && (ym < hoy || !r.resto) ? `<button class="btn sm dn-apartar" data-act="dnApartar" data-v="aho" data-ym="${ym}">🐷 Llevar ${fmtEur(r.faltaAho)} a la hucha</button>` : ''}</div>`;
-  // Mes a mes: lo ahorrado y lo que fue a la hucha
-  const ms = dnMeses().reverse().slice(0, 36).map(y => ({ym:y, ...dnReparto(y)}));
-  const mx = Math.max(1, ...ms.map(x => Math.abs(x.ahorrado)));
+    <div class="hl-card dn-flujo"><div class="dn-flujo-l"><span><small>Presupuesto</small><b>${r.asig > 0 ? fmtEur0(r.asig) : '–'}</b></span><span><small>Gastado</small><b>${fmtEur0(r.gas)}</b></span><span><small>Ahorrado</small><b class="${r.asig > 0 ? (r.aho < 0 ? 'off' : 'ok') : ''}">${r.asig > 0 ? fmtEur0(r.aho) : '–'}</b></span></div>
+      <div class="dn-pbar">${r.asig > 0 ? barraP(r, Math.max(r.asig, r.gas)) : '<em class="v"></em>'}</div>
+      <small class="muted">${r.asig > 0 ? (r.aho >= 0 ? `Has ahorrado el <b class="ok">${pc(r.pct)}</b> de tu presupuesto${ym === hoy ? ' (mes en curso: aún puede cambiar)' : ''}` : `Te has pasado <b class="off">${fmtEur0(-r.aho)}</b> del presupuesto`) + (r.M.aho ? ` · 🐷 ${fmtEur0(r.M.aho)} a la hucha` : '') : 'Este mes no tiene presupuesto: ponlo en la pestaña Presupuesto para ver lo que ahorras.'}</small>
+      ${listo && r.falta > 0 && ym < hoy ? `<button class="btn sm dn-apartar" data-act="dnApartar" data-v="aho" data-ym="${ym}">🐷 Llevar ${fmtEur(r.falta)} a la hucha</button>` : ''}</div>`;
+  // Mes a mes: cada barra mide lo asignado; dentro, lo gastado y lo ahorrado
+  const ms = dnMeses().reverse().slice(0, 36).map(dnAhoP);
+  const mx = Math.max(1, ...ms.map(x => Math.max(x.asig, x.asig > 0 ? x.gas : 0)));
   const hist = ms.map(x => `<button class="dn-hrow ${x.ym === ym ? 'on' : ''}" data-act="dnAhMesIr" data-v="${x.ym}"><span class="cap">${parseISO(x.ym + '-01').toLocaleDateString('es-ES', {month:'short'})}<small>${x.ym.slice(2, 4)}</small></span>
-      <i><em class="${x.ahorrado < 0 ? 'neg' : ''}" style="width:${x.M.ing > 0 ? (Math.abs(x.ahorrado) / mx * 100).toFixed(1) : 0}%"></em>${x.M.aho ? `<em class="hu" style="width:${Math.min(100, x.M.aho / mx * 100).toFixed(1)}%"></em>` : ''}</i>
-      <small><b class="${x.ahorrado < 0 ? 'off' : x.M.ing > 0 ? 'ok' : ''}">${x.M.ing > 0 ? pc(x.pct) : '–'}</b>${x.M.ing > 0 ? fmtEur0(x.ahorrado) : 'sin ingresos'}${x.M.aho ? ` · 🐷 ${fmtEur0(x.M.aho)}` : ''}</small></button>`).join('');
+      <i class="dn-pbar sm">${x.asig > 0 ? `<s style="width:${(x.asig / mx * 100).toFixed(1)}%"></s>${barraP(x, mx)}` : ''}</i>
+      <small><b class="${x.asig > 0 ? (x.aho < 0 ? 'off' : 'ok') : ''}">${x.asig > 0 ? fmtEur0(x.aho) : '–'}</b>${x.asig > 0 ? `${pc(x.pct)} de ${fmtEur0(x.asig)}` : 'sin presupuesto'}${x.M.aho ? ` · 🐷 ${fmtEur0(x.M.aho)}` : ''}</small></button>`).join('');
   return `<div class="dn-hucha">
       <div class="dn-hucha-h"><b>${esc(H.n || 'Mi hucha')}</b><button class="icon-btn" data-act="dnRepartoEditar" aria-label="Ajustar ahorro e inversión">${ic('sliders')}</button></div>
       <div class="dn-pig-w" data-act="dnPig">${dnCerdito(h.pct)}<div class="dn-coins" id="dnCoins"></div></div>
@@ -4489,12 +4512,12 @@ function viewDnAhorro(){
         <i class="dn-bar dn-hbar"><em style="width:${pctTxt}%"></em>${hitos.map(x => `<b class="${pctTxt >= x ? 'on' : ''}" style="left:${x}%"></b>`).join('')}</i>
         <p class="dn-hucha-m">${!h.obj ? 'Ponle un objetivo a tu hucha (botón de ajustes) para verla llenarse.' : pctTxt >= 100 ? '🎉 ¡Objetivo conseguido! Ponte uno nuevo cuando quieras.' : `Te faltan <b>${fmtEur0(falta)}</b>${sig ? ` · próximo hito: <b>${sig} %</b>` : ''}`}</p>`
         : '<p class="dn-hucha-m">Elige tu cuenta de ahorro y un objetivo (botón de ajustes): la hucha se llena con su saldo.</p>'}
-      <div class="dn-logros"><span><b class="${med.pct > 0 ? 'ok' : ''}">${pc(med.pct)}</b><small>ahorrado de media${med.meses ? ` (${med.meses} mes${med.meses === 1 ? '' : 'es'})` : ''}</small></span><span><b>${racha ? '🔥 ' + racha : '–'}</b><small>${racha === 1 ? 'mes ahorrando' : 'meses seguidos ahorrando'}</small></span><span><b>${fmtEur0(Math.max(0, I.pend))}</b><small>por invertir</small></span></div>
-      ${med12.meses && med12.meses < med.meses ? `<p class="dn-hucha-m" style="margin-top:8px">Últimos 12 meses: <b>${pc(med12.pct)}</b> ahorrado · ${fmtEur0(med12.aho)} de ${fmtEur0(med12.ing)}</p>` : med.meses ? `<p class="dn-hucha-m" style="margin-top:8px">${fmtEur0(med.aho)} ahorrados de ${fmtEur0(med.ing)} de ingresos</p>` : ''}
+      <div class="dn-logros"><span><b class="${med.pct > 0 ? 'ok' : ''}">${pc(med.pct)}</b><small>del presupuesto ahorrado de media${med.meses ? ` (${med.meses} mes${med.meses === 1 ? '' : 'es'})` : ''}</small></span><span><b>${racha ? '🔥 ' + racha : '–'}</b><small>${racha === 1 ? 'mes ahorrando' : 'meses seguidos ahorrando'}</small></span><span><b>${fmtEur0(Math.max(0, I.pend))}</b><small>por invertir</small></span></div>
+      ${med12.meses && med12.meses < med.meses ? `<p class="dn-hucha-m" style="margin-top:8px">Últimos 12 meses: <b>${pc(med12.pct)}</b> ahorrado · ${fmtEur0(med12.aho)} de ${fmtEur0(med12.asig)} presupuestados</p>` : med.meses ? `<p class="dn-hucha-m" style="margin-top:8px">${fmtEur0(med.aho)} ahorrados de ${fmtEur0(med.asig)} presupuestados</p>` : ''}
     </div>
     <div class="et-head"><div class="rm-sub">Inversión</div></div>${inv}
     <div class="et-head"><div class="rm-sub">Mes a mes</div></div>${mes}
-    ${ms.length > 1 ? `<div class="hl-card dn-hist"><div class="dn-hist-l"><span><i class="a"></i>Ahorrado</span><span><i class="h"></i>A la hucha</span></div>${hist}</div>` : ''}`;
+    ${ms.length > 1 ? `<div class="hl-card dn-hist"><div class="dn-hist-l"><span><i class="g"></i>Gastado</span><span><i class="a"></i>Ahorrado</span><span><i class="x"></i>Pasado</span></div>${hist}</div>` : ''}`;
 }
 
 /* ---- Hojas ---- */
@@ -4645,10 +4668,15 @@ function dnCatsHoja(){
     <div class="row-btns" style="margin-top:12px"><button class="btn ghost sm" data-act="dnCatEditar" data-v="lista">${ic('plus')} Nueva categoría</button></div>`, 'dn-sheet');
 }
 function dnPresuHoja(){
-  const D = dnD(), r = dnReparto(dnYM()), cats = D.cats.filter(c => c.tipo === 'gasto');
-  coHoja(`${coCab('Presupuesto del mes')}<p class="muted small" style="margin:-4px 0 10px">Cuánto quieres gastar al mes en cada categoría. Vale para todos los meses.${r.M.ing > 0 ? ` Este mes tienes <b>${fmtEur0(r.gastar)}</b> para gastar.` : ''}</p>
-    <div class="dn-pre-ed">${cats.map(c => `<label>${dnIco(c)}<span>${esc(c.n)}</span><input class="co-q" inputmode="decimal" enterkeyhint="done" data-dnpre="${c.id}" value="${D.presu[c.id] ? dnNum(dnParse(D.presu[c.id])) : ''}" placeholder="0"><i>€</i></label>`).join('')}</div>
+  const D = dnD(), ym = dnYM(), r = dnReparto(ym), cats = D.cats.filter(c => c.tipo === 'gasto'), P = dnPresu(ym);
+  const vers = [{desde:'', p:D.presu || {}}, ...(D.presuH || [])], tot = p => fmtEur0(Object.values(p).reduce((s, v) => s + (dnParse(v) || 0), 0));
+  coHoja(`${coCab('Presupuesto del mes')}<p class="muted small" style="margin:-4px 0 10px">Cuánto quieres gastar al mes en cada categoría.${r.M.ing > 0 ? ` En ${dnMesTxt(ym)} tienes <b>${fmtEur0(r.gastar)}</b> para gastar.` : ''}</p>
+    <div class="dn-pre-ed">${cats.map(c => `<label>${dnIco(c)}<span>${esc(c.n)}</span><input class="co-q" inputmode="decimal" enterkeyhint="done" data-dnpre="${c.id}" value="${P[c.id] ? dnNum(dnParse(P[c.id])) : ''}" placeholder="0"><i>€</i></label>`).join('')}</div>
     <div class="dn-pre-sum" id="dnPreSum"></div>
+    <div class="fields" style="margin-top:10px"><div class="field"><label for="dnPapl">Aplicar este presupuesto desde</label><input type="month" id="dnPapl" value="${ym}"></div></div>
+    <p class="muted small" style="margin:2px 2px 0">Se guarda como una versión nueva: los meses anteriores conservan el suyo.</p>
+    <div class="dn-lbl" style="margin-top:12px">Histórico del presupuesto</div><div class="dn-estr">${vers.map((v, i) => { const fin = vers[i + 1] ? vers[i + 1].desde : '';
+      return `<div class="${v.p === P ? 'on' : ''}"><span><b>${v.desde ? 'Desde ' + dnMesTxt(v.desde) : fin ? 'Hasta ' + dnMesTxt(dnMesMas(fin, -1)) : 'Siempre'}</b>${v.desde && fin ? ` <small>hasta ${dnMesTxt(dnMesMas(fin, -1))}</small>` : ''}<br><small>${tot(v.p)} al mes · ${Object.keys(v.p).length} categoría${Object.keys(v.p).length === 1 ? '' : 's'}</small></span>${v.desde ? `<button class="icon-btn" data-act="dnPresuVerBorrar" data-v="${v.desde}" aria-label="Quitar la versión desde ${dnMesTxt(v.desde)}">${ic('trash')}</button>` : ''}</div>`; }).join('')}</div>
     <div class="sheet-f"><span></span><button class="btn" data-act="dnPresuGuardar">Guardar</button></div>`, 'co-ed dn-sheet');
   dnPresuSuma();
 }
@@ -4875,11 +4903,17 @@ const DINERO_ACTS = {
   dnCatBorrar(el){
     const D = dnD(), id = el.dataset.id, c = dnCat(id), n = D.movs.filter(m => m.cat === id).length;
     if (!confirm(`¿Borrar «${c.n}»?${n ? ` Sus ${n} movimientos quedarán sin categoría.` : ''}`)) return;
-    D.cats = D.cats.filter(x => x.id !== id); D.movs.forEach(m => { if (m.cat === id) m.cat = ''; }); delete D.presu[id];
+    D.cats = D.cats.filter(x => x.id !== id); D.movs.forEach(m => { if (m.cat === id) m.cat = ''; }); delete D.presu[id]; (D.presuH || []).forEach(v => delete v.p[id]);
     dnTocar(); dnCatsHoja(); render();
   },
   dnPresuEditar(){ dnPresuHoja(); },
-  dnPresuGuardar(){ const P = {}; document.querySelectorAll('[data-dnpre]').forEach(i => { const v = dnParse(i.value); if (v > 0) P[i.dataset.dnpre] = dnRed(v); }); dnD().presu = P; dnTocar(); closeSheet(); render(); toast('Presupuesto guardado'); },
+  dnPresuVerBorrar(el){ const D = dnD(), d = el.dataset.v; if (!confirm(`¿Quitar el presupuesto que empieza en ${dnMesTxt(d)}? Esos meses pasan a usar el anterior.`)) return;
+    D.presuH = (D.presuH || []).filter(v => v.desde !== d); dnTocar(); render(); dnPresuHoja(); toast('Versión quitada'); },
+  dnPresuGuardar(){ const P = {}; document.querySelectorAll('[data-dnpre]').forEach(i => { const v = dnParse(i.value); if (v > 0) P[i.dataset.dnpre] = dnRed(v); });
+    // Versión desde el mes elegido; las anteriores y las posteriores se quedan como estaban
+    const D = dnD(), apl = ($('#dnPapl') || {}).value || dnYM(), H = (D.presuH || []).filter(v => v.desde !== apl), ini0 = [dnMeses()[0], D.reparto.desde].filter(Boolean).sort()[0] || apl;
+    if (!H.some(v => v.desde < apl) && apl <= ini0) { D.presu = P; D.presuH = H.filter(v => v.desde > apl); }
+    else D.presuH = [...H, {desde:apl, p:P}].sort((a, b) => a.desde.localeCompare(b.desde)); dnTocar(); closeSheet(); render(); toast('Presupuesto guardado'); },
   dnRepartoEditar(){ dnRepartoHoja(); },
   dnEstrBorrar(el){ const R = dnD().reparto, d = el.dataset.v; if (!confirm(`¿Quitar la estrategia que empieza en ${dnMesTxt(d)}? Esos meses pasan a usar la anterior.`)) return;
     R.estr = (R.estr || []).filter(e => e.desde !== d); dnTocar(); render(); dnRepartoHoja(); toast('Estrategia quitada'); },
@@ -4909,7 +4943,7 @@ const DINERO_ACTS = {
   },
   dnApartar(el){
     const ym = el.dataset.ym || TODAY().slice(0, 7);
-    const D = dnD(), R = D.reparto, k = el.dataset.v, r = dnReparto(ym), imp = k === 'aho' ? r.faltaAho : r.faltaInv, dest = k === 'aho' ? R.ctaAho : R.ctaInv;
+    const D = dnD(), R = D.reparto, k = el.dataset.v, r = dnReparto(ym), imp = k === 'aho' ? dnAhoP(ym).falta : r.faltaInv, dest = k === 'aho' ? R.ctaAho : R.ctaInv;
     const orig = R.ctaMain && R.ctaMain !== dest ? R.ctaMain : (D.cuentas.find(c => !c.arch && c.id !== dest && c.id !== R.ctaAho && c.id !== R.ctaInv) || {}).id;
     if (!orig){ toast('Elige de qué cuenta sale (ajustes de la hucha: «Los ingresos entran en»)'); dnRepartoHoja(); return; }
     if (!(imp > 0) || !dest) return;
