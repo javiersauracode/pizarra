@@ -4522,7 +4522,7 @@ function dnRepartoHoja(){
     <div class="dn-rp-prev" id="dnRprev"></div>
     <div class="fields" style="margin-top:12px">
       <div class="field"><label for="dnRmain">Al invertir o ahorrar, el dinero sale de</label><select id="dnRmain">${ctas(R.ctaMain, 'Elige tu cuenta principal')}</select></div>
-      <div class="field half"><label for="dnRaho">Cuenta de ahorro (la hucha)</label><select id="dnRaho">${ctas(R.ctaAho, 'Sin elegir')}</select></div>
+      <div class="field half"><label for="dnRctaAho">Cuenta de ahorro (la hucha)</label><select id="dnRctaAho">${ctas(R.ctaAho, 'Sin elegir')}</select></div>
       <div class="field half"><label for="dnRinvc">Cuenta de inversión</label><select id="dnRinvc">${ctas(R.ctaInv, 'Sin elegir')}</select></div>
       <div class="field half"><label for="dnHn">Nombre de la hucha</label><input id="dnHn" value="${esc(H.n || '')}" placeholder="p. ej. Fondo de emergencia" autocomplete="off"></div>
       <div class="field half"><label for="dnHo">Objetivo</label><input id="dnHo" inputmode="decimal" enterkeyhint="done" value="${H.obj ? dnNum(dnParse(H.obj)) : ''}" placeholder="p. ej. 6.000"></div>
@@ -4704,7 +4704,7 @@ const DINERO_ACTS = {
     ['inv', 'aho'].forEach(k => { const v = dnParse($('#dnR' + k).value), m = $('#dnR' + k + 'm').value; R[k] = {modo:m === 'eur' ? 'eur' : m === 'resto' ? 'resto' : '%', v:v == null || m === 'resto' ? '' : v}; });
     R.desde = $('#dnRdesde').value || TODAY().slice(0, 7); const ini = dnParse($('#dnRini').value); R.invIni = ini == null ? '' : ini;
     document.querySelectorAll('[data-dning]').forEach(i => { const c = dnCta(i.dataset.dning); if (c){ if (i.checked) c.ing = true; else delete c.ing; } });
-    R.ctaMain = $('#dnRmain').value; R.ctaAho = $('#dnRaho').value; R.ctaInv = $('#dnRinvc').value;
+    R.ctaMain = $('#dnRmain').value; R.ctaAho = $("#dnRctaAho").value; R.ctaInv = $('#dnRinvc').value;
     D.hucha = {n:($('#dnHn').value || '').trim() || 'Mi hucha', obj:dnParse($('#dnHo').value) || ''};
     dnTocar(); closeSheet(); render(); dnSubir(antes); toast('Ahorro guardado');
   },
