@@ -4097,7 +4097,8 @@ const COMIDA_ACTS = {
      reparto:{inv:{modo:'%'|'eur', v}, aho:{modo:'resto'|'%'|'eur', v}, ctaMain, ctaAho, ctaInv,
               desde:'AAAA-MM' (desde cuándo se acumula lo que toca invertir), invIni:pendiente de invertir al empezar},
      cuentas[].ing?:true → cuenta de ingresos: solo sus ingresos son la base de la inversión y del ahorro (si no hay ninguna, todas las que suman).
-     cuentas[].neto?:true (con ing) → de esa cuenta cuenta el neto: sus ingresos − sus gastos (sus gastos ya no se restan otra vez en el ahorro).
+     cuentas[].neto?:true (con ing) → de esa cuenta cuenta el neto: sus ingresos − sus gastos, en TODAS las sumas (dnNeto): ingresos de Cuentas y
+       Movimientos, año, ahorro y presupuesto. Sus gastos no suman como gastos ni en las categorías del presupuesto.
      Por invertir = invIni + Σ (lo que toca invertir de cada mes desde «desde») − Σ transferencias a la cuenta de inversión desde «desde».
      Ahorro de un mes = ingresos (de las cuentas de ingresos) − lo que toca invertir − gastos; % ahorrado = ahorro / ingresos.
      presu:{catId:importe al mes},
@@ -4170,11 +4171,12 @@ function dnPerDatos(pre){
     if (!dnF(m) || !dnF(m).startsWith(pre) || m.pend) continue; out.movs.push(m);
     if (m.tipo === 'trans'){ const gA = dnGrupo(R.ctaAho), gI = dnGrupo(R.ctaInv);
       if (gA.includes(m.dest) && !gA.includes(m.cta)) out.aho += m.imp; if (gI.includes(m.dest) && !gI.includes(m.cta)) out.inv += m.imp; continue; }
-    if (!dnSuma(dnCta(m.cta))) continue;
+    const c = dnCta(m.cta); if (!dnSuma(c)) continue;
+    if (dnNeto(c)){ const v = m.tipo === 'ingreso' ? m.imp : m.tipo === 'gasto' ? -m.imp : 0, k = 'neto:' + c.id; out.ing += v; out.catI.set(k, (out.catI.get(k) || 0) + v); continue; } // cuenta «neto»: solo su neto, como ingreso
     if (m.tipo === 'ingreso'){ out.ing += m.imp; out.catI.set(m.cat || '', (out.catI.get(m.cat || '') || 0) + m.imp); }
     else if (m.tipo === 'gasto'){ out.gas += m.imp; out.cat.set(m.cat || '', (out.cat.get(m.cat || '') || 0) + m.imp); }
   }
-  return out;
+  out.ing = dnRed(out.ing); return out;
 }
 const dnMesDatos = dnPerDatos;
 /* ---- Pagos recurrentes: la regla crea sus movimientos hasta hoy; cambiarla vale para los siguientes ---- */
@@ -4214,6 +4216,8 @@ function dnSugPintar(){
   el._l = l;
 }
 /* Cuentas de ingresos: las marcadas; si no hay ninguna, todas las que suman */
+/* Cuenta «neto»: en todas las sumas (ingresos, gastos, presupuesto, año) cuenta solo su neto (ingresos − gastos) como ingreso; sus gastos no suman como gastos */
+const dnNeto = c => !!(c && c.neto && dnEsIng(c));
 const dnEsIng = c => { const l = S.dinero.cuentas.filter(x => x.ing); return l.length ? !!(c && c.ing) : dnSuma(c); };
 /* Base de ingresos de un periodo: los ingresos de las cuentas de ingresos; en las marcadas «neto», sus ingresos − sus gastos */
 const dnBaseIng = (pre, conPend) => dnRed(S.dinero.movs.reduce((s, m) => { if ((m.pend && !conPend) || !dnF(m) || !dnF(m).startsWith(pre)) return s; const c = dnCta(m.cta); if (!dnEsIng(c)) return s;
@@ -4227,7 +4231,7 @@ function dnReparto(ym){
   const resto = !E.aho || E.aho.modo === 'resto', inv = dnTocaInv(M.ing, ym);
   const ingPend = dnRed(dnBaseIng(ym, true) - M.ing), invPend = dnRed(dnTocaInv(M.ing + ingPend, ym) - inv);
   const aho = resto ? 0 : dnRed(E.aho.modo === 'eur' ? dnParse(E.aho.v) || 0 : M.ing * (dnParse(E.aho.v) || 0) / 100);
-  const gasNeto = dnGasNeto(ym), gasResto = dnRed(M.gas - gasNeto), ahorrado = dnRed(M.ing - inv - gasResto); // los gastos de las cuentas «neto» ya van restados en la base
+  const gasNeto = dnGasNeto(ym), gasResto = dnRed(M.gas), /* M.gas ya no lleva los gastos de las cuentas «neto» */ ahorrado = dnRed(M.ing - inv - gasResto); // los gastos de las cuentas «neto» ya van restados en la base
   return {M, E, inv, ingPend, invPend, aho, resto, ahorrado, gasNeto, gasResto, pct:M.ing > 0 ? ahorrado / M.ing : null, gastar:dnRed(Math.max(0, M.ing - inv - aho)),
     get faltaInv(){ const p = dnInv().pend; return p > 0 ? p : 0; }, faltaAho:resto ? dnRed(Math.max(0, ahorrado - M.aho)) : dnRed(Math.max(0, aho - M.aho))};
 }
@@ -4388,12 +4392,14 @@ function dnListaHTML(){
 /* Año: ingresos y gastos de cada mes (toca uno para ver sus movimientos) y el total por categoría */
 function dnAnioHTML(l, y, fc){
   const cuenta = m => !m.pend && m.tipo !== 'trans' && (fc || dnSuma(dnCta(m.cta)));
-  const ms = Array.from({length:12}, (_, i) => { const ym = `${y}-${String(i + 1).padStart(2, '0')}`, x = l.filter(m => cuenta(m) && dnF(m).startsWith(ym));
-    return {ym, ing:x.filter(m => m.tipo === 'ingreso').reduce((s, m) => s + m.imp, 0), gas:x.filter(m => m.tipo === 'gasto').reduce((s, m) => s + m.imp, 0)}; });
+  // cuentas «neto»: su neto va a ingresos (con su propia línea en «Ingresos por categoría») y sus gastos no van a gastos
+  const ef = m => { const c = dnCta(m.cta); return dnNeto(c) ? {t:'ingreso', v:m.tipo === 'ingreso' ? m.imp : -m.imp, k:'neto:' + c.id} : {t:m.tipo, v:m.imp, k:m.cat || ''}; };
+  const ms = Array.from({length:12}, (_, i) => { const ym = `${y}-${String(i + 1).padStart(2, '0')}`, x = l.filter(m => cuenta(m) && dnF(m).startsWith(ym)).map(ef);
+    return {ym, ing:Math.max(0, dnRed(x.filter(e => e.t === 'ingreso').reduce((s, e) => s + e.v, 0))), gas:x.filter(e => e.t === 'gasto').reduce((s, e) => s + e.v, 0)}; });
   const mx = Math.max(1, ...ms.map(m => Math.max(m.ing, m.gas))), hoy = TODAY().slice(0, 7);
-  const porCat = tipo => { const t = new Map(); l.filter(m => cuenta(m) && m.tipo === tipo).forEach(m => t.set(m.cat || '', (t.get(m.cat || '') || 0) + m.imp)); return [...t].sort((a, b) => b[1] - a[1]); };
+  const porCat = tipo => { const t = new Map(); l.filter(cuenta).map(ef).filter(e => e.t === tipo).forEach(e => t.set(e.k, (t.get(e.k) || 0) + e.v)); return [...t].map(([k, v]) => [k, dnRed(v)]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]); };
   const bloque = (tipo, tit) => { const c = porCat(tipo), tot = c.reduce((s, x) => s + x[1], 0); if (!c.length) return '';
-    return `<div class="rm-sub" style="margin:16px 2px 8px">${tit} · ${fmtEur0(tot)}</div><div class="dn-pres">${c.map(([id, v]) => { const k = dnCat(id) || {n:'Sin categoría', ico:tipo === 'ingreso' ? '➕' : '📦', color:'#6B7280'};
+    return `<div class="rm-sub" style="margin:16px 2px 8px">${tit} · ${fmtEur0(tot)}</div><div class="dn-pres">${c.map(([id, v]) => { const cn = id.startsWith('neto:') && dnCta(id.slice(5)), k = cn ? {n:cn.n + ' (neto)', ico:cn.ico || '🏦', color:cn.color || '#2F80ED'} : dnCat(id) || {n:'Sin categoría', ico:tipo === 'ingreso' ? '➕' : '📦', color:'#6B7280'};
       return `<div class="dn-pre"><div class="dn-pre-h">${dnIco(k)}<b>${esc(k.n)}</b><span>${fmtEur0(v)} · ${Math.round(v / tot * 100)} %</span></div><i class="dn-bar"><em style="width:${(v / c[0][1] * 100).toFixed(1)}%;--c:${k.color || '#2F80ED'}"></em></i>${tipo === 'gasto' ? `<small>${fmtEur0(v / (y === hoy.slice(0, 4) ? +hoy.slice(5) : 12))} al mes de media</small>` : ''}</div>`; }).join('')}</div>`; };
   return `<div class="rm-sub" style="margin:14px 2px 8px">Mes a mes</div>
     <div class="dn-meses">${ms.map(m => `<button class="dn-mrow ${m.ym === hoy ? 'hoy' : ''} ${m.ym > hoy ? 'fut' : ''}" data-act="dnIrMes" data-v="${m.ym}"><span class="cap">${parseISO(m.ym + '-01').toLocaleDateString('es-ES', {month:'short'}).replace('.', '')}</span>
