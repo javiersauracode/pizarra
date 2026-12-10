@@ -1699,6 +1699,17 @@ b.ok,.hl-d.ok{color:var(--ok)} b.off,.hl-d.off{color:var(--off)}
 .dn-per button{font-size:12px;padding:4px 12px;min-height:0}
 .dn-navper{display:flex;justify-content:center;margin:-2px 0 6px}
 .dn-cta.fuera{border-left-style:dashed}
+.dn-cta.hija{margin-left:22px;position:relative;border-radius:13px}
+.dn-cta.hija::before{content:"";position:absolute;left:-14px;top:-10px;height:calc(50% + 10px);width:10px;border-left:2px solid var(--line);border-bottom:2px solid var(--line);border-bottom-left-radius:8px}
+.dn-cta.hija .dn-cta-b{padding-top:5px;padding-bottom:5px}
+.dn-cta.madre .dn-saldo{font-size:17px}
+.dn-cta-b small.dn-cta-sub{white-space:normal}
+.dn-ctas-acts{display:flex;align-items:center;gap:6px}
+.dn-ords{display:flex;flex-direction:column;gap:6px}
+.dn-ord{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 10px;border-radius:12px;border:1px solid var(--line);background:var(--surface)}
+.dn-ord b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dn-ord.hija{margin-left:24px}
+.dn-ord .icon-btn[disabled]{opacity:.3}
 .dn-cta.fuera .dn-saldo{color:var(--muted)}
 .dn-pend-t{font-style:normal;color:var(--hl-yel)}
 .dn-mov.pend .dn-imp{opacity:.55}
@@ -4074,8 +4085,15 @@ const dnYM = () => S.ui.dnMes || TODAY().slice(0, 7);
 const dnMesTxt = ym => parseISO(ym + '-01').toLocaleDateString('es-ES', {month:'long', year:'numeric'});
 const dnMesMas = (ym, n) => { const d = parseISO(ym + '-01'); d.setMonth(d.getMonth() + n); return iso(d).slice(0, 7); };
 const dnIco = (x, cls = '') => `<span class="dn-ico ${cls}" style="--c:${(x && x.color) || '#6B7280'}">${(x && x.ico) || '•'}</span>`;
-const dnSuma = c => !c || !c.fuera;                     // sus movimientos cuentan en ingresos, gastos y presupuesto
-const dnEnTotal = c => !!c && !c.arch && !c.fuera;      // su saldo suma en el total
+/* Subcuentas (particiones): cuenta.padre = id de otra cuenta. Su saldo se ve sumado en el de la cuenta madre; en el total cuenta una vez.
+   «No suma» de la madre vale también para sus partes. Un solo nivel. */
+const dnMadre = c => c && c.padre ? S.dinero.cuentas.find(x => x.id === c.padre && !x.padre) || null : null;
+const dnHijas = id => S.dinero.cuentas.filter(x => x.padre === id && !x.arch);
+const dnGrupo = id => id ? [id, ...dnHijas(id).map(x => x.id)] : [];
+const dnFuera = c => !!c && (!!c.fuera || !!(dnMadre(c) && dnMadre(c).fuera));
+const dnSaldoG = id => dnRed(dnGrupo(id).reduce((s, x) => s + dnSaldo(x), 0));
+const dnSuma = c => !c || !dnFuera(c);                  // sus movimientos cuentan en ingresos, gastos y presupuesto
+const dnEnTotal = c => !!c && !c.arch && !dnFuera(c);   // su saldo suma en el total
 function dnSaldo(id, hasta){ // los movimientos pendientes (de cobro o de pago) no mueven el saldo hasta marcarlos
   const c = dnCta(id); let s = dnParse(c && c.ini) || 0;
   for (const m of S.dinero.movs){
@@ -4094,7 +4112,8 @@ function dnPerDatos(pre){
   const R = S.dinero.reparto, out = {ing:0, gas:0, aho:0, inv:0, cat:new Map(), catI:new Map(), movs:[]};
   for (const m of S.dinero.movs){
     if (!m.f || !m.f.startsWith(pre) || m.pend) continue; out.movs.push(m);
-    if (m.tipo === 'trans'){ if (R.ctaAho && m.dest === R.ctaAho && m.cta !== R.ctaAho) out.aho += m.imp; if (R.ctaInv && m.dest === R.ctaInv && m.cta !== R.ctaInv) out.inv += m.imp; continue; }
+    if (m.tipo === 'trans'){ const gA = dnGrupo(R.ctaAho), gI = dnGrupo(R.ctaInv);
+      if (gA.includes(m.dest) && !gA.includes(m.cta)) out.aho += m.imp; if (gI.includes(m.dest) && !gI.includes(m.cta)) out.inv += m.imp; continue; }
     if (!dnSuma(dnCta(m.cta))) continue;
     if (m.tipo === 'ingreso'){ out.ing += m.imp; out.catI.set(m.cat || '', (out.catI.get(m.cat || '') || 0) + m.imp); }
     else if (m.tipo === 'gasto'){ out.gas += m.imp; out.cat.set(m.cat || '', (out.cat.get(m.cat || '') || 0) + m.imp); }
@@ -4164,7 +4183,7 @@ function dnMeses(desde){
 function dnInv(){
   const R = S.dinero.reparto, desde = R.desde || TODAY().slice(0, 7), ini = dnParse(R.invIni) || 0;
   const meses = dnMeses(desde).map(ym => { const gen = dnTocaInv(dnBaseIng(ym));
-    const hecho = R.ctaInv ? dnRed(S.dinero.movs.reduce((s, m) => s + (m.tipo === 'trans' && !m.pend && m.f && m.f.startsWith(ym) && m.dest === R.ctaInv && m.cta !== R.ctaInv ? m.imp : 0), 0)) : 0;
+    const gI = dnGrupo(R.ctaInv), hecho = R.ctaInv ? dnRed(S.dinero.movs.reduce((s, m) => s + (m.tipo === 'trans' && !m.pend && m.f && m.f.startsWith(ym) && gI.includes(m.dest) && !gI.includes(m.cta) ? m.imp : 0), 0)) : 0;
     return {ym, gen, hecho}; });
   const gen = meses.reduce((s, x) => s + x.gen, 0), hecho = meses.reduce((s, x) => s + x.hecho, 0);
   return {desde, ini, meses, gen:dnRed(gen), hecho:dnRed(hecho), pend:dnRed(ini + gen - hecho)};
@@ -4178,7 +4197,7 @@ function dnAhorroMedio(n){
 }
 function dnHucha(){ // nivel de la hucha: saldo de la cuenta de ahorro frente al objetivo
   const R = S.dinero.reparto, H = S.dinero.hucha, obj = dnParse(H.obj) || 0;
-  const saldo = R.ctaAho && dnCta(R.ctaAho) ? dnSaldo(R.ctaAho) : null;
+  const saldo = R.ctaAho && dnCta(R.ctaAho) ? dnSaldoG(R.ctaAho) : null;
   return {saldo, obj, pct:saldo != null && obj > 0 ? Math.max(0, Math.min(1, saldo / obj)) : 0};
 }
 function dnRacha(){ // meses seguidos (hasta este) ahorrando (o apartando lo que tocaba, si el ahorro es una cifra fija)
@@ -4234,14 +4253,15 @@ const dnPre = () => dnPer() === 'anio' ? dnAnio() : dnYM();
 const dnPerSeg = () => `<div class="seg dn-per">${[['mes', 'Mes'], ['anio', 'Año']].map(([k, l]) => `<button class="${dnPer() === k ? 'on' : ''}" data-act="dnPer" data-v="${k}">${l}</button>`).join('')}</div>`;
 function viewDnCuentas(){
   const D = dnD(), anio = dnPer() === 'anio', pre = anio ? TODAY().slice(0, 4) : TODAY().slice(0, 7), M = dnPerDatos(pre), tasa = M.ing > 0 ? (M.ing - M.gas) / M.ing * 100 : null;
-  const act = D.cuentas.filter(c => !c.arch), arch = D.cuentas.filter(c => c.arch), hayFuera = act.some(c => c.fuera);
-  const fila = c => { const s = dnSaldo(c.id), p = dnPendiente(c.id), n = D.movs.filter(m => m.cta === c.id || m.dest === c.id).length;
-    return `<div class="dn-cta ${c.fuera ? 'fuera' : ''}" style="--c:${c.color || '#2F80ED'}"><button class="dn-cta-b" data-act="dnVerCta" data-id="${c.id}">${dnIco(c)}<div><b>${esc(c.n)}</b><small>${c.fuera ? 'No suma · ' : ''}${c.ing ? (c.neto ? 'Ingresos netos · ' : 'Ingresos · ') : ''}${c.id === D.reparto.ctaAho ? 'Hucha · ' : c.id === D.reparto.ctaInv ? 'Inversión · ' : ''}${n} movimiento${n === 1 ? "" : "s"}</small>${p ? `<small class="dn-pend-t">⏳ ${fmtEur(p, true)} pendiente</small>` : ""}</div><b class="dn-saldo ${s < 0 ? 'neg' : ''}">${fmtEur(s)}</b></button><button class="icon-btn" data-act="dnCtaEditar" data-id="${c.id}" aria-label="Editar ${esc(c.n)}">${ic('edit')}</button></div>`; };
+  const act = D.cuentas.filter(c => !c.arch), arch = D.cuentas.filter(c => c.arch), hayFuera = act.some(c => dnFuera(c));
+  const raiz = act.filter(c => !dnMadre(c) || dnMadre(c).arch);
+  const fila = c => { const hs = c.padre ? [] : dnHijas(c.id), hija = !!dnMadre(c) && !dnMadre(c).arch, s = hs.length ? dnSaldoG(c.id) : dnSaldo(c.id), p = dnPendiente(c.id), n = D.movs.filter(m => m.cta === c.id || m.dest === c.id).length;
+    return `<div class="dn-cta ${dnFuera(c) ? 'fuera' : ''} ${hija ? 'hija' : ''} ${hs.length ? 'madre' : ''}" style="--c:${c.color || '#2F80ED'}"><button class="dn-cta-b" data-act="dnVerCta" data-id="${c.id}">${dnIco(c)}<div><b>${esc(c.n)}</b>${hs.length ? `<small class="dn-cta-sub">Con ${hs.length} parte${hs.length === 1 ? '' : 's'} · propio ${fmtEur(dnSaldo(c.id))}</small>` : ''}<small>${c.fuera ? 'No suma · ' : ''}${c.ing ? (c.neto ? 'Ingresos netos · ' : 'Ingresos · ') : ''}${c.id === D.reparto.ctaAho ? 'Hucha · ' : c.id === D.reparto.ctaInv ? 'Inversión · ' : ''}${n} movimiento${n === 1 ? "" : "s"}</small>${p ? `<small class="dn-pend-t">⏳ ${fmtEur(p, true)} pendiente</small>` : ""}</div><b class="dn-saldo ${s < 0 ? 'neg' : ''}">${fmtEur(s)}</b></button><button class="icon-btn" data-act="dnCtaEditar" data-id="${c.id}" aria-label="Editar ${esc(c.n)}">${ic('edit')}</button></div>`; };
   return `<div class="dn-hero"><small>Total en tus cuentas${hayFuera ? ' que suman' : ''}</small><b class="${dnTotal() < 0 ? 'neg' : ''}">${fmtEur(dnTotal())}</b>
       <div class="dn-hero-h"><span class="dn-hero-mes cap">${anio ? 'Año ' + pre : parseISO(pre + '-01').toLocaleDateString('es-ES', {month:'long'})}</span>${dnPerSeg()}</div>
       <div class="dn-hero-m"><span><small>Ingresos</small><b class="ok">${fmtEur(M.ing)}</b></span><span><small>Gastos</small><b>${fmtEur(M.gas)}</b></span><span><small>Ahorrado</small><b class="${tasa == null ? '' : tasa >= 0 ? 'ok' : 'off'}">${tasa == null ? '–' : Math.round(tasa) + ' %'}</b></span></div></div>
-    <div class="et-head"><div class="rm-sub">Cuentas</div><button class="icon-btn et-add" data-act="dnCtaEditar" aria-label="Nueva cuenta" title="Nueva cuenta">${ic('plus')}</button></div>
-    ${act.length ? `<div class="dn-ctas">${act.map(fila).join('')}</div>` : '<div class="empty"><b>Sin cuentas</b>Crea tus cuentas (banco, efectivo, ahorro, inversión…) con su nombre, icono, color y saldo de hoy.</div>'}
+    <div class="et-head"><div class="rm-sub">Cuentas</div><div class="dn-ctas-acts">${act.length > 1 ? `<button class="btn ghost sm" data-act="dnCtaOrden">⇅ Ordenar</button>` : ''}<button class="icon-btn et-add" data-act="dnCtaEditar" aria-label="Nueva cuenta" title="Nueva cuenta">${ic('plus')}</button></div></div>
+    ${act.length ? `<div class="dn-ctas">${raiz.map(c => fila(c) + (c.padre ? '' : dnHijas(c.id).map(fila).join(''))).join('')}</div>` : '<div class="empty"><b>Sin cuentas</b>Crea tus cuentas (banco, efectivo, ahorro, inversión…) con su nombre, icono, color y saldo de hoy.</div>'}
     ${hayFuera ? '<p class="muted small" style="margin:8px 2px 0">Las cuentas «No suma» no entran en el total ni en ingresos, gastos y presupuesto. Se cambia al editar la cuenta.</p>' : ''}
     ${arch.length ? `<details class="dn-arch"><summary>${ic('chev')} Archivadas (${arch.length})</summary><div class="dn-ctas">${arch.map(fila).join('')}</div></details>` : ''}
     <div class="row-btns" style="margin-top:14px"><button class="btn ghost sm" data-act="dnCats">${ic('list')} Categorías</button></div>`;
@@ -4284,7 +4304,7 @@ function viewDnMovs(){
 }
 function dnListaHTML(){
   const D = dnD(), anio = dnPer() === 'anio', pre = dnPre(), fc = S.ui.dnCta || '', pf = !!S.ui.dnPendF, q = (S.ui.dnBusca || '').trim().toLowerCase();
-  let l = D.movs.filter(m => m.f && (pf ? m.pend : m.f.startsWith(pre)) && (!fc || m.cta === fc || m.dest === fc));
+  const gf = dnGrupo(fc); let l = D.movs.filter(m => m.f && (pf ? m.pend : m.f.startsWith(pre)) && (!fc || gf.includes(m.cta) || gf.includes(m.dest)));
   if (q) l = l.filter(m => [m.nota, (dnCat(m.cat) || {}).n, (dnCta(m.cta) || {}).n, (dnCta(m.dest) || {}).n].some(s => (s || '').toLowerCase().includes(q)));
   l.sort((a, b) => b.f.localeCompare(a.f) || (b.ts || 0) - (a.ts || 0));
   dnVis = l.map(m => m.id);
@@ -4365,7 +4385,7 @@ function viewDnAhorro(){
   const regla = R.inv.modo === 'eur' ? fmtEur0(dnParse(R.inv.v) || 0) + ' al mes' : (dnParse(R.inv.v) || 0) + ' % de cada ingreso';
   const ingCtas = D.cuentas.filter(c => c.ing);
   // Bolsa de inversión
-  const ultInv = R.ctaInv ? D.movs.filter(m => m.tipo === 'trans' && !m.pend && m.dest === R.ctaInv && m.cta !== R.ctaInv && m.f >= I.desde).sort((a, b) => b.f.localeCompare(a.f)).slice(0, 3) : [];
+  const gInv = dnGrupo(R.ctaInv), ultInv = R.ctaInv ? D.movs.filter(m => m.tipo === 'trans' && !m.pend && gInv.includes(m.dest) && !gInv.includes(m.cta) && m.f >= I.desde).sort((a, b) => b.f.localeCompare(a.f)).slice(0, 3) : [];
   const inv = `<div class="dn-inv"><div class="dn-inv-h"><span>📈</span><div><small>Por invertir</small><b class="${I.pend < 0 ? 'ok' : ''}">${I.pend < 0 ? fmtEur(-I.pend) + ' adelantado' : fmtEur(I.pend)}</b></div></div>
       <small>${dnParse(R.inv.v) ? regla : '<b class="off">Pon tu % de inversión (ajustes)</b>'} · desde ${dnMesTxt(I.desde)}: generado ${fmtEur0(I.gen + I.ini)} · invertido ${fmtEur0(I.hecho)}</small>
       ${cInv ? `<button class="btn sm dn-apartar" data-act="dnInvertir">📈 Marcar inversión</button>` : '<button class="btn ghost sm" data-act="dnRepartoEditar">Elige tu cuenta de inversión</button>'}
@@ -4474,11 +4494,23 @@ function dnCtaHoja(id){
       <div class="field"><label for="dnCi">Saldo ${c ? 'inicial (antes de todos sus movimientos)' : 'de hoy'}</label><input id="dnCi" inputmode="decimal" enterkeyhint="done" value="${o.ini !== '' && o.ini != null ? dnNum(dnParse(o.ini) || 0) : ''}" placeholder="0,00"></div></div>
     <div class="dn-lbl">Icono</div><div class="dn-emojis">${DN_EMOJI.map(e => `<label><input type="radio" name="dnIco" value="${e}" ${e === o.ico ? 'checked' : ''}><span>${e}</span></label>`).join('')}</div>
     <div class="fields" style="margin-top:12px">${fieldHTML({key:'dnCol', type:'color', label:'Color'}, o.color)}</div>
+    ${(() => { const madres = S.dinero.cuentas.filter(x => x.id !== id && !x.padre && !x.arch), tieneHijas = id && dnHijas(id).length;
+      return tieneHijas ? `<p class="muted small" style="margin:12px 2px 0">Tiene ${dnHijas(id).length} parte${dnHijas(id).length === 1 ? '' : 's'}: su saldo se ve sumado con el de ellas.</p>`
+        : `<div class="fields" style="margin-top:12px"><div class="field"><label for="dnCpadre">Forma parte de</label><select id="dnCpadre"><option value="">Ninguna (cuenta principal)</option>${madres.map(x => `<option value="${x.id}" ${o.padre === x.id ? 'selected' : ''}>${x.ico || ''} ${esc(x.n)}</option>`).join('')}</select></div></div>
+          <p class="muted small" style="margin:4px 2px 0">Como una partición: su saldo se suma al de la cuenta elegida.</p>`; })()}
     <label class="check" style="margin-top:12px"><input type="checkbox" id="dnCsum" ${o.fuera ? '' : 'checked'}> Suma en los totales (total de cuentas, ingresos, gastos y presupuesto)</label>
     <label class="check" style="margin-top:8px"><input type="checkbox" id="dnCing" ${o.ing ? 'checked' : ''}> Cuenta de ingresos (sus ingresos cuentan para invertir y ahorrar)</label>
     <label class="check dn-netoc" style="margin-top:8px;margin-left:26px" ${o.ing ? '' : 'hidden'}><input type="checkbox" id="dnCneto" ${o.neto ? 'checked' : ''}> Contar sus ingresos netos (ingresos − gastos de esta cuenta)</label>
     ${c ? `<label class="check" style="margin-top:8px"><input type="checkbox" id="dnCarch" ${c.arch ? 'checked' : ''}> Archivada (no suma en el total ni sale al apuntar)</label>` : ''}
     <div class="sheet-f">${c ? '<button type="button" class="btn ghost danger" data-act="dnCtaBorrar" data-id="' + c.id + '">Eliminar</button>' : '<span></span>'}<button class="btn" data-act="dnCtaGuardar" data-id="${c ? c.id : ''}">Guardar</button></div>`, 'co-ed dn-sheet');
+}
+function dnOrdenHoja(){
+  const D = dnD(), act = D.cuentas.filter(c => !c.arch), raiz = act.filter(c => !dnMadre(c) || dnMadre(c).arch);
+  const fila = (c, i, n, hija) => `<div class="dn-ord ${hija ? 'hija' : ''}">${dnIco(c)}<b>${esc(c.n)}</b>
+    <button class="icon-btn" data-act="dnCtaMov" data-id="${c.id}" data-v="-1" aria-label="Subir ${esc(c.n)}" ${i ? '' : 'disabled'}>${ic('up')}</button><button class="icon-btn" data-act="dnCtaMov" data-id="${c.id}" data-v="1" aria-label="Bajar ${esc(c.n)}" ${i < n - 1 ? '' : 'disabled'}>${ic('down')}</button></div>`;
+  coHoja(`${coCab('Ordenar cuentas')}<p class="muted small" style="margin:-4px 0 10px">Sube o baja cada cuenta. Las partes se ordenan dentro de su cuenta; para cambiar de qué cuenta forman parte, edítalas.</p>
+    <div class="dn-ords">${raiz.map((c, i) => { const hs = c.padre ? [] : dnHijas(c.id); return fila(c, i, raiz.length) + hs.map((h, k) => fila(h, k, hs.length, true)).join(''); }).join('')}</div>
+    <div class="sheet-f"><span></span><button class="btn" data-act="closeSheet">Listo</button></div>`, 'dn-sheet');
 }
 function dnCatHoja(id, volver){
   const c = id ? dnCat(id) : null, o = c ? {...c} : {n:'', ico:'📦', color:'#2F80ED', tipo:dnEd && dnEd.obj && dnEd.obj.tipo === 'ingreso' ? 'ingreso' : 'gasto'};
@@ -4669,6 +4701,7 @@ const DINERO_ACTS = {
     else { const c = {id:'c' + uid(), n, ico, color, ini:ini == null ? 0 : ini}; D.cuentas.push(c); if (!D.reparto.ctaMain) D.reparto.ctaMain = c.id; }
     const cc = id ? dnCta(id) : D.cuentas[D.cuentas.length - 1], su = $('#dnCsum'); if (cc && su){ if (su.checked) delete cc.fuera; else cc.fuera = true; }
     const ci = $('#dnCing'); if (cc && ci){ if (ci.checked) cc.ing = true; else delete cc.ing; }
+    const cp = $('#dnCpadre'); if (cc && cp){ if (cp.value && cp.value !== cc.id) cc.padre = cp.value; else delete cc.padre; }
     const cn = $('#dnCneto'); if (cc && cn){ if (cn.checked && cc.ing) cc.neto = true; else delete cc.neto; }
     dnTocar(); closeSheet(); render(); toast(id ? 'Cuenta guardada' : 'Cuenta creada');
   },
@@ -4676,10 +4709,17 @@ const DINERO_ACTS = {
     const D = dnD(), id = el.dataset.id, c = dnCta(id), n = D.movs.filter(m => m.cta === id || m.dest === id).length;
     if (n){ toast(`Tiene ${n} movimiento${n === 1 ? '' : 's'}: archívala en lugar de borrarla`); return; }
     if (!confirm(`¿Borrar la cuenta «${c.n}»?`)) return;
-    D.cuentas = D.cuentas.filter(x => x.id !== id); ['ctaMain', 'ctaAho', 'ctaInv'].forEach(k => { if (D.reparto[k] === id) D.reparto[k] = ''; });
+    D.cuentas = D.cuentas.filter(x => x.id !== id); D.cuentas.forEach(x => { if (x.padre === id) delete x.padre; }); ['ctaMain', 'ctaAho', 'ctaInv'].forEach(k => { if (D.reparto[k] === id) D.reparto[k] = ''; });
     dnTocar(); closeSheet(); render(); toast('Cuenta borrada');
   },
   dnCats(){ dnCatsHoja(); },
+  dnCtaOrden(){ dnOrdenHoja(); },
+  dnCtaMov(el){ // sube o baja entre sus hermanas (las principales entre sí; las partes dentro de su cuenta)
+    const D = dnD(), c = dnCta(el.dataset.id); if (!c) return;
+    const her = D.cuentas.filter(x => !x.arch && (dnMadre(x) ? x.padre : '') === (dnMadre(c) ? c.padre : '')), i = her.indexOf(c), j = i + +el.dataset.v;
+    if (j < 0 || j >= her.length) return; const a = D.cuentas.indexOf(c), b = D.cuentas.indexOf(her[j]); [D.cuentas[a], D.cuentas[b]] = [D.cuentas[b], D.cuentas[a]];
+    dnTocar(); render(); dnOrdenHoja();
+  },
   dnCatEditar(el, id){ if (el.dataset.v === 'mov'){ dnMovLeer(); dnCatHoja(null, 'mov'); return; } dnCatHoja(id || null, 'lista'); },
   dnCatGuardar(el){
     const D = dnD(), id = el.dataset.id, n = ($('#dnKn').value || '').trim();
