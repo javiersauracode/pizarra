@@ -1642,6 +1642,13 @@ b.ok,.hl-d.ok{color:var(--ok)} b.off,.hl-d.off{color:var(--off)}
 .dn-recbtn{display:flex;align-items:center;gap:10px;width:100%;margin:8px 0 4px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-family:inherit;text-align:left}
 .dn-recbtn b{font-size:14px} .dn-recbtn small{flex:1;font-size:12px;color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .dn-recbtn .i{width:16px;height:16px;color:var(--muted)}
 .dn-rec-off{opacity:.5}
+.dn-remh{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px;border-radius:16px;background:color-mix(in srgb,#F2C94C 10%,var(--surface));border:1px solid color-mix(in srgb,#F2C94C 35%,var(--line))}
+.dn-remh.ok{background:color-mix(in srgb,var(--ok) 10%,var(--surface));border-color:color-mix(in srgb,var(--ok) 35%,var(--line))}
+.dn-remh b{font-size:26px;font-variant-numeric:tabular-nums} .dn-remh small{font-size:12.5px;color:var(--muted)}
+.dn-remm{display:flex;align-items:center;border-top:1px solid var(--line)} .dn-remm:first-child{border-top:0}
+.dn-remm-b{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:9px 6px 9px 12px;border:0;background:none;color:var(--text);font-family:inherit;text-align:left}
+.dn-remm-b > div{flex:1;min-width:0} .dn-remm-b b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .dn-remm-b small{display:block;font-size:12px;color:var(--muted)}
+.dn-fcw[hidden]{display:none}
 .dn-recm{font-size:11px;margin-right:4px;vertical-align:1px}
 .dn-ingc{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .dn-ingc label{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;border:1px solid var(--line);font-size:13.5px;font-weight:600;cursor:pointer}
@@ -1966,6 +1973,7 @@ function ensureDefaults(d){
   d.dinero = Object.assign({cuentas:[], cats:null, movs:[], reparto:null, presu:{}, hucha:{n:'Mi hucha', obj:''}, v:0}, d.dinero || {});
   if (!Array.isArray(d.dinero.cats) || !d.dinero.cats.length) d.dinero.cats = DN_CATS.map(([id, n, ico, color, tipo]) => ({id, n, ico, color, tipo}));
   if (!Array.isArray(d.dinero.recur)) d.dinero.recur = [];
+  if (!Array.isArray(d.dinero.remesas)) d.dinero.remesas = [];
   d.dinero.reparto = Object.assign({inv:{modo:'%', v:''}, aho:{modo:'resto', v:''}, ctaMain:'', ctaAho:'', ctaInv:'', desde:'', invIni:''}, d.dinero.reparto || {});
   if (d.dinero.reparto.aho && d.dinero.reparto.aho.modo !== 'resto' && (d.dinero.reparto.aho.v === '' || d.dinero.reparto.aho.v == null)) d.dinero.reparto.aho = {modo:'resto', v:''}; // ahorro sin cifra = lo que sobra
   if (!Array.isArray(d.comida.tomas) || !d.comida.tomas.length) d.comida.tomas = TOMAS_DEF.map((n, i) => ({id:'t' + (i + 1), n}));
@@ -4078,6 +4086,9 @@ const COMIDA_ACTS = {
      Por invertir = invIni + Σ (lo que toca invertir de cada mes desde «desde») − Σ transferencias a la cuenta de inversión desde «desde».
      Ahorro de un mes = ingresos (de las cuentas de ingresos) − lo que toca invertir − gastos; % ahorrado = ahorro / ingresos.
      presu:{catId:importe al mes},
+     movs[].fc?:'AAAA-MM-DD' → fecha en que se cobró o pagó de verdad (al marcar cobrado un pendiente, solo o en remesa).
+       TODO lo calculado (saldos, meses, inversión, ahorro, presupuesto y la lista) usa dnF(m) = fc || f.
+     movs[].rem?:id de remesa; remesas:[{id, n, fc?:'fecha de cobro/pago de toda la remesa'}]
      recur:[{id, tipo, imp, cta, dest?, cat, nota, cada:'semana'|'mes'|'anio', desde:'AAAA-MM-DD', hasta?, ult:'última fecha creada'}]
        → pagos recurrentes: al abrir Dinero se crean solos sus movimientos hasta hoy (mov.rec = id de la regla).
      hucha:{n, obj},
@@ -4093,6 +4104,7 @@ const dnTocar = () => { S.dinero.v = (S.dinero.v || 0) + 1; };
 const dnCta = id => S.dinero.cuentas.find(x => x.id === id);
 const dnCat = id => S.dinero.cats.find(x => x.id === id);
 const dnRed = v => Math.round(v * 100) / 100;
+const dnF = m => (m && (m.fc || m.f)) || ""; // fecha que cuenta: la de cobro o pago (si se marcó) o la del movimiento
 function dnParse(s){ // «1.234,56», «12,5», «12.5» → número
   s = String(s == null ? '' : s).trim().replace(/\s|€/g, ''); if (!s) return null;
   if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.');
@@ -4118,7 +4130,7 @@ const dnEnTotal = c => !!c && !c.arch && !dnFuera(c);   // su saldo suma en el t
 function dnSaldo(id, hasta){ // los movimientos pendientes (de cobro o de pago) no mueven el saldo hasta marcarlos
   const c = dnCta(id); let s = dnParse(c && c.ini) || 0;
   for (const m of S.dinero.movs){
-    if (m.pend || (hasta && m.f > hasta)) continue;
+    if (m.pend || (hasta && dnF(m) > hasta)) continue;
     if (m.tipo === 'ingreso' && m.cta === id) s += m.imp;
     else if (m.tipo === 'gasto' && m.cta === id) s -= m.imp;
     else if (m.tipo === 'trans'){ if (m.cta === id) s -= m.imp; if (m.dest === id) s += m.imp; }
@@ -4132,7 +4144,7 @@ const dnTotal = () => S.dinero.cuentas.filter(dnEnTotal).reduce((s, c) => s + dn
 function dnPerDatos(pre){
   const R = S.dinero.reparto, out = {ing:0, gas:0, aho:0, inv:0, cat:new Map(), catI:new Map(), movs:[]};
   for (const m of S.dinero.movs){
-    if (!m.f || !m.f.startsWith(pre) || m.pend) continue; out.movs.push(m);
+    if (!dnF(m) || !dnF(m).startsWith(pre) || m.pend) continue; out.movs.push(m);
     if (m.tipo === 'trans'){ const gA = dnGrupo(R.ctaAho), gI = dnGrupo(R.ctaInv);
       if (gA.includes(m.dest) && !gA.includes(m.cta)) out.aho += m.imp; if (gI.includes(m.dest) && !gI.includes(m.cta)) out.inv += m.imp; continue; }
     if (!dnSuma(dnCta(m.cta))) continue;
@@ -4181,9 +4193,9 @@ function dnSugPintar(){
 /* Cuentas de ingresos: las marcadas; si no hay ninguna, todas las que suman */
 const dnEsIng = c => { const l = S.dinero.cuentas.filter(x => x.ing); return l.length ? !!(c && c.ing) : dnSuma(c); };
 /* Base de ingresos de un periodo: los ingresos de las cuentas de ingresos; en las marcadas «neto», sus ingresos − sus gastos */
-const dnBaseIng = pre => dnRed(S.dinero.movs.reduce((s, m) => { if (m.pend || !m.f || !m.f.startsWith(pre)) return s; const c = dnCta(m.cta); if (!dnEsIng(c)) return s;
+const dnBaseIng = pre => dnRed(S.dinero.movs.reduce((s, m) => { if (m.pend || !dnF(m) || !dnF(m).startsWith(pre)) return s; const c = dnCta(m.cta); if (!dnEsIng(c)) return s;
   return s + (m.tipo === 'ingreso' ? m.imp : m.tipo === 'gasto' && c && c.neto ? -m.imp : 0); }, 0));
-const dnGasNeto = pre => dnRed(S.dinero.movs.reduce((s, m) => { const c = dnCta(m.cta); return s + (m.tipo === 'gasto' && !m.pend && m.f && m.f.startsWith(pre) && c && c.neto && dnEsIng(c) && dnSuma(c) ? m.imp : 0); }, 0));
+const dnGasNeto = pre => dnRed(S.dinero.movs.reduce((s, m) => { const c = dnCta(m.cta); return s + (m.tipo === 'gasto' && !m.pend && dnF(m) && dnF(m).startsWith(pre) && c && c.neto && dnEsIng(c) && dnSuma(c) ? m.imp : 0); }, 0));
 const dnTocaInv = ing => { const p = S.dinero.reparto.inv, v = dnParse(p && p.v) || 0; return dnRed(p && p.modo === 'eur' ? v : Math.max(0, ing) * v / 100); };
 /* Reparto de un mes: lo que toca a inversión, el ahorro (lo que sobra o una cifra fija) y lo que queda para gastar.
    M.ing pasa a ser la base (ingresos de las cuentas de ingresos); M.ingTot, todos. */
@@ -4197,14 +4209,14 @@ function dnReparto(ym){
 }
 /* Meses desde el primer movimiento (o desde «desde») hasta este */
 function dnMeses(desde){
-  const h = TODAY().slice(0, 7); let ym = desde || S.dinero.movs.reduce((a, m) => m.f && m.f.slice(0, 7) < a ? m.f.slice(0, 7) : a, h);
+  const h = TODAY().slice(0, 7); let ym = desde || S.dinero.movs.reduce((a, m) => dnF(m) && dnF(m).slice(0, 7) < a ? dnF(m).slice(0, 7) : a, h);
   const out = []; while (ym <= h && out.length < 600){ out.push(ym); ym = dnMesMas(ym, 1); } return out;
 }
 /* Bolsa de inversión: lo generado cada mes (su % de los ingresos) se acumula; lo invertido (transferencias a la cuenta de inversión) lo descuenta */
 function dnInv(){
   const R = S.dinero.reparto, desde = R.desde || TODAY().slice(0, 7), ini = dnParse(R.invIni) || 0;
   const meses = dnMeses(desde).map(ym => { const gen = dnTocaInv(dnBaseIng(ym));
-    const gI = dnGrupo(R.ctaInv), hecho = R.ctaInv ? dnRed(S.dinero.movs.reduce((s, m) => s + (m.tipo === 'trans' && !m.pend && m.f && m.f.startsWith(ym) && gI.includes(m.dest) && !gI.includes(m.cta) ? m.imp : 0), 0)) : 0;
+    const gI = dnGrupo(R.ctaInv), hecho = R.ctaInv ? dnRed(S.dinero.movs.reduce((s, m) => s + (m.tipo === 'trans' && !m.pend && dnF(m) && dnF(m).startsWith(ym) && gI.includes(m.dest) && !gI.includes(m.cta) ? m.imp : 0), 0)) : 0;
     return {ym, gen, hecho}; });
   const gen = meses.reduce((s, x) => s + x.gen, 0), hecho = meses.reduce((s, x) => s + x.hecho, 0);
   return {desde, ini, meses, gen:dnRed(gen), hecho:dnRed(hecho), pend:dnRed(ini + gen - hecho)};
@@ -4307,8 +4319,9 @@ function dnFilaMov(m){
   const ico = tr ? `<span class="dn-ico" style="--c:#2F80ED">⇄</span>` : dnIco(c || {ico:m.tipo === 'ingreso' ? '➕' : '📦', color:'#6B7280'});
   const tit = esc(m.nota || (tr ? 'Transferencia' : c ? c.n : 'Sin categoría'));
   const sub = tr ? `${esc(o ? o.n : '?')} → ${esc(d ? d.n : '?')}` : `${c && m.nota ? esc(c.n) + ' · ' : ''}${esc(o ? o.n : 'Sin cuenta')}`;
-  const v = m.tipo === 'gasto' ? -m.imp : m.imp;
-  return `<button class="dn-mov ${m.pend ? 'pend' : ''} ${sel ? 'sel' : ''}" data-act="${dnSelOn ? 'dnSelTog' : 'dnMovEditar'}" data-id="${m.id}">${dnSelOn ? `<span class="dn-chk">${ic('check')}</span>` : ''}${ico}<div><b>${m.rec ? '<span class="dn-recm" title="Recurrente">🔁</span>' : ''}${tit}</b><small>${m.pend ? `<em class="dn-pend-t">⏳ ${m.tipo === 'ingreso' ? 'pendiente de cobro' : 'pendiente de pago'}</em> · ` : ''}${sub}${(m.adj || []).length ? ` · 📎 ${m.adj.length}` : ''}</small></div><b class="dn-imp ${m.tipo}">${tr ? fmtEur(m.imp) : fmtEur(v, true)}</b></button>`;
+  const v = m.tipo === 'gasto' ? -m.imp : m.imp, rm = m.rem && dnRem(m.rem);
+  const sub2 = `${rm ? ` · 📦 ${esc(rm.n)}` : ''}${m.fc && m.fc !== m.f ? ` · apuntado ${fmtShort(m.f)}` : ''}`;
+  return `<button class="dn-mov ${m.pend ? 'pend' : ''} ${sel ? 'sel' : ''}" data-act="${dnSelOn ? 'dnSelTog' : 'dnMovEditar'}" data-id="${m.id}">${dnSelOn ? `<span class="dn-chk">${ic('check')}</span>` : ''}${ico}<div><b>${m.rec ? '<span class="dn-recm" title="Recurrente">🔁</span>' : ''}${tit}</b><small>${m.pend ? `<em class="dn-pend-t">⏳ ${m.tipo === 'ingreso' ? 'pendiente de cobro' : 'pendiente de pago'}</em> · ` : ''}${sub}${sub2}${(m.adj || []).length ? ` · 📎 ${m.adj.length}` : ''}</small></div><b class="dn-imp ${m.tipo}">${tr ? fmtEur(m.imp) : fmtEur(v, true)}</b></button>`;
 }
 function viewDnMovs(){
   const D = dnD(), anio = dnPer() === 'anio', pre = dnPre(), fc = S.ui.dnCta || '', pf = !!S.ui.dnPendF, M = dnPerDatos(pre), np = D.movs.filter(m => m.pend).length;
@@ -4317,28 +4330,28 @@ function viewDnMovs(){
       <button class="icon-btn" data-act="dnMes" data-v="1" aria-label="${anio ? 'Año' : 'Mes'} siguiente">${ic('chev')}</button></div>
     <div class="dn-navper">${dnPerSeg()}</div>
     <div class="dn-res"><span><small>Ingresos</small><b class="ok">${fmtEur(M.ing)}</b></span><span><small>Gastos</small><b>${fmtEur(M.gas)}</b></span><span><small>Balance</small><b class="${M.ing - M.gas >= 0 ? 'ok' : 'off'}">${fmtEur(M.ing - M.gas, true)}</b></span></div>
-    <div class="pills dn-fcta"><button class="pill ${!fc && !pf ? 'on' : ''}" data-act="dnFiltro" data-id="">Todas</button>${np ? `<button class="pill ${pf ? 'on' : ''}" data-act="dnPendF">⏳ Pendientes (${np})</button>` : ''}${D.cuentas.length > 1 ? D.cuentas.filter(c => !c.arch || c.id === fc).map(c => `<button class="pill ${fc === c.id ? 'on' : ''}" data-act="dnFiltro" data-id="${c.id}">${c.ico || ''} ${esc(c.n)}</button>`).join('') : ''}</div>
+    <div class="pills dn-fcta"><button class="pill ${!fc && !pf ? 'on' : ''}" data-act="dnFiltro" data-id="">Todas</button>${np ? `<button class="pill ${pf ? 'on' : ''}" data-act="dnPendF">⏳ Pendientes (${np})</button>` : ''}${D.remesas.length ? `<button class="pill" data-act="dnRemesas">📦 Remesas${D.remesas.filter(r => !r.fc).length ? ` (${D.remesas.filter(r => !r.fc).length})` : ''}</button>` : ''}${D.cuentas.length > 1 ? D.cuentas.filter(c => !c.arch || c.id === fc).map(c => `<button class="pill ${fc === c.id ? 'on' : ''}" data-act="dnFiltro" data-id="${c.id}">${c.ico || ''} ${esc(c.n)}</button>`).join('') : ''}</div>
     <div class="dn-busca-w"><input class="co-busca" id="dnBusca" placeholder="Buscar en nota, categoría o cuenta…" value="${esc(S.ui.dnBusca || '')}" autocomplete="off"><button class="btn ${dnSelOn ? '' : 'ghost'} sm" data-act="dnSel">${dnSelOn ? 'Listo' : 'Seleccionar'}</button></div>
     ${dnSelOn ? '' : `<button class="dn-recbtn" data-act="dnRecLista">🔁 <b>Pagos recurrentes</b><small>${(D.recur || []).filter(dnRecProx).length ? (D.recur || []).filter(dnRecProx).length + ' activos · fijos al mes ' + fmtEur0(dnRecMes()) : 'Configura tus pagos e ingresos fijos'}</small>${ic('chev')}</button>`}
-    ${dnSelOn ? `<div class="dn-selbar"><div class="dn-selinfo"><b id="dnSelN">${dnSelSet.size} seleccionado${dnSelSet.size === 1 ? '' : 's'}</b><span id="dnSelSum">${dnSelResumen()}</span></div><div class="dn-selbar-b"><button class="btn ghost sm" data-act="dnSelTodo">Todos</button><button class="btn sm" data-act="dnSelCatHoja">Categoría</button><button class="btn ghost sm" data-act="dnSelPend" data-v="0">✓ Cobrado</button><button class="btn ghost sm" data-act="dnSelPend" data-v="1">⏳ Pendiente</button><button class="btn ghost sm danger" data-act="dnSelBorrar" aria-label="Borrar los seleccionados">${ic('trash')}</button></div></div>` : ''}
+    ${dnSelOn ? `<div class="dn-selbar"><div class="dn-selinfo"><b id="dnSelN">${dnSelSet.size} seleccionado${dnSelSet.size === 1 ? '' : 's'}</b><span id="dnSelSum">${dnSelResumen()}</span></div><div class="dn-selbar-b"><button class="btn ghost sm" data-act="dnSelTodo">Todos</button><button class="btn sm" data-act="dnSelCatHoja">Categoría</button><button class="btn ghost sm" data-act="dnSelPend" data-v="0">✓ Cobrado</button><button class="btn ghost sm" data-act="dnSelPend" data-v="1">⏳ Pendiente</button><button class="btn ghost sm" data-act="dnRemSel">📦 Remesa</button><button class="btn ghost sm danger" data-act="dnSelBorrar" aria-label="Borrar los seleccionados">${ic('trash')}</button></div></div>` : ''}
     <div id="dnLista">${dnListaHTML()}</div>`;
 }
 function dnListaHTML(){
   const D = dnD(), anio = dnPer() === 'anio', pre = dnPre(), fc = S.ui.dnCta || '', pf = !!S.ui.dnPendF, q = (S.ui.dnBusca || '').trim().toLowerCase();
-  const gf = dnGrupo(fc); let l = D.movs.filter(m => m.f && (pf ? m.pend : m.f.startsWith(pre)) && (!fc || gf.includes(m.cta) || gf.includes(m.dest)));
+  const gf = dnGrupo(fc); let l = D.movs.filter(m => dnF(m) && (pf ? m.pend : dnF(m).startsWith(pre)) && (!fc || gf.includes(m.cta) || gf.includes(m.dest)));
   if (q) l = l.filter(m => [m.nota, (dnCat(m.cat) || {}).n, (dnCta(m.cta) || {}).n, (dnCta(m.dest) || {}).n].some(s => (s || '').toLowerCase().includes(q)));
-  l.sort((a, b) => b.f.localeCompare(a.f) || (b.ts || 0) - (a.ts || 0));
+  l.sort((a, b) => dnF(b).localeCompare(dnF(a)) || (b.ts || 0) - (a.ts || 0));
   dnVis = l.map(m => m.id);
   if (anio && !q && !pf && !dnSelOn) return dnAnioHTML(l, pre, fc);
-  const dias = [...new Set(l.map(m => m.f))];
-  const net = d => l.filter(m => m.f === d && !m.pend).reduce((s, m) => s + (m.tipo === 'ingreso' ? m.imp : m.tipo === 'gasto' ? -m.imp : 0), 0);
-  return dias.length ? dias.map(d => `<div class="dn-dia"><span class="cap">${fmtLong(d)}</span><span class="${net(d) > 0 ? 'ok' : ''}">${net(d) ? fmtEur(net(d), true) : ''}</span></div><div class="dn-movs">${l.filter(m => m.f === d).map(dnFilaMov).join('')}</div>`).join('')
+  const dias = [...new Set(l.map(m => dnF(m)))];
+  const net = d => l.filter(m => dnF(m) === d && !m.pend).reduce((s, m) => s + (m.tipo === 'ingreso' ? m.imp : m.tipo === 'gasto' ? -m.imp : 0), 0);
+  return dias.length ? dias.map(d => `<div class="dn-dia"><span class="cap">${fmtLong(d)}</span><span class="${net(d) > 0 ? 'ok' : ''}">${net(d) ? fmtEur(net(d), true) : ''}</span></div><div class="dn-movs">${l.filter(m => dnF(m) === d).map(dnFilaMov).join('')}</div>`).join('')
     : `<div class="empty"><b>${q ? 'Nada que coincida' : pf ? 'Nada pendiente' : 'Nada en ' + (anio ? pre : dnMesTxt(pre))}</b>${q || pf ? '' : D.cuentas.length ? 'Añade un gasto, un ingreso o una transferencia con el botón +.' : 'Primero crea una cuenta (pestaña Cuentas).'}</div>`;
 }
 /* Año: ingresos y gastos de cada mes (toca uno para ver sus movimientos) y el total por categoría */
 function dnAnioHTML(l, y, fc){
   const cuenta = m => !m.pend && m.tipo !== 'trans' && (fc || dnSuma(dnCta(m.cta)));
-  const ms = Array.from({length:12}, (_, i) => { const ym = `${y}-${String(i + 1).padStart(2, '0')}`, x = l.filter(m => cuenta(m) && m.f.startsWith(ym));
+  const ms = Array.from({length:12}, (_, i) => { const ym = `${y}-${String(i + 1).padStart(2, '0')}`, x = l.filter(m => cuenta(m) && dnF(m).startsWith(ym));
     return {ym, ing:x.filter(m => m.tipo === 'ingreso').reduce((s, m) => s + m.imp, 0), gas:x.filter(m => m.tipo === 'gasto').reduce((s, m) => s + m.imp, 0)}; });
   const mx = Math.max(1, ...ms.map(m => Math.max(m.ing, m.gas))), hoy = TODAY().slice(0, 7);
   const porCat = tipo => { const t = new Map(); l.filter(m => cuenta(m) && m.tipo === tipo).forEach(m => t.set(m.cat || '', (t.get(m.cat || '') || 0) + m.imp)); return [...t].sort((a, b) => b[1] - a[1]); };
@@ -4406,11 +4419,11 @@ function viewDnAhorro(){
   const regla = R.inv.modo === 'eur' ? fmtEur0(dnParse(R.inv.v) || 0) + ' al mes' : (dnParse(R.inv.v) || 0) + ' % de cada ingreso';
   const ingCtas = D.cuentas.filter(c => c.ing);
   // Bolsa de inversión
-  const gInv = dnGrupo(R.ctaInv), ultInv = R.ctaInv ? D.movs.filter(m => m.tipo === 'trans' && !m.pend && gInv.includes(m.dest) && !gInv.includes(m.cta) && m.f >= I.desde).sort((a, b) => b.f.localeCompare(a.f)).slice(0, 3) : [];
+  const gInv = dnGrupo(R.ctaInv), ultInv = R.ctaInv ? D.movs.filter(m => m.tipo === 'trans' && !m.pend && gInv.includes(m.dest) && !gInv.includes(m.cta) && dnF(m) >= I.desde).sort((a, b) => dnF(b).localeCompare(dnF(a))).slice(0, 3) : [];
   const inv = `<div class="dn-inv"><div class="dn-inv-h"><span>📈</span><div><small>Por invertir</small><b class="${I.pend < 0 ? 'ok' : ''}">${I.pend < 0 ? fmtEur(-I.pend) + ' adelantado' : fmtEur(I.pend)}</b></div></div>
       <small>${dnParse(R.inv.v) ? regla : '<b class="off">Pon tu % de inversión (ajustes)</b>'} · desde ${dnMesTxt(I.desde)}: generado ${fmtEur0(I.gen + I.ini)} · invertido ${fmtEur0(I.hecho)}</small>
       ${cInv ? `<button class="btn sm dn-apartar" data-act="dnInvertir">📈 Marcar inversión</button>` : '<button class="btn ghost sm" data-act="dnRepartoEditar">Elige tu cuenta de inversión</button>'}
-      ${ultInv.length ? `<div class="dn-inv-l">${ultInv.map(m => `<button data-act="dnMovEditar" data-id="${m.id}"><span>${fmtShort(m.f)}</span><b>${fmtEur(m.imp)}</b></button>`).join('')}</div>` : ''}</div>`;
+      ${ultInv.length ? `<div class="dn-inv-l">${ultInv.map(m => `<button data-act="dnMovEditar" data-id="${m.id}"><span>${fmtShort(dnF(m))}</span><b>${fmtEur(m.imp)}</b></button>`).join('')}</div>` : ''}</div>`;
   // El mes elegido
   const segs = r.M.ing > 0 ? [[r.inv, '#9B51E0'], [Math.min(r.gasResto, Math.max(0, r.M.ing - r.inv)), '#2F80ED'], [Math.max(0, r.ahorrado), '#F2A7C3']] : [];
   const mes = `<div class="co-nav"><button class="icon-btn" data-act="dnAhMes" data-v="-1" aria-label="Mes anterior">${ic('left')}</button><b class="cap dn-mes">${dnMesTxt(ym)}</b><button class="icon-btn" data-act="dnAhMes" data-v="1" aria-label="Mes siguiente" ${ym >= hoy ? 'disabled' : ''}>${ic('chev')}</button></div>
@@ -4453,7 +4466,9 @@ function dnMovHoja(){
       ${tr ? `<div class="field half"><label for="dnDest">Hacia</label><select id="dnDest">${ctas(o.dest)}</select></div>` : ''}
       <div class="field half"><label for="dnF">Fecha</label><input type="date" id="dnF" value="${esc(o.f || TODAY())}"></div>
     </div>
-    ${tr ? '' : `<label class="check dn-pendc"><input type="checkbox" id="dnPend" ${o.pend ? 'checked' : ''}> ${o.tipo === 'ingreso' ? 'Pendiente de cobro' : 'Pendiente de pago'} <small>· no suma en el saldo ni en los totales hasta que lo marques</small></label>`}
+    ${tr ? '' : `<label class="check dn-pendc"><input type="checkbox" id="dnPend" ${o.pend ? 'checked' : ''}> ${o.tipo === 'ingreso' ? 'Pendiente de cobro' : 'Pendiente de pago'} <small>· no suma en el saldo ni en los totales hasta que lo marques</small></label>
+      <div class="fields dn-fcw" ${o.pend || !(o.fc || E.eraPend) ? 'hidden' : ''}><div class="field"><label for="dnFc">${o.tipo === 'ingreso' ? 'Cobrado el' : 'Pagado el'} <small class="muted">· la fecha que cuenta</small></label><input type="date" id="dnFc" value="${esc(o.fc || (E.eraPend ? TODAY() : o.f) || TODAY())}"></div></div>
+      ${o.rem && dnRem(o.rem) ? `<div class="dn-recinfo">📦 En la remesa «${esc(dnRem(o.rem).n)}»${dnRem(o.rem).fc ? ` · ${dnRemTxt(dnRem(o.rem)).p} el ${fmtShort(dnRem(o.rem).fc)}` : ' · pendiente'}<button type="button" class="btn ghost sm" data-act="dnRemVer" data-id="${o.rem}">Ver remesa</button></div>` : ''}`}
     ${tr ? '' : `<div class="dn-lbl">Categoría</div><div class="dn-cats">${cats.map(c => `<button class="dn-catb ${o.cat === c.id ? 'on' : ''}" data-act="dnCatSel" data-id="${c.id}" style="--c:${c.color || '#6B7280'}"><span>${c.ico || '•'}</span><small>${esc(c.n)}</small></button>`).join('')}<button class="dn-catb nueva" data-act="dnCatEditar" data-v="mov"><span>＋</span><small>Nueva</small></button></div>`}
     <div class="fields"><div class="field"><label for="dnNota">Concepto</label><textarea id="dnNota" rows="2" autocomplete="off" placeholder="${tr ? 'p. ej. Ahorro de diciembre' : o.tipo === 'ingreso' ? 'p. ej. Nómina de diciembre' : 'p. ej. Compra semanal'}">${esc(o.nota || '')}</textarea></div></div>
     <div class="dn-sugs" id="dnSug"></div>
@@ -4475,13 +4490,14 @@ function dnMovLeer(){
   if (v('dnF') != null) o.f = v('dnF');
   if (v('dnNota') != null) o.nota = v('dnNota').trim();
   if (v('dnRep') != null) dnEd.rep = v('dnRep');
-  const p = $('#dnPend'); if (p){ if (p.checked) o.pend = true; else delete o.pend; }
+  const p = $('#dnPend'); if (p){ if (p.checked){ o.pend = true; delete o.fc; } else delete o.pend; }
+  const fc = $('#dnFc'); if (fc && !(p && p.checked) && !fc.closest('[hidden]')){ if (fc.value && fc.value !== o.f) o.fc = fc.value; else delete o.fc; }
 }
 function dnMovEditar(id, tipo){
   const D = dnD(); if (!D.cuentas.length){ toast('Primero crea una cuenta'); S.ui.dnTab = 'cuentas'; render(); setTimeout(() => dnCtaHoja(null), 60); return; }
   const src = id ? D.movs.find(m => m.id === id) : null;
   const def = (D.cuentas.find(c => c.id === (S.ui.dnCta || D.reparto.ctaMain) && !c.arch) || D.cuentas.find(c => !c.arch) || D.cuentas[0]).id;
-  dnEd = {id:src ? id : null, nuevos:[], quitados:[], obj:src ? JSON.parse(JSON.stringify(src)) : {tipo:tipo || 'gasto', imp:0, cta:def, dest:'', cat:'', f:S.ui.dnTab === 'movs' && dnYM() !== TODAY().slice(0, 7) ? dnYM() + '-01' : TODAY(), nota:'', adj:[]}};
+  dnEd = {id:src ? id : null, eraPend:!!(src && src.pend), nuevos:[], quitados:[], obj:src ? JSON.parse(JSON.stringify(src)) : {tipo:tipo || 'gasto', imp:0, cta:def, dest:'', cat:'', f:S.ui.dnTab === 'movs' && dnYM() !== TODAY().slice(0, 7) ? dnYM() + '-01' : TODAY(), nota:'', adj:[]}};
   if (!dnEd.obj.adj) dnEd.obj.adj = [];
   dnMovHoja();
 }
@@ -4524,6 +4540,42 @@ function dnCtaHoja(id){
     <label class="check dn-netoc" style="margin-top:8px;margin-left:26px" ${o.ing ? '' : 'hidden'}><input type="checkbox" id="dnCneto" ${o.neto ? 'checked' : ''}> Contar sus ingresos netos (ingresos − gastos de esta cuenta)</label>
     ${c ? `<label class="check" style="margin-top:8px"><input type="checkbox" id="dnCarch" ${c.arch ? 'checked' : ''}> Archivada (no suma en el total ni sale al apuntar)</label>` : ''}
     <div class="sheet-f">${c ? '<button type="button" class="btn ghost danger" data-act="dnCtaBorrar" data-id="' + c.id + '">Eliminar</button>' : '<span></span>'}<button class="btn" data-act="dnCtaGuardar" data-id="${c ? c.id : ''}">Guardar</button></div>`, 'co-ed dn-sheet');
+}
+/* ---- Remesas: varios cobros o pagos pendientes que llegan juntos; al marcarla, todos toman su fecha de cobro ---- */
+const dnRem = id => (S.dinero.remesas || []).find(r => r.id === id);
+function dnRemTxt(r){ const l = S.dinero.movs.filter(m => m.rem === r.id), ing = l.some(m => m.tipo === 'ingreso'), gas = l.some(m => m.tipo === 'gasto');
+  return ing && !gas ? {v:'cobró', p:'cobrada', e:'Cobrada', b:'Marcar cobrada'} : gas && !ing ? {v:'pagó', p:'pagada', e:'Pagada', b:'Marcar pagada'} : {v:'liquidó', p:'liquidada', e:'Liquidada', b:'Marcar liquidada'}; }
+const dnRemTot = id => dnRed(S.dinero.movs.filter(m => m.rem === id).reduce((s, m) => s + (m.tipo === 'ingreso' ? m.imp : m.tipo === 'gasto' ? -m.imp : 0), 0));
+function dnFechaHoja(tit, txt, act, extra){
+  coHoja(`${coCab(tit)}<p class="muted small" style="margin:-4px 0 10px">${txt}</p>
+    <div class="fields"><div class="field"><label for="dnFechaIn">Fecha</label><input type="date" id="dnFechaIn" value="${TODAY()}"></div></div>
+    <div class="sheet-f"><span></span><button class="btn" data-act="dnFechaOk" data-a="${act}" data-x='${esc(JSON.stringify(extra || {}))}'>Confirmar</button></div>`, 'co-ed dn-sheet');
+}
+function dnRemMeter(r){ // los seleccionados pasan a la remesa (los transfers no)
+  let n = 0; dnD().movs.forEach(m => { if (!dnSelSet.has(m.id) || m.tipo === 'trans') return; m.rem = r.id; if (r.fc){ delete m.pend; if (r.fc !== m.f) m.fc = r.fc; } else { m.pend = true; delete m.fc; } n++; });
+  dnSelSet.clear(); dnSelOn = false; dnTocar(); render(); dnRemHoja(r.id); toast(`${n} movimiento${n === 1 ? '' : 's'} en «${r.n}»`);
+}
+function dnRemSelHoja(){
+  const D = dnD(), abiertas = D.remesas.filter(r => !r.fc);
+  coHoja(`${coCab('📦 Añadir a una remesa')}<p class="muted small" style="margin:-4px 0 10px">${dnSelSet.size} movimiento${dnSelSet.size === 1 ? '' : 's'}. En una remesa pendiente quedan pendientes hasta que la marques cobrada o pagada, con su fecha.</p>
+    <div class="fields"><div class="field"><label for="dnRemN">Remesa nueva</label><input id="dnRemN" placeholder="p. ej. Federación noviembre" autocomplete="off"></div></div>
+    <button class="btn" style="margin-top:10px;width:100%;justify-content:center" data-act="dnRemCrear">${ic('plus')} Crear remesa con ellos</button>
+    ${abiertas.length ? `<div class="co-sec" style="margin-top:18px"><span>O añadir a una pendiente</span></div><div class="hl-list">${abiertas.map(r => `<button class="hl-row co-row" data-act="dnRemA" data-id="${r.id}"><span class="dn-ico" style="--c:#F2C94C">📦</span><div><b>${esc(r.n)}</b><small>${D.movs.filter(m => m.rem === r.id).length} movimientos · ${fmtEur(dnRemTot(r.id), true)}</small></div>${ic('chev')}</button>`).join('')}</div>` : ''}`, 'co-ed dn-sheet');
+}
+function dnRemesasHoja(){
+  const D = dnD(), l = D.remesas.slice().sort((a, b) => (!!a.fc - !!b.fc) || (b.fc || '').localeCompare(a.fc || ''));
+  coHoja(`${coCab('📦 Remesas')}<p class="muted small" style="margin:-4px 0 10px">Para crear una: Movimientos → Seleccionar → marca los pendientes → «📦 Remesa».</p>
+    ${l.length ? `<div class="hl-list">${l.map(r => { const n = D.movs.filter(m => m.rem === r.id).length;
+      return `<button class="hl-row co-row" data-act="dnRemVer" data-id="${r.id}"><span class="dn-ico" style="--c:${r.fc ? '#2BD47D' : '#F2C94C'}">📦</span><div><b>${esc(r.n)}</b><small>${n} movimiento${n === 1 ? '' : 's'} · ${r.fc ? `✓ ${dnRemTxt(r).p} el ${fmtShort(r.fc)}` : '⏳ pendiente'}</small></div><b class="dn-imp ${dnRemTot(r.id) >= 0 ? 'ingreso' : 'gasto'}">${fmtEur(dnRemTot(r.id), true)}</b></button>`; }).join('')}</div>` : '<div class="empty"><b>Sin remesas</b>Agrupa cobros o pagos pendientes que te llegan juntos.</div>'}`, 'dn-sheet');
+}
+function dnRemHoja(id){
+  const D = dnD(), r = dnRem(id); if (!r){ dnRemesasHoja(); return; }
+  const l = D.movs.filter(m => m.rem === id).sort((a, b) => a.f.localeCompare(b.f)), T = dnRemTxt(r), tot = dnRemTot(id);
+  coHoja(`${coCab('📦 ' + esc(r.n))}
+    <div class="dn-remh ${r.fc ? 'ok' : ''}"><b class="${tot >= 0 ? 'ok' : ''}">${fmtEur(tot, true)}</b><small>${l.length} movimiento${l.length === 1 ? '' : 's'} · ${r.fc ? `✓ ${T.p} el ${fmtShort(r.fc)}` : '⏳ pendiente'}</small></div>
+    <div class="hl-list" style="margin-top:10px">${l.map(m => { const c = dnCat(m.cat); return `<div class="dn-remm"><button class="dn-remm-b" data-act="dnMovEditar" data-id="${m.id}">${dnIco(c || {ico:'•', color:'#6B7280'})}<div><b>${esc(m.nota || (c ? c.n : 'Sin concepto'))}</b><small>apuntado ${fmtShort(m.f)}${m.fc ? ' · cuenta el ' + fmtShort(m.fc) : m.pend ? ' · pendiente' : ''}</small></div><b class="dn-imp ${m.tipo}">${fmtEur(m.tipo === 'gasto' ? -m.imp : m.imp, true)}</b></button><button class="co-x" data-act="dnRemQuitar" data-id="${m.id}" aria-label="Sacar de la remesa">${ic('x')}</button></div>`; }).join('') || '<p class="hint">Sin movimientos.</p>'}</div>
+    <div class="row-btns" style="margin-top:12px;flex-wrap:wrap">${r.fc ? `<button class="btn ghost sm" data-act="dnRemCobrar" data-id="${r.id}">Cambiar fecha</button><button class="btn ghost sm" data-act="dnRemDeshacer" data-id="${r.id}">Volver a pendiente</button>` : `<button class="btn sm dn-apartar" data-act="dnRemCobrar" data-id="${r.id}">✓ ${T.b}</button>`}<button class="btn ghost sm" data-act="dnRemNombre" data-id="${r.id}">Renombrar</button></div>
+    <div class="sheet-f"><button type="button" class="btn ghost danger" data-act="dnRemBorrar" data-id="${r.id}">Deshacer remesa</button><button class="btn ghost" data-act="dnRemesas">Todas las remesas</button></div>`, 'dn-sheet');
 }
 function dnOrdenHoja(){
   const D = dnD(), act = D.cuentas.filter(c => !c.arch), raiz = act.filter(c => !dnMadre(c) || dnMadre(c).arch);
@@ -4627,6 +4679,7 @@ document.addEventListener('input', e => {
 document.addEventListener('change', async e => {
   const el = e.target;
   if (/^dnR(inv|aho)m$/.test(el.id)){ dnRepartoPrev(); return; }
+  if (el.id === 'dnPend'){ const w = document.querySelector('.dn-fcw'); if (w){ w.hidden = el.checked; const i = $('#dnFc'); if (!el.checked && i && dnEd && dnEd.eraPend) i.value = TODAY(); } return; }
   if (el.dataset && el.dataset.dning){ el.parentElement.classList.toggle('on', el.checked); return; }
   if (el.id === 'dnCing'){ const n = document.querySelector('.dn-netoc'); if (n) n.hidden = !el.checked; return; }
   if (el.id === 'dnFile' && dnEd){
@@ -4662,6 +4715,19 @@ const DINERO_ACTS = {
     dnMovLeer(); const o = dnEd.obj; o.nota = x.n; if (x.cat && dnCat(x.cat) && dnCat(x.cat).tipo === o.tipo) o.cat = x.cat; if (!o.imp && x.imp) o.imp = x.imp;
     dnMovHoja(); },
   dnFiltro(el){ S.ui.dnCta = el.dataset.id || ''; S.ui.dnPendF = false; dnSelSet.clear(); render(); },
+  dnFechaOk(el){ const f = $('#dnFechaIn').value || TODAY(), a = el.dataset.a; const fake = {dataset:{...JSON.parse(el.dataset.x || '{}'), f}}; actions[a](fake, fake.dataset.id); },
+  dnRemesas(){ dnRemesasHoja(); },
+  dnRemVer(el, id){ dnRemHoja(id); },
+  dnRemSel(){ if (!dnSelSet.size){ toast('Selecciona algún movimiento'); return; } dnRemSelHoja(); },
+  dnRemCrear(){ const n = ($('#dnRemN').value || '').trim() || 'Remesa ' + fmtShort(TODAY()), r = {id:'rm' + uid(), n}; dnD().remesas.push(r); dnRemMeter(r); },
+  dnRemA(el, id){ const r = dnRem(id); if (r) dnRemMeter(r); },
+  dnRemCobrar(el, id){ const r = dnRem(id || el.dataset.id); if (!r) return; if (!el.dataset.f){ dnFechaHoja(`¿Cuándo se ${dnRemTxt(r).v} «${esc(r.n)}»?`, 'Todos sus movimientos pasan a cobrados o pagados en esa fecha: es la que cuenta para saldos, inversión y ahorro.', 'dnRemCobrar', {id:r.id}); return; }
+    r.fc = el.dataset.f; dnD().movs.forEach(m => { if (m.rem === r.id){ delete m.pend; if (r.fc !== m.f) m.fc = r.fc; else delete m.fc; } }); dnTocar(); render(); dnRemHoja(r.id); toast(`Remesa ${dnRemTxt(r).p} el ${fmtShort(r.fc)}`); confetti(); },
+  dnRemDeshacer(el){ const r = dnRem(el.dataset.id); if (!r) return; delete r.fc; dnD().movs.forEach(m => { if (m.rem === r.id){ m.pend = true; delete m.fc; } }); dnTocar(); render(); dnRemHoja(r.id); toast('Remesa otra vez pendiente'); },
+  dnRemQuitar(el){ const m = dnD().movs.find(x => x.id === el.dataset.id), rid = m && m.rem; if (!m) return; delete m.rem; dnTocar(); render(); dnRemHoja(rid); },
+  dnRemBorrar(el){ const D = dnD(), id = el.dataset.id; if (!confirm('¿Deshacer esta remesa? Sus movimientos se quedan, sueltos y como estén (cobrados o pendientes).')) return;
+    D.remesas = D.remesas.filter(r => r.id !== id); D.movs.forEach(m => { if (m.rem === id) delete m.rem; }); dnTocar(); render(); dnRemesasHoja(); },
+  dnRemNombre(el){ const r = dnRem(el.dataset.id), n = prompt('Nombre de la remesa', r ? r.n : ''); if (!r || n == null) return; r.n = n.trim() || r.n; dnTocar(); render(); dnRemHoja(r.id); },
   dnPendF(){ S.ui.dnPendF = !S.ui.dnPendF; dnSelSet.clear(); if (S.ui.dnPendF) S.ui.dnCta = ''; render(); },
   dnSel(){ dnSelOn = !dnSelOn; dnSelSet.clear(); render(); },
   dnSelTog(el){ const id = el.dataset.id; if (dnSelSet.has(id)) dnSelSet.delete(id); else dnSelSet.add(id); el.classList.toggle('sel', dnSelSet.has(id));
@@ -4674,7 +4740,9 @@ const DINERO_ACTS = {
     dnSelSet.clear(); dnTocar(); closeSheet(); render(); toast(`${k.ico || ''} ${k.n} en ${n} movimiento${n === 1 ? '' : 's'}${otro ? ` (${otro} de otro tipo, sin cambiar)` : ''}`); },
   dnSelPend(el){ const p = el.dataset.v === '1'; let n = 0;
     if (!dnSelSet.size){ toast('Selecciona algún movimiento'); return; }
-    dnD().movs.forEach(m => { if (!dnSelSet.has(m.id) || m.tipo === 'trans') return; if (p) m.pend = true; else delete m.pend; n++; });
+    if (!p && !el.dataset.f){ dnFechaHoja('¿Cuándo se cobró o pagó?', `${dnSelSet.size} movimiento${dnSelSet.size === 1 ? '' : 's'}: esta fecha es la que cuenta para saldos, inversión y ahorro.`, 'dnSelPend', {v:'0'}); return; }
+    const f = el.dataset.f; closeSheet();
+    dnD().movs.forEach(m => { if (!dnSelSet.has(m.id) || m.tipo === 'trans') return; if (p){ m.pend = true; delete m.fc; } else { delete m.pend; if (f && f !== m.f) m.fc = f; else delete m.fc; } n++; });
     dnSelSet.clear(); dnTocar(); render(); toast(p ? `${n} marcado${n === 1 ? '' : 's'} como pendiente${n === 1 ? '' : 's'}` : `${n} marcado${n === 1 ? '' : 's'} como cobrado${n === 1 ? '' : 's'} o pagado${n === 1 ? '' : 's'}`); },
   dnSelBorrar(){ const D = dnD(), l = D.movs.filter(m => dnSelSet.has(m.id)); if (!l.length){ toast('Selecciona algún movimiento'); return; }
     if (!confirm(`¿Borrar ${l.length} movimiento${l.length === 1 ? '' : 's'}?${l.some(m => (m.adj || []).length) ? ' También sus archivos.' : ''}`)) return;
