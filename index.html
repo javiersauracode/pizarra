@@ -716,6 +716,11 @@ code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
 .ci-cmp em{display:block;height:100%;border-radius:99px}
 .ci-cmp b{font-variant-numeric:tabular-nums;min-width:44px;text-align:right}
 .ci-cmp > small{font-size:11px;color:var(--muted)}
+.ci-mac > div{grid-template-columns:40px 1fr auto}
+.ci-mac i{position:relative;overflow:visible} .ci-mac em{position:relative}
+.ci-mac u{position:absolute;left:80%;top:-3px;bottom:-3px;border-left:2px dashed var(--text);opacity:.55;z-index:1}
+.ci-mac b small{font-size:11px;color:var(--muted);font-weight:500}
+.et-tile.mw b,.et-tile.mw em{color:var(--hl-yel)}
 .ci-tiles .et-tile b{font-size:18px}
 /* Macros: etapas agrupadas por ciclo */
 .ci-grupo{margin-top:10px}
@@ -3568,7 +3573,7 @@ function viewResumenNu(){
         <button class="btn ghost sm hl-tools-btn" data-act="nutriTools" aria-label="Filtros de la gráfica">${ic('sliders')}${nTools ? `<b>${nTools}</b>` : ''}</button></div>
       ${nutriChart(list, a, b)}
     </div>
-    ${per ? nutriResumen(per, a, b, days) : ''}
+    ${nutriSemanaCard()}
     ${nutriEtapas()}
     <button class="hl-entry" data-act="nutriList">${ic('list')}<div><b>Historial de días</b><small>${list.length ? `${list.length} día${list.length === 1 ? '' : 's'} · ${fmtShort(a)} – ${fmtShort(b)}` : 'Nada en este periodo'}</small></div>${ic('chev')}</button>`;
 }
@@ -3816,6 +3821,26 @@ function coMediaSemana(fin){
   ['kcal', 'p', 'c', 'g'].forEach(k => { com[k] /= l.length; obj[k] = no ? obj[k] / no : 0; });
   return {a, b, n:l.length, com, obj:no ? obj : null};
 }
+/* Tarjeta del Resumen de Nutrición (17-12-2026): con el diseño del antiguo resumen del ciclo, la media diaria de los últimos 7 días
+   (sin hoy) de kcal, CH, P y G frente a la media de sus objetivos. Barras: lo comido; la marca, el objetivo (al 80 % del ancho). */
+function nutriSemanaCard(){
+  const w = coMediaSemana();
+  if (!w) return `<div class="ci-card" style="--bc:#2F80ED"><div class="ci-h"><span class="et-dot"></span><div class="ci-t"><small>Últimos 7 días</small><b>Media de macros</b></div></div><p class="ci-nota">Aún no hay días con comidas en la última semana.</p></div>`;
+  const colM = Object.fromEntries(mcParts().map(([k, l, f, c]) => [k, c])), o = w.obj;
+  const filas = [['kcal', 'Kcal', '', '#2F80ED'], ['c', 'CH', ' g', colM.ch], ['p', 'P', ' g', colM.p], ['g', 'G', ' g', colM.g]].map(([k, l, u, col]) => {
+    const v = w.com[k], ob = o ? o[k] : 0, an = ob ? Math.min(100, v / ob * 80) : Math.min(100, v ? 80 : 0);
+    return `<div><span>${l}</span><i class="ci-obj-i">${ob ? '<u></u>' : ''}<em style="width:${an.toFixed(1)}%;background:${col}"></em></i><b>${fmtKcal(v)}<small>${ob ? ' / ' + fmtKcal(ob) : ''}${u}</small></b></div>`; }).join('');
+  const tile = (k, l) => { if (!o || !o[k]) return `<div class="et-tile off"><small>${l}</small><b>–</b><em>sin objetivo</em></div>`;
+    const pc = w.com[k] / o[k] * 100, d = w.com[k] - o[k], cls = Math.abs(pc - 100) <= 5 ? 'ok' : 'mw';
+    return `<div class="et-tile ${cls}"><small>${l}</small><b>${Math.round(pc)} %</b><em>${d >= 0 ? '+' : '−'}${fmtKcal(Math.abs(d))}${k === 'kcal' ? ' kcal' : ' g'}/día</em></div>`; };
+  return `<div class="ci-card" style="--bc:#2F80ED">
+    <div class="ci-h"><span class="et-dot"></span>
+      <div class="ci-t"><small>Últimos 7 días · ${fmtShort(w.a)} – ${fmtShort(w.b)}</small><b>Media de macros</b></div>
+      <span class="ci-obj">${w.n} de 7 días</span></div>
+    <div class="ci-cmp ci-mac">${filas}<small>media diaria de lo comido · la marca es tu objetivo medio (cada día con su etapa y su día de la semana)</small></div>
+    <div class="et-tiles ci-tiles">${tile('kcal', 'Kcal')}${tile('p', 'Proteína')}${tile('c', 'Carbohidratos')}</div>
+  </div>`;
+}
 function coMediaSemanaHTML(){
   const w = coMediaSemana(); if (!w) return '';
   return `<div class="hl-card co-tot"><div class="hl-card-h"><b>Media de la última semana</b><span class="muted small">${fmtShort(w.a)} – ${fmtShort(w.b)} · ${w.n} día${w.n === 1 ? '' : 's'} con datos</span></div>
@@ -3835,7 +3860,7 @@ function viewDiario(){
       ${coBarras({com, prev, obj})}
       <div class="co-leg"><span><i class="bco"></i>Comido</span><span><i class="bpv"></i>Con lo planificado</span>${obj ? '<span><i class="bob"></i>Tu etapa de macros</span>' : ''}</div>
       ${spl}</div>
-    ${d === TODAY() ? coMediaSemanaHTML() : ''}
+
     ${Object.values(D).some(l => l && l.length) ? (coSelOn ? `<div class="co-selbar"><div class="co-selbar-h"><b>${coSelSet.size} seleccionado${coSelSet.size === 1 ? '' : 's'}</b><button class="btn sm" data-act="coSel">Listo</button></div>
       <small>${coSelSet.size ? 'Mover a:' : 'Toca lo que quieras mover de toma'}</small>${coSelSet.size ? `<div class="co-selt">${C.tomas.map(t => `<button class="btn ghost sm" data-act="coMover" data-d="${d}" data-t="${t.id}">${esc(t.n)}</button>`).join('')}</div>` : ''}</div>`
       : `<div class="row-btns" style="margin:10px 0 0"><button class="btn ghost sm" data-act="coSel">☑︎ Seleccionar para cambiar de toma</button></div>`) : ''}
