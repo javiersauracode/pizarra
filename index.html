@@ -1436,66 +1436,63 @@ b.ok,.hl-d.ok{color:var(--ok)} b.off,.hl-d.off{color:var(--off)}
 .co-it b{text-align:right;font-size:13px}
 .co-x{width:30px;height:30px;display:grid;place-items:center;border:0;background:none;color:var(--muted);border-radius:8px}
 .co-x .i{width:15px;height:15px}
-/* ---------- Sala de mando ---------- */
-.sala{--sl-bg:#0d1220;--sl-ln:#1f2a40;font-variant-numeric:tabular-nums}
-.sl-hud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0 10px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-.sl-hud span{display:flex;flex-direction:column;padding:8px;border-radius:10px;background:var(--sl-bg);border:1px solid var(--sl-ln)}
-.sl-hud b{font-size:18px;color:#E8F4FF} .sl-hud small{font-size:10px;color:#7f8aa3;text-transform:uppercase;letter-spacing:.04em}
-.sl-hud .c-t b{color:#56CCF2} .sl-hud .c-e b{color:#F2C94C}
-.sl-room{position:relative;height:clamp(300px,70vw,440px);border-radius:18px;overflow:hidden;background:linear-gradient(#141b2d,#0b1019 46%);border:1px solid var(--sl-ln);box-shadow:inset 0 0 60px rgba(0,0,0,.5)}
-.sl-pared{position:absolute;inset:0 0 auto 0;height:28%;display:flex;justify-content:space-around;align-items:center;background:linear-gradient(#1a2338,#131a2b);border-bottom:2px solid #24304a}
-.sl-pared i{width:22%;height:46%;border-radius:6px;background:linear-gradient(135deg,#1e3a5f,#0f2238);border:1px solid #2c4a72;box-shadow:0 0 18px rgba(86,204,242,.12);position:relative;overflow:hidden}
-.sl-pared i::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 5px,rgba(86,204,242,.12) 5px 6px);animation:slScan 3s linear infinite}
-.sl-suelo{position:absolute;left:-30%;right:-30%;top:28%;bottom:-40%;transform:perspective(500px) rotateX(58deg);transform-origin:top;background:repeating-linear-gradient(90deg,rgba(120,150,200,.14) 0 1px,transparent 1px 48px),repeating-linear-gradient(0deg,rgba(120,150,200,.14) 0 1px,transparent 1px 48px),#101727}
-.sl-puesto{position:absolute;transform:translate(-50%,0) scale(var(--k));transform-origin:top center;display:flex;flex-direction:column;align-items:center;width:110px;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer}
-.sl-mesa{position:relative;width:86px;height:34px;display:block}
-.sl-tab{position:absolute;left:0;right:0;top:14px;height:16px;border-radius:4px;background:linear-gradient(#6b5640,#4b3a2a);transform:skewX(-14deg);box-shadow:0 3px 0 #2e241a}
-.sl-pata{position:absolute;left:12px;right:12px;top:30px;height:8px;border-left:3px solid #2e241a;border-right:3px solid #2e241a}
-.sl-pant{position:absolute;left:22px;width:42px;top:-12px;height:26px;border-radius:4px;background:#0a0f18;border:2px solid #2a3242;box-shadow:0 0 14px color-mix(in srgb,var(--pc) 55%,transparent);overflow:hidden;z-index:1}
-.sl-pant::before{content:"";position:absolute;inset:3px 3px 8px;background:color-mix(in srgb,var(--pc) 70%,#000);opacity:.75;border-radius:2px}
-.sl-pant em{position:absolute;left:3px;bottom:3px;height:3px;background:#E8F4FF;border-radius:2px;max-width:calc(100% - 6px);transition:width 1s linear}
-.sl-puesto.libre .sl-pant::before{opacity:.25}
-.sl-bot{width:40px;height:52px;margin-top:-6px;position:relative;z-index:2;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
-.sl-sombra{fill:rgba(0,0,0,.35)}
-.sl-ojo,.sl-cuerpo,.sl-brazo{transform-box:fill-box;transform-origin:center}
-.sl-puesto.trabaja .sl-cuerpo{animation:slTecla .5s ease-in-out infinite alternate}
-.sl-puesto.trabaja .sl-brazo.i{animation:slBrazo .25s ease-in-out infinite alternate}
-.sl-puesto.trabaja .sl-brazo.d{animation:slBrazo .25s .12s ease-in-out infinite alternate}
-.sl-puesto.espera .sl-cuerpo{animation:slRespira 2.6s ease-in-out infinite}
-.sl-puesto.libre .sl-cuerpo{animation:slPasea 6s ease-in-out infinite}
-.sl-ojo{animation:slParpadeo 4s infinite}
-.sl-puesto.trabaja .sl-luz{animation:slLuz .8s ease-in-out infinite alternate}
-.sl-puesto.fin .sl-cuerpo{animation:slSalta .6s ease-in-out infinite alternate}
-.sl-bub{position:relative;margin-bottom:6px;padding:3px 8px;border-radius:10px;background:#E8F4FF;color:#0d1220;font:700 11px/1.3 ui-monospace,Menlo,Consolas,monospace;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.35)}
-.sl-bub::after{content:"";position:absolute;left:50%;bottom:-4px;width:8px;height:8px;background:inherit;transform:translateX(-50%) rotate(45deg)}
-.sl-puesto.espera .sl-bub{background:#F2C94C} .sl-puesto.fin .sl-bub{background:#2BD47D}
-.sl-tag{display:flex;flex-direction:column;align-items:center;margin-top:2px;max-width:110px}
-.sl-tag b{font:700 12px ui-monospace,Menlo,Consolas,monospace;color:#E8F4FF;background:color-mix(in srgb,var(--bc) 35%,#0d1220);padding:1px 6px;border-radius:5px}
-.sl-tag small{font-size:10px;color:#9aa6bd;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sl-vacia{position:absolute;inset:auto 0 40% 0;text-align:center;color:#7f8aa3}
-.sl-cons{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;margin-top:12px}
-.sl-con{padding:10px 12px;border-radius:12px;background:var(--sl-bg);border:1px solid var(--sl-ln);border-left:3px solid var(--bc);font:12.5px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe0f5}
-.sl-con-h{display:flex;align-items:center;gap:8px} .sl-con-h b{font-size:14px;color:#fff}
-.sl-dot{width:8px;height:8px;border-radius:50%;background:#8A8F98} .sl-con.trabaja .sl-dot{background:#56CCF2;box-shadow:0 0 8px #56CCF2} .sl-con.espera .sl-dot{background:#F2C94C} .sl-con.fin .sl-dot{background:#2BD47D}
-.sl-est{margin-left:auto;font-size:10.5px;letter-spacing:.06em;color:#7f8aa3} .sl-con.trabaja .sl-est{color:#56CCF2} .sl-con.espera .sl-est{color:#F2C94C} .sl-con.fin .sl-est{color:#2BD47D}
-.sl-mini{border:0;background:none;color:#9aa6bd;font-size:18px;line-height:1;padding:0 4px;cursor:pointer}
-.sl-con-l{margin-top:4px;overflow-wrap:anywhere} .sl-mut{color:#7f8aa3}
-.sl-bar{position:relative;height:16px;margin-top:8px;border-radius:4px;background:#1a2336;overflow:hidden}
-.sl-bar em{position:absolute;inset:0 auto 0 0;background:repeating-linear-gradient(-45deg,#2F80ED 0 6px,#56CCF2 6px 12px);transition:width 1s linear}
-.sl-bar.espera em{background:repeating-linear-gradient(-45deg,#c9a227 0 6px,#F2C94C 6px 12px)}
+/* ---------- Sala de mando (pixel art isométrico) ---------- */
+.sala{--sl-ink:#2e2538;--sl-paper:#fbf7ef;font-variant-numeric:tabular-nums}
+.sl-room{position:relative;margin-top:4px;border-radius:24px;overflow:hidden;padding:48px 4px 12px;
+  background:radial-gradient(circle at 12% 18%,rgba(150,170,220,.55),transparent 42%),radial-gradient(circle at 88% 8%,rgba(242,214,160,.6),transparent 38%),radial-gradient(circle at 90% 92%,rgba(244,184,160,.55),transparent 40%),#f3eee4}
+.sl-room::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(46,37,56,.05) 1px,transparent 1px);background-size:5px 5px}
+.sl-scroll{position:relative;z-index:1;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch} .sl-scroll::-webkit-scrollbar{display:none}
+.sl-svg{display:block;width:100%;height:auto}
+@media (max-width:700px){.sl-svg{width:580px;max-width:none}}
+.sl-top{position:absolute;top:10px;left:12px;right:12px;display:flex;align-items:center;gap:10px;z-index:2}
+.sl-live{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border-radius:999px;background:#e3f1f4;border:2px solid #b9dbe2;color:var(--sl-ink);font:700 13px/1 "Courier New",ui-monospace,monospace;letter-spacing:.18em}
+.sl-live i{width:10px;height:10px;border-radius:50%;background:#1d8fa6;box-shadow:0 0 0 3px rgba(29,143,166,.25);animation:slPulse 1.6s ease-in-out infinite}
+.sl-cnt{margin-left:auto;font:700 13px "Courier New",ui-monospace,monospace;color:#5d5468;letter-spacing:.06em}
+.sl-add{width:38px;height:38px;border-radius:50%;border:2px solid var(--sl-ink);background:var(--sl-paper);color:var(--sl-ink);display:grid;place-items:center;box-shadow:0 3px 0 var(--sl-ink);cursor:pointer}
+.sl-add svg{width:18px;height:18px}
+.sl-add:active{transform:translateY(2px);box-shadow:0 1px 0 var(--sl-ink)}
+.sl-hud{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:2px;font:700 11.5px "Courier New",ui-monospace,monospace;color:var(--sl-ink)}
+.sl-hud span{padding:4px 10px;border-radius:8px;background:var(--sl-paper);border:2px solid var(--sl-ink)} .sl-hud .c-t b{color:#1f6fd1} .sl-hud .c-e b{color:#b8860b}
+.sl-ch{cursor:pointer} .sl-spr{transform-box:fill-box;transform-origin:bottom center}
+.sl-ch.trabaja .sl-spr{animation:slTecla .36s steps(2) infinite}
+.sl-ch.espera .sl-spr{animation:slRespira 2.4s steps(3) infinite}
+.sl-ch.libre .sl-spr{animation:slPasea 7s steps(14) infinite}
+.sl-ch.fin .sl-spr{animation:slSalta .5s steps(2) infinite alternate}
+.sl-eye{animation:slParpadeo 3.6s steps(1) infinite}
+.sl-led{animation:slLuz 1.4s steps(2) infinite}
+.sl-scr{animation:slScr 2.2s steps(3) infinite}
+.sl-bub2{cursor:pointer;font:700 9.5px "Courier New",ui-monospace,monospace}
+.sl-bub2 rect,.sl-bub2 polygon{fill:#fffdf8;stroke:var(--sl-ink);stroke-width:1.2}
+.sl-bub2 text{fill:var(--sl-ink)} .sl-bub2 .sl-bn{font-weight:900}
+.sl-bub2.espera rect,.sl-bub2.espera polygon{fill:#fdeeb4} .sl-bub2.ok rect,.sl-bub2.ok polygon{fill:#c9f2d8;stroke:#2c8a55} .sl-bub2.ok text{fill:#1e6b40}
+.sl-bub2.libre{opacity:.85}
+.sl-cons{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:14px}
+.sl-con{padding:10px 12px 12px;border-radius:14px;background:var(--sl-paper);border:2px solid var(--sl-ink);box-shadow:0 4px 0 var(--sl-ink);color:var(--sl-ink);font:12.5px/1.45 "Courier New",ui-monospace,monospace}
+.sl-con-h{display:flex;align-items:center;gap:10px} .sl-con-h b{font-size:15px}
+.sl-ava{width:42px;height:42px;flex:0 0 42px;border-radius:10px;border:2px solid var(--sl-ink);background:color-mix(in srgb,var(--bc) 22%,#fff);display:grid;place-items:center;padding:3px;cursor:pointer}
+.sl-ava svg{width:24px;height:32px}
+.sl-est{margin-left:auto;font-size:10.5px;font-weight:700;letter-spacing:.06em;padding:2px 8px;border-radius:6px;background:#ebe5d9}
+.sl-con.trabaja .sl-est{background:#d6e6fb;color:#1f5fb4} .sl-con.espera .sl-est{background:#fdeeb4;color:#8a6408} .sl-con.fin .sl-est{background:#c9f2d8;color:#1e6b40}
+.sl-con-l{margin-top:6px;overflow-wrap:anywhere;font-weight:700} .sl-mut{color:#7a7186;font-weight:400}
+.sl-bar{position:relative;height:18px;margin-top:8px;border-radius:5px;background:#e6dfd1;border:2px solid var(--sl-ink);overflow:hidden}
+.sl-bar em{position:absolute;inset:0 auto 0 0;background:repeating-linear-gradient(90deg,#2F80ED 0 8px,#4d97f0 8px 10px);transition:width 1s steps(4)}
+.sl-bar.espera em{background:repeating-linear-gradient(90deg,#f0b92b 0 8px,#f6cf5b 8px 10px)}
 .sl-con.fin .sl-bar em{background:#2BD47D}
-.sl-bar span{position:relative;display:block;text-align:center;font-size:10.5px;line-height:16px;color:#fff;text-shadow:0 1px 2px #000}
-.sl-con-b{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.sl-log{margin-top:12px;padding:10px 12px;border-radius:12px;background:#070b14;border:1px solid var(--sl-ln);font:11.5px/1.6 ui-monospace,Menlo,Consolas,monospace;color:#9fe0b4}
-.sl-log-h{color:#7f8aa3;letter-spacing:.08em;margin-bottom:4px} .sl-log span{color:#5f6b85;margin-right:8px}
-@keyframes slScan{to{background-position:0 12px}}
-@keyframes slTecla{from{transform:translateY(0)}to{transform:translateY(-1.5px)}}
-@keyframes slBrazo{from{transform:translateY(0)}to{transform:translateY(-2px)}}
-@keyframes slRespira{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.97) translateY(1px)}}
-@keyframes slPasea{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-@keyframes slParpadeo{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
-@keyframes slLuz{from{opacity:.4}to{opacity:1}}
-@keyframes slSalta{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+.sl-bar span{position:relative;display:block;text-align:center;font-size:10.5px;font-weight:700;line-height:14px;color:var(--sl-ink)}
+.sl-con-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.sl-btn{font:700 12px "Courier New",ui-monospace,monospace;padding:7px 12px;border-radius:9px;border:2px solid var(--sl-ink);background:#fff;color:var(--sl-ink);box-shadow:0 3px 0 var(--sl-ink);cursor:pointer}
+.sl-btn.pri{background:#2F80ED;color:#fff}
+.sl-btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--sl-ink)}
+.sl-log{margin-top:14px;padding:10px 12px;border-radius:14px;background:#1d1828;border:2px solid var(--sl-ink);font:11.5px/1.6 "Courier New",ui-monospace,monospace;color:#9fe0b4}
+.sl-log-h{color:#8d84a0;letter-spacing:.12em;margin-bottom:4px;font-weight:700} .sl-log span{color:#6e6684;margin-right:8px}
+@keyframes slPulse{50%{box-shadow:0 0 0 6px rgba(29,143,166,0)}}
+@keyframes slTecla{50%{transform:translateY(-1.5px)}}
+@keyframes slRespira{50%{transform:scaleY(.96)}}
+@keyframes slPasea{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}50%{transform:translateX(0)}75%{transform:translateX(7px)}}
+@keyframes slParpadeo{0%,90%{opacity:1}93%{opacity:0}96%,100%{opacity:1}}
+@keyframes slLuz{50%{opacity:.35}}
+@keyframes slScr{50%{opacity:.82}}
+@keyframes slSalta{to{transform:translateY(-4px)}}
 @media (prefers-reduced-motion:reduce){.sala *{animation:none !important}}
 .co-tf{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .co-selbar{position:sticky;top:calc(58px + env(safe-area-inset-top));z-index:6;margin:10px 0 0;padding:10px 12px;border-radius:14px;background:var(--surface);border:1px solid #2F80ED;display:flex;flex-direction:column;gap:6px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
@@ -4164,9 +4161,9 @@ const COMIDA_ACTS = {
     dd[to] = p.id; dd[t] = ''; coTocar(); closeSheet(); render(); toast(`Plan movido a ${coToma(to).n}`); },
   salaVer(el){ salaHoja(el.dataset.id); },
   salaNuevo(){ const D = salaD(), n = ['Nano', 'Giga', 'Kilo', 'Mega', 'Tera', 'Zip', 'Lux', 'Rex'].find(x => !D.bichos.some(b => b.n === x)) || 'Bicho ' + (D.bichos.length + 1);
-    const b = {id:'b' + uid(), n, color:SALA_COL[D.bichos.length % SALA_COL.length], pid:'', tid:'', est:'libre'}; D.bichos.push(b); salaLog(n + ' entra en la sala'); save(); render(); salaHoja(b.id); },
+    const b = {id:'b' + uid(), n, color:SALA_COL[D.bichos.length % SALA_COL.length], skin:SL_SKINS[D.bichos.length % SL_SKINS.length], pid:'', tid:'', est:'libre'}; D.bichos.push(b); salaLog(n + ' entra en la sala'); save(); render(); salaHoja(b.id); },
   salaGuardar(el){ const b = salaBicho(el.dataset.id); if (!b) return; const est = el.dataset.v, val = id => ($('#' + id) || {}).value || '';
-    b.n = val('slN').trim() || b.n; b.color = val('slC') || b.color; const pid = val('slP'); if (pid !== b.pid){ b.pid = pid; b.tid = ''; }
+    b.n = val('slN').trim() || b.n; b.color = val('slC') || b.color; b.skin = val('slS') || b.skin; const pid = val('slP'); if (pid !== b.pid){ b.pid = pid; b.tid = ''; }
     b.tid = val('slT'); b.motivo = val('slM').trim();
     if (est){ if (!b.pid){ toast('Asígnale antes un proyecto'); return; }
       const min = Math.max(1, Math.round(parseFloat(val(est === 'trabaja' ? 'slD' : 'slE').replace(',', '.')) || (est === 'trabaja' ? 25 : 60)));
@@ -6854,31 +6851,134 @@ function salaProg(b){ // avance de la barra (0…1+), lo que queda y si ya acab�
   return {p:pas / ms, resta:Math.max(0, ms - pas), fin:pas >= ms};
 }
 const salaT = ms => { const s = Math.ceil(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return h ? `${h} h ${String(m).padStart(2, '0')} min` : `${m}:${String(x).padStart(2, '0')}`; };
-/* El bicho: una cápsula con visor y antena (la luz de la antena dice su estado) */
-function salaSprite(b){
-  const luz = b.est === 'trabaja' ? (salaProg(b).fin ? '#2BD47D' : '#56CCF2') : b.est === 'espera' ? '#F2C94C' : '#8A8F98';
-  return `<svg class="sl-bot" viewBox="0 0 40 52" aria-hidden="true">
-    <ellipse cx="20" cy="49" rx="11" ry="3" class="sl-sombra"/>
-    <line x1="20" y1="8" x2="20" y2="2" stroke="#9aa3b2" stroke-width="1.6"/><circle cx="20" cy="2.5" r="2.4" fill="${luz}" class="sl-luz"/>
-    <g class="sl-cuerpo"><rect x="7" y="8" width="26" height="36" rx="13" fill="${b.color}"/>
-      <rect x="7" y="8" width="26" height="36" rx="13" fill="url(#slBrillo)"/>
-      <rect x="9" y="15" width="22" height="10" rx="5" fill="#1b2230"/>
-      <circle cx="15.5" cy="20" r="2.6" fill="#E8F4FF" class="sl-ojo"/><circle cx="24.5" cy="20" r="2.6" fill="#E8F4FF" class="sl-ojo"/>
-      <rect x="3" y="27" width="5" height="10" rx="2.5" fill="${b.color}" class="sl-brazo i"/><rect x="32" y="27" width="5" height="10" rx="2.5" fill="${b.color}" class="sl-brazo d"/>
-      <rect x="13" y="43" width="4" height="5" rx="2" fill="#2a3242"/><rect x="23" y="43" width="4" height="5" rx="2" fill="#2a3242"/></g></svg>`;
+/* ---- Escena isométrica en pixel art (16-12-2026) ----
+   Coordenadas de mundo: x crece hacia abajo-derecha, y hacia abajo-izquierda, z hacia arriba (1 = una baldosa).
+   Todo se dibuja en un SVG con el orden del pintor (lo de más atrás primero). */
+const SL_O = '#2e2538', SL_ST = `stroke="${SL_O}" stroke-width=".8" stroke-linejoin="round"`;
+const slP = (x, y, z = 0) => [(x - y) * 16, (x + y) * 8 - z * 16];
+const slPoly = (pts, fill, extra = SL_ST) => `<polygon points="${pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')}" fill="${fill}" ${extra}/>`;
+function slSh(hex, f){ // f < 1 oscurece, f > 1 aclara (hacia blanco)
+  const n = parseInt(String(hex).replace('#', '').padEnd(6, '0').slice(0, 6), 16); let r = n >> 16, g = n >> 8 & 255, b = n & 255;
+  const c = v => f <= 1 ? Math.round(v * f) : Math.round(v + (255 - v) * (f - 1));
+  return '#' + [c(r), c(g), c(b)].map(v => Math.max(0, Math.min(255, v)).toString(16).padStart(2, '0')).join('');
 }
-/* Puesto en 3/4: mesa con pantalla del color del proyecto y el bicho delante; las filas de atrás, más pequeñas */
-function salaPuesto(b, i, n){
-  const cols = n <= 2 ? n : n === 4 ? 2 : 3, fila = Math.floor(i / cols), col = i % cols, filas = Math.ceil(n / cols);
-  const k = .78 + .22 * (filas > 1 ? fila / (filas - 1) : 1), enFila = Math.min(cols, n - fila * cols);
-  const x = 50 + (col - (enFila - 1) / 2) * (100 / Math.max(cols, 2)) * (.72 + .28 * k), y = 16 + fila * (68 / Math.max(1, filas)) + (filas === 1 ? 20 : 0);
-  const pj = project(b.pid), pc = pj ? (pj.color || pColor(pj.profileId)) : '#3a4252', pr = salaProg(b), tk = b.tid && task(b.tid);
-  const bocadillo = b.est === 'trabaja' ? (pr.fin ? '✓ ¡Listo!' : '⌨︎ ' + salaT(pr.resta)) : b.est === 'espera' ? (pr.fin ? '⏰ ¡Ya!' : '⏳ ' + salaT(pr.resta)) : pj ? '☕' : '💤';
-  return `<button class="sl-puesto ${b.est} ${pr.fin ? 'fin' : ''}" data-act="salaVer" data-id="${b.id}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--k:${k.toFixed(2)};--pc:${pc};--bc:${b.color};z-index:${10 + fila}" aria-label="${esc(b.n)}">
-    <span class="sl-bub" data-slbub="${b.id}">${bocadillo}</span>
-    <span class="sl-mesa"><i class="sl-pant"><em style="width:${Math.min(100, pr.p * 100).toFixed(1)}%" data-slbar="${b.id}"></em></i><i class="sl-tab"></i><i class="sl-pata"></i></span>
-    ${salaSprite(b)}
-    <span class="sl-tag"><b>${esc(b.n)}</b><small>${pj ? esc(pj.name) : 'Sin proyecto'}${tk && b.est !== 'libre' ? ' · ' + esc(tk.title) : ''}</small></span></button>`;
+function slBox(x, y, z, w, d, h, col, ex = ''){ // caja: cara +y (izquierda), cara +x (derecha) y tapa
+  const P = slP, c = Array.isArray(col) ? col : [col, slSh(col, .86), slSh(col, .7)];
+  return `<g ${ex}>${slPoly([P(x, y + d, z + h), P(x + w, y + d, z + h), P(x + w, y + d, z), P(x, y + d, z)], c[1])}${slPoly([P(x + w, y, z + h), P(x + w, y + d, z + h), P(x + w, y + d, z), P(x + w, y, z)], c[2])}${slPoly([P(x, y, z + h), P(x + w, y, z + h), P(x + w, y + d, z + h), P(x, y + d, z + h)], c[0])}</g>`;
+}
+const slQY = (x0, x1, y, z0, z1, f, ex) => slPoly([slP(x0, y, z1), slP(x1, y, z1), slP(x1, y, z0), slP(x0, y, z0)], f, ex); // en un plano y = cte
+const slQX = (x, y0, y1, z0, z1, f, ex) => slPoly([slP(x, y0, z1), slP(x, y1, z1), slP(x, y1, z0), slP(x, y0, z0)], f, ex); // en un plano x = cte
+const slFlat = (x0, y0, x1, y1, z, f, ex) => slPoly([slP(x0, y0, z), slP(x1, y0, z), slP(x1, y1, z), slP(x0, y1, z)], f, ex);
+const slRnd = i => { const v = Math.sin(i * 12.9898) * 43758.5453; return v - Math.floor(v); };
+
+/* Personajes: dibujos de 12×16 píxeles. o contorno · b color del bicho · d sombra · l brillo · w blanco · g gris · k negro
+   c ojos luminosos · y oro · p mejillas · r rojo · s piel */
+const SL_SPR = {
+  rey:{n:'Robot rey', g:['...y.yy.y...', '...yyyyyy...', '..oooooooo..', '.obbbbbbbbo.', '.okkkkkkkko.', '.okcckkccko.', '.okkkkkkkko.', '.olbbbbbbdo.', '..oooooooo..', '.ogwwwwwwgo.', 'obgwwyywwgbo', 'obgwwwwwwgbo', 'oo.gwwwwg.oo', '...gggggg...', '...oo..oo...', '...kk..kk...']},
+  gato:{n:'Gato', g:['.o........o.', '.oo......oo.', '.obo....obo.', '.obboooobbo.', '.obbbbbbbbo.', 'obbkwbbkwbbo', 'obbkkbbkkbbo', 'obpbbddbbpbo', '.obbbbbbbbo.', '..oooooooo..', '.odbbbbbbdo.', 'odbbwwwwbbdo', 'odbbwwwwbbdo', '.obbbbbbbbo.', '..obo..obo..', '..oo....oo..']},
+  astro:{n:'Astronauta', g:['....oooo....', '..oowwwwoo..', '.owwwwwwwwo.', '.owbbbbbbwo.', 'owbblbbbbbwo', 'owbbbbbbbbwo', '.owbbbbbbwo.', '.owwwwwwwwo.', '..oooooooo..', '.ogwwwwwwgo.', 'owwgwrrwgwwo', 'owwgwwwwgwwo', 'oo.gwwwwg.oo', '...gwwwwg...', '...oo..oo...', '...gg..gg...']},
+  fantasma:{n:'Fantasma', g:['....oooo....', '..oollbboo..', '.olbbbbbbbo.', '.obbbbbbbbo.', 'obwwbbbbwwbo', 'obwkbbbbwkbo', 'obwkbbbbwkbo', 'obpbbbbbbpbo', 'obbbbkkbbbbo', 'obbbbbbbbbbo', 'obbbbbbbbbbo', 'obdbbbbbbdbo', 'obdbbbbbbdbo', 'obdbbddbbdbo', 'obo.obbo.obo', 'oo...oo...oo']},
+  dj:{n:'DJ', g:['..rrrrrrrr..', '.r.oooooo.r.', '.roobbbbboor', 'rrokkkkkkorr', 'rrokckkckorr', 'rrokkkkkkorr', '.oobbbbbboo.', '..obbwwbbo..', '...oooooo...', '..odbbbbdo..', '.odbbccbbdo.', '.odbbbbbbdo.', '.oo.bbbb.oo.', '....dddd....', '....o..o....', '...kk..kk...']},
+  mago:{n:'Mago', g:['.....oo.....', '....oyyo....', '....obbo....', '...obbbbo...', '...obybbo...', '..obbbbbbo..', '.oooooooooo.', 'oddddddddddo', '..osksskso..', '..ospsspso..', '...oooooo...', '..obbbbbbo..', '.obbbyybbbo.', '.obbbbbbbbo.', '..oooooooo..', '...kk..kk...']},
+};
+const SL_SKINS = Object.keys(SL_SPR);
+const salaSkin = b => SL_SPR[b.skin] ? b.skin : SL_SKINS[Math.max(0, salaD().bichos.indexOf(b)) % SL_SKINS.length];
+function salaSprite(b, ps = 2.4){
+  const col = b.color || '#2F80ED', pal = {o:SL_O, b:col, d:slSh(col, .68), l:slSh(col, 1.45), w:'#fbf8f2', g:'#c9cedb', k:'#1e2433', c:'#7ef0ff', y:'#f5c842', p:'#ff9ab5', r:'#e5484d', s:'#ffd7b0'};
+  const g = SL_SPR[salaSkin(b)].g; let r = '';
+  g.forEach((row, j) => { row = row.padEnd(12, '.').slice(0, 12); let i = 0;
+    while (i < 12){ const ch = row[i]; let k = i; while (k < 12 && row[k] === ch) k++;
+      if (ch !== '.') r += `<rect x="${(i * ps).toFixed(1)}" y="${(j * ps).toFixed(1)}" width="${((k - i) * ps + .25).toFixed(2)}" height="${(ps + .25).toFixed(2)}" fill="${pal[ch] || col}"${ch === 'c' ? ' class="sl-eye"' : ''}/>`;
+      i = k; } });
+  return r;
+}
+/* Dónde está cada bicho: trabajando, en su mesa; esperando, en la zona de sofás; libre, junto a la cafetera */
+function salaEscena(B){
+  const W = 12, rows = Math.max(3, Math.ceil(B.length / 2)), D = Math.max(10, 1.8 + rows * 2.6), H = 3.2, P = slP, it = [], add = (dep, svg) => it.push([dep, svg]);
+  const wood = '#b8834f', cream = '#efe7d8';
+  let s = '';
+  // suelo: losa, zonas y alfombra
+  s += slPoly([P(0, D, 0), P(W, D, 0), P(W, D, -.45), P(0, D, -.45)], '#cdbfa6') + slPoly([P(W, 0, 0), P(W, D, 0), P(W, D, -.45), P(W, 0, -.45)], '#b6a68b');
+  for (let i = 0; i < W; i++) for (let j = 0; j < Math.ceil(D); j++){
+    const y1 = Math.min(D, j + 1), lounge = i < 5 && j < 6, entr = i < 5 && j >= 6, alt = (i + j) % 2;
+    const f = lounge ? (alt ? '#c99f72' : '#bd9265') : entr ? (alt ? '#f3eee5' : '#e4ddcf') : (alt ? '#ebe5d9' : '#e2dacb');
+    s += slFlat(i, j, i + 1, y1, 0, f, `stroke="${slSh(f, .93)}" stroke-width=".5"`);
+  }
+  s += slFlat(1, 2.5, 4.7, 5.3, .01, '#d9772f') + slFlat(1.2, 2.7, 4.5, 5.1, .02, '#2d4596', '') + slFlat(1.5, 3, 4.2, 4.8, .03, 'none', 'stroke="#5f78c9" stroke-width="1" stroke-dasharray="3 3"');
+  for (let x = 6; x < 11; x += 1.2) s += slFlat(x, 1, x + .02, D - .6, .01, 'none', 'stroke="#d3cab9" stroke-width=".6"');
+  // paredes con papel de rayas, rodapié, ventana y pizarra
+  s += slQX(0, 0, D, 0, H, '#f1e8d8');
+  for (let j = 0; j < D - .01; j += .5) if ((j * 2) % 2 === 0) s += slQX(0, j, Math.min(D, j + .25), .15, H, '#e6d9c3', '');
+  s += slQY(0, W, 0, 0, H, '#f4ecdd');
+  for (let i = 0; i < W - .01; i += .5) if ((i * 2) % 2 === 0) s += slQY(i, Math.min(W, i + .25), 0, .15, H, '#e9dcc7', '');
+  s += slQX(0, 0, D, 0, .15, '#a98a66') + slQY(0, W, 0, 0, .15, '#b4946f');
+  s += slQY(7.4, 10.8, .02, 1.1, 2.75, '#fbf8f2') + slQY(7.55, 9.02, .03, 1.25, 2.6, '#a9dcf5') + slQY(9.18, 10.65, .03, 1.25, 2.6, '#a9dcf5')
+     + slQY(7.9, 8.6, .04, 2.1, 2.25, '#fff', '') + slQY(9.6, 10.3, .04, 1.9, 2.05, '#fff', '') + slQY(7.3, 10.9, .05, 1.0, 1.1, '#e3d7c3');
+  s += slQX(.02, 6, 8.6, 1.15, 2.55, '#bfc4cf') + slQX(.03, 6.1, 8.5, 1.25, 2.45, '#fdfdfb');
+  [['#e5484d', 6.4, 7.4, 2.2, 1.9], ['#2F80ED', 6.6, 8.1, 1.9, 1.7], ['#2BD47D', 7.6, 8.2, 2.3, 2.0]].forEach(([c, a, b2, z0, z1]) => { s += `<polyline points="${P(.04, a, z0).join(',')} ${P(.04, (a + b2) / 2, z1).join(',')} ${P(.04, b2, (z0 + z1) / 2).join(',')}" fill="none" stroke="${c}" stroke-width="1.4"/>`; });
+  s += slQY(4.4, 5.1, .03, 2.1, 2.7, '#fbf8f2') + slQY(4.55, 4.95, .04, 2.25, 2.55, '#2e2538', '');
+  // remates de las paredes
+  s += slPoly([P(-.3, -.3, H), P(W, -.3, H), P(W, 0, H), P(0, 0, H), P(0, D, H), P(-.3, D, H)], '#d8cbb3')
+     + slPoly([P(-.3, D, H), P(0, D, H), P(0, D, -.45), P(-.3, D, -.45)], '#c7b89c') + slPoly([P(W, -.3, H), P(W, 0, H), P(W, 0, -.45), P(W, -.3, -.45)], '#ad9d80');
+  // estanterías con libros
+  const shelf = (x0, w) => { let g = slBox(x0, .05, 0, w, .55, 2.4, wood);
+    [.15, .9, 1.65].forEach((z, r) => { let x = x0 + .08; let n = 0;
+      while (x < x0 + w - .12){ const bw = .1 + slRnd(x0 * 7 + r * 31 + n) * .1, bh = .5 + slRnd(x0 + r * 3 + n * 5) * .18;
+        g += slQY(x, Math.min(x + bw, x0 + w - .08), .61, z, z + bh, ['#c0392b', '#2c5aa0', '#3d8b5a', '#d9a33a', '#7b4fa0', '#e07a3c', '#2f7f8f'][Math.floor(slRnd(n * 3.1 + r + x0) * 7)], 'stroke="#2e2538" stroke-width=".4"'); x += bw; n++; } });
+    return g; };
+  add(.6 + 1.1 + .3, shelf(.6, 2.2)); add(3 + 1 + .3, shelf(3, 2));
+  // sofá, mesa baja, lámparas
+  add(1.4 + 2.2, slBox(1.4, 2.15, 0, 2.6, .3, 1, '#d9552f')); add(2.7 + 2.75, slBox(1.4, 2.4, 0, 2.6, .75, .42, '#e2643b'));
+  add(1.5 + 2.8, slBox(1.25, 2.15, 0, .3, 1, .65, '#c44a26')); add(4.2 + 2.8, slBox(3.95, 2.15, 0, .3, 1, .65, '#c44a26'));
+  add(2.6 + 4.2, slBox(1.9, 3.85, 0, 1.4, .7, .34, '#a9784f') + slBox(2.3, 4.05, .34, .16, .16, .16, '#fbf8f2') + slBox(2.8, 4.1, .34, .35, .25, .04, '#2F80ED'));
+  const lamp = (x, y) => add(x + y + .2, slBox(x + .17, y + .17, 0, .08, .08, 1.5, '#3a3f4b') + slBox(x, y, 1.5, .42, .42, .38, ['#fff4d1', '#f1deae', '#e1c98f']));
+  lamp(.55, 2.2); lamp(4.35, 1.2);
+  // tabique bajo entre la zona de descanso y la de trabajo
+  add(5.3 + 3, slBox(5.15, .6, 0, .22, 5, .85, cream)); add(5.3 + 6, slBox(5.15, 8.2, 0, .22, Math.max(.4, D - 8.2), .85, cream));
+  // cafetera
+  add(.4 + 7.5, slBox(.08, 6.4, 0, .75, 2.2, .9, ['#d6cdbf', '#efe9df', '#e2dbcf']) + slBox(.2, 6.65, .9, .45, .5, .6, '#3a3f4b')
+    + slQY(.3, .5, 7.16, 1.15, 1.25, '#e5484d', 'class="sl-led"') + slBox(.3, 7.5, .9, .14, .14, .16, '#fbf8f2') + slBox(.3, 7.85, .9, .14, .14, .16, '#F2C94C'));
+  // plantas
+  const plant = (x, y) => add(x + y + .45, slBox(x, y, 0, .42, .42, .36, '#c4703f') + [[.21, .21, .55, 7], [.05, .3, .75, 6], [.35, .1, .8, 6], [.2, .25, 1.0, 5]].map(([dx, dy, z, r], i) =>
+    `<circle cx="${P(x + dx, y + dy, z)[0]}" cy="${P(x + dx, y + dy, z)[1]}" r="${r}" fill="${i % 2 ? '#3f8a45' : '#56a957'}" ${SL_ST}/>`).join(''));
+  plant(5.4, .1); plant(.15, 5.5); plant(11.45, 9.0 > D - .6 ? D - .6 : 9); plant(.2, D - .55); plant(11.45, 2.6);
+  // rack de servidores con luces
+  let rack = slBox(11.1, .3, 0, .78, 1.1, 2.3, '#2b303c');
+  for (let r = 0; r < 6; r++) for (let c = 0; c < 4; c++) rack += slQY(11.18 + c * .16, 11.26 + c * .16, 1.41, .3 + r * .32, .38 + r * .32, (r + c) % 3 ? '#2BD47D' : '#56CCF2', `stroke="none" class="sl-led" style="animation-delay:${((r * 4 + c) * .37 % 2).toFixed(2)}s"`);
+  add(11.5 + .85, rack);
+  // puestos y bichos
+  const pos = [], esp = [[1.7, 5.25], [2.9, 5.45], [4.1, 5.2], [2.3, 6.2], [3.6, 6.3]], lib = [[1.5, 7.3], [2.6, 8.1], [3.8, 7.4], [1.9, 9], [3.3, 9.1]];
+  let ne = 0, nl = 0;
+  B.forEach((b, i) => {
+    const x = 6.1 + (i % 2) * 2.75, y = 1.9 + Math.floor(i / 2) * 2.6, pj = project(b.pid), pc = pj ? (pj.color || pColor(pj.profileId)) : '#5b6170', pr = salaProg(b), on = b.est === 'trabaja';
+    add(x + y + .78, slBox(x + 1.05, y - .8, .35, .55, .1, .6, '#2f4aa0') + slBox(x + 1.05, y - .75, 0, .55, .5, .35, '#3a5bc0'));
+    let desk = slBox(x, y, 0, 1.75, .8, .55, wood) + slBox(x + .15, y + .3, .55, .62, .1, .5, '#2d3240') + slBox(x + .4, y + .32, .55, .12, .1, .08, '#2d3240');
+    desk += slQY(x + .2, x + .72, y + .405, .6, 1.0, on ? pc : slSh(pc, .55), `stroke="none" class="${on ? 'sl-scr' : ''}"`);
+    if (on) for (let l = 0; l < 3; l++) desk += slQY(x + .25, x + .25 + .1 + slRnd(i * 5 + l) * .3, y + .41, .9 - l * .09, .93 - l * .09, '#ffffffaa', 'stroke="none"');
+    desk += slQY(x + .2, x + .2 + .52 * Math.min(1, pr.p), y + .41, .62, .67, '#fff', 'stroke="none"');
+    desk += slBox(x + 1.0, y + .25, .55, .5, .25, .03, '#cfd3df') + slBox(x + 1.5, y + .1, .55, .12, .12, .14, '#fbf8f2');
+    add(x + y + 1.26, desk);
+    const [cx, cy] = on ? [x + 1.32, y - .3] : b.est === 'espera' ? esp[ne++ % esp.length] : lib[nl++ % lib.length];
+    pos.push([b, cx, cy]);
+  });
+  const ps = 2.4, sw = 12 * ps, sh = 16 * ps, bub = [], taken = [];
+  pos.sort((a, b2) => (b2[1] + b2[2]) - (a[1] + a[2]));
+  pos.forEach(([b, x, y]) => {
+    const [sx, sy] = P(x, y, 0), pr = salaProg(b);
+    add(x + y + 1.02, `<g class="sl-ch ${b.est} ${pr.fin ? 'fin' : ''}" data-act="salaVer" data-id="${b.id}" role="button" aria-label="${esc(b.n)}">
+      <ellipse cx="${sx}" cy="${sy}" rx="11" ry="4" fill="rgba(46,37,56,.25)"/>
+      <g transform="translate(${(sx - sw / 2).toFixed(1)},${(sy - sh + 1).toFixed(1)})"><g class="sl-spr" shape-rendering="crispEdges">${salaSprite(b, ps)}</g></g></g>`);
+    const t = b.est === 'trabaja' ? (pr.fin ? '✓ ¡Hecho!' : '⌨ ' + salaT(pr.resta)) : b.est === 'espera' ? (pr.fin ? '⏰ ¡Ya!' : '⏳ ' + salaT(pr.resta)) : (b.pid ? '☕' : 'zZ');
+    const len = (b.n.length + 3 + t.length) * 5.6 + 12, bx = sx - len / 2; let by = sy - sh - 22;
+    while (taken.some(r => bx < r[0] + r[2] + 3 && r[0] < bx + len + 3 && by < r[1] + 19 && r[1] < by + 19)) by -= 19; taken.push([bx, by, len]);
+    const cls = pr.fin ? 'ok' : b.est;
+    bub.push(`<g class="sl-bub2 ${cls}" data-act="salaVer" data-id="${b.id}"><rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${len.toFixed(1)}" height="16" rx="3"/>
+      <polygon points="${sx - 4},${by + 15.5} ${sx + 4},${by + 15.5} ${sx},${by + 20}"/>
+      <text x="${sx}" y="${by + 11.5}" text-anchor="middle"><tspan class="sl-bn">${esc(b.n)}</tspan> <tspan data-slbub="${b.id}">${t}</tspan></text></g>`);
+  });
+  it.sort((a, b2) => a[0] - b2[0]);
+  const x0 = P(0, D)[0] - 14, x1 = P(W, 0)[0] + 14, y0 = P(0, 0, H)[1] - 62, y1 = P(W, D, -.45)[1] + 12;
+  return `<svg class="sl-svg" viewBox="${x0.toFixed(0)} ${y0.toFixed(0)} ${(x1 - x0).toFixed(0)} ${(y1 - y0).toFixed(0)}" xmlns="http://www.w3.org/2000/svg">${s}${it.map(x => x[1]).join('')}${bub.join('')}</svg>`;
 }
 function viewSala(){
   const D = salaD(), B = D.bichos, tr = B.filter(b => b.est === 'trabaja').length, es = B.filter(b => b.est === 'espera').length;
@@ -6886,25 +6986,25 @@ function viewSala(){
   const cons = b => { const pj = project(b.pid), pr = salaProg(b), tk = b.tid && task(b.tid), l = pj ? salaPend(pj.id) : [];
     const est = b.est === 'trabaja' ? (pr.fin ? 'TERMINADO' : 'EJECUTANDO') : b.est === 'espera' ? (pr.fin ? 'ESPERA CUMPLIDA' : 'EN ESPERA') : pj ? 'PREPARADO' : 'LIBRE';
     return `<div class="sl-con ${b.est} ${pr.fin ? 'fin' : ''}" style="--bc:${b.color}">
-      <div class="sl-con-h"><span class="sl-dot"></span><b>${esc(b.n)}</b><span class="sl-est">${est}</span><button class="sl-mini" data-act="salaVer" data-id="${b.id}" aria-label="Abrir ${esc(b.n)}">⋯</button></div>
-      <div class="sl-con-l">&gt; ${pj ? esc(pj.name) : 'sin proyecto asignado'}${tk ? ` / ${esc(tk.title)}` : ''}${b.est === 'espera' && b.motivo ? ` <span class="sl-mut">(${esc(b.motivo)})</span>` : ''}</div>
+      <div class="sl-con-h"><button class="sl-ava" data-act="salaVer" data-id="${b.id}" aria-label="Abrir ${esc(b.n)}"><svg viewBox="0 0 ${12 * 2.4} ${16 * 2.4}" shape-rendering="crispEdges">${salaSprite(b)}</svg></button><b>${esc(b.n)}</b><span class="sl-est">${est}</span></div>
+      <div class="sl-con-l">▸ ${pj ? esc(pj.name) : 'sin proyecto asignado'}${tk ? ` / ${esc(tk.title)}` : ''}${b.est === 'espera' && b.motivo ? ` <span class="sl-mut">(${esc(b.motivo)})</span>` : ''}</div>
       ${b.est !== 'libre' ? `<div class="sl-bar ${b.est}"><em style="width:${Math.min(100, pr.p * 100).toFixed(1)}%" data-slbar="${b.id}"></em><span data-sltxt="${b.id}">${pr.fin ? (b.est === 'trabaja' ? 'hecho · revísalo' : 'ya puedes seguir') : salaT(pr.resta) + ' · ' + Math.round(pr.p * 100) + ' %'}</span></div>` : ''}
       ${pj ? `<div class="sl-con-l sl-mut">${l.length} tarea${l.length === 1 ? '' : 's'} pendiente${l.length === 1 ? '' : 's'}${l.length ? ': ' + l.slice(0, 3).map(t => esc(t.title)).join(' · ') + (l.length > 3 ? '…' : '') : ''}</div>` : ''}
-      <div class="sl-con-b">${!pj ? `<button class="btn sm" data-act="salaVer" data-id="${b.id}">Asignar proyecto</button>`
-        : b.est === 'libre' ? `<button class="btn sm" data-act="salaVer" data-id="${b.id}">▶ Ejecutar</button><button class="btn ghost sm" data-act="salaVer" data-id="${b.id}">⏳ Esperar</button>`
-        : `<button class="btn sm" data-act="salaTerminar" data-id="${b.id}">✓ Terminar</button><button class="btn ghost sm" data-act="salaMas" data-id="${b.id}" data-v="15">+15 min</button><button class="btn ghost sm" data-act="salaVer" data-id="${b.id}">Cambiar</button>`}</div></div>`; };
-  return `<div class="sec-h"><h1>SALA</h1><div class="hl-acts"><button class="btn sm" data-act="salaNuevo">${ic('plus')} Bicho</button></div></div>
-    <div class="sala">
-      <div class="sl-hud"><span><b>${B.length}</b><small>bichos</small></span><span class="c-t"><b>${tr}</b><small>ejecutando</small></span><span class="c-e"><b>${es}</b><small>esperando</small></span><span><b>${pend}</b><small>pendientes</small></span></div>
-      <div class="sl-room"><svg width="0" height="0" style="position:absolute"><defs><linearGradient id="slBrillo" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs></svg>
-        <div class="sl-pared"><i></i><i></i><i></i></div><div class="sl-suelo"></div>
-        ${B.length ? B.map((b, i) => salaPuesto(b, i, B.length)).join('') : '<p class="sl-vacia">La sala está vacía: añade un bicho.</p>'}</div>
-      <div class="sl-cons">${B.map(cons).join('')}</div>
+      <div class="sl-con-b">${!pj ? `<button class="sl-btn pri" data-act="salaVer" data-id="${b.id}">Asignar proyecto</button>`
+        : b.est === 'libre' ? `<button class="sl-btn pri" data-act="salaVer" data-id="${b.id}">▶ Ejecutar</button><button class="sl-btn" data-act="salaVer" data-id="${b.id}">⏳ Esperar</button>`
+        : `<button class="sl-btn pri" data-act="salaTerminar" data-id="${b.id}">✓ Terminar</button><button class="sl-btn" data-act="salaMas" data-id="${b.id}" data-v="15">+15 min</button><button class="sl-btn" data-act="salaVer" data-id="${b.id}">Cambiar</button>`}</div></div>`; };
+  return `<div class="sala">
+      <div class="sl-room">
+        <div class="sl-top"><span class="sl-live"><i></i>LIVE</span><span class="sl-cnt">${B.length} bicho${B.length === 1 ? '' : 's'}</span><button class="sl-add" data-act="salaNuevo" aria-label="Nuevo bicho">${ic('plus')}</button></div>
+        <div class="sl-scroll" id="slScroll">${salaEscena(B)}</div>
+        <div class="sl-hud"><span class="c-t"><b>${tr}</b> ejecutando</span><span class="c-e"><b>${es}</b> esperando</span><span><b>${pend}</b> pendientes</span></div>
+      </div>
+      <div class="sl-cons">${B.length ? B.map(cons).join('') : '<p class="muted">La sala está vacía: añade un bicho con el +.</p>'}</div>
       ${D.log.length ? `<div class="sl-log"><div class="sl-log-h">REGISTRO</div>${D.log.slice(0, 8).map(x => `<div><span>${new Date(x.t).toLocaleString('es-ES', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'})}</span>${esc(x.txt)}</div>`).join('')}</div>` : ''}
     </div>`;
 }
 /* Reloj de la sala: cada segundo mueve las barras sin repintar; al acabar un tiempo, avisa una vez y repinta */
-let salaTick = null;
+let salaTick = null, salaScrollX = null;
 function salaReloj(){
   if (S.ui.view !== 'sala'){ clearInterval(salaTick); salaTick = null; return; }
   let cambio = false;
@@ -6920,6 +7020,7 @@ function salaHoja(id){
   coHoja(`${coCab(esc(b.n))}
     <div class="fields"><div class="field half"><label for="slN">Nombre</label><input id="slN" value="${esc(b.n)}" autocomplete="off"></div>
       <div class="field half"><label for="slC">Color</label><input type="color" id="slC" value="${esc(b.color)}"></div>
+      <div class="field"><label for="slS">Aspecto</label><select id="slS">${SL_SKINS.map(k => `<option value="${k}" ${k === salaSkin(b) ? 'selected' : ''}>${SL_SPR[k].n}</option>`).join('')}</select></div>
       <div class="field"><label for="slP">Proyecto</label><select id="slP" data-id="${b.id}"><option value="">Sin proyecto</option>${S.projects.map(p => `<option value="${p.id}" ${p.id === b.pid ? 'selected' : ''}>${esc(p.name)} (${salaPend(p.id).length} pendientes)</option>`).join('')}</select></div>
       <div class="field"><label for="slT">Tarea</label><select id="slT"><option value="">Sin tarea concreta</option>${l.map(t => `<option value="${t.id}" ${t.id === b.tid ? 'selected' : ''}>${esc(t.title)}</option>`).join('')}</select></div>
       <div class="field half"><label for="slD">Minutos de ejecución</label><input id="slD" inputmode="numeric" value="${b.est === 'trabaja' && b.dur ? b.dur : 25}"></div>
@@ -6964,7 +7065,8 @@ function render(){
   else if (v === 'habitos'){ title = 'HÁBITOS'; html = viewHabitos(); }
   else if (v === 'health'){ title = 'HEALTH'; html = viewHealth(); }
   else if (v === 'dinero'){ title = 'FINANZAS'; html = viewDinero(); }
-  else if (v === 'sala'){ title = 'SALA'; html = viewSala(); if (!salaTick) salaTick = setInterval(salaReloj, 1000); }
+  else if (v === 'sala'){ title = 'SALA'; html = viewSala(); if (!salaTick) salaTick = setInterval(salaReloj, 1000);
+    requestAnimationFrame(() => { const e = $('#slScroll'); if (!e) return; e.scrollLeft = salaScrollX != null ? salaScrollX : (e.scrollWidth - e.clientWidth) / 2; e.onscroll = () => { salaScrollX = e.scrollLeft; }; }); }
   else if (v === 'ajustes' || v === 'perfiles' || v === 'avisos'){ S.ui.view = 'ajustes'; title = 'Configuración'; html = viewAjustes(); }
   else if (v === 'proyecto'){
     const p = project(S.ui.projectId);
