@@ -1436,6 +1436,67 @@ b.ok,.hl-d.ok{color:var(--ok)} b.off,.hl-d.off{color:var(--off)}
 .co-it b{text-align:right;font-size:13px}
 .co-x{width:30px;height:30px;display:grid;place-items:center;border:0;background:none;color:var(--muted);border-radius:8px}
 .co-x .i{width:15px;height:15px}
+/* ---------- Sala de mando ---------- */
+.sala{--sl-bg:#0d1220;--sl-ln:#1f2a40;font-variant-numeric:tabular-nums}
+.sl-hud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0 10px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.sl-hud span{display:flex;flex-direction:column;padding:8px;border-radius:10px;background:var(--sl-bg);border:1px solid var(--sl-ln)}
+.sl-hud b{font-size:18px;color:#E8F4FF} .sl-hud small{font-size:10px;color:#7f8aa3;text-transform:uppercase;letter-spacing:.04em}
+.sl-hud .c-t b{color:#56CCF2} .sl-hud .c-e b{color:#F2C94C}
+.sl-room{position:relative;height:clamp(300px,70vw,440px);border-radius:18px;overflow:hidden;background:linear-gradient(#141b2d,#0b1019 46%);border:1px solid var(--sl-ln);box-shadow:inset 0 0 60px rgba(0,0,0,.5)}
+.sl-pared{position:absolute;inset:0 0 auto 0;height:28%;display:flex;justify-content:space-around;align-items:center;background:linear-gradient(#1a2338,#131a2b);border-bottom:2px solid #24304a}
+.sl-pared i{width:22%;height:46%;border-radius:6px;background:linear-gradient(135deg,#1e3a5f,#0f2238);border:1px solid #2c4a72;box-shadow:0 0 18px rgba(86,204,242,.12);position:relative;overflow:hidden}
+.sl-pared i::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 5px,rgba(86,204,242,.12) 5px 6px);animation:slScan 3s linear infinite}
+.sl-suelo{position:absolute;left:-30%;right:-30%;top:28%;bottom:-40%;transform:perspective(500px) rotateX(58deg);transform-origin:top;background:repeating-linear-gradient(90deg,rgba(120,150,200,.14) 0 1px,transparent 1px 48px),repeating-linear-gradient(0deg,rgba(120,150,200,.14) 0 1px,transparent 1px 48px),#101727}
+.sl-puesto{position:absolute;transform:translate(-50%,0) scale(var(--k));transform-origin:top center;display:flex;flex-direction:column;align-items:center;width:110px;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer}
+.sl-mesa{position:relative;width:86px;height:34px;display:block}
+.sl-tab{position:absolute;left:0;right:0;top:14px;height:16px;border-radius:4px;background:linear-gradient(#6b5640,#4b3a2a);transform:skewX(-14deg);box-shadow:0 3px 0 #2e241a}
+.sl-pata{position:absolute;left:12px;right:12px;top:30px;height:8px;border-left:3px solid #2e241a;border-right:3px solid #2e241a}
+.sl-pant{position:absolute;left:22px;width:42px;top:-12px;height:26px;border-radius:4px;background:#0a0f18;border:2px solid #2a3242;box-shadow:0 0 14px color-mix(in srgb,var(--pc) 55%,transparent);overflow:hidden;z-index:1}
+.sl-pant::before{content:"";position:absolute;inset:3px 3px 8px;background:color-mix(in srgb,var(--pc) 70%,#000);opacity:.75;border-radius:2px}
+.sl-pant em{position:absolute;left:3px;bottom:3px;height:3px;background:#E8F4FF;border-radius:2px;max-width:calc(100% - 6px);transition:width 1s linear}
+.sl-puesto.libre .sl-pant::before{opacity:.25}
+.sl-bot{width:40px;height:52px;margin-top:-6px;position:relative;z-index:2;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
+.sl-sombra{fill:rgba(0,0,0,.35)}
+.sl-ojo,.sl-cuerpo,.sl-brazo{transform-box:fill-box;transform-origin:center}
+.sl-puesto.trabaja .sl-cuerpo{animation:slTecla .5s ease-in-out infinite alternate}
+.sl-puesto.trabaja .sl-brazo.i{animation:slBrazo .25s ease-in-out infinite alternate}
+.sl-puesto.trabaja .sl-brazo.d{animation:slBrazo .25s .12s ease-in-out infinite alternate}
+.sl-puesto.espera .sl-cuerpo{animation:slRespira 2.6s ease-in-out infinite}
+.sl-puesto.libre .sl-cuerpo{animation:slPasea 6s ease-in-out infinite}
+.sl-ojo{animation:slParpadeo 4s infinite}
+.sl-puesto.trabaja .sl-luz{animation:slLuz .8s ease-in-out infinite alternate}
+.sl-puesto.fin .sl-cuerpo{animation:slSalta .6s ease-in-out infinite alternate}
+.sl-bub{position:relative;margin-bottom:6px;padding:3px 8px;border-radius:10px;background:#E8F4FF;color:#0d1220;font:700 11px/1.3 ui-monospace,Menlo,Consolas,monospace;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.sl-bub::after{content:"";position:absolute;left:50%;bottom:-4px;width:8px;height:8px;background:inherit;transform:translateX(-50%) rotate(45deg)}
+.sl-puesto.espera .sl-bub{background:#F2C94C} .sl-puesto.fin .sl-bub{background:#2BD47D}
+.sl-tag{display:flex;flex-direction:column;align-items:center;margin-top:2px;max-width:110px}
+.sl-tag b{font:700 12px ui-monospace,Menlo,Consolas,monospace;color:#E8F4FF;background:color-mix(in srgb,var(--bc) 35%,#0d1220);padding:1px 6px;border-radius:5px}
+.sl-tag small{font-size:10px;color:#9aa6bd;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sl-vacia{position:absolute;inset:auto 0 40% 0;text-align:center;color:#7f8aa3}
+.sl-cons{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;margin-top:12px}
+.sl-con{padding:10px 12px;border-radius:12px;background:var(--sl-bg);border:1px solid var(--sl-ln);border-left:3px solid var(--bc);font:12.5px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe0f5}
+.sl-con-h{display:flex;align-items:center;gap:8px} .sl-con-h b{font-size:14px;color:#fff}
+.sl-dot{width:8px;height:8px;border-radius:50%;background:#8A8F98} .sl-con.trabaja .sl-dot{background:#56CCF2;box-shadow:0 0 8px #56CCF2} .sl-con.espera .sl-dot{background:#F2C94C} .sl-con.fin .sl-dot{background:#2BD47D}
+.sl-est{margin-left:auto;font-size:10.5px;letter-spacing:.06em;color:#7f8aa3} .sl-con.trabaja .sl-est{color:#56CCF2} .sl-con.espera .sl-est{color:#F2C94C} .sl-con.fin .sl-est{color:#2BD47D}
+.sl-mini{border:0;background:none;color:#9aa6bd;font-size:18px;line-height:1;padding:0 4px;cursor:pointer}
+.sl-con-l{margin-top:4px;overflow-wrap:anywhere} .sl-mut{color:#7f8aa3}
+.sl-bar{position:relative;height:16px;margin-top:8px;border-radius:4px;background:#1a2336;overflow:hidden}
+.sl-bar em{position:absolute;inset:0 auto 0 0;background:repeating-linear-gradient(-45deg,#2F80ED 0 6px,#56CCF2 6px 12px);transition:width 1s linear}
+.sl-bar.espera em{background:repeating-linear-gradient(-45deg,#c9a227 0 6px,#F2C94C 6px 12px)}
+.sl-con.fin .sl-bar em{background:#2BD47D}
+.sl-bar span{position:relative;display:block;text-align:center;font-size:10.5px;line-height:16px;color:#fff;text-shadow:0 1px 2px #000}
+.sl-con-b{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.sl-log{margin-top:12px;padding:10px 12px;border-radius:12px;background:#070b14;border:1px solid var(--sl-ln);font:11.5px/1.6 ui-monospace,Menlo,Consolas,monospace;color:#9fe0b4}
+.sl-log-h{color:#7f8aa3;letter-spacing:.08em;margin-bottom:4px} .sl-log span{color:#5f6b85;margin-right:8px}
+@keyframes slScan{to{background-position:0 12px}}
+@keyframes slTecla{from{transform:translateY(0)}to{transform:translateY(-1.5px)}}
+@keyframes slBrazo{from{transform:translateY(0)}to{transform:translateY(-2px)}}
+@keyframes slRespira{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.97) translateY(1px)}}
+@keyframes slPasea{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes slParpadeo{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes slLuz{from{opacity:.4}to{opacity:1}}
+@keyframes slSalta{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.sala *{animation:none !important}}
 .co-tf{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .co-selbar{position:sticky;top:calc(58px + env(safe-area-inset-top));z-index:6;margin:10px 0 0;padding:10px 12px;border-radius:14px;background:var(--surface);border:1px solid #2F80ED;display:flex;flex-direction:column;gap:6px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .co-selbar-h{display:flex;justify-content:space-between;align-items:center} .co-selbar small{color:var(--muted)}
@@ -1966,6 +2027,7 @@ const NAV_DEFS = {
   health:{l:'HEALTH', i:'heart'},
   dinero:{l:'FINANZAS', i:'wallet'},
   proyectos:{l:'PROYECTOS', i:'route'},
+  sala:{l:'SALA', i:'bars'},
 };
 const navOn = k => (S.navCfg.find(x => x.k === k) || {on:true}).on;
 
@@ -2373,6 +2435,7 @@ function sideHTML(){
     habitos: () => navItem('habitos', 'HÁBITOS', 'flame', (() => { const td = habitList().filter(h => scheduled(h.r, new Date())); return td.length ? `<span class="count">${td.filter(h => h.log.has(TODAY())).length}/${td.length}</span>` : ''; })()),
     health: () => navItem('health', 'HEALTH', 'heart', last ? `<span class="count">${fmtKg(last.kg)}</span>` : ''),
     dinero: () => navItem('dinero', 'FINANZAS', 'wallet'),
+    sala: () => navItem('sala', 'SALA', 'bars', (() => { const n = ((S.sala || {}).bichos || []).filter(b => b.est !== 'libre').length; return n ? `<span class="count">${n}</span>` : ''; })()),
     proyectos: () => `<div class="group">
       <button class="group-h ${g.proyectos ? 'open' : ''}" data-act="group" data-g="proyectos">${ic('chev')}<span>PROYECTOS</span><span class="add" data-act="newProject" title="Nuevo proyecto">${ic('plus')}</span></button>
       ${g.proyectos ? projs : ''}
@@ -4099,6 +4162,26 @@ const COMIDA_ACTS = {
       <div class="hl-list">${S.comida.tomas.filter(x => x.id !== t).map(x => `<button class="hl-row co-row" data-act="coMoverPlan" data-d="${d}" data-t="${t}" data-to="${x.id}"><div><b>${esc(x.n)}</b><small>${(S.comida.diario[d] || {})[x.id] ? 'ya tiene algo apuntado: manda lo apuntado' : coPlanDe(d, x.id).plan ? 'se sustituye su plan' : 'vacía'}</small></div>${ic('chev')}</button>`).join('')}</div>`, 'co-ed'); },
   coMoverPlan(el){ const {d, t, to} = el.dataset, p = coPlanDe(d, t).plan; if (!p) return; const dd = S.comida.dias[d] = S.comida.dias[d] || {};
     dd[to] = p.id; dd[t] = ''; coTocar(); closeSheet(); render(); toast(`Plan movido a ${coToma(to).n}`); },
+  salaVer(el){ salaHoja(el.dataset.id); },
+  salaNuevo(){ const D = salaD(), n = ['Nano', 'Giga', 'Kilo', 'Mega', 'Tera', 'Zip', 'Lux', 'Rex'].find(x => !D.bichos.some(b => b.n === x)) || 'Bicho ' + (D.bichos.length + 1);
+    const b = {id:'b' + uid(), n, color:SALA_COL[D.bichos.length % SALA_COL.length], pid:'', tid:'', est:'libre'}; D.bichos.push(b); salaLog(n + ' entra en la sala'); save(); render(); salaHoja(b.id); },
+  salaGuardar(el){ const b = salaBicho(el.dataset.id); if (!b) return; const est = el.dataset.v, val = id => ($('#' + id) || {}).value || '';
+    b.n = val('slN').trim() || b.n; b.color = val('slC') || b.color; const pid = val('slP'); if (pid !== b.pid){ b.pid = pid; b.tid = ''; }
+    b.tid = val('slT'); b.motivo = val('slM').trim();
+    if (est){ if (!b.pid){ toast('Asígnale antes un proyecto'); return; }
+      const min = Math.max(1, Math.round(parseFloat(val(est === 'trabaja' ? 'slD' : 'slE').replace(',', '.')) || (est === 'trabaja' ? 25 : 60)));
+      Object.assign(b, {est, ini:Date.now(), dur:min, avisado:false}); const tk = b.tid && task(b.tid);
+      salaLog(`${b.n} ${est === 'trabaja' ? 'ejecuta' : 'espera'} ${min} min · ${(project(b.pid) || {}).name || ''}${tk ? ' / ' + tk.title : ''}${est === 'espera' && b.motivo ? ' (' + b.motivo + ')' : ''}`); }
+    else if (!b.pid) b.est = 'libre';
+    save(); closeSheet(); render(); },
+  salaTerminar(el){ const b = salaBicho(el.dataset.id); if (!b) return; const tk = b.tid && task(b.tid);
+    if (tk && b.est === 'trabaja' && confirm(`¿Marcar como hecha la tarea «${tk.title}»?`)){ tk.done = true; salaLog(`${b.n} completó «${tk.title}»`); b.tid = ''; }
+    else salaLog(`${b.n} termina ${b.est === 'trabaja' ? 'la ejecución' : 'la espera'}`);
+    Object.assign(b, {est:'libre', ini:0, dur:0, avisado:false}); save(); render(); },
+  salaMas(el){ const b = salaBicho(el.dataset.id); if (!b || b.est === 'libre') return; const pr = salaProg(b), m = +el.dataset.v || 15;
+    if (pr.fin){ b.dur = Math.ceil((Date.now() - b.ini) / 60000) + m; } else b.dur += m; b.avisado = false; salaLog(`${b.n}: +${m} min`); save(); render(); },
+  salaBorrar(el){ const D = salaD(), b = salaBicho(el.dataset.id); if (!b || !confirm(`¿Quitar a ${b.n} de la sala?`)) return;
+    D.bichos = D.bichos.filter(x => x.id !== b.id); salaLog(b.n + ' sale de la sala'); save(); closeSheet(); render(); },
   coQuitar(el){ const l = S.comida.diario[el.dataset.d][el.dataset.t]; l.splice(+el.dataset.i, 1); coTocar(); render(); },
   coComi(el){ const {d, t} = el.dataset, p = coPlanDe(d, t).plan; if (!p) return;
     const D = S.comida.diario[d] = S.comida.diario[d] || {}; D[t] = JSON.parse(JSON.stringify(p.items)); coTocar(); render(); toast('Apuntado en tu diario'); },
@@ -4901,6 +4984,7 @@ document.addEventListener('input', e => {
   if (el.id === 'dnBusca'){ S.ui.dnBusca = el.value; const l = $('#dnLista'); if (l) l.innerHTML = dnListaHTML(); return; }
   if (el.dataset && el.dataset.dnpre != null){ dnPresuSuma(); return; }
   if (/^dnR(inv|aho)m?$/.test(el.id)) dnRepartoPrev();
+  if (el.id === 'slP' && $('#slT')){ $('#slT').innerHTML = '<option value="">Sin tarea concreta</option>' + salaPend(el.value).map(t => `<option value="${t.id}">${esc(t.title)}</option>`).join(''); }
   if (el.id === 'dnDest' && $('#dnAho')){ const h = dnHuchas().find(x => x.cta && dnGrupo(x.cta).includes(el.value)); $('#dnAho').value = h ? h.id : ''; }
 });
 document.addEventListener('change', async e => {
@@ -6748,6 +6832,103 @@ function viewAvisos(){
     </section>`;
 }
 
+/* ---------- Sala de mando (15-12-2026): una sala vista en 3/4 con «bichos» que trabajan en tus proyectos ----------
+   No trabajan solos: tú les asignas un proyecto y una tarea, cuánto va a durar (ejecución) o cuánto toca esperar,
+   y la sala lo enseña con barras que avanzan en tiempo real. S.sala (→ Nextcloud: ajustes/sala) = {
+     bichos:[{id, n, color, pid:proyecto, tid:tarea, est:'libre'|'trabaja'|'espera', ini:ms, dur:min, motivo, avisado}],
+     log:[{t:ms, txt}]   las últimas 40 cosas que han pasado
+   } */
+const SALA_COL = ['#2F80ED', '#2BD47D', '#F2A7C3', '#9B51E0', '#F2C94C', '#56CCF2', '#EB5757', '#6FCF97'];
+function salaD(){
+  if (!S.sala || typeof S.sala !== 'object') S.sala = {};
+  const D = S.sala; if (!Array.isArray(D.bichos)) D.bichos = []; if (!Array.isArray(D.log)) D.log = [];
+  if (!D.ini){ D.ini = 1; ['Bit', 'Byte', 'Pix'].forEach((n, i) => D.bichos.push({id:'b' + uid(), n, color:SALA_COL[i], pid:'', tid:'', est:'libre'})); }
+  return D;
+}
+const salaBicho = id => salaD().bichos.find(b => b.id === id);
+const salaPend = pid => S.tasks.filter(t => t.projectId === pid && !t.done && (t.title || '').trim());
+const salaLog = txt => { const D = salaD(); D.log.unshift({t:Date.now(), txt}); D.log = D.log.slice(0, 40); };
+function salaProg(b){ // avance de la barra (0…1+), lo que queda y si ya acabó
+  if (b.est === 'libre' || !b.ini || !(b.dur > 0)) return {p:0, resta:0, fin:false};
+  const ms = b.dur * 60000, pas = Date.now() - b.ini;
+  return {p:pas / ms, resta:Math.max(0, ms - pas), fin:pas >= ms};
+}
+const salaT = ms => { const s = Math.ceil(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return h ? `${h} h ${String(m).padStart(2, '0')} min` : `${m}:${String(x).padStart(2, '0')}`; };
+/* El bicho: una cápsula con visor y antena (la luz de la antena dice su estado) */
+function salaSprite(b){
+  const luz = b.est === 'trabaja' ? (salaProg(b).fin ? '#2BD47D' : '#56CCF2') : b.est === 'espera' ? '#F2C94C' : '#8A8F98';
+  return `<svg class="sl-bot" viewBox="0 0 40 52" aria-hidden="true">
+    <ellipse cx="20" cy="49" rx="11" ry="3" class="sl-sombra"/>
+    <line x1="20" y1="8" x2="20" y2="2" stroke="#9aa3b2" stroke-width="1.6"/><circle cx="20" cy="2.5" r="2.4" fill="${luz}" class="sl-luz"/>
+    <g class="sl-cuerpo"><rect x="7" y="8" width="26" height="36" rx="13" fill="${b.color}"/>
+      <rect x="7" y="8" width="26" height="36" rx="13" fill="url(#slBrillo)"/>
+      <rect x="9" y="15" width="22" height="10" rx="5" fill="#1b2230"/>
+      <circle cx="15.5" cy="20" r="2.6" fill="#E8F4FF" class="sl-ojo"/><circle cx="24.5" cy="20" r="2.6" fill="#E8F4FF" class="sl-ojo"/>
+      <rect x="3" y="27" width="5" height="10" rx="2.5" fill="${b.color}" class="sl-brazo i"/><rect x="32" y="27" width="5" height="10" rx="2.5" fill="${b.color}" class="sl-brazo d"/>
+      <rect x="13" y="43" width="4" height="5" rx="2" fill="#2a3242"/><rect x="23" y="43" width="4" height="5" rx="2" fill="#2a3242"/></g></svg>`;
+}
+/* Puesto en 3/4: mesa con pantalla del color del proyecto y el bicho delante; las filas de atrás, más pequeñas */
+function salaPuesto(b, i, n){
+  const cols = n <= 2 ? n : n === 4 ? 2 : 3, fila = Math.floor(i / cols), col = i % cols, filas = Math.ceil(n / cols);
+  const k = .78 + .22 * (filas > 1 ? fila / (filas - 1) : 1), enFila = Math.min(cols, n - fila * cols);
+  const x = 50 + (col - (enFila - 1) / 2) * (100 / Math.max(cols, 2)) * (.72 + .28 * k), y = 16 + fila * (68 / Math.max(1, filas)) + (filas === 1 ? 20 : 0);
+  const pj = project(b.pid), pc = pj ? (pj.color || pColor(pj.profileId)) : '#3a4252', pr = salaProg(b), tk = b.tid && task(b.tid);
+  const bocadillo = b.est === 'trabaja' ? (pr.fin ? '✓ ¡Listo!' : '⌨︎ ' + salaT(pr.resta)) : b.est === 'espera' ? (pr.fin ? '⏰ ¡Ya!' : '⏳ ' + salaT(pr.resta)) : pj ? '☕' : '💤';
+  return `<button class="sl-puesto ${b.est} ${pr.fin ? 'fin' : ''}" data-act="salaVer" data-id="${b.id}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--k:${k.toFixed(2)};--pc:${pc};--bc:${b.color};z-index:${10 + fila}" aria-label="${esc(b.n)}">
+    <span class="sl-bub" data-slbub="${b.id}">${bocadillo}</span>
+    <span class="sl-mesa"><i class="sl-pant"><em style="width:${Math.min(100, pr.p * 100).toFixed(1)}%" data-slbar="${b.id}"></em></i><i class="sl-tab"></i><i class="sl-pata"></i></span>
+    ${salaSprite(b)}
+    <span class="sl-tag"><b>${esc(b.n)}</b><small>${pj ? esc(pj.name) : 'Sin proyecto'}${tk && b.est !== 'libre' ? ' · ' + esc(tk.title) : ''}</small></span></button>`;
+}
+function viewSala(){
+  const D = salaD(), B = D.bichos, tr = B.filter(b => b.est === 'trabaja').length, es = B.filter(b => b.est === 'espera').length;
+  const pids = [...new Set(B.map(b => b.pid).filter(Boolean))], pend = pids.reduce((s, p) => s + salaPend(p).length, 0);
+  const cons = b => { const pj = project(b.pid), pr = salaProg(b), tk = b.tid && task(b.tid), l = pj ? salaPend(pj.id) : [];
+    const est = b.est === 'trabaja' ? (pr.fin ? 'TERMINADO' : 'EJECUTANDO') : b.est === 'espera' ? (pr.fin ? 'ESPERA CUMPLIDA' : 'EN ESPERA') : pj ? 'PREPARADO' : 'LIBRE';
+    return `<div class="sl-con ${b.est} ${pr.fin ? 'fin' : ''}" style="--bc:${b.color}">
+      <div class="sl-con-h"><span class="sl-dot"></span><b>${esc(b.n)}</b><span class="sl-est">${est}</span><button class="sl-mini" data-act="salaVer" data-id="${b.id}" aria-label="Abrir ${esc(b.n)}">⋯</button></div>
+      <div class="sl-con-l">&gt; ${pj ? esc(pj.name) : 'sin proyecto asignado'}${tk ? ` / ${esc(tk.title)}` : ''}${b.est === 'espera' && b.motivo ? ` <span class="sl-mut">(${esc(b.motivo)})</span>` : ''}</div>
+      ${b.est !== 'libre' ? `<div class="sl-bar ${b.est}"><em style="width:${Math.min(100, pr.p * 100).toFixed(1)}%" data-slbar="${b.id}"></em><span data-sltxt="${b.id}">${pr.fin ? (b.est === 'trabaja' ? 'hecho · revísalo' : 'ya puedes seguir') : salaT(pr.resta) + ' · ' + Math.round(pr.p * 100) + ' %'}</span></div>` : ''}
+      ${pj ? `<div class="sl-con-l sl-mut">${l.length} tarea${l.length === 1 ? '' : 's'} pendiente${l.length === 1 ? '' : 's'}${l.length ? ': ' + l.slice(0, 3).map(t => esc(t.title)).join(' · ') + (l.length > 3 ? '…' : '') : ''}</div>` : ''}
+      <div class="sl-con-b">${!pj ? `<button class="btn sm" data-act="salaVer" data-id="${b.id}">Asignar proyecto</button>`
+        : b.est === 'libre' ? `<button class="btn sm" data-act="salaVer" data-id="${b.id}">▶ Ejecutar</button><button class="btn ghost sm" data-act="salaVer" data-id="${b.id}">⏳ Esperar</button>`
+        : `<button class="btn sm" data-act="salaTerminar" data-id="${b.id}">✓ Terminar</button><button class="btn ghost sm" data-act="salaMas" data-id="${b.id}" data-v="15">+15 min</button><button class="btn ghost sm" data-act="salaVer" data-id="${b.id}">Cambiar</button>`}</div></div>`; };
+  return `<div class="sec-h"><h1>SALA</h1><div class="hl-acts"><button class="btn sm" data-act="salaNuevo">${ic('plus')} Bicho</button></div></div>
+    <div class="sala">
+      <div class="sl-hud"><span><b>${B.length}</b><small>bichos</small></span><span class="c-t"><b>${tr}</b><small>ejecutando</small></span><span class="c-e"><b>${es}</b><small>esperando</small></span><span><b>${pend}</b><small>pendientes</small></span></div>
+      <div class="sl-room"><svg width="0" height="0" style="position:absolute"><defs><linearGradient id="slBrillo" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs></svg>
+        <div class="sl-pared"><i></i><i></i><i></i></div><div class="sl-suelo"></div>
+        ${B.length ? B.map((b, i) => salaPuesto(b, i, B.length)).join('') : '<p class="sl-vacia">La sala está vacía: añade un bicho.</p>'}</div>
+      <div class="sl-cons">${B.map(cons).join('')}</div>
+      ${D.log.length ? `<div class="sl-log"><div class="sl-log-h">REGISTRO</div>${D.log.slice(0, 8).map(x => `<div><span>${new Date(x.t).toLocaleString('es-ES', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'})}</span>${esc(x.txt)}</div>`).join('')}</div>` : ''}
+    </div>`;
+}
+/* Reloj de la sala: cada segundo mueve las barras sin repintar; al acabar un tiempo, avisa una vez y repinta */
+let salaTick = null;
+function salaReloj(){
+  if (S.ui.view !== 'sala'){ clearInterval(salaTick); salaTick = null; return; }
+  let cambio = false;
+  salaD().bichos.forEach(b => { if (b.est === 'libre') return; const pr = salaProg(b);
+    document.querySelectorAll(`[data-slbar="${b.id}"]`).forEach(e => { e.style.width = Math.min(100, pr.p * 100).toFixed(1) + '%'; });
+    const tx = document.querySelector(`[data-sltxt="${b.id}"]`); if (tx && !pr.fin) tx.textContent = salaT(pr.resta) + ' · ' + Math.round(pr.p * 100) + ' %';
+    const bu = document.querySelector(`[data-slbub="${b.id}"]`); if (bu && !pr.fin) bu.textContent = (b.est === 'trabaja' ? '⌨︎ ' : '⏳ ') + salaT(pr.resta);
+    if (pr.fin && !b.avisado){ b.avisado = true; cambio = true; salaLog(`${b.n}: ${b.est === 'trabaja' ? 'terminó su tiempo de ejecución' : 'acabó de esperar'}`); toast(`${b.n}: ${b.est === 'trabaja' ? '¡tiempo cumplido! Revisa y termina' : 'la espera ha terminado'}`); } });
+  if (cambio){ save(); render(); }
+}
+function salaHoja(id){
+  const b = salaBicho(id); if (!b) return; const pj = project(b.pid), l = pj ? salaPend(pj.id) : [];
+  coHoja(`${coCab(esc(b.n))}
+    <div class="fields"><div class="field half"><label for="slN">Nombre</label><input id="slN" value="${esc(b.n)}" autocomplete="off"></div>
+      <div class="field half"><label for="slC">Color</label><input type="color" id="slC" value="${esc(b.color)}"></div>
+      <div class="field"><label for="slP">Proyecto</label><select id="slP" data-id="${b.id}"><option value="">Sin proyecto</option>${S.projects.map(p => `<option value="${p.id}" ${p.id === b.pid ? 'selected' : ''}>${esc(p.name)} (${salaPend(p.id).length} pendientes)</option>`).join('')}</select></div>
+      <div class="field"><label for="slT">Tarea</label><select id="slT"><option value="">Sin tarea concreta</option>${l.map(t => `<option value="${t.id}" ${t.id === b.tid ? 'selected' : ''}>${esc(t.title)}</option>`).join('')}</select></div>
+      <div class="field half"><label for="slD">Minutos de ejecución</label><input id="slD" inputmode="numeric" value="${b.est === 'trabaja' && b.dur ? b.dur : 25}"></div>
+      <div class="field half"><label for="slE">Minutos de espera</label><input id="slE" inputmode="numeric" value="${b.est === 'espera' && b.dur ? b.dur : 60}"></div>
+      <div class="field"><label for="slM">Motivo de la espera</label><input id="slM" value="${esc(b.motivo || '')}" placeholder="p. ej. respuesta del cliente, render, revisión" autocomplete="off"></div></div>
+    <p class="muted small" style="margin:4px 2px 0">«Ejecutar» arranca la barra con los minutos de ejecución; «Esperar», con los de espera. Avanzan solas en tiempo real.</p>
+    <div class="sheet-f"><button class="btn ghost danger" data-act="salaBorrar" data-id="${b.id}">Quitar</button><div class="row-btns" style="margin:0"><button class="btn ghost" data-act="salaGuardar" data-id="${b.id}" data-v="espera">⏳ Esperar</button><button class="btn ghost" data-act="salaGuardar" data-id="${b.id}" data-v="">Guardar</button><button class="btn" data-act="salaGuardar" data-id="${b.id}" data-v="trabaja">▶ Ejecutar</button></div></div>`, 'co-ed sl-sheet');
+}
+
 /* ---------- Render ---------- */
 /* Animación de entrada solo al cambiar de pantalla, proyecto o pestaña (no al marcar cosas) */
 let enterKey = '', enterTimer;
@@ -6783,6 +6964,7 @@ function render(){
   else if (v === 'habitos'){ title = 'HÁBITOS'; html = viewHabitos(); }
   else if (v === 'health'){ title = 'HEALTH'; html = viewHealth(); }
   else if (v === 'dinero'){ title = 'FINANZAS'; html = viewDinero(); }
+  else if (v === 'sala'){ title = 'SALA'; html = viewSala(); if (!salaTick) salaTick = setInterval(salaReloj, 1000); }
   else if (v === 'ajustes' || v === 'perfiles' || v === 'avisos'){ S.ui.view = 'ajustes'; title = 'Configuración'; html = viewAjustes(); }
   else if (v === 'proyecto'){
     const p = project(S.ui.projectId);
@@ -8083,6 +8265,7 @@ const actions = {
     if (v === 'proyecto'){ const p = project(S.ui.projectId); if (p && p.roadmap) createMenu(p); else taskForm(null, S.ui.projectId, ''); }
     else if (v === 'ajustes'){ if (S.ui.setTab === 'hojas') actions.libNew(); else profileForm(); }
     else if (v === 'dinero') dnMovEditar(null);
+    else if (v === 'sala') actions.salaNuevo();
     else if (v === 'health'){ if (S.health.tab === 'nutricion'){ if (AND && (andJSON('sparkyStatus') || {}).conectado) actions.sparkySync(); else if (AND) actions.sparkyForm(); else actions.nutriImport(); } else if (S.health.tab === 'macros') actions.macroEdit(); else if (S.health.tab === 'pasos') actions.stepsEdit(); else actions.healthEdit(); }
     else if (v === 'habitos'){ // nuevo hábito: en la hoja de ruta del proyecto que elijas
       const ps = S.projects.filter(p => p.roadmap);
