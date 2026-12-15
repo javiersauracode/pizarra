@@ -1474,8 +1474,8 @@ b.ok,.hl-d.ok{color:var(--ok)} b.off,.hl-d.off{color:var(--off)}
 .sl-cons{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:14px}
 .sl-con{padding:10px 12px 12px;border-radius:14px;background:var(--sl-paper);border:2px solid var(--sl-ink);box-shadow:0 4px 0 var(--sl-ink);color:var(--sl-ink);font:12.5px/1.45 "Courier New",ui-monospace,monospace}
 .sl-con-h{display:flex;align-items:center;gap:10px} .sl-con-h b{font-size:15px}
-.sl-ava{width:42px;height:42px;flex:0 0 42px;border-radius:10px;border:2px solid var(--sl-ink);background:color-mix(in srgb,var(--bc) 22%,#fff);display:grid;place-items:center;padding:3px;cursor:pointer}
-.sl-ava svg{width:24px;height:32px}
+.sl-ava{width:42px;height:42px;flex:0 0 42px;overflow:hidden;border-radius:10px;border:2px solid var(--sl-ink);background:color-mix(in srgb,var(--bc) 22%,#fff);display:grid;place-items:center;padding:3px;cursor:pointer}
+.sl-ava svg{width:36px;height:46px;margin-top:6px}
 .sl-est{margin-left:auto;font-size:10.5px;font-weight:700;letter-spacing:.06em;padding:2px 8px;border-radius:6px;background:#ebe5d9}
 .sl-con.trabaja .sl-est{background:#d6e6fb;color:#1f5fb4} .sl-con.espera .sl-est{background:#fdeeb4;color:#8a6408} .sl-con.fin .sl-est{background:#c9f2d8;color:#1e6b40}
 .sl-con-l{margin-top:6px;overflow-wrap:anywhere;font-weight:700} .sl-mut{color:#7a7186;font-weight:400}
@@ -6896,26 +6896,132 @@ const slQX = (x, y0, y1, z0, z1, f, ex) => slPoly([slP(x, y0, z1), slP(x, y1, z1
 const slFlat = (x0, y0, x1, y1, z, f, ex) => slPoly([slP(x0, y0, z), slP(x1, y0, z), slP(x1, y1, z), slP(x0, y1, z)], f, ex);
 const slRnd = i => { const v = Math.sin(i * 12.9898) * 43758.5453; return v - Math.floor(v); };
 
-/* Personajes: dibujos de 12×16 píxeles. o contorno · b color del bicho · d sombra · l brillo · w blanco · g gris · k negro
-   c ojos luminosos · y oro · p mejillas · r rojo · s piel */
-const SL_SPR = {
-  rey:{n:'Robot rey', g:['...y.yy.y...', '...yyyyyy...', '..oooooooo..', '.obbbbbbbbo.', '.okkkkkkkko.', '.okcckkccko.', '.okkkkkkkko.', '.olbbbbbbdo.', '..oooooooo..', '.ogwwwwwwgo.', 'obgwwyywwgbo', 'obgwwwwwwgbo', 'oo.gwwwwg.oo', '...gggggg...', '...oo..oo...', '...kk..kk...']},
-  gato:{n:'Gato', g:['.o........o.', '.oo......oo.', '.obo....obo.', '.obboooobbo.', '.obbbbbbbbo.', 'obbkwbbkwbbo', 'obbkkbbkkbbo', 'obpbbddbbpbo', '.obbbbbbbbo.', '..oooooooo..', '.odbbbbbbdo.', 'odbbwwwwbbdo', 'odbbwwwwbbdo', '.obbbbbbbbo.', '..obo..obo..', '..oo....oo..']},
-  astro:{n:'Astronauta', g:['....oooo....', '..oowwwwoo..', '.owwwwwwwwo.', '.owbbbbbbwo.', 'owbblbbbbbwo', 'owbbbbbbbbwo', '.owbbbbbbwo.', '.owwwwwwwwo.', '..oooooooo..', '.ogwwwwwwgo.', 'owwgwrrwgwwo', 'owwgwwwwgwwo', 'oo.gwwwwg.oo', '...gwwwwg...', '...oo..oo...', '...gg..gg...']},
-  fantasma:{n:'Fantasma', g:['....oooo....', '..oollbboo..', '.olbbbbbbbo.', '.obbbbbbbbo.', 'obwwbbbbwwbo', 'obwkbbbbwkbo', 'obwkbbbbwkbo', 'obpbbbbbbpbo', 'obbbbkkbbbbo', 'obbbbbbbbbbo', 'obbbbbbbbbbo', 'obdbbbbbbdbo', 'obdbbbbbbdbo', 'obdbbddbbdbo', 'obo.obbo.obo', 'oo...oo...oo']},
-  dj:{n:'DJ', g:['..rrrrrrrr..', '.r.oooooo.r.', '.roobbbbboor', 'rrokkkkkkorr', 'rrokckkckorr', 'rrokkkkkkorr', '.oobbbbbboo.', '..obbwwbbo..', '...oooooo...', '..odbbbbdo..', '.odbbccbbdo.', '.odbbbbbbdo.', '.oo.bbbb.oo.', '....dddd....', '....o..o....', '...kk..kk...']},
-  mago:{n:'Mago', g:['.....oo.....', '....oyyo....', '....obbo....', '...obbbbo...', '...obybbo...', '..obbbbbbo..', '.oooooooooo.', 'oddddddddddo', '..osksskso..', '..ospsspso..', '...oooooo...', '..obbbbbbo..', '.obbbyybbbo.', '.obbbbbbbbo.', '..oooooooo..', '...kk..kk...']},
+/* Personas (17-12-2026): figuras humanas con volumen (degradados de luz y sombra) que caminan por la sala.
+   Cada bicho tiene un aspecto (b.skin): peinado, tono de piel y pantalón; la camiseta es del color del bicho. */
+const SL_LOOK = {
+  corto:{n:'Pelo corto', skin:'#f1c6a0', hair:'#3b2a20', pants:'#2c3a5a', st:'corto'},
+  coleta:{n:'Coleta', skin:'#e9b98f', hair:'#8a3f1f', pants:'#3a3348', st:'coleta'},
+  rizos:{n:'Rizos', skin:'#8d5a3b', hair:'#1f1a17', pants:'#2d2d33', st:'rizos'},
+  gorra:{n:'Gorra', skin:'#f3d2b5', hair:'#5a3d2b', pants:'#41506b', st:'gorra'},
+  mono:{n:'Moño', skin:'#f6d6be', hair:'#d1a75e', pants:'#4a3b2f', st:'mono'},
+  barba:{n:'Barba', skin:'#c68a62', hair:'#2b2522', pants:'#24324a', st:'barba'},
+  melena:{n:'Melena', skin:'#a86f4c', hair:'#3a2418', pants:'#2f3e36', st:'melena'},
+  canas:{n:'Pelo canoso', skin:'#efc3a4', hair:'#c9c9cf', pants:'#3b3b46', st:'corto'},
 };
-const SL_SKINS = Object.keys(SL_SPR);
-const salaSkin = b => SL_SPR[b.skin] ? b.skin : SL_SKINS[Math.max(0, salaD().bichos.indexOf(b)) % SL_SKINS.length];
-function salaSprite(b, ps = 2.4){
-  const col = b.color || '#2F80ED', pal = {o:SL_O, b:col, d:slSh(col, .68), l:slSh(col, 1.45), w:'#fbf8f2', g:'#c9cedb', k:'#1e2433', c:'#7ef0ff', y:'#f5c842', p:'#ff9ab5', r:'#e5484d', s:'#ffd7b0'};
-  const g = SL_SPR[salaSkin(b)].g; let r = '';
-  g.forEach((row, j) => { row = row.padEnd(12, '.').slice(0, 12); let i = 0;
-    while (i < 12){ const ch = row[i]; let k = i; while (k < 12 && row[k] === ch) k++;
-      if (ch !== '.') r += `<rect x="${(i * ps).toFixed(1)}" y="${(j * ps).toFixed(1)}" width="${((k - i) * ps + .25).toFixed(2)}" height="${(ps + .25).toFixed(2)}" fill="${pal[ch] || col}"${ch === 'c' ? ' class="sl-eye"' : ''}/>`;
-      i = k; } });
-  return r;
+const SL_SPR = SL_LOOK, SL_SKINS = Object.keys(SL_LOOK);
+const salaSkin = b => SL_LOOK[b.skin] ? b.skin : SL_SKINS[Math.max(0, salaD().bichos.indexOf(b)) % SL_SKINS.length];
+/* Una persona de frente con los pies en (0, 0): piernas, cintura, torso, brazos y cabeza por partes para poder animarlas */
+function salaHuman(b, k){
+  const L = SL_LOOK[salaSkin(b)], c = b.color || '#2F80ED', sk = L.skin, hr = L.hair, st = L.st, id = String(k).replace(/[^A-Za-z0-9_-]/g, '');
+  const ln = `stroke="${SL_O}" stroke-width=".8" stroke-linejoin="round"`;
+  const leg = s => `<g class="hm-leg${s < 0 ? 'L' : 'R'}"><rect x="${s < 0 ? -6.6 : 1.1}" y="-21" width="5.5" height="19.5" rx="2.6" fill="url(#hmP${id})" ${ln}/><ellipse cx="${s * 3.9}" cy="-1.5" rx="3.9" ry="2.1" fill="#2b2430" ${ln}/></g>`;
+  const arm = s => `<g class="hm-arm${s < 0 ? 'L' : 'R'}"><rect x="${s < 0 ? -12.2 : 7.2}" y="-35.5" width="5" height="15" rx="2.5" fill="url(#hmA${id})" ${ln}/><circle cx="${s * 9.7}" cy="-19.6" r="2.7" fill="${sk}" ${ln}/></g>`;
+  const corto = 'M-7.9,-44.5 Q-8.6,-53.4 0,-53.4 Q8.6,-53.4 7.9,-44.5 Q7,-48.6 2.5,-48.9 Q-1,-47.5 -4.5,-48.7 Q-7,-48 -7.9,-44.5 Z';
+  let atras = '', pelo = '', cara = '';
+  if (st === 'coleta') atras = `<ellipse cx="7.2" cy="-41" rx="2.8" ry="6" fill="${hr}" ${ln}/>`;
+  if (st === 'melena') atras = `<path d="M-9,-44 Q-9.5,-34 -6.5,-33 L6.5,-33 Q9.5,-34 9,-44 Z" fill="${hr}" ${ln}/>`;
+  if (st === 'gorra') pelo = `<path d="M-8.1,-45.5 Q-8.1,-54.2 0,-54.2 Q8.1,-54.2 8.1,-45.5 Z" fill="${slSh(c, .55)}" ${ln}/><path d="M-9.6,-45.6 Q0,-41.8 9.6,-45.6 Q0,-47.6 -9.6,-45.6 Z" fill="${slSh(c, .45)}" ${ln}/>`;
+  else if (st === 'rizos') pelo = [[-6.4, -47.5], [-4, -51], [0, -52.6], [4, -51], [6.4, -47.5], [-7.6, -44.2], [7.6, -44.2]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.3" fill="${hr}" ${ln}/>`).join('');
+  else if (st === 'melena') pelo = `<path d="M-8.3,-41 Q-9.2,-53.8 0,-53.8 Q9.2,-53.8 8.3,-41 Q7.4,-47 0,-48.6 Q-7.4,-47 -8.3,-41 Z" fill="${hr}" ${ln}/>`;
+  else pelo = `<path d="${corto}" fill="${hr}" ${ln}/>` + (st === 'mono' ? `<circle cx="0" cy="-54.6" r="3.6" fill="${hr}" ${ln}/>` : '') + (st === 'coleta' ? `<rect x="5.6" y="-47" width="2.6" height="2" rx="1" fill="${c}"/>` : '');
+  if (st === 'barba') cara = `<path d="M-7.6,-44 Q-7.4,-35.2 0,-35 Q7.4,-35.2 7.6,-44 Q5,-40.3 0,-40.8 Q-5,-40.3 -7.6,-44 Z" fill="${hr}" ${ln}/>`;
+  const dorso = st === 'gorra' ? `<circle cx="0" cy="-44.3" r="7.9" fill="${hr}"/><path d="M-8.1,-45.5 Q-8.1,-54.2 0,-54.2 Q8.1,-54.2 8.1,-45.5 Z" fill="${slSh(c, .55)}" ${ln}/>`
+    : `<circle cx="0" cy="${st === 'melena' ? -43 : -44.4}" r="${st === 'melena' ? 8.6 : 7.95}" fill="${hr}" ${ln}/>` + (st === 'mono' ? `<circle cx="0" cy="-54.6" r="3.6" fill="${hr}" ${ln}/>` : '');
+  return `<defs><linearGradient id="hmS${id}" x1="0" x2="1"><stop offset="0" stop-color="${slSh(c, 1.3)}"/><stop offset=".5" stop-color="${c}"/><stop offset="1" stop-color="${slSh(c, .62)}"/></linearGradient>
+      <linearGradient id="hmA${id}" x1="0" x2="1"><stop offset="0" stop-color="${slSh(c, 1.1)}"/><stop offset="1" stop-color="${slSh(c, .58)}"/></linearGradient>
+      <linearGradient id="hmP${id}" x1="0" x2="1"><stop offset="0" stop-color="${slSh(L.pants, 1.35)}"/><stop offset="1" stop-color="${slSh(L.pants, .7)}"/></linearGradient>
+      <radialGradient id="hmK${id}" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="${slSh(sk, 1.25)}"/><stop offset=".55" stop-color="${sk}"/><stop offset="1" stop-color="${slSh(sk, .78)}"/></radialGradient></defs>
+    ${leg(-1)}${leg(1)}
+    <rect x="-8" y="-22" width="16" height="5" rx="2" fill="url(#hmP${id})" ${ln}/>
+    <path d="M-8,-36.5 Q-9.4,-36.5 -9.2,-33 L-8.2,-19.5 Q-8,-18 -6.2,-18 L6.2,-18 Q8,-18 8.2,-19.5 L9.2,-33 Q9.4,-36.5 8,-36.5 Z" fill="url(#hmS${id})" ${ln}/>
+    <path d="M-5.5,-27 L5.5,-27" stroke="${slSh(c, .75)}" stroke-width=".7" opacity=".6"/>
+    ${arm(-1)}${arm(1)}
+    <g class="hm-head">${atras}<rect x="-2.2" y="-39" width="4.4" height="4" fill="${slSh(sk, .85)}" ${ln}/>
+      <path d="M-3.2,-36.6 L0,-33.4 L3.2,-36.6 Z" fill="${slSh(sk, .9)}"/>
+      <circle cx="-7.5" cy="-43.4" r="1.8" fill="${slSh(sk, .9)}" ${ln}/><circle cx="7.5" cy="-43.4" r="1.8" fill="${slSh(sk, .9)}" ${ln}/>
+      <circle cx="0" cy="-44" r="7.6" fill="url(#hmK${id})" ${ln}/>
+      <g class="hm-face"><ellipse cx="-2.7" cy="-44" rx="1.05" ry="1.4" fill="#2a1f1a"/><ellipse cx="2.7" cy="-44" rx="1.05" ry="1.4" fill="#2a1f1a"/>
+        <circle cx="-2.4" cy="-44.5" r=".35" fill="#fff"/><circle cx="3" cy="-44.5" r=".35" fill="#fff"/>
+        <path d="M-4.1,-46.7 L-1.5,-47.1 M1.5,-47.1 L4.1,-46.7" stroke="${slSh(hr, .8)}" stroke-width=".9" stroke-linecap="round"/>
+        <circle cx="-4.7" cy="-41.8" r="1.4" fill="#ff8f8f" opacity=".3"/><circle cx="4.7" cy="-41.8" r="1.4" fill="#ff8f8f" opacity=".3"/>
+        <path d="M-1.7,-40.4 Q0,-39.2 1.7,-40.4" stroke="#7a3b2e" stroke-width=".8" fill="none" stroke-linecap="round"/>${cara}</g>
+      <g class="hm-front">${pelo}</g><g class="hm-back" style="display:none">${dorso}</g></g>`;
+}
+/* ---- Movimiento: cada persona va a su sitio por pasillos (puerta del tabique, pasillo de las mesas, delante del sofá) ---- */
+const salaRT = {}; let salaRAF = 0, salaLastT = 0;
+const slMesa = i => ({x:6.1 + (i % 2) * 2.75, y:1.9 + Math.floor(i / 2) * 2.6});
+const slZona = p => p.x > 5.3 ? 'W' : p.y < 3.6 ? 'S' : 'E';
+const slPasillo = p => { let a = .8; for (let k = 0; k < 20; k++){ const v = .8 + 2.6 * k; if (v <= p.y + .05) a = v; } return a; };
+const slAlAzar = Dd => ({x:1.3 + Math.random() * 3.1, y:5.7 + Math.random() * (Math.min(Dd - .8, 9.6) - 5.7)});
+function slRuta(p, t){
+  const zp = slZona(p), zt = slZona(t);
+  if (zp === 'W' && zt === 'W'){ const a = slPasillo(p), b = slPasillo(t); return [{x:p.x, y:a}, {x:5.75, y:a}, {x:5.75, y:b}, {x:t.x, y:b}, t]; }
+  if (zp === 'S' && zt === 'S') return [{x:p.x, y:3.5}, {x:t.x, y:3.5}, t];
+  const sal = zp === 'W' ? (a => [{x:p.x, y:a}, {x:5.75, y:a}, {x:5.75, y:6.9}, {x:4.6, y:6.9}])(slPasillo(p)) : zp === 'S' ? [{x:p.x, y:3.5}, {x:1.4, y:3.5}, {x:1.4, y:5.5}] : [];
+  const ent = zt === 'W' ? (a => [{x:4.6, y:6.9}, {x:5.75, y:6.9}, {x:5.75, y:a}, {x:t.x, y:a}, t])(slPasillo(t)) : zt === 'S' ? [{x:1.4, y:5.5}, {x:1.4, y:3.5}, {x:t.x, y:3.5}, t] : [t];
+  return sal.concat(ent);
+}
+function slMeta(b, i, B){ // a dónde va y qué hace al llegar
+  if (b.est === 'trabaja'){ const m = slMesa(i); return {k:'mesa', x:m.x + 1.32, y:m.y - .45, pose:'mesa'}; }
+  if (b.est === 'espera'){ const n = B.filter(x => x.est === 'espera').indexOf(b), sof = [[2.05, 2.8], [2.8, 2.8], [3.55, 2.8]], pie = [[2.2, 5.3], [3.4, 5.3], [4.2, 6]];
+    const [x, y] = n < 3 ? sof[n] : pie[(n - 3) % 3]; return {k:'esp' + n, x, y, pose:n < 3 ? 'sofa' : 'pie'}; }
+  return {k:'paseo', pose:'pie'};
+}
+function slPaso(b, i, B, dt, Dd){
+  const g = slMeta(b, i, B); let r = salaRT[b.id];
+  if (!r){ const p = g.k === 'paseo' ? slAlAzar(Dd) : g; r = salaRT[b.id] = {x:p.x, y:p.y, path:[], k:g.k, t:Math.random() * 9, ph:0, face:1, front:1, idle:1 + Math.random() * 3}; }
+  if (r.k !== g.k){ r.k = g.k; r.cafe = false; r.path = slRuta(r, g.k === 'paseo' ? slAlAzar(Dd) : g); }
+  else if (g.k === 'paseo' && !r.path.length){ r.idle -= dt;
+    if (r.idle <= 0){ const cafe = Math.random() < .3; r.path = slRuta(r, cafe ? {x:1.2, y:7.5} : slAlAzar(Dd)); r.cafe = cafe; r.idle = 3 + Math.random() * 5; } }
+  let anda = false;
+  if (r.path.length){ const p = r.path[0], dx = p.x - r.x, dy = p.y - r.y, d = Math.hypot(dx, dy), st = 1.5 * dt;
+    if (d <= st){ r.x = p.x; r.y = p.y; r.path.shift(); } else { r.x += dx / d * st; r.y += dy / d * st; }
+    if (d > .001){ r.front = dx + dy >= -.001 ? 1 : 0; r.face = dx - dy < 0 ? -1 : 1; } anda = r.path.length > 0 || d > st; }
+  if (!anda && !r.path.length && g.k !== 'paseo'){ r.front = 1; r.face = g.pose === 'mesa' ? -1 : r.face; }
+  if (!anda && r.cafe && !r.path.length){ r.front = 1; r.face = -1; }
+  r.ph += dt * 10; r.t += dt;
+  return {r, g, anda};
+}
+function slPose(svg, b, r, g, anda){
+  let el = r.el; if (!el || el.ownerSVGElement !== svg){ el = r.el = svg.getElementById('hm-' + b.id); r.pt = null; } if (!el) return null;
+  const pt = r.pt = r.pt || {body:el.querySelector('.hm-body'), lL:el.querySelector('.hm-legL'), lR:el.querySelector('.hm-legR'), aL:el.querySelector('.hm-armL'), aR:el.querySelector('.hm-armR'),
+    face:el.querySelector('.hm-face'), fr:el.querySelector('.hm-front'), bk:el.querySelector('.hm-back'), sh:el.querySelector('.hm-sh')};
+  const pr = salaProg(b), fin = pr.fin && b.est !== 'libre', t = r.t;
+  const pose = anda ? 'anda' : fin ? 'fiesta' : g.pose === 'mesa' || g.pose === 'sofa' ? g.pose : r.cafe ? 'cafe' : 'pie';
+  let up = 0, la = 0, ra = 0, al = 0, ar = 0, sit = false, fx = 0;
+  if (pose === 'anda'){ la = Math.sin(r.ph) * 26; ra = -la; al = ra * .8; ar = la * .8; up = -Math.abs(Math.cos(r.ph)) * 1.6; fx = 1.3; }
+  else if (pose === 'mesa'){ sit = true; up = 12.4; al = -26 + Math.sin(t * 15) * 6; ar = 26 - Math.sin(t * 15 + 1.3) * 6; fx = -1 + Math.sin(t * .5) * .4; }
+  else if (pose === 'sofa'){ sit = true; up = 11.3; al = -12; ar = (Math.sin(t * .4) > .3 ? 118 : 12); fx = Math.sin(t * .6) * 1.5; }
+  else if (pose === 'fiesta'){ al = 150 + Math.sin(t * 9) * 12; ar = -150 - Math.sin(t * 9) * 12; up = -Math.abs(Math.sin(t * 7)) * 5; }
+  else if (pose === 'cafe'){ al = -6; ar = Math.sin(t * .9) > .4 ? 127 : 14; up = Math.sin(t * 2) * .4; fx = .8; }
+  else { al = -4; ar = 4; up = Math.sin(t * 2) * .45; fx = Math.sin(t * .55) * 1.6; if (Math.sin(t * .23) > .93){ ar = -150 + Math.sin(t * 12) * 18; } }
+  const [sx, sy] = slP(r.x, r.y, 0), fl = r.face < 0 ? -1 : 1;
+  el.setAttribute('transform', `translate(${sx.toFixed(1)},${sy.toFixed(1)})`);
+  pt.body.setAttribute('transform', `translate(0,${up.toFixed(2)}) scale(${fl},1)`);
+  const pierna = (n, a, s) => n.setAttribute('transform', sit ? `translate(${s * 3.85},-20) scale(1,.5) translate(${-s * 3.85},20)` : `rotate(${a.toFixed(1)},${s * 3.85},-20)`);
+  pierna(pt.lL, la, -1); pierna(pt.lR, ra, 1);
+  pt.aL.setAttribute('transform', `rotate(${al.toFixed(1)},-9.7,-33.5)`); pt.aR.setAttribute('transform', `rotate(${ar.toFixed(1)},9.7,-33.5)`);
+  pt.face.style.display = pt.fr.style.display = r.front ? '' : 'none'; pt.bk.style.display = r.front ? 'none' : '';
+  pt.face.setAttribute('transform', `translate(${r.front ? fx.toFixed(2) : 0},0)`);
+  pt.sh.setAttribute('rx', sit ? 8 : 10 - Math.abs(up) * .3);
+  el.dataset.dep = (pose === 'sofa' ? 5.5 + r.x * .01 : r.x + r.y + .05).toFixed(3);
+  return {sx, sy: sy + up, el};
+}
+function salaAnim(ts){
+  if (S.ui.view !== 'sala'){ salaRAF = 0; salaLastT = 0; return; }
+  const dt = salaLastT ? Math.max(0, Math.min(.25, (ts - salaLastT) / 1000)) : 0; salaLastT = ts;
+  const svg = document.querySelector('.sl-svg'), B = salaD().bichos, Dd = svg ? +svg.dataset.d || 10 : 10, bubs = [];
+  B.forEach((b, i) => { const {r, g, anda} = slPaso(b, i, B, dt, Dd); if (!svg) return; const p = slPose(svg, b, r, g, anda);
+    const bu = svg.getElementById('hb-' + b.id); if (p && bu) bubs.push({bu, x:p.sx, y:p.sy - 62, w:+bu.dataset.w || 60, dep:r.x + r.y}); });
+  if (svg){
+    const box = svg.querySelector('.sl-items'), kids = [...box.children]; let ok = true;
+    for (let i = 1; i < kids.length; i++) if (+kids[i - 1].dataset.dep > +kids[i].dataset.dep){ ok = false; break; }
+    if (!ok) kids.sort((a, b) => a.dataset.dep - b.dataset.dep).forEach(n => box.appendChild(n));
+    const pu = []; bubs.sort((a, b) => b.dep - a.dep).forEach(q => { let y = q.y; const x0 = q.x - q.w / 2;
+      while (pu.some(o => x0 < o.x + o.w + 3 && o.x < x0 + q.w + 3 && y - 16 < o.y && o.y - 16 < y)) y -= 19;
+      pu.push({x:x0, y, w:q.w}); q.bu.setAttribute('transform', `translate(${q.x.toFixed(1)},${y.toFixed(1)})`); });
+  }
+  salaRAF = requestAnimationFrame(salaAnim);
 }
 /* Dónde está cada bicho: trabajando, en su mesa; esperando, en la zona de sofás; libre, junto a la cafetera */
 function salaEscena(B){
@@ -6959,7 +7065,8 @@ function salaEscena(B){
   const lamp = (x, y) => add(x + y + .2, slBox(x + .17, y + .17, 0, .08, .08, 1.5, '#3a3f4b') + slBox(x, y, 1.5, .42, .42, .38, ['#fff4d1', '#f1deae', '#e1c98f']));
   lamp(.55, 2.2); lamp(4.35, 1.2);
   // tabique bajo entre la zona de descanso y la de trabajo
-  add(5.3 + 3, slBox(5.15, .6, 0, .22, 5, .85, cream)); add(5.3 + 6, slBox(5.15, 8.2, 0, .22, Math.max(.4, D - 8.2), .85, cream));
+  for (let y = .6; y < 5.59; y += 1) add(5.26 + y + .5, slBox(5.15, y, 0, .22, Math.min(1, 5.6 - y), .85, cream));
+  for (let y = 8.2; y < D - .01; y += 1) add(5.26 + y + .5, slBox(5.15, y, 0, .22, Math.min(1, D - y), .85, cream));
   // cafetera
   add(.4 + 7.5, slBox(.08, 6.4, 0, .75, 2.2, .9, ['#d6cdbf', '#efe9df', '#e2dbcf']) + slBox(.2, 6.65, .9, .45, .5, .6, '#3a3f4b')
     + slQY(.3, .5, 7.16, 1.15, 1.25, '#e5484d', 'class="sl-led"') + slBox(.3, 7.5, .9, .14, .14, .16, '#fbf8f2') + slBox(.3, 7.85, .9, .14, .14, .16, '#F2C94C'));
@@ -6983,27 +7090,19 @@ function salaEscena(B){
     desk += slQY(x + .2, x + .2 + .52 * Math.min(1, pr.p), y + .41, .62, .67, '#fff', 'stroke="none"');
     desk += slBox(x + 1.0, y + .25, .55, .5, .25, .03, '#cfd3df') + slBox(x + 1.5, y + .1, .55, .12, .12, .14, '#fbf8f2');
     add(x + y + 1.26, desk);
-    const [cx, cy] = on ? [x + 1.32, y - .3] : b.est === 'espera' ? esp[ne++ % esp.length] : lib[nl++ % lib.length];
-    pos.push([b, cx, cy]);
   });
-  const ps = 2.4, sw = 12 * ps, sh = 16 * ps, bub = [], taken = [];
-  pos.sort((a, b2) => (b2[1] + b2[2]) - (a[1] + a[2]));
-  pos.forEach(([b, x, y]) => {
-    const [sx, sy] = P(x, y, 0), pr = salaProg(b);
-    add(x + y + 1.02, `<g class="sl-ch ${b.est} ${pr.fin ? 'fin' : ''}" data-act="salaVer" data-id="${b.id}" role="button" aria-label="${esc(b.n)}">
-      <ellipse cx="${sx}" cy="${sy}" rx="11" ry="4" fill="rgba(46,37,56,.25)"/>
-      <g transform="translate(${(sx - sw / 2).toFixed(1)},${(sy - sh + 1).toFixed(1)})"><g class="sl-spr" shape-rendering="crispEdges">${salaSprite(b, ps)}</g></g></g>`);
+  const bub = [];
+  B.forEach((b, i) => {
+    const r = salaRT[b.id], g = slMeta(b, i, B), p = r || (g.k === 'paseo' ? {x:2.5, y:7} : g), [sx, sy] = slP(p.x, p.y, 0), pr = salaProg(b), dep = p.x + p.y + .05;
+    it.push([dep, `<g class="sl-ch" id="hm-${b.id}" data-dep="${dep.toFixed(3)}" data-act="salaVer" data-id="${b.id}" role="button" aria-label="${esc(b.n)}" transform="translate(${sx.toFixed(1)},${sy.toFixed(1)})"><ellipse class="hm-sh" cx="0" cy="0" rx="10" ry="3.6" fill="rgba(46,37,56,.28)"/><g class="hm-body">${salaHuman(b, 'r' + b.id)}</g></g>`, 1]);
     const t = b.est === 'trabaja' ? (pr.fin ? '✓ ¡Hecho!' : '⌨ ' + salaT(pr.resta)) : b.est === 'espera' ? (pr.fin ? '⏰ ¡Ya!' : '⏳ ' + salaT(pr.resta)) : (b.pid ? '☕' : 'zZ');
-    const len = (b.n.length + 3 + t.length) * 5.6 + 12, bx = sx - len / 2; let by = sy - sh - 22;
-    while (taken.some(r => bx < r[0] + r[2] + 3 && r[0] < bx + len + 3 && by < r[1] + 19 && r[1] < by + 19)) by -= 19; taken.push([bx, by, len]);
-    const cls = pr.fin ? 'ok' : b.est;
-    bub.push(`<g class="sl-bub2 ${cls}" data-act="salaVer" data-id="${b.id}"><rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${len.toFixed(1)}" height="16" rx="3"/>
-      <polygon points="${sx - 4},${by + 15.5} ${sx + 4},${by + 15.5} ${sx},${by + 20}"/>
-      <text x="${sx}" y="${by + 11.5}" text-anchor="middle"><tspan class="sl-bn">${esc(b.n)}</tspan> <tspan data-slbub="${b.id}">${t}</tspan></text></g>`);
+    const len = (b.n.length + 3 + t.length) * 5.6 + 12, cls = pr.fin ? 'ok' : b.est;
+    bub.push(`<g class="sl-bub2 ${cls}" id="hb-${b.id}" data-w="${len.toFixed(0)}" data-act="salaVer" data-id="${b.id}" transform="translate(${sx.toFixed(1)},${(sy - 62).toFixed(1)})"><rect x="${(-len / 2).toFixed(1)}" y="-16" width="${len.toFixed(1)}" height="16" rx="3"/>
+      <polygon points="-4,-.5 4,-.5 0,4"/><text x="0" y="-4.5" text-anchor="middle"><tspan class="sl-bn">${esc(b.n)}</tspan> <tspan data-slbub="${b.id}">${t}</tspan></text></g>`);
   });
   it.sort((a, b2) => a[0] - b2[0]);
   const x0 = P(0, D)[0] - 14, x1 = P(W, 0)[0] + 14, y0 = P(0, 0, H)[1] - 62, y1 = P(W, D, -.45)[1] + 12;
-  return `<svg class="sl-svg" viewBox="${x0.toFixed(0)} ${y0.toFixed(0)} ${(x1 - x0).toFixed(0)} ${(y1 - y0).toFixed(0)}" xmlns="http://www.w3.org/2000/svg">${s}${it.map(x => x[1]).join('')}${bub.join('')}</svg>`;
+  return `<svg class="sl-svg" data-d="${D}" viewBox="${x0.toFixed(0)} ${y0.toFixed(0)} ${(x1 - x0).toFixed(0)} ${(y1 - y0).toFixed(0)}" xmlns="http://www.w3.org/2000/svg">${s}<g class="sl-items">${it.map(x => x[2] ? x[1] : `<g data-dep="${x[0].toFixed(3)}">${x[1]}</g>`).join('')}</g>${bub.join('')}</svg>`;
 }
 function viewSala(){
   const D = salaD(), B = D.bichos, tr = B.filter(b => b.est === 'trabaja').length, es = B.filter(b => b.est === 'espera').length;
@@ -7011,7 +7110,7 @@ function viewSala(){
   const cons = b => { const pj = project(b.pid), pr = salaProg(b), tk = b.tid && task(b.tid), l = pj ? salaPend(pj.id) : [];
     const est = b.est === 'trabaja' ? (pr.fin ? 'TERMINADO' : 'EJECUTANDO') : b.est === 'espera' ? (pr.fin ? 'ESPERA CUMPLIDA' : 'EN ESPERA') : pj ? 'PREPARADO' : 'LIBRE';
     return `<div class="sl-con ${b.est} ${pr.fin ? 'fin' : ''}" style="--bc:${b.color}">
-      <div class="sl-con-h"><button class="sl-ava" data-act="salaVer" data-id="${b.id}" aria-label="Abrir ${esc(b.n)}"><svg viewBox="0 0 ${12 * 2.4} ${16 * 2.4}" shape-rendering="crispEdges">${salaSprite(b)}</svg></button><b>${esc(b.n)}</b><span class="sl-est">${est}</span></div>
+      <div class="sl-con-h"><button class="sl-ava" data-act="salaVer" data-id="${b.id}" aria-label="Abrir ${esc(b.n)}"><svg viewBox="-13 -57 26 34">${salaHuman(b, 'av' + b.id)}</svg></button><b>${esc(b.n)}</b><span class="sl-est">${est}</span></div>
       <div class="sl-con-l">▸ ${pj ? esc(pj.name) : 'sin proyecto asignado'}${tk ? ` / ${esc(tk.title)}` : ''}${b.est === 'espera' && b.motivo ? ` <span class="sl-mut">(${esc(b.motivo)})</span>` : ''}</div>
       ${b.est !== 'libre' ? `<div class="sl-bar ${b.est}"><em style="width:${Math.min(100, pr.p * 100).toFixed(1)}%" data-slbar="${b.id}"></em><span data-sltxt="${b.id}">${pr.fin ? (b.est === 'trabaja' ? 'hecho · revísalo' : 'ya puedes seguir') : salaT(pr.resta) + ' · ' + Math.round(pr.p * 100) + ' %'}</span></div>` : ''}
       ${pj ? `<div class="sl-con-l sl-mut">${l.length} tarea${l.length === 1 ? '' : 's'} pendiente${l.length === 1 ? '' : 's'}${l.length ? ': ' + l.slice(0, 3).map(t => esc(t.title)).join(' · ') + (l.length > 3 ? '…' : '') : ''}</div>` : ''}
@@ -7090,7 +7189,7 @@ function render(){
   else if (v === 'habitos'){ title = 'HÁBITOS'; html = viewHabitos(); }
   else if (v === 'health'){ title = 'HEALTH'; html = viewHealth(); }
   else if (v === 'dinero'){ title = 'FINANZAS'; html = viewDinero(); }
-  else if (v === 'sala'){ title = 'SALA'; html = viewSala(); if (!salaTick) salaTick = setInterval(salaReloj, 1000);
+  else if (v === 'sala'){ title = 'SALA'; html = viewSala(); if (!salaTick) salaTick = setInterval(salaReloj, 1000); if (!salaRAF) salaRAF = requestAnimationFrame(salaAnim);
     requestAnimationFrame(() => { const e = $('#slScroll'); if (!e) return; e.scrollLeft = salaScrollX != null ? salaScrollX : (e.scrollWidth - e.clientWidth) / 2; e.onscroll = () => { salaScrollX = e.scrollLeft; }; }); }
   else if (v === 'ajustes' || v === 'perfiles' || v === 'avisos'){ S.ui.view = 'ajustes'; title = 'Configuración'; html = viewAjustes(); }
   else if (v === 'proyecto'){
