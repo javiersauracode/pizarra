@@ -1437,6 +1437,13 @@ b.ok,.hl-d.ok{color:var(--ok)} b.off,.hl-d.off{color:var(--off)}
 .co-x{width:30px;height:30px;display:grid;place-items:center;border:0;background:none;color:var(--muted);border-radius:8px}
 .co-x .i{width:15px;height:15px}
 .co-tf{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.co-selbar{position:sticky;top:calc(58px + env(safe-area-inset-top));z-index:6;margin:10px 0 0;padding:10px 12px;border-radius:14px;background:var(--surface);border:1px solid #2F80ED;display:flex;flex-direction:column;gap:6px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.co-selbar-h{display:flex;justify-content:space-between;align-items:center} .co-selbar small{color:var(--muted)}
+.co-selt{display:flex;flex-wrap:wrap;gap:6px}
+.co-its .co-it.co-selit{grid-template-columns:24px 24px minmax(0,1fr);width:100%;background:none;border:0;border-top:1px solid var(--line);color:var(--text);font:inherit;text-align:left;border-radius:0}
+.co-selit .dn-chk{width:20px;height:20px;border-radius:6px;border:2px solid var(--line);display:grid;place-items:center;color:transparent}
+.co-selit.on .dn-chk{background:#2F80ED;border-color:#2F80ED;color:#fff}
+.co-selit .co-n small{display:block;color:var(--muted);font-size:12px}
 .co-pie{margin-top:14px}
 .co-row .i{width:16px;height:16px;color:var(--muted);flex-shrink:0}
 .co-row .et-badge{--bc:var(--brand);margin-left:6px;vertical-align:2px}
@@ -3065,7 +3072,7 @@ function etapaCard(m, ctx){
   return `<div class="et-card ${cur ? 'cur' : ''}" data-act="macroEdit" data-id="${esc(m.id)}" style="--bc:${m.color}">
     <div class="et-h"><span class="et-dot"></span>
       <div class="et-t"><b>${fmtShort(m.from)} → ${m.to ? fmtShort(m.to) : 'hoy'}</b>
-        <small>${o.ciclo && ctx === 'nu' ? CICLO[o.ciclo.tipo].l + ' · ' : ''}${!empezada ? 'Empieza más adelante' : `${dur} día${dur === 1 ? '' : 's'}${p ? ` · ${p.days} con comidas registradas` : ''}`}${razon ? ' · ' + esc(razon) : ''}</small></div>
+        <small>${o.ciclo && ctx === 'nu' ? CICLO[o.ciclo.tipo].l + ' · ' : ''}${!empezada ? 'Empieza más adelante' : `${dur} día${dur === 1 ? '' : 's'}${p ? ` · ${p.days} con comidas registradas` : ''}`}${razon ? ' · ' + esc(razon) : ''}${m.alt && m.alt.dias ? `<br>📅 ${esc(altTxt(m.alt))}` : ''}</small></div>
       ${cur ? '<span class="et-badge">Actual</span>' : ''}</div>
     <div class="et-body">
       <div class="et-rows">
@@ -3373,7 +3380,7 @@ function nutriPeriod(a, b){
     op:avgOf(com, n => n.op), oc:avgOf(com, n => n.oc), og:avgOf(com, n => n.og), ok:avgOf(com, n => n.ok), dw, dwFrom:tr[0], dwTo:tr[tr.length - 1]};
 }
 /* Kcal planificadas de un día: las de la etapa de macros en la que cae (pestaña Macros) */
-function planDia(d){ const m = macroPeriods().filter(x => x.from <= d).pop(); return m ? (Number(m.kcal) || macroKcal(m)) : null; }
+function planDia(d){ const m0 = macroPeriods().filter(x => x.from <= d).pop(), m = m0 && ((m0.alt && m0.alt.dias && String(m0.alt.dias).includes(String((parseISO(d).getDay() + 6) % 7 + 1))) ? m0.alt : m0); return m ? (Number(m.kcal) || macroKcal(m)) : null; }
 function nutriChart(list, a, b){
   if (!list.length) return `<div class="hl-chart empty-chart">${empty('Sin datos de nutrición en este periodo', AND ? 'Conecta Sparky (en el ? de arriba) o cambia el intervalo.' : 'Pulsa «Pegar» arriba con lo que copia el atajo de Sparky, o cambia el intervalo.')}</div>`;
   const Hh = S.health, onReal = Hh.nuReal !== false, onSp = Hh.nuSparky !== false, onBands = !!Hh.nuBands;
@@ -3686,7 +3693,12 @@ function coPrevisto(d){ // lo apuntado y, en las tomas sin apuntar, su plan
   return S.comida.tomas.reduce((t, x) => coSum(t, D[x.id] ? coTotal(D[x.id]) : coTotal((coPlanDe(d, x.id).plan || {}).items)), CZ());
 }
 const etapaDe = d => macroPeriods().filter(m => m.from <= d).pop() || null;
-const etapaObj = m => m ? {kcal:Number(m.kcal) || macroKcal(m), p:Number(m.p) || 0, c:Number(m.ch) || 0, g:Number(m.g) || 0} : null;
+/* Macros de otros días (17-12-2026): una etapa puede llevar m.alt = {dias:'67', ch, p, g, kcal} → esos días de la semana (1 lunes … 7 domingo)
+   usan esas macros en lugar de las de la etapa (p. ej. de lunes a viernes unas y el fin de semana otras). El reparto por toma (%) se aplica igual. */
+const etapaAlt = (m, d) => m && m.alt && m.alt.dias && d && String(m.alt.dias).includes(String(diaSem(d))) ? m.alt : null;
+const etapaObj = (m, d) => { if (!m) return null; const x = etapaAlt(m, d) || m; return {kcal:Number(x.kcal) || macroKcal(x), p:Number(x.p) || 0, c:Number(x.ch) || 0, g:Number(x.g) || 0}; };
+const ALT_DIAS = [['', 'No: todos los días igual'], ['67', 'Sábado y domingo'], ['567', 'Viernes a domingo'], ['6', 'Solo sábado'], ['7', 'Solo domingo'], ['12345', 'Lunes a viernes']];
+const altTxt = a => a && a.dias ? `${(ALT_DIAS.find(x => x[0] === String(a.dias)) || [, 'Días ' + a.dias])[1]}: ${fmtNum(Number(a.kcal) || macroKcal(a))} kcal · CH ${fmtNum(a.ch)} · P ${fmtNum(a.p)} · G ${fmtNum(a.g)}` : '';
 const coDentro = (v, o) => o > 0 && Math.abs(v / o - 1) <= .05;
 /* Reparto por toma (09-12-2026): cada toma lleva el % del día de P, CH y G (toma.rep = {p, c, g}); su objetivo sale de la
    etapa de macros, así que se ajusta solo al cambiar de etapa. Las kcal salen de esas macros, en la proporción de la etapa.
@@ -3733,9 +3745,26 @@ function coLinea(t, o){ // resumen de un día en una línea, en verde lo que cae
 }
 
 /* ---- Pestaña Diario ---- */
+// Selección en el diario: lo apuntado de varias tomas (claves «toma|índice») para moverlo en bloque a otra toma
+let coSelOn = false; const coSelSet = new Set();
+/* Media de los últimos 7 días (sin hoy, que aún no ha acabado) frente a la media de sus objetivos: lo que importa es la semana */
+function coMediaSemana(fin){
+  const b = iso(addDays(parseISO(fin || TODAY()), -1)), a = iso(addDays(parseISO(b), -6)), l = nutriIn(a, b);
+  if (!l.length) return null;
+  const com = CZ(), obj = CZ(); let no = 0;
+  l.forEach(n => { coSum(com, {kcal:n.kcal || 0, p:n.p || 0, c:n.c || 0, g:n.g || 0}); const o = etapaObj(etapaDe(n.d), n.d); if (o){ coSum(obj, o); no++; } });
+  ['kcal', 'p', 'c', 'g'].forEach(k => { com[k] /= l.length; obj[k] = no ? obj[k] / no : 0; });
+  return {a, b, n:l.length, com, obj:no ? obj : null};
+}
+function coMediaSemanaHTML(){
+  const w = coMediaSemana(); if (!w) return '';
+  return `<div class="hl-card co-tot"><div class="hl-card-h"><b>Media de la última semana</b><span class="muted small">${fmtShort(w.a)} – ${fmtShort(w.b)} · ${w.n} día${w.n === 1 ? '' : 's'} con datos</span></div>
+    ${coBarras({com:w.com, obj:w.obj})}
+    <p class="muted small" style="margin:6px 0 0">Media diaria de lo comido frente a la media de tus objetivos esos días (cuenta cada día con su etapa y, si los tiene, con las macros de su día de la semana).</p></div>`;
+}
 function viewDiario(){
   const C = S.comida, d = S.ui.coDia || TODAY(), D = C.diario[d] || {};
-  const et = etapaDe(d), obj = etapaObj(et), com = coComido(d) || CZ(), prev = coPrevisto(d);
+  const et = etapaDe(d), obj = etapaObj(et, d), com = coComido(d) || CZ(), prev = coPrevisto(d);
   const sp = (S.health.nutri || []).find(n => n.d === d && n.kcal > 0), ign = (S.health.nuIgn || []).includes(d);
   const spl = sp ? `<div class="co-sp"><span>Sparky: <b>${fmtKcal(sp.kcal)} kcal</b>${com.kcal > 0 ? ' · ese día manda tu diario de Axis' : ign ? ' · no cuenta en los totales' : ''}</span>
       <button class="nu-ign ${ign ? 'off' : ''}" data-act="nutriIgn" data-d="${d}">${ign ? 'No cuenta' : 'Cuenta'}</button></div>` : '';
@@ -3746,6 +3775,10 @@ function viewDiario(){
       ${coBarras({com, prev, obj})}
       <div class="co-leg"><span><i class="bco"></i>Comido</span><span><i class="bpv"></i>Con lo planificado</span>${obj ? '<span><i class="bob"></i>Tu etapa de macros</span>' : ''}</div>
       ${spl}</div>
+    ${d === TODAY() ? coMediaSemanaHTML() : ''}
+    ${Object.values(D).some(l => l && l.length) ? (coSelOn ? `<div class="co-selbar"><div class="co-selbar-h"><b>${coSelSet.size} seleccionado${coSelSet.size === 1 ? '' : 's'}</b><button class="btn sm" data-act="coSel">Listo</button></div>
+      <small>${coSelSet.size ? 'Mover a:' : 'Toca lo que quieras mover de toma'}</small>${coSelSet.size ? `<div class="co-selt">${C.tomas.map(t => `<button class="btn ghost sm" data-act="coMover" data-d="${d}" data-t="${t.id}">${esc(t.n)}</button>`).join('')}</div>` : ''}</div>`
+      : `<div class="row-btns" style="margin:10px 0 0"><button class="btn ghost sm" data-act="coSel">☑︎ Seleccionar para cambiar de toma</button></div>`) : ''}
     ${C.tomas.map(t => coTomaCard(d, t, D, obj)).join('')}
     <div class="row-btns co-pie"><button class="btn ghost sm" data-act="coTomas">${ic('edit')} Tomas y reparto de macros</button>${coSemana(d) ? `<button class="btn ghost sm" data-act="coSemEditar" data-id="${coSemana(d).id}">${ic('cal')} Semana «${esc(coSemana(d).n || 'sin nombre')}»</button>` : ''}</div>`;
 }
@@ -3760,7 +3793,9 @@ function coTomaCard(d, t, D, obj){
   const ops = reg ? [] : S.comida.planes.filter(p => p.toma === t.id);
   const opts = ops.length > 1 || (ops.length && !plan) ? coSec(plan ? 'Otras opciones' : 'Elige una opción', `<small>${ops.length} plan${ops.length === 1 ? '' : 'es'}</small>`) + `<div class="co-ops">${ops.map(p => { const pt = coTotal(p.items), fit = to && coEncaja(pt, to);
       return `<button class="co-op ${plan === p ? 'on' : ''} ${fit ? 'fit' : ''}" data-act="coOpcion" ${a} data-id="${p.id}">${coK('p', 'sm')}<span><b>${esc(p.n || 'Plan')}</b><small>${fit ? '✓ encaja · ' : ''}${fmtNum(pt.kcal)} kcal · P ${fmtNum(pt.p)}</small></span></button>`; }).join('')}</div>` : '';
-  const rows = items.map((it, i) => reg
+  const rows = items.map((it, i) => reg && coSelOn
+    ? `<button class="co-it co-selit ${coSelSet.has(t.id + '|' + i) ? 'on' : ''}" data-act="coSelTog" data-t="${t.id}" data-i="${i}"><span class="dn-chk">${ic('check')}</span>${coK(it.k, 'sm')}<span class="co-n">${esc(coNombre(it))}<small>${fmtQ(it.q)} ${coUnidad(it)} · ${fmtNum(coMacrosItem(it).kcal)} kcal</small></span></button>`
+    : reg
     ? `<div class="co-it">${coK(it.k, 'sm')}<span class="co-n">${esc(coNombre(it))}<small>${fmtNum(coMacrosItem(it).kcal)} kcal</small></span><input class="co-q" inputmode="decimal" value="${fmtQ(it.q)}" data-coq="dia" ${a} data-i="${i}" aria-label="Cantidad de ${esc(coNombre(it))}"><span class="co-u">${coUnidad(it)}</span><button class="co-x" data-act="coQuitar" ${a} data-i="${i}" aria-label="Quitar">${ic('x')}</button></div>`
     : `<div class="co-it pl">${coK(it.k, 'sm')}<span class="co-n">${esc(coNombre(it))}</span><span class="co-qv">${fmtQ(it.q)} ${coUnidad(it)}</span><b>${fmtNum(coMacrosItem(it).kcal)}</b></div>`).join('');
   const deTxt = de === 'semana' ? 'de tu semana' : de === 'dia' ? 'elegido para hoy' : '';
@@ -3768,7 +3803,7 @@ function coTomaCard(d, t, D, obj){
   const otro = `<button class="btn ghost sm" data-act="coElegirPlan" ${a}>${coK('p', 'xs')} ${plan ? 'Otro plan' : 'Elegir plan'}</button>`;
   const pie = reg
     ? `<button class="btn sm" data-act="coAnadir" ${a}>${ic('plus')} Añadir algo</button>${reg.length ? `<button class="btn ghost sm" data-act="coGuardarPlan" ${a}>${coK('p', 'xs')} Guardar como plan</button>` : ''}${plan ? `<button class="btn ghost sm" data-act="coReplan" ${a}>Volver al plan</button>` : reg.length ? '' : `<button class="btn ghost sm" data-act="coReplan" ${a}>Quitar</button>`}`
-    : plan ? `<button class="btn sm co-comi" data-act="coComi" ${a}>${ic('check')} Lo he comido</button><button class="btn ghost sm" data-act="coCambiar" ${a}>Cambiar algo</button>${otro}`
+    : plan ? `<button class="btn sm co-comi" data-act="coComi" ${a}>${ic('check')} Lo he comido</button><button class="btn ghost sm" data-act="coCambiar" ${a}>Cambiar algo</button>${otro}<button class="btn ghost sm" data-act="coMoverPlanHoja" ${a}>⇄ A otra toma</button>`
     : `<button class="btn sm" data-act="coAnadir" ${a}>${ic('plus')} Apuntar lo comido</button>${ops.length ? '' : otro}`;
   const hr = coHoraDe(d, t.id);
   const badge = `<span class="co-badge ${est}">${reg ? '✓ Apuntado' : plan ? 'Planificado' : 'Vacío'}</span>`;
@@ -3787,7 +3822,7 @@ function viewPlanes(){
   const row = (act, id, b, s, r = '', k = '', n = '') => `<button class="hl-row co-row" data-act="${act}" data-id="${id}"${n ? ` data-n="${esc(n.toLowerCase())}"` : ''}>${k ? coK(k) : ''}<div><b>${b}</b><small>${s}</small></div>${r}${ic('chev')}</button>`;
   const lista = (l, vacio) => l.length ? `<div class="hl-list">${l.join('')}</div>` : `<div class="empty" style="margin-top:4px">${vacio}</div>`;
   const prox = Array.from({length:7}, (_, i) => iso(addDays(parseISO(hoy), i))).map(d => {
-    const t = coPrevisto(d), o = etapaObj(etapaDe(d)), np = C.tomas.filter(x => coPlanDe(d, x.id).plan || (C.diario[d] || {})[x.id]).length;
+    const t = coPrevisto(d), o = etapaObj(etapaDe(d), d), np = C.tomas.filter(x => coPlanDe(d, x.id).plan || (C.diario[d] || {})[x.id]).length;
     return `<button class="hl-row co-row" data-act="coIrDia" data-d="${d}"><div><b class="cap">${d === hoy ? 'Hoy' : fmtLong(d)}</b><small>${np ? coLinea(t, o) : 'nada planificado'}</small></div><span class="muted small">${np}/${C.tomas.length}</span>${ic('chev')}</button>`;
   });
   const sems = C.semanas.slice().sort((x, y) => y.desde.localeCompare(x.desde)).map(w => {
@@ -3795,7 +3830,7 @@ function viewPlanes(){
     const med = ds.reduce((s, v) => s + v, 0) / 7;
     return row('coSemEditar', w.id, `${esc(w.n || 'Semana sin nombre')}${w === wAct ? ' <span class="et-badge">Activa</span>' : ''}`, `${fmtShort(w.desde)} → ${w.hasta ? fmtShort(w.hasta) : 'sin fin'} · ${fmtKcal(med)} kcal/día de media`, '', 's');
   });
-  const oHoy = etapaObj(etapaDe(hoy));
+  const oHoy = etapaObj(etapaDe(hoy), hoy);
   // Planes agrupados por toma: cada toma con sus opciones
   const grupos = [...C.tomas.map(t => [t.n, C.planes.filter(p => p.toma === t.id)]), ['Cualquier toma', C.planes.filter(p => !coToma(p.toma))]].filter(g => g[1].length);
   const planes = grupos.map(([n, l]) => `<div class="co-grp"><b>${esc(n)}</b><small>${l.length} opci${l.length === 1 ? 'ón' : 'ones'}</small></div><div class="hl-list">${l.map(p => row('coPlanEditar', p.id, esc(p.n || 'Plan sin nombre') + coEncajaTag(p, oHoy), `${p.hora ? p.hora + ' · ' : ''}${coMacTxt(coTotal(p.items))}`, '', 'p')).join('')}</div>`).join('');
@@ -4042,12 +4077,28 @@ document.addEventListener('change', e => {
 });
 const COMIDA_ACTS = {
   nuSub(el){ S.ui.nuSub = el.dataset.v; render(); },
-  coDia(el){ const v = +el.dataset.v; S.ui.coDia = v ? iso(addDays(parseISO(S.ui.coDia || TODAY()), v)) : TODAY(); render(); },
+  coDia(el){ coSelOn = false; coSelSet.clear(); const v = +el.dataset.v; S.ui.coDia = v ? iso(addDays(parseISO(S.ui.coDia || TODAY()), v)) : TODAY(); render(); },
   coIrDia(el){ S.ui.coDia = el.dataset.d; S.ui.nuSub = 'diario'; render(); scrollTo(0, 0); },
   coAnadir(el){ coPicker({dest:'dia', d:el.dataset.d, t:el.dataset.t, tab:'a'}); },
   coPickTab(el){ coPicker({...coPick, tab:el.dataset.v}); },
   coPl(el){ S.ui.coPl = el.dataset.v; render(); },
   coPickIt(el){ coAddItem(el.dataset.k, el.dataset.id); },
+  coSel(){ coSelOn = !coSelOn; coSelSet.clear(); render(); },
+  coSelTog(el){ const k = el.dataset.t + '|' + el.dataset.i; if (coSelSet.has(k)) coSelSet.delete(k); else coSelSet.add(k); render(); },
+  coMover(el){ // lo seleccionado pasa a la toma elegida (al final de lo que ya tenga); una toma que se queda vacía vuelve a su plan
+    const d = el.dataset.d, to = el.dataset.t, D = S.comida.diario[d]; if (!D || !coSelSet.size) return;
+    const mov = []; let n = 0;
+    S.comida.tomas.forEach(t => { const l = D[t.id]; if (!l || t.id === to) return;
+      const idx = [...coSelSet].filter(k => k.startsWith(t.id + '|')).map(k => +k.split('|')[1]).sort((a, b) => b - a);
+      idx.forEach(i => { if (l[i]){ mov.unshift(l.splice(i, 1)[0]); n++; } }); if (!l.length) delete D[t.id]; });
+    if (n) (D[to] = D[to] || []).push(...mov);
+    coSelOn = false; coSelSet.clear(); coTocar(); render(); toast(n ? `${n} movido${n === 1 ? '' : 's'} a ${coToma(to).n}` : 'Ya estaban en esa toma');
+  },
+  coMoverPlanHoja(el){ const {d, t} = el.dataset, p = coPlanDe(d, t).plan; if (!p) return;
+    coHoja(`${coCab('Mover el plan a otra toma')}<p class="muted small" style="margin:-4px 0 10px">«${esc(p.n || 'Plan')}» pasa de ${esc(coToma(t).n)} a la toma que elijas, solo este día.</p>
+      <div class="hl-list">${S.comida.tomas.filter(x => x.id !== t).map(x => `<button class="hl-row co-row" data-act="coMoverPlan" data-d="${d}" data-t="${t}" data-to="${x.id}"><div><b>${esc(x.n)}</b><small>${(S.comida.diario[d] || {})[x.id] ? 'ya tiene algo apuntado: manda lo apuntado' : coPlanDe(d, x.id).plan ? 'se sustituye su plan' : 'vacía'}</small></div>${ic('chev')}</button>`).join('')}</div>`, 'co-ed'); },
+  coMoverPlan(el){ const {d, t, to} = el.dataset, p = coPlanDe(d, t).plan; if (!p) return; const dd = S.comida.dias[d] = S.comida.dias[d] || {};
+    dd[to] = p.id; dd[t] = ''; coTocar(); closeSheet(); render(); toast(`Plan movido a ${coToma(to).n}`); },
   coQuitar(el){ const l = S.comida.diario[el.dataset.d][el.dataset.t]; l.splice(+el.dataset.i, 1); coTocar(); render(); },
   coComi(el){ const {d, t} = el.dataset, p = coPlanDe(d, t).plan; if (!p) return;
     const D = S.comida.diario[d] = S.comida.diario[d] || {}; D[t] = JSON.parse(JSON.stringify(p.items)); coTocar(); render(); toast('Apuntado en tu diario'); },
@@ -7745,10 +7796,13 @@ const actions = {
     const num = v => { const n = parseFloat(String(v).replace(',', '.')); return isNaN(n) ? 0 : Math.round(n); };
     openForm({title:m ? 'Plan de macros' : 'Nuevo plan de macros',
       note:'Rigen desde la fecha de cambio hasta el siguiente cambio. Si dejas las kcal vacías, se calculan: CH×4 + P×4 + G×9.<br>El objetivo (volumen, mantenimiento o definición) y su ritmo son los del ciclo en el que empieza la etapa: se fijan en Métricas → Objetivo.',
-      values:{color:m ? m.color || '' : '', from:m ? m.from : TODAY(), kcal:m ? m.kcal || '' : '', ch:base.ch || '', p:base.p || '', g:base.g || '', reason:m ? m.reason || m.note || '' : '', ritmo:ritmoKcal() != null ? String(ritmoKcal()).replace('.', ',') : ''},
+      values:{altDias:(base.alt && base.alt.dias) || '', altCh:base.alt ? base.alt.ch : '', altP:base.alt ? base.alt.p : '', altG:base.alt ? base.alt.g : '', color:m ? m.color || '' : '', from:m ? m.from : TODAY(), kcal:m ? m.kcal || '' : '', ch:base.ch || '', p:base.p || '', g:base.g || '', reason:m ? m.reason || m.note || '' : '', ritmo:ritmoKcal() != null ? String(ritmoKcal()).replace('.', ',') : ''},
       fields:[{key:'from', label:'Fecha de inicio', type:'date', required:true, half:true}, {key:'kcal', label:'Kcal (opcional)', type:'text', half:true, placeholder:'auto'},
         {key:'ch', label:'CH (g)', type:'text', third:true, placeholder:'250'}, {key:'p', label:'P (g)', type:'text', third:true, placeholder:'180'},
         {key:'g', label:'G (g)', type:'text', third:true, placeholder:'70'},
+        {key:'altDias', label:'Otras macros algunos días de la semana', type:'select', options:ALT_DIAS.map(([v, l]) => ({v, l}))},
+        {key:'altCh', label:'CH esos días (g)', type:'text', third:true, placeholder:'300'}, {key:'altP', label:'P esos días (g)', type:'text', third:true, placeholder:'180'},
+        {key:'altG', label:'G esos días (g)', type:'text', third:true, placeholder:'80'},
         {key:'ritmo', label:'Ritmo deseado para calcular las kcal (% del peso al mes)', type:'text', placeholder:'0,75'},
         {key:'recom', label:'Kcal recomendadas', type:'info', calc:v => kcalRecomHTML(numES(v.ritmo), true)},
         {key:'reason', label:'Razón de subida', type:'textarea', placeholder:'p. ej. El peso no sube: +20 g de CH'},
@@ -7761,6 +7815,8 @@ const actions = {
         delete x.obj; if (m){ delete m.obj; delete m.rateMin; delete m.rateMax; }
         if (numES(v.ritmo) != null) S.health.kcalRate = String(numES(v.ritmo)).replace('.', ',');
         x.kcal = num(String(v.kcal).replace(/\./g, '')) || macroKcal(x);
+        if (v.altDias && (num(v.altCh) || num(v.altP) || num(v.altG))){ x.alt = {dias:v.altDias, ch:num(v.altCh), p:num(v.altP), g:num(v.altG)}; x.alt.kcal = macroKcal(x.alt); }
+        else if (m) delete m.alt;
         if (m){ Object.assign(m, x); delete m.note; } else S.health.macros.push({id:uid(), ...x});
         S.health.tab = 'nutricion'; toast(m ? 'Macros guardadas' : 'Plan de macros guardado');
       },
