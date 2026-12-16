@@ -1606,8 +1606,9 @@ body.kb-on .co-pk-ay{display:none}
 .ft-hero b{font-size:18px} .ft-hero p{margin:0;color:var(--muted);font-size:14px;max-width:420px} .ft-hero small{color:var(--muted)}
 .ft-cmp{margin-top:12px;padding:12px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
 .ft-cmp-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px} .ft-cmp-h b{font-size:15px}
-.ft-img{background:#1b1b1f center/cover no-repeat;border-radius:12px;aspect-ratio:3/4;width:100%;position:relative}
-.ft-img.falta::after{content:"Sin la imagen en este dispositivo";position:absolute;inset:0;display:grid;place-items:center;padding:8px;text-align:center;color:#9a99a0;font-size:11px}
+.ft-img{background:#1b1b1f;border-radius:12px;aspect-ratio:3/4;width:100%;position:relative;overflow:hidden;display:block}
+.ft-in{position:absolute;inset:0;display:block;background:center/cover no-repeat;transform-origin:50% 50%}
+.ft-in.falta::after{content:"Sin la imagen en este dispositivo";position:absolute;inset:0;display:grid;place-items:center;padding:8px;text-align:center;color:#9a99a0;font-size:11px}
 .ft-dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
 .ft-dos figure,.ft-uno{margin:0;cursor:pointer} .ft-uno{max-width:260px}
 .ft-dos figcaption,.ft-uno figcaption{display:flex;flex-direction:column;margin-top:6px;font-size:12px} figcaption small{color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:10.5px} figcaption span{color:var(--muted)}
@@ -1626,6 +1627,23 @@ body.kb-on .co-pk-ay{display:none}
 .ft-cel{position:relative;padding:0;border:0;background:none;color:inherit;border-radius:10px}
 .ft-cel .ft-img{border-radius:10px}
 .ft-cel.sel .ft-img{outline:3px solid var(--brand);outline-offset:-3px}
+.ft-pend{display:flex;justify-content:space-between;align-items:center;width:100%;gap:8px;margin:10px 0 0;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--brand) 16%,var(--surface));border:1px solid color-mix(in srgb,var(--brand) 45%,transparent);color:var(--text);text-align:left}
+.ft-pend span{color:var(--brand);font-weight:700;font-size:13px;white-space:nowrap}
+.ft-guiab{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 2px 0;font-size:12.5px;color:var(--muted)} .ft-guiab span{flex:1;min-width:120px}
+.ft-clas{display:flex;flex-direction:column;gap:10px}
+.ft-clc{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;padding:8px;border-radius:14px;background:var(--surface);border:1px solid var(--line)} .ft-clc.sin{border-color:color-mix(in srgb,var(--brand) 55%,transparent)}
+.ft-clc-i{padding:0;border:0;background:none} .ft-clc-d{position:relative;display:flex;flex-direction:column;gap:8px;min-width:0}
+.ft-clc-r{display:flex;gap:4px;align-items:center} .ft-clc-d input[type=date]{flex:1;min-width:0;width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--text);font:inherit;font-size:15px}
+.ft-clc-p{display:grid;grid-template-columns:1fr 1fr;gap:5px} .ft-clc-p button{padding:8px 4px;border-radius:9px;border:1px solid var(--line);background:var(--surface2);color:var(--text);font-size:12.5px;font-weight:600}
+.ft-clc-p button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.ft-clc-x{flex:none;width:34px;height:36px;display:grid;place-items:center;border-radius:10px;border:0;background:none;color:var(--danger,#e5484d)} .ft-clc-x .i{width:17px;height:17px}
+.ft-aj{position:relative;width:min(100%,calc(52dvh * .75));aspect-ratio:3/4;margin:0 auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;border-radius:12px;overflow:hidden}
+.ft-aj .ft-img{position:absolute;inset:0;border-radius:0} .ft-aj .ft-guia{opacity:.5;pointer-events:none;background:transparent}
+.ft-aj-grid{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent calc(50% - .5px),rgba(255,255,255,.55) calc(50% - .5px),rgba(255,255,255,.55) calc(50% + .5px),transparent calc(50% + .5px)),linear-gradient(transparent calc(33.33% - .5px),rgba(255,255,255,.25) calc(33.33% - .5px),rgba(255,255,255,.25) calc(33.33% + .5px),transparent calc(33.33% + .5px),transparent calc(66.66% - .5px),rgba(255,255,255,.25) calc(66.66% - .5px),rgba(255,255,255,.25) calc(66.66% + .5px),transparent calc(66.66% + .5px))}
+.ft-aj .ft-tag{pointer-events:none} .ft-aj-n{font-size:13px;color:var(--muted);font-weight:600;margin-left:4px}
+.ft-aj-ay{margin:10px 2px 6px;line-height:1.4}
+.ft-aj-c{display:flex;flex-direction:column;gap:6px} .ft-aj-c label{display:grid;grid-template-columns:64px 1fr;align-items:center;gap:8px;font-size:13px;color:var(--muted)} .ft-aj-c input{width:100%}
+.ft-aj-b{margin-top:8px;flex-wrap:wrap}
 .mt-sw{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 2px 2px} .mt-sw b{font-size:15px}
 .ft-dia{margin-bottom:12px;padding:10px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
 .ft-dia-h{display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px;padding:0 2px 8px;color:var(--text);text-align:left}
@@ -1642,7 +1660,7 @@ body.kb-on .co-pk-ay{display:none}
 .ft-cel-d{position:absolute;left:6px;bottom:6px;color:#fff;font-size:11px;font-weight:750;text-shadow:0 1px 3px rgba(0,0,0,.8)}
 .ft-cel-m{position:absolute;top:6px;right:6px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;font-style:normal;color:#fff;background:var(--brand)}
 .ft-pie{margin:14px 2px 0;text-align:center}
-.ft-big .ft-img{max-height:42dvh;aspect-ratio:auto;height:42dvh;background-size:contain;background-color:#000}
+.ft-big .ft-img{height:42dvh;width:auto;aspect-ratio:3/4;margin:0 auto}
 .row-btns .btn.on{border-color:var(--brand);color:var(--brand)}
 /* Sala → Semana */
 .sl-tabs{margin:4px 0 12px}
@@ -2233,6 +2251,7 @@ ICONS.ruler = '<path d="M3 16.5 16.5 3 21 7.5 7.5 21z"/><path d="m7 13 2 2M10 10
 ICONS.paste = '<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 14l2 2 4-4"/>';
 ICONS.upload = '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9.5 14.5 12 12l2.5 2.5"/>';
 ICONS.camera = '<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/>';
+ICONS.crop = '<path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/>';
 ICONS.columns = '<rect x="3" y="4" width="7.5" height="16" rx="1.5"/><rect x="13.5" y="4" width="7.5" height="16" rx="1.5"/>';
 ICONS.pixel = '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16"/>';
 ICONS.trash = '<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/>';
@@ -3388,7 +3407,7 @@ function viewHealth(){
   // directamente) y el botón de importar (despliega la hoja para elegir un archivo o pegar el texto a mano)
   const imp = VIS || (t === 'metricas' && S.ui.mtVista === 'fotos') ? null : {metricas:['healthPaste', 'healthImport', 'pesadas'], pasos:['stepsPaste', 'stepsImport', 'pasos'], nutricion:['nutriPaste', 'nutriImport', 'nutrición'], fuerza:['fuerzaPaste', 'fuerzaImport', 'entrenos']}[t];
   const fotos = t === 'metricas' && S.ui.mtVista === 'fotos';
-  const acts = fotos ? (VIS ? '' : `<button class="btn sm hl-paste" data-act="ftNuevoDia">${ic('camera')} Nuevo día</button>`)
+  const acts = fotos ? (VIS ? '' : `<label class="btn ghost sm">${ic('upload')} Importar<input type="file" class="ft-bulk" accept="image/*" multiple hidden></label><button class="btn sm hl-paste" data-act="ftNuevoDia">${ic('camera')} Nuevo día</button>`)
     : ((t === 'metricas' || t === 'pasos') && !VIS ? `<button class="btn ghost sm" data-act="${t === 'pasos' ? 'stepsGoal' : 'healthGoal'}">${ic('flag')} Objetivo</button>` : '')
     + (imp ? `<button class="icon-btn hl-hbtn" data-act="${imp[1]}" aria-label="Añadir o importar ${imp[2]}" title="Añadir a mano o importar">${ic('upload')}</button>
       <button class="btn sm hl-paste" data-act="${imp[0]}" aria-label="Pegar ${imp[2]} del portapapeles">${ic('paste')} Pegar</button>` : '');
@@ -3407,7 +3426,7 @@ function viewHealth(){
    entre ellos; por defecto, el primero y el último con esa pose. Debajo, los días con sus cuatro huecos. */
 const FT_POSES = [['frente', 'Frente', 'De frente, brazos relajados'], ['perfil', 'Perfil', 'De lado, brazos relajados'], ['espalda', 'Espalda', 'De espaldas, brazos relajados'], ['abdomen', 'Abdomen', 'Brazos detrás de la cabeza, marcando abdomen']];
 const ftL = () => (Array.isArray(S.health.fotos) ? S.health.fotos : (S.health.fotos = [])).slice().sort((a, b) => a.d.localeCompare(b.d) || String(a.id).localeCompare(String(b.id)));
-const ftPoseN = p => (FT_POSES.find(x => x[0] === p) || FT_POSES[0])[1];
+const ftPoseN = p => (FT_POSES.find(x => x[0] === p) || [0, 'Sin pose'])[1];
 const ftDe = (d, pose) => ftL().find(f => f.d === d && f.pose === pose);
 function ftPeso(d){ // la pesada más cercana a esa fecha (como mucho a 4 días)
   let best = null, bd = 4.5; weights().forEach(w => { const dd = Math.abs((parseISO(w.t.slice(0, 10)) - parseISO(d)) / 864e5); if (dd < bd){ bd = dd; best = w; } }); return best;
@@ -3419,7 +3438,7 @@ function ftPar(){ // las dos fotos que se comparan: las elegidas o, si no, la pr
   if (A && B && A.d > B.d) [A, B] = [B, A];
   return {pose, A, B};
 }
-const ftImg = (f, cls = '') => `<div class="ft-img ${cls}" data-ft="${esc(f.id)}"></div>`;
+const ftImg = (f, cls = '') => `<div class="ft-img ${cls}"><i class="ft-in" data-ft="${esc(f.id)}" style="${ftTr(f.aj)}"></i></div>`;
 function ftPintar(){ document.querySelectorAll('[data-ft]').forEach(async el => { const u = await ADJ.url('ft-' + el.dataset.ft); if (u) el.style.backgroundImage = `url("${u}")`; else el.classList.add('falta'); }); }
 const ftFecha = d => parseISO(d).toLocaleDateString('es-ES', {day:'numeric', month:'short', year:'numeric'});
 function ftDelta(A, B){
@@ -3437,8 +3456,11 @@ function viewFotos(){
   setTimeout(ftPintar);
   if (!all.length) return `<div class="ft-hero"><div class="ft-hero-i">${ic('camera')}</div><b>Tu progreso, en fotos</b>
     <p>Cada día de fotos tiene cuatro poses: frente, perfil, espalda y abdomen con los brazos detrás de la cabeza. Hazlas cada 2–4 semanas con la misma luz, a la misma hora y en el mismo sitio; aquí comparas la misma pose entre dos días, con el peso de cada uno.</p>
-    <button class="btn" data-act="ftNuevoDia">${ic('camera')} Primer día de fotos</button>
+    <div class="row-btns" style="justify-content:center"><button class="btn" data-act="ftNuevoDia">${ic('camera')} Primer día de fotos</button><label class="btn ghost">${ic('upload')} Importar varias<input type="file" class="ft-bulk" accept="image/*" multiple hidden></label></div>
     <small>Las fotos se quedan solo en este dispositivo: no se suben a Nextcloud.</small></div>`;
+  const sinP = all.filter(f => !f.pose).length, gu = ftGuia(pose);
+  const avisos = (sinP ? `<button class="ft-pend" data-act="ftClas" data-v=""><b>${sinP} foto${sinP === 1 ? '' : 's'} por clasificar</b><span>Ponles día y pose ›</span></button>` : '')
+    + `<div class="ft-guiab"><span>${gu ? `★ Guía de ${ftPoseN(pose).toLowerCase()}: ${ftFecha(gu.d)}` : `Sin foto guía para ${ftPoseN(pose).toLowerCase()}`}</span><button class="btn ghost sm" data-act="ftAjPose" data-v="${pose}">${ic('crop')} Encuadrar</button>${all.length > 1 ? '<button class="btn ghost sm" data-act="ftClas" data-v="1">Fechas y poses</button>' : ''}</div>`;
   const pills = `<div class="pills ft-pills">${FT_POSES.map(([k, n]) => { const c = all.filter(f => f.pose === k).length; return `<button class="pill ${pose === k ? 'on' : ''}" data-act="ftPoseF" data-v="${k}">${n}<small>${c}</small></button>`; }).join('')}</div>`;
   const desc = (FT_POSES.find(p => p[0] === pose) || [])[2] || '';
   let cmp;
@@ -3451,14 +3473,14 @@ function viewFotos(){
       : `<div class="ft-sl" id="ftSl" style="--x:50%">${ftImg(B)}${ftImg(A, 'ft-top')}<span class="ft-tag l">Antes · ${fmtShort(A.d)}</span><span class="ft-tag r">Después · ${fmtShort(B.d)}</span><i class="ft-sl-l"></i><input type="range" id="ftRange" min="0" max="100" value="50" aria-label="Deslizar entre antes y después"></div>`}
     ${ftDelta(A, B)}
     <p class="muted small" style="margin:8px 0 0">Toca una foto de un día para ponerla como «Antes» o «Después».</p></div>`;
-  const dias = [...new Set(all.map(f => f.d))].sort().reverse();
+  const dias = [...new Set(all.filter(f => f.pose).map(f => f.d))].sort().reverse();
   const gal = dias.map(d => { const w = ftPeso(d);
     return `<div class="ft-dia"><button class="ft-dia-h" data-act="ftDia" data-d="${d}"><b>${(x => x[0].toUpperCase() + x.slice(1))(parseISO(d).toLocaleDateString('es-ES', {weekday:'short', day:'numeric', month:'long', year:'numeric'}))}</b><small>${w ? fmtKg(w.kg) : ''}${ic('edit')}</small></button>
       <div class="ft-dia-g">${FT_POSES.map(([k, n]) => { const f = ftDe(d, k), m = f && A && A.id === f.id ? 'A' : f && B && B.id === f.id ? 'D' : '';
         return f ? `<button class="ft-cel ${m ? 'sel' : ''} ${k === pose ? 'pz' : ''}" data-act="ftVer" data-id="${esc(f.id)}">${ftImg(f)}<span class="ft-cel-d">${n}</span>${m ? `<i class="ft-cel-m">${m}</i>` : ''}</button>`
           : `<button class="ft-cel vac" data-act="ftDia" data-d="${d}"><span>${ic('plus')}</span><span class="ft-cel-d">${n}</span></button>`; }).join('')}</div></div>`; }).join('');
-  return pills + cmp + `<div class="ft-galh"><b>Días de fotos</b><button class="btn ghost sm" data-act="ftNuevoDia">${ic('plus')} Nuevo día</button></div>${gal}
-    <p class="muted small ft-pie">${all.length} foto${all.length === 1 ? '' : 's'} en ${dias.length} día${dias.length === 1 ? '' : 's'} · solo en este dispositivo, no se suben a Nextcloud.</p>`;
+  return avisos + pills + cmp + `<div class="ft-galh"><b>Días de fotos</b><button class="btn ghost sm" data-act="ftNuevoDia">${ic('plus')} Nuevo día</button></div>${gal}
+    <p class="muted small ft-pie">${all.length} foto${all.length === 1 ? '' : 's'} en ${new Set(all.map(f => f.d)).size} día${dias.length === 1 ? '' : 's'} · solo en este dispositivo, no se suben a Nextcloud.</p>`;
 }
 let ftDiaSel = null;
 function ftDiaHoja(d){
@@ -3489,13 +3511,114 @@ async function ftAnadir(files, pose, d){
     save(); render(); ftDiaHoja(d); toast(`${ftPoseN(pose)} del ${ftFecha(d)} ${old ? 'cambiada' : 'guardada'}`);
   } catch (_) { toast('No se pudo guardar la foto en este dispositivo'); }
 }
+/* ---- Fotos en bloque, clasificación y encuadre (16-12-2026) ----
+   Importar varias: cada foto entra con la fecha en que se hizo (EXIF DateTimeOriginal; si no, la del archivo) y sin pose
+   (pose '' = «por clasificar»). La hoja «Clasificar» pone fecha y pose a cada una; si ese día ya tenía esa pose, la otra
+   vuelve a «por clasificar» (nunca se pierde nada).
+   Encuadre: f.aj = {x, y (% del marco), s (escala), r (grados)} se aplica a la foto en todas partes (galería, comparación).
+   Guía por pose: S.health.ftGuia = {pose: id}. En el editor, la guía se ve encima al 50 % y cada foto de esa pose se
+   arrastra, pellizca o gira hasta coincidir; «Siguiente» guarda y pasa a la siguiente de la misma pose. */
+async function ftExifFecha(file){ // 'AAAA-MM-DD' de DateTimeOriginal (o DateTime) de un JPEG; null si no lo tiene
+  try {
+    const buf = await file.slice(0, 256 * 1024).arrayBuffer(), v = new DataView(buf); if (v.getUint16(0) !== 0xFFD8) return null;
+    let o = 2;
+    while (o + 4 < v.byteLength){
+      const mk = v.getUint16(o), len = v.getUint16(o + 2);
+      if (mk === 0xFFE1 && v.getUint32(o + 4) === 0x45786966){ // «Exif»
+        const t = o + 10, le = v.getUint16(t) === 0x4949, u16 = p => v.getUint16(t + p, le), u32 = p => v.getUint32(t + p, le);
+        const leer = (ifd, tag) => { const n = u16(ifd); for (let i = 0; i < n; i++){ const e = ifd + 2 + i * 12; if (u16(e) === tag) return u32(e + 8); } return null; };
+        const txt = p => { let s = ''; for (let i = 0; i < 19; i++) s += String.fromCharCode(v.getUint8(t + p + i)); return s; };
+        const ifd0 = u32(4), exif = leer(ifd0, 0x8769);
+        const p = (exif != null && leer(exif, 0x9003)) || leer(ifd0, 0x0132);
+        if (p == null) return null; const m = /^(\d{4}):(\d\d):(\d\d)/.exec(txt(p)); return m ? `${m[1]}-${m[2]}-${m[3]}` : null;
+      }
+      if ((mk & 0xFF00) !== 0xFF00 || mk === 0xFFDA) break; o += 2 + len;
+    }
+  } catch (_) {}
+  return null;
+}
+async function ftImportar(files){
+  const l = [...files].filter(f => /^image\//.test(f.type || 'image/')); if (!l.length) return;
+  toast(`Importando ${l.length} foto${l.length === 1 ? '' : 's'}…`); const nuevas = [];
+  for (const f of l){
+    try { const ex = await ftExifFecha(f), lm = f.lastModified ? iso(new Date(f.lastModified)) : '', d = [ex, lm, TODAY()].find(x => x && /^\d{4}-\d\d-\d\d$/.test(x) && x <= TODAY());
+      const b = await dnReducir(f), id = 'f' + uid() + uid(); await ADJ.put('ft-' + id, b); nuevas.push({id, d, pose:'', nota:''});
+    } catch (_) {}
+  }
+  if (!nuevas.length){ toast('No se pudo guardar ninguna foto en este dispositivo'); return; }
+  S.health.fotos = [...ftL(), ...nuevas]; save(); render(); ftClasHoja(); toast(`${nuevas.length} foto${nuevas.length === 1 ? '' : 's'} importada${nuevas.length === 1 ? '' : 's'}: ponles fecha y pose`);
+}
+function ftAsignar(id, d, pose){ // cambia fecha y/o pose; si choca con otra foto de ese día y pose, la otra pasa a «por clasificar»
+  const f = (S.health.fotos || []).find(x => x.id === id); if (!f) return '';
+  if (d && /^\d{4}-\d\d-\d\d$/.test(d)) f.d = d; if (pose != null) f.pose = pose;
+  let aviso = '';
+  if (f.pose){ const o = (S.health.fotos || []).find(x => x !== f && x.d === f.d && x.pose === f.pose); if (o){ o.pose = ''; aviso = `La foto de ${ftPoseN(f.pose).toLowerCase()} que ya había ese día pasa a «Por clasificar»`; } }
+  save(); return aviso;
+}
+function ftClasHoja(todas){
+  const l = ftL().filter(f => todas || !f.pose).reverse(), sh = document.querySelector('#sheet .sheet'), y = sh && $('#ftClas') ? sh.scrollTop : 0;
+  coHoja(`${coCab('Clasificar fotos')}<div id="ftClas"></div>
+    <p class="muted small" style="margin:-4px 2px 10px">Pon a cada foto su día y su pose. La fecha viene de la propia foto cuando la tiene. Si un día ya tenía esa pose, la anterior vuelve aquí.</p>
+    <div class="pills" style="padding:0 0 10px"><button class="pill ${todas ? '' : 'on'}" data-act="ftClas" data-v="">Por clasificar <small>${ftL().filter(f => !f.pose).length}</small></button><button class="pill ${todas ? 'on' : ''}" data-act="ftClas" data-v="1">Todas <small>${ftL().length}</small></button></div>
+    ${l.length ? `<div class="ft-clas">${l.map(f => `<div class="ft-clc ${f.pose ? '' : 'sin'}">
+      <button class="ft-clc-i" data-act="ftVer" data-id="${esc(f.id)}">${ftImg(f)}</button>
+      <div class="ft-clc-d"><div class="ft-clc-r"><input type="date" data-ftd="${esc(f.id)}" value="${f.d}" max="${TODAY()}" aria-label="Fecha de la foto"><button class="ft-clc-x" data-act="ftQuitar" data-id="${esc(f.id)}" data-clas="1" aria-label="Borrar foto">${ic('trash')}</button></div>
+        <div class="ft-clc-p">${FT_POSES.map(([k, n]) => `<button class="${f.pose === k ? 'on' : ''}" data-act="ftPoseSet" data-id="${esc(f.id)}" data-v="${k}">${n}</button>`).join('')}</div></div></div>`).join('')}</div>`
+      : `<div class="empty"><b>Todo clasificado</b>Cada foto tiene su día y su pose.</div>`}
+    <div class="sheet-f"><label class="btn ghost">${ic('upload')} Importar más<input type="file" class="ft-bulk" accept="image/*" multiple hidden></label><button class="btn" data-act="closeSheet">Listo</button></div>`, 'co-ed');
+  S.ui.ftClasTodas = !!todas; ftPintar();
+  const s2 = document.querySelector('#sheet .sheet'); if (s2 && y) s2.scrollTop = y;
+}
+/* ---- Encuadre ---- */
+const FT_AJ0 = {x:0, y:0, s:1, r:0};
+const ftTr = a => a ? `transform:translate(${a.x || 0}%,${a.y || 0}%) rotate(${a.r || 0}deg) scale(${a.s || 1})` : '';
+const ftGuia = pose => { const id = (S.health.ftGuia || {})[pose]; return id ? ftL().find(f => f.id === id && f.pose === pose) : null; };
+let ftAj = null;
+function ftAjHoja(id){
+  const f = ftL().find(x => x.id === id); if (!f) return; if (!f.pose){ toast('Ponle antes una pose a esta foto'); ftClasHoja(); return; }
+  const l = ftL().filter(x => x.pose === f.pose), i = l.indexOf(f), g = ftGuia(f.pose), esG = g && g.id === f.id;
+  ftAj = {id, aj:{...FT_AJ0, ...(f.aj || {})}, guia:ftAj ? ftAj.guia : true};
+  const A = ftAj.aj;
+  coHoja(`${coCab(`Encuadre · ${ftPoseN(f.pose)} <small class="ft-aj-n">${i + 1} de ${l.length}</small>`)}
+    <div class="ft-aj" id="ftAjF"><div class="ft-img"><i class="ft-in" data-ft="${esc(f.id)}" id="ftAjIn" style="${ftTr(A)}"></i></div>
+      ${g && !esG ? `<div class="ft-img ft-guia" ${ftAj.guia ? '' : 'hidden'}><i class="ft-in" data-ft="${esc(g.id)}" style="${ftTr(g.aj)}"></i></div>` : ''}<i class="ft-aj-grid"></i>
+      <span class="ft-tag l">${ftFecha(f.d)}</span>${esG ? '<span class="ft-tag r">★ Guía</span>' : ''}</div>
+    <p class="muted small ft-aj-ay">${esG ? `Esta es la guía de ${ftPoseN(f.pose).toLowerCase()}: céntrala bien; las demás se ajustan sobre ella.` : g ? `La guía (${ftFecha(g.d)}) está encima al 50 %. Arrastra para mover, pellizca con dos dedos para acercar o girar, hasta que la figura coincida.` : `Aún no hay guía para ${ftPoseN(f.pose).toLowerCase()}: encuadra esta foto centrada y pulsa «Usar como guía».`}</p>
+    <div class="ft-aj-c"><label><span>Tamaño</span><input type="range" id="ftAjS" min="50" max="250" step="1" value="${Math.round(A.s * 100)}"></label>
+      <label><span>Giro</span><input type="range" id="ftAjR" min="-20" max="20" step=".5" value="${A.r}"></label></div>
+    <div class="row-btns ft-aj-b">${g && !esG ? `<button class="btn ghost sm ${ftAj.guia ? 'on' : ''}" data-act="ftAjGuia">${ftAj.guia ? 'Guía visible' : 'Guía oculta'}</button>` : ''}<button class="btn ghost sm" data-act="ftAjReset">Restablecer</button>${esG ? '' : `<button class="btn ghost sm" data-act="ftAjComoGuia">★ Usar como guía</button>`}</div>
+    <div class="sheet-f"><button class="btn ghost" data-act="ftAjIr" data-v="-1" ${i ? '' : 'disabled'}>${ic('left')} Anterior</button><button class="btn" data-act="ftAjIr" data-v="1">${i < l.length - 1 ? 'Siguiente ›' : 'Guardar'}</button></div>`, 'co-ed ft-ajs');
+  ftPintar();
+}
+function ftAjPintar(){ const el = $('#ftAjIn'); if (el && ftAj) el.style.cssText = ftTr(ftAj.aj); const s = $('#ftAjS'), r = $('#ftAjR'); if (s) s.value = Math.round(ftAj.aj.s * 100); if (r) r.value = ftAj.aj.r; }
+function ftAjGuardar(){
+  if (!ftAj) return; const f = (S.health.fotos || []).find(x => x.id === ftAj.id); if (!f) return; const a = ftAj.aj, r2 = v => Math.round(v * 100) / 100;
+  const n = {x:r2(a.x), y:r2(a.y), s:r2(a.s), r:r2(a.r)};
+  if (!n.x && !n.y && n.s === 1 && !n.r) delete f.aj; else f.aj = n; save();
+}
+// gestos: un dedo mueve; dos dedos acercan y giran; la rueda del ratón acerca
+const ftPt = new Map(); let ftG = null;
+document.addEventListener('pointerdown', e => { const F = e.target.closest && e.target.closest('#ftAjF'); if (!F || !ftAj) return; F.setPointerCapture && F.setPointerCapture(e.pointerId); ftPt.set(e.pointerId, {x:e.clientX, y:e.clientY}); ftG = null; e.preventDefault(); });
+document.addEventListener('pointermove', e => {
+  if (!ftPt.has(e.pointerId) || !ftAj) return; const F = $('#ftAjF'); if (!F) return; const W = F.clientWidth, H = F.clientHeight, A = ftAj.aj;
+  const prev = ftPt.get(e.pointerId); ftPt.set(e.pointerId, {x:e.clientX, y:e.clientY});
+  if (ftPt.size === 1){ A.x += (e.clientX - prev.x) / W * 100; A.y += (e.clientY - prev.y) / H * 100; }
+  else if (ftPt.size >= 2){ const [p, q] = [...ftPt.values()], d = Math.hypot(q.x - p.x, q.y - p.y), a = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI, m = {x:(p.x + q.x) / 2, y:(p.y + q.y) / 2};
+    if (ftG){ A.s = Math.max(.3, Math.min(4, A.s * d / (ftG.d || d))); let da = a - ftG.a; if (da > 180) da -= 360; if (da < -180) da += 360; A.r = Math.max(-45, Math.min(45, A.r + da)); A.x += (m.x - ftG.m.x) / W * 100; A.y += (m.y - ftG.m.y) / H * 100; }
+    ftG = {d, a, m}; }
+  ftAjPintar();
+});
+const ftPtFin = e => { if (!ftPt.has(e.pointerId)) return; ftPt.delete(e.pointerId); ftG = null; if (!ftPt.size && ftAj){ ftAjGuardar(); render(); } };
+document.addEventListener('pointerup', ftPtFin); document.addEventListener('pointercancel', ftPtFin);
+document.addEventListener('wheel', e => { if (!ftAj || !e.target.closest || !e.target.closest('#ftAjF')) return; e.preventDefault(); ftAj.aj.s = Math.max(.3, Math.min(4, ftAj.aj.s * (e.deltaY < 0 ? 1.04 : 1 / 1.04))); ftAjPintar(); }, {passive:false});
 function ftHoja(id){
   const f = ftL().find(x => x.id === id); if (!f) return; const w = ftPeso(f.d), {A, B} = ftPar();
   coHoja(`${coCab(ftPoseN(f.pose) + ' · ' + ftFecha(f.d))}
     <div class="ft-big">${ftImg(f)}</div>
     <p class="muted small" style="margin:10px 2px">${(FT_POSES.find(p => p[0] === f.pose) || [])[2] || ''} · ${w ? `pesada más cercana: ${fmtKg(w.kg)}${w.fat ? ' · grasa ' + String(w.fat).replace('.', ',') + ' %' : ''} (${fmtShort(w.t.slice(0, 10))})` : 'sin pesadas a menos de 4 días'}</p>
     <div class="fields"><div class="field"><label for="ftN">Nota</label><input id="ftN" value="${esc(f.nota || '')}" placeholder="p. ej. en ayunas, después de entrenar" autocomplete="off"></div></div>
-    <div class="row-btns" style="margin-top:10px"><button class="btn ghost sm ${A && A.id === f.id ? 'on' : ''}" data-act="ftComo" data-id="${esc(f.id)}" data-v="A">Poner como «Antes»</button><button class="btn ghost sm ${B && B.id === f.id ? 'on' : ''}" data-act="ftComo" data-id="${esc(f.id)}" data-v="B">Poner como «Después»</button></div>
+    <div class="row-btns" style="margin-top:10px"><button class="btn ghost sm" data-act="ftAjuste" data-id="${esc(f.id)}">${ic('crop')} Encuadrar</button><button class="btn ghost sm" data-act="ftClas" data-v="1">Fecha y pose</button></div>
+    <div class="row-btns" style="margin-top:8px"><button class="btn ghost sm ${A && A.id === f.id ? 'on' : ''}" data-act="ftComo" data-id="${esc(f.id)}" data-v="A">Poner como «Antes»</button><button class="btn ghost sm ${B && B.id === f.id ? 'on' : ''}" data-act="ftComo" data-id="${esc(f.id)}" data-v="B">Poner como «Después»</button></div>
     <div class="sheet-f"><button class="btn ghost" data-act="ftDia" data-d="${f.d}">Ver el día</button><button class="btn" data-act="ftGuardar" data-id="${esc(f.id)}">Guardar</button></div>`, 'co-ed');
   ftPintar();
 }
@@ -4664,10 +4787,22 @@ const COMIDA_ACTS = {
     closeSheet(); render(); toast(`Foto del ${fmtShort(f.d)} como «${el.dataset.v === 'A' ? 'Antes' : 'Después'}»`); },
   ftGuardar(el){ const f = (S.health.fotos || []).find(x => x.id === el.dataset.id); if (!f) return; f.nota = (($('#ftN') || {}).value || '').trim(); save(); closeSheet(); render(); toast('Foto guardada'); },
   ftQuitar(el){ const id = el.dataset.id, f = ftL().find(x => x.id === id); if (!f || !confirm(`¿Quitar la foto de ${ftPoseN(f.pose).toLowerCase()} del ${fmtShort(f.d)}? No se puede recuperar.`)) return;
-    S.health.fotos = ftL().filter(x => x.id !== id); ADJ.del('ft-' + id); if (S.ui.ftA === id) S.ui.ftA = ''; if (S.ui.ftB === id) S.ui.ftB = ''; save(); render(); ftDiaHoja(f.d); toast('Foto quitada'); },
+    S.health.fotos = ftL().filter(x => x.id !== id); ADJ.del('ft-' + id); if (S.ui.ftA === id) S.ui.ftA = ''; if (S.ui.ftB === id) S.ui.ftB = ''; if (S.health.ftGuia && S.health.ftGuia[f.pose] === id) delete S.health.ftGuia[f.pose];
+    save(); render(); if (el.dataset.clas) ftClasHoja(S.ui.ftClasTodas); else ftDiaHoja(f.d); toast('Foto quitada'); },
   ftDiaBorrar(el){ const d = el.dataset.d, l = ftL().filter(f => f.d === d); if (!l.length || !confirm(`¿Borrar las ${l.length} fotos del ${fmtShort(d)}? No se pueden recuperar.`)) return;
     l.forEach(f => ADJ.del('ft-' + f.id)); S.health.fotos = ftL().filter(f => f.d !== d); save(); closeSheet(); render(); toast('Día de fotos borrado'); },
   ftDia(el){ ftDiaHoja(el.dataset.d); },
+  ftClas(el){ ftClasHoja(!!el.dataset.v); },
+  ftPoseSet(el){ const a = ftAsignar(el.dataset.id, null, el.dataset.v); render(); ftClasHoja(S.ui.ftClasTodas); if (a) toast(a); },
+  ftAjuste(el){ ftAj = null; ftAjHoja(el.dataset.id); },
+  ftAjPose(el){ const p = el.dataset.v, l = ftL().filter(f => f.pose === p); if (!l.length){ toast('Aún no hay fotos de esta pose'); return; }
+    const g = ftGuia(p); ftAj = null; ftAjHoja((g || l[0]).id); },
+  ftAjGuia(el){ if (!ftAj) return; ftAj.guia = !ftAj.guia; const g = document.querySelector('.ft-aj .ft-guia'); if (g) g.hidden = !ftAj.guia; el.classList.toggle('on', ftAj.guia); el.textContent = ftAj.guia ? 'Guía visible' : 'Guía oculta'; },
+  ftAjReset(){ if (!ftAj) return; ftAj.aj = {...FT_AJ0}; ftAjPintar(); ftAjGuardar(); },
+  ftAjComoGuia(){ if (!ftAj) return; ftAjGuardar(); const f = ftL().find(x => x.id === ftAj.id); if (!f) return; S.health.ftGuia = {...(S.health.ftGuia || {}), [f.pose]:f.id}; save(); render(); ftAjHoja(f.id); toast(`Guía de ${ftPoseN(f.pose).toLowerCase()}: ${ftFecha(f.d)}`); },
+  ftAjIr(el){ if (!ftAj) return; ftAjGuardar(); const f = ftL().find(x => x.id === ftAj.id); render(); if (!f){ closeSheet(); return; }
+    const l = ftL().filter(x => x.pose === f.pose), j = l.indexOf(f) + (+el.dataset.v || 1);
+    if (j < 0 || j >= l.length){ ftAj = null; closeSheet(); toast(`Encuadre de ${ftPoseN(f.pose).toLowerCase()} guardado`); return; } ftAjHoja(l[j].id); },
   ftNuevoDia(){ ftDiaHoja(TODAY()); },
   mtVista(el){ S.ui.mtVista = el.dataset.v; save(); render(); },
   salaMas(el){ const b = salaBicho(el.dataset.id); if (!b || b.est === 'libre') return; const pr = salaProg(b), m = +el.dataset.v || 15;
@@ -5761,6 +5896,7 @@ document.addEventListener('scroll', e => { const c = e.target; if (!c || c.id !=
   document.querySelectorAll('#dnHdots button').forEach((b, j) => b.classList.toggle('on', j === i)); }, true);
 document.addEventListener('input', e => {
   const el = e.target;
+  if ((el.id === 'ftAjS' || el.id === 'ftAjR') && ftAj){ if (el.id === 'ftAjS') ftAj.aj.s = +el.value / 100; else ftAj.aj.r = +el.value; const i = $('#ftAjIn'); if (i) i.style.cssText = ftTr(ftAj.aj); clearTimeout(ftAj.t); ftAj.t = setTimeout(() => { ftAjGuardar(); render(); }, 400); return; }
   if (el.id === 'ftRange'){ const sl = $('#ftSl'); if (sl) sl.style.setProperty('--x', el.value + '%'); return; }
   if (el.id === 'dnNota'){ dnSugPintar(); return; }
   if (el.id === 'dnBusca'){ S.ui.dnBusca = el.value; const l = $('#dnLista'); if (l) l.innerHTML = dnListaHTML(); return; }
@@ -5777,6 +5913,8 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('change', async e => {
   const el = e.target;
+  if (el.classList && el.classList.contains('ft-bulk')){ const fs = [...el.files]; el.value = ''; if (fs.length) await ftImportar(fs); return; }
+  if (el.dataset && el.dataset.ftd){ const a = ftAsignar(el.dataset.ftd, el.value, null); render(); ftClasHoja(S.ui.ftClasTodas); if (a) toast(a); return; }
   if (el.classList && el.classList.contains('ft-file')){ const fs = [...el.files]; el.value = ''; const d = ($('#ftDia') || {}).value || ftDiaSel; if (fs.length) await ftAnadir(fs, el.dataset.pose, d); return; }
   if (el.id === 'ftDia' && ftDiaSel){ ftMoverDia(ftDiaSel, el.value); return; }
   if (el.id === 'dnHuT'){ const o = document.querySelector('.dn-huo'); if (o) o.hidden = el.value === 'acum'; return; }
