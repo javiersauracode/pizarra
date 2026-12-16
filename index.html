@@ -1625,7 +1625,20 @@ body.kb-on .co-pk-ay{display:none}
 .ft-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .ft-cel{position:relative;padding:0;border:0;background:none;color:inherit;border-radius:10px}
 .ft-cel .ft-img{border-radius:10px}
-.ft-cel.a .ft-img,.ft-cel.b .ft-img{outline:3px solid var(--brand);outline-offset:-3px}
+.ft-cel.sel .ft-img{outline:3px solid var(--brand);outline-offset:-3px}
+.mt-sw{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 2px 2px} .mt-sw b{font-size:15px}
+.ft-dia{margin-bottom:12px;padding:10px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.ft-dia-h{display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px;padding:0 2px 8px;color:var(--text);text-align:left}
+.ft-dia-h small{display:inline-flex;align-items:center;gap:6px;color:var(--muted)} .ft-dia-h .i{width:15px;height:15px}
+.ft-dia-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.ft-cel.vac{aspect-ratio:3/4;border:2px dashed var(--line);display:grid;place-items:center;color:var(--muted)} .ft-cel.vac .ft-cel-d{color:var(--muted);text-shadow:none}
+.ft-cel-d{font-size:10px}
+.ft-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.ft-slot{display:flex;flex-direction:column;gap:2px} .ft-slot b{font-size:14px;margin-top:4px} .ft-slot small{color:var(--muted);font-size:11.5px;line-height:1.3}
+.ft-slot-i{display:block;cursor:pointer;border-radius:12px;overflow:hidden}
+.ft-slot-i > span{aspect-ratio:3/4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:2px dashed var(--line);border-radius:12px;color:var(--muted);background:var(--surface2)}
+.ft-slot-i > span .i{width:26px;height:26px}
+.ft-slot-b{display:flex;gap:6px;margin-top:6px} .ft-slot-b .btn{flex:1}
 .ft-cel-d{position:absolute;left:6px;bottom:6px;color:#fff;font-size:11px;font-weight:750;text-shadow:0 1px 3px rgba(0,0,0,.8)}
 .ft-cel-m{position:absolute;top:6px;right:6px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;font-style:normal;color:#fff;background:var(--brand)}
 .ft-pie{margin:14px 2px 0;text-align:center}
@@ -1658,6 +1671,50 @@ body.kb-on .co-pk-ay{display:none}
 .slw-avs i,.slw-ses i{width:8px;align-self:stretch;border-radius:4px;background:var(--bc);flex-shrink:0}
 .slw-avs span,.slw-ses span{flex:1;min-width:0;display:flex;flex-direction:column} .slw-avs small,.slw-ses small{color:var(--muted)} .slw-avs em,.slw-ses em{font-style:normal;font-weight:700;white-space:nowrap}
 .slw-ses{margin-top:14px} .slw-ses summary{cursor:pointer;color:var(--muted);font-weight:700;font-size:13px;margin-bottom:6px}
+/* Cierre de mes: saldos, repaso, patrimonio y meta */
+.dc-sals,.dc-sems{display:grid;gap:8px}
+.dc-sal{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:14px;padding:10px 10px 10px 12px;transition:border-color .2s}
+.dc-sal.ok{border-color:color-mix(in srgb,var(--ok) 60%,var(--line));border-left-color:var(--ok)} .dc-sal.dif{border-color:color-mix(in srgb,#F2A33A 60%,var(--line));border-left-color:#F2A33A}
+.dc-sal-t{flex:1;min-width:0;display:flex;flex-direction:column} .dc-sal-t small{color:var(--muted);font-size:12px}
+.dc-sal-d:empty{display:none} .dc-sal.ok .dc-sal-d{color:var(--ok);font-weight:700} .dc-sal.dif .dc-sal-d{color:#C77A12;font-weight:700}
+.dc-sal .dc-in{padding:0 8px} .dc-sal .dc-in input{width:74px;font-size:16px}
+.dc-ok{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--surface2);color:var(--muted)} .dc-sal.ok .dc-ok{background:var(--ok);color:#fff}
+.dc-sem{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.dc-sem > i{width:12px;height:12px;border-radius:50%;flex:none;background:var(--muted)}
+.dc-sem.ok > i{background:var(--ok)} .dc-sem.amb > i{background:#F2C94C} .dc-sem.off > i{background:#EB5757} .dc-sem.sin > i{background:var(--line)}
+.dc-sem > span:not(.dn-ico){flex:1;min-width:0;display:flex;flex-direction:column} .dc-sem small{color:var(--muted);font-size:12px} .dc-sem em{font-style:normal;font-weight:800}
+.dc-sem.off em{color:#EB5757} .dc-sem.amb em{color:#C99A1C}
+.dc-leg{display:flex;flex-wrap:wrap;gap:12px;margin:8px 4px 0;font-size:12px;color:var(--muted)} .dc-leg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.dc-leg .ok i{background:var(--ok)} .dc-leg .amb i{background:#F2C94C} .dc-leg .off i{background:#EB5757}
+.dc-pat-h{display:flex;align-items:center;gap:12px} .dc-pat-h > span{font-size:26px} .dc-pat-h div{flex:1;display:flex;flex-direction:column} .dc-pat-h small{color:var(--muted);font-size:12px} .dc-pat-h b{font-size:24px}
+.dc-pat-h em{font-style:normal;font-weight:800;font-size:15px} .dc-pat-h em.ok{color:var(--ok)} .dc-pat-h em.off{color:#EB5757}
+.dc-pat-g{display:flex;align-items:flex-end;gap:4px;height:76px;margin:12px 0 18px}
+.dc-pat-g i{flex:1;position:relative;border-radius:4px 4px 2px 2px;background:color-mix(in srgb,var(--brand) 30%,var(--surface2))} .dc-pat-g i.on{background:var(--brand)}
+.dc-pat-g s{position:absolute;left:0;right:0;bottom:-16px;text-align:center;text-decoration:none;font-size:10px;color:var(--muted);text-transform:uppercase}
+.dc-pat-l{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px} .dc-pat-l span{flex:1;min-width:90px;background:var(--surface2);border-radius:10px;padding:6px 8px;display:flex;flex-direction:column} .dc-pat-l small{font-size:11px;color:var(--muted)}
+.dc-pat-l b.ok{color:var(--ok)} .dc-pat-l b.off{color:#EB5757}
+.dc-meta{display:flex;flex-direction:column;gap:4px} .dc-meta small{color:var(--muted)} .dc-meta b{font-size:16px}
+.dc-meta-r{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px} .dc-meta-r button{padding:7px 12px;border-radius:99px;background:var(--surface2);font-weight:700;font-size:13px;color:var(--text)}
+.dc-meta-r button.on.ok{background:var(--ok);color:#fff} .dc-meta-r button.on.medias{background:#F2C94C;color:#3a2e00} .dc-meta-r button.on.no{background:#EB5757;color:#fff}
+#dcNota{width:100%;border:0;background:var(--surface2);border-radius:10px;padding:10px 12px;font:inherit;font-size:16px;color:var(--text);resize:vertical;margin-bottom:6px}
+.dc-hu-i{width:46px;flex:none} .dc-hu-i .dn-pig{animation:none}
+.dc-eta{color:var(--muted);font-size:11.5px}
+.dn-meta{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;margin:0 0 12px;background:color-mix(in srgb,#F2C94C 16%,var(--surface));border:1px solid color-mix(in srgb,#F2C94C 45%,var(--line))}
+.dn-meta > span{font-size:22px} .dn-meta div{display:flex;flex-direction:column} .dn-meta small{color:var(--muted);font-size:12px} .dn-meta b{font-size:15px}
+/* Huchas en carrusel */
+.dn-hucha{background:var(--surface)}
+.dn-hcar{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:4px -14px 0;-webkit-overflow-scrolling:touch}
+.dn-hcar::-webkit-scrollbar{display:none}
+.dn-hsl{flex:0 0 100%;scroll-snap-align:center;padding:8px 14px 4px;box-sizing:border-box;background:radial-gradient(110% 80% at 50% 28%,color-mix(in srgb,var(--c) 26%,transparent),transparent 70%)}
+.dn-hsl-n{display:flex;flex-direction:column;align-items:center} .dn-hsl-n b{font-size:18px} .dn-hsl-n small{color:var(--muted)}
+.dn-hsl .dn-hucha-n b{color:var(--c);filter:brightness(.85)}
+.dn-hsl .dn-hbar em{background:linear-gradient(90deg,var(--c),#F5C518)}
+.dn-hucha-eta{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
+.dn-hsl-b{justify-content:center;margin-top:10px}
+.dn-hdots{display:flex;justify-content:center;gap:8px;margin-top:10px} .dn-hdots button{width:9px;height:9px;padding:0;border-radius:99px;background:color-mix(in srgb,var(--c) 40%,var(--line));transition:width .25s}
+.dn-hdots button.on{width:24px;background:var(--c)}
+.dn-hucha-tot{margin:8px 0 0;font-size:13px;color:var(--muted)} .dn-hucha-tot b{color:var(--text)}
+.dn-hnew{justify-content:center;margin-top:10px}
 .co-tf{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .co-selbar{position:sticky;top:calc(58px + env(safe-area-inset-top));z-index:6;margin:10px 0 0;padding:10px 12px;border-radius:14px;background:var(--surface);border:1px solid #2F80ED;display:flex;flex-direction:column;gap:6px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .co-selbar-h{display:flex;justify-content:space-between;align-items:center} .co-selbar small{color:var(--muted)}
@@ -1809,16 +1866,16 @@ body.kb-on .co-pk-ay{display:none}
 .dn-pig-w{position:relative;width:min(280px,82%);margin:2px auto 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .dn-pig{display:block;width:100%;height:auto;overflow:visible;animation:pigBob 3.2s ease-in-out infinite;transform-origin:50% 90%}
 .dn-pig.wiggle{animation:pigWiggle .7s ease, pigBob 3.2s ease-in-out .7s infinite}
-.pig-body{fill:#F7B6CF}
-.pig-line{fill:none;stroke:#D9739B;stroke-width:3}
-.pig-legs rect,.pig-ear,.pig-snout{fill:#EE97B8;stroke:#D9739B;stroke-width:3}
-.pig-ear.b{fill:#F2A7C3}
-.pig-tail{fill:none;stroke:#D9739B;stroke-width:4;stroke-linecap:round}
-.pig-nos{fill:#C55C84}
+.pig-body{fill:var(--pb,#F7B6CF)}
+.pig-line{fill:none;stroke:var(--pl,#D9739B);stroke-width:3}
+.pig-legs rect,.pig-ear,.pig-snout{fill:var(--pe,#EE97B8);stroke:var(--pl,#D9739B);stroke-width:3}
+.pig-ear.b{fill:var(--pk,#F2A7C3)}
+.pig-tail{fill:none;stroke:var(--pl,#D9739B);stroke-width:4;stroke-linecap:round}
+.pig-nos{fill:var(--pn,#C55C84)}
 .pig-eye ellipse{fill:#3B2230}
 .pig-eye{transform-box:fill-box;transform-origin:center;animation:pigBlink 4.6s infinite}
-.pig-cheek{fill:#F28CB0;opacity:.6}
-.pig-slot{fill:#8E3B5C}
+.pig-cheek{fill:var(--pc,#F28CB0);opacity:.6}
+.pig-slot{fill:var(--ps,#8E3B5C)}
 .pig-shine{fill:#fff;opacity:.35}
 .pig-liq{transition:transform 1.4s cubic-bezier(.25,.9,.3,1)}
 .pig-wave{animation:pigWave 2.4s linear infinite}
@@ -3311,10 +3368,11 @@ function etapaCard(m, ctx){
     ${empezada ? `<div class="et-tiles">${tiles.join('')}</div>` : ''}
   </div>`;
 }
-const HEALTH_TABS = [['metricas', 'Métricas'], ['nutricion', 'Nutrición'], ['fuerza', 'Fuerza'], ['pasos', 'Pasos'], ['fotos', 'Fotos']];
+const HEALTH_TABS = [['metricas', 'Métricas'], ['nutricion', 'Nutrición'], ['fuerza', 'Fuerza'], ['pasos', 'Pasos']];
 const healthTabs = () => { const off = new Set(S.health.tabsOff || []), l = HEALTH_TABS.filter(([k]) => !off.has(k)); return l.length ? l : [HEALTH_TABS[0]]; };
 function viewHealth(){
   if (S.health.tab === 'macros') S.health.tab = 'nutricion';
+  if (S.health.tab === 'fotos'){ S.health.tab = 'metricas'; S.ui.mtVista = 'fotos'; }   // las fotos viven ahora dentro de Métricas
   if (!healthTabs().some(([k]) => k === S.health.tab)) S.health.tab = healthTabs()[0][0];   // la pestaña Macros ya no existe: sus tarjetas están en Nutrición
   const t = S.health.tab;
   const vl = NC ? [] : visList();
@@ -3328,9 +3386,10 @@ function viewHealth(){
         <div class="row-btns" style="margin-top:10px"><button class="btn ghost sm" data-act="visorImportar" data-id="${esc(p.id)}">Actualizar copia</button><button class="btn ghost sm danger" data-act="visorQuitar" data-id="${esc(p.id)}">Quitar</button></div></div>`; })() : ''}`;
   // Arriba a la derecha, en cada pestaña con datos que llegan de fuera: «Pegar» (lee el portapapeles y lo importa
   // directamente) y el botón de importar (despliega la hoja para elegir un archivo o pegar el texto a mano)
-  const imp = VIS ? null : {metricas:['healthPaste', 'healthImport', 'pesadas'], pasos:['stepsPaste', 'stepsImport', 'pasos'], nutricion:['nutriPaste', 'nutriImport', 'nutrición'], fuerza:['fuerzaPaste', 'fuerzaImport', 'entrenos']}[t];
-  const acts = (t === 'fotos' && !VIS && ftL().length ? `<label class="btn sm hl-paste">${ic('camera')} Foto<input type="file" class="ft-file" accept="image/*" multiple hidden></label>` : '')
-    + ((t === 'metricas' || t === 'pasos') && !VIS ? `<button class="btn ghost sm" data-act="${t === 'pasos' ? 'stepsGoal' : 'healthGoal'}">${ic('flag')} Objetivo</button>` : '')
+  const imp = VIS || (t === 'metricas' && S.ui.mtVista === 'fotos') ? null : {metricas:['healthPaste', 'healthImport', 'pesadas'], pasos:['stepsPaste', 'stepsImport', 'pasos'], nutricion:['nutriPaste', 'nutriImport', 'nutrición'], fuerza:['fuerzaPaste', 'fuerzaImport', 'entrenos']}[t];
+  const fotos = t === 'metricas' && S.ui.mtVista === 'fotos';
+  const acts = fotos ? (VIS ? '' : `<button class="btn sm hl-paste" data-act="ftNuevoDia">${ic('camera')} Nuevo día</button>`)
+    : ((t === 'metricas' || t === 'pasos') && !VIS ? `<button class="btn ghost sm" data-act="${t === 'pasos' ? 'stepsGoal' : 'healthGoal'}">${ic('flag')} Objetivo</button>` : '')
     + (imp ? `<button class="icon-btn hl-hbtn" data-act="${imp[1]}" aria-label="Añadir o importar ${imp[2]}" title="Añadir a mano o importar">${ic('upload')}</button>
       <button class="btn sm hl-paste" data-act="${imp[0]}" aria-label="Pegar ${imp[2]} del portapapeles">${ic('paste')} Pegar</button>` : '');
   const head = `<div class="sec-h"><h1>HEALTH</h1>${acts ? `<div class="hl-acts">${acts}</div>` : ''}</div>${who}
@@ -3338,18 +3397,18 @@ function viewHealth(){
   if (t === 'nutricion') return head + viewNutricion();
   if (t === 'pasos') return head + viewPasos();
   if (t === 'fuerza') return head + viewFuerza();
-  if (t === 'fotos') return head + viewFotos();
   return head + viewMetricas();
 }
-/* ---------- Fotos de progreso (16-12-2026): Health → Fotos ----------
-   S.health.fotos = [{id, d:'AAAA-MM-DD', pose:'frente'|'perfil'|'espalda', nota}] viaja con ajustes/health. La imagen
-   (reducida a 1600 px) se queda en este dispositivo, en IndexedDB «axis-adjuntos» con la clave 'ft-' + id, como los
-   adjuntos de Dinero: no se sube a Nextcloud.
-   Arriba, la comparación de dos fotos de la misma pose (lado a lado o deslizando una sobre otra) con el tiempo, el peso
-   y la grasa entre las dos; debajo, la galería por meses. Por defecto compara la primera y la última de esa pose. */
-const FT_POSES = [['frente', 'Frente'], ['perfil', 'Perfil'], ['espalda', 'Espalda']];
+/* ---------- Fotos de progreso (16-12-2026): Health → Métricas → conmutador «peso | fotos» ----------
+   Las fotos van por días: cada día tiene un hueco por pose (frente, perfil, espalda y abdomen con los brazos tras la cabeza).
+   S.health.fotos = [{id, d:'AAAA-MM-DD', pose, nota}] viaja con ajustes/health (una foto por día y pose). La imagen (reducida a
+   1600 px) se queda en este dispositivo: IndexedDB «axis-adjuntos», clave 'ft-' + id, como los adjuntos de Dinero.
+   Arriba se comparan dos días con la misma pose (lado a lado o deslizando una sobre otra) con el tiempo, el peso y la grasa
+   entre ellos; por defecto, el primero y el último con esa pose. Debajo, los días con sus cuatro huecos. */
+const FT_POSES = [['frente', 'Frente', 'De frente, brazos relajados'], ['perfil', 'Perfil', 'De lado, brazos relajados'], ['espalda', 'Espalda', 'De espaldas, brazos relajados'], ['abdomen', 'Abdomen', 'Brazos detrás de la cabeza, marcando abdomen']];
 const ftL = () => (Array.isArray(S.health.fotos) ? S.health.fotos : (S.health.fotos = [])).slice().sort((a, b) => a.d.localeCompare(b.d) || String(a.id).localeCompare(String(b.id)));
 const ftPoseN = p => (FT_POSES.find(x => x[0] === p) || FT_POSES[0])[1];
+const ftDe = (d, pose) => ftL().find(f => f.d === d && f.pose === pose);
 function ftPeso(d){ // la pesada más cercana a esa fecha (como mucho a 4 días)
   let best = null, bd = 4.5; weights().forEach(w => { const dd = Math.abs((parseISO(w.t.slice(0, 10)) - parseISO(d)) / 864e5); if (dd < bd){ bd = dd; best = w; } }); return best;
 }
@@ -3357,7 +3416,7 @@ function ftPar(){ // las dos fotos que se comparan: las elegidas o, si no, la pr
   const all = ftL(), pose = S.ui.ftPose || (all.length ? all[all.length - 1].pose : 'frente'), l = all.filter(f => f.pose === pose);
   let A = l.find(f => f.id === S.ui.ftA), B = l.find(f => f.id === S.ui.ftB);
   if (!A) A = l[0]; if (!B || B === A) B = l.length > 1 ? l.filter(f => f !== A).pop() : null;
-  if (A && B && (A.d > B.d || (A.d === B.d && ftL().indexOf(A) > ftL().indexOf(B)))) [A, B] = [B, A];
+  if (A && B && A.d > B.d) [A, B] = [B, A];
   return {pose, A, B};
 }
 const ftImg = (f, cls = '') => `<div class="ft-img ${cls}" data-ft="${esc(f.id)}"></div>`;
@@ -3367,8 +3426,9 @@ function ftDelta(A, B){
   const dias = Math.round((parseISO(B.d) - parseISO(A.d)) / 864e5), wa = ftPeso(A.d), wb = ftPeso(B.d);
   const kg = wa && wb ? wb.kg - wa.kg : null, gr = wa && wb && wa.fat && wb.fat ? wb.fat - wa.fat : null;
   const sg = (v, u, dec = 1) => v == null ? '–' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toLocaleString('es-ES', {minimumFractionDigits:dec, maximumFractionDigits:dec}) + u;
+  const cl = v => v == null ? '' : v < 0 ? 'down' : v > 0 ? 'up' : '';
   const t = dias >= 60 ? `${Math.round(dias / 30.4)} meses` : dias >= 14 ? `${Math.round(dias / 7)} semanas` : `${dias} día${dias === 1 ? '' : 's'}`;
-  return `<div class="ft-delta"><div><small>Tiempo</small><b>${t}</b></div><div><small>Peso</small><b class="${kg == null ? '' : kg < 0 ? 'down' : kg > 0 ? 'up' : ''}">${sg(kg, ' kg')}</b></div><div><small>Grasa</small><b class="${gr == null ? '' : gr < 0 ? 'down' : gr > 0 ? 'up' : ''}">${sg(gr, ' %')}</b></div></div>`;
+  return `<div class="ft-delta"><div><small>Tiempo</small><b>${t}</b></div><div><small>Peso</small><b class="${cl(kg)}">${sg(kg, ' kg')}</b></div><div><small>Grasa</small><b class="${cl(gr)}">${sg(gr, ' %')}</b></div></div>`;
 }
 const ftCap = (f, l) => { const w = ftPeso(f.d); return `<figcaption><small>${l}</small><b>${ftFecha(f.d)}</b><span>${w ? fmtKg(w.kg) + (w.fat ? ' · ' + String(w.fat).replace('.', ',') + ' %' : '') : 'sin pesada cerca'}</span></figcaption>`; };
 function viewFotos(){
@@ -3376,50 +3436,68 @@ function viewFotos(){
   const all = ftL(), {pose, A, B} = ftPar(), modo = S.ui.ftModo === 'desliza' ? 'desliza' : 'lado';
   setTimeout(ftPintar);
   if (!all.length) return `<div class="ft-hero"><div class="ft-hero-i">${ic('camera')}</div><b>Tu progreso, en fotos</b>
-    <p>Hazte una foto de frente, de perfil y de espalda cada 2–4 semanas, con la misma luz, a la misma hora y en el mismo sitio. Aquí las comparas lado a lado o deslizando una sobre otra, con el peso de esos días.</p>
-    <label class="btn">${ic('camera')} Añadir la primera foto<input type="file" class="ft-file" accept="image/*" multiple hidden></label>
+    <p>Cada día de fotos tiene cuatro poses: frente, perfil, espalda y abdomen con los brazos detrás de la cabeza. Hazlas cada 2–4 semanas con la misma luz, a la misma hora y en el mismo sitio; aquí comparas la misma pose entre dos días, con el peso de cada uno.</p>
+    <button class="btn" data-act="ftNuevoDia">${ic('camera')} Primer día de fotos</button>
     <small>Las fotos se quedan solo en este dispositivo: no se suben a Nextcloud.</small></div>`;
   const pills = `<div class="pills ft-pills">${FT_POSES.map(([k, n]) => { const c = all.filter(f => f.pose === k).length; return `<button class="pill ${pose === k ? 'on' : ''}" data-act="ftPoseF" data-v="${k}">${n}<small>${c}</small></button>`; }).join('')}</div>`;
+  const desc = (FT_POSES.find(p => p[0] === pose) || [])[2] || '';
   let cmp;
-  if (!A) cmp = `<div class="ft-cmp ft-cmp-v"><p class="muted small">Aún no hay fotos de ${ftPoseN(pose).toLowerCase()}.</p></div>`;
-  else if (!B) cmp = `<div class="ft-cmp"><div class="ft-cmp-h"><b>Comparar · ${ftPoseN(pose)}</b></div><div class="ft-uno">${ftImg(A)}${ftCap(A, 'Primera foto')}</div>
-    <p class="muted small" style="margin:8px 0 0">Añade otra foto de ${ftPoseN(pose).toLowerCase()} para ver el antes y el después.</p></div>`;
+  if (!A) cmp = `<div class="ft-cmp"><div class="ft-cmp-h"><b>Comparar · ${ftPoseN(pose)}</b></div><p class="muted small" style="margin:0">Aún no hay fotos de esta pose (${desc.toLowerCase()}). Añádelas en un día de fotos.</p></div>`;
+  else if (!B) cmp = `<div class="ft-cmp"><div class="ft-cmp-h"><b>Comparar · ${ftPoseN(pose)}</b></div><div class="ft-uno" data-act="ftVer" data-id="${esc(A.id)}">${ftImg(A)}${ftCap(A, 'Primera foto')}</div>
+    <p class="muted small" style="margin:8px 0 0">Cuando tengas esta pose en otro día, aquí verás el antes y el después.</p></div>`;
   else cmp = `<div class="ft-cmp"><div class="ft-cmp-h"><b>Comparar · ${ftPoseN(pose)}</b>
       <div class="dv-switch" role="tablist" aria-label="Forma de comparar"><button class="${modo === 'lado' ? 'on' : ''}" data-act="ftModo" data-v="lado" aria-label="Lado a lado">${ic('columns')}</button><button class="${modo === 'desliza' ? 'on' : ''}" data-act="ftModo" data-v="desliza" aria-label="Deslizar">${ic('sliders')}</button></div></div>
     ${modo === 'lado' ? `<div class="ft-dos"><figure data-act="ftVer" data-id="${esc(A.id)}">${ftImg(A)}${ftCap(A, 'Antes')}</figure><figure data-act="ftVer" data-id="${esc(B.id)}">${ftImg(B)}${ftCap(B, 'Después')}</figure></div>`
       : `<div class="ft-sl" id="ftSl" style="--x:50%">${ftImg(B)}${ftImg(A, 'ft-top')}<span class="ft-tag l">Antes · ${fmtShort(A.d)}</span><span class="ft-tag r">Después · ${fmtShort(B.d)}</span><i class="ft-sl-l"></i><input type="range" id="ftRange" min="0" max="100" value="50" aria-label="Deslizar entre antes y después"></div>`}
     ${ftDelta(A, B)}
-    <p class="muted small" style="margin:8px 0 0">Toca una foto de la galería para ponerla como «Antes» o «Después».</p></div>`;
-  const meses = {}; all.filter(f => f.pose === pose).slice().reverse().forEach(f => (meses[f.d.slice(0, 7)] = meses[f.d.slice(0, 7)] || []).push(f));
-  const gal = Object.entries(meses).map(([m, l]) => `<div class="ft-mes">${(x => x[0].toUpperCase() + x.slice(1))(parseISO(m + '-01').toLocaleDateString('es-ES', {month:'long', year:'numeric'}))}<small>${l.length}</small></div>
-    <div class="ft-grid">${l.map(f => `<button class="ft-cel ${A && A.id === f.id ? 'a' : ''} ${B && B.id === f.id ? 'b' : ''}" data-act="ftVer" data-id="${esc(f.id)}">${ftImg(f)}<span class="ft-cel-d">${fmtShort(f.d)}</span>${A && A.id === f.id ? '<i class="ft-cel-m">A</i>' : B && B.id === f.id ? '<i class="ft-cel-m">D</i>' : ''}</button>`).join('')}</div>`).join('');
-  return pills + cmp + `<div class="ft-galh"><b>Galería · ${ftPoseN(pose)}</b><label class="btn ghost sm">${ic('plus')} Añadir<input type="file" class="ft-file" accept="image/*" multiple hidden></label></div>`
-    + (gal || `<p class="muted small">Sin fotos de esta pose.</p>`) + `<p class="muted small ft-pie">${all.length} foto${all.length === 1 ? '' : 's'} en este dispositivo · no se suben a Nextcloud.</p>`;
+    <p class="muted small" style="margin:8px 0 0">Toca una foto de un día para ponerla como «Antes» o «Después».</p></div>`;
+  const dias = [...new Set(all.map(f => f.d))].sort().reverse();
+  const gal = dias.map(d => { const w = ftPeso(d);
+    return `<div class="ft-dia"><button class="ft-dia-h" data-act="ftDia" data-d="${d}"><b>${(x => x[0].toUpperCase() + x.slice(1))(parseISO(d).toLocaleDateString('es-ES', {weekday:'short', day:'numeric', month:'long', year:'numeric'}))}</b><small>${w ? fmtKg(w.kg) : ''}${ic('edit')}</small></button>
+      <div class="ft-dia-g">${FT_POSES.map(([k, n]) => { const f = ftDe(d, k), m = f && A && A.id === f.id ? 'A' : f && B && B.id === f.id ? 'D' : '';
+        return f ? `<button class="ft-cel ${m ? 'sel' : ''} ${k === pose ? 'pz' : ''}" data-act="ftVer" data-id="${esc(f.id)}">${ftImg(f)}<span class="ft-cel-d">${n}</span>${m ? `<i class="ft-cel-m">${m}</i>` : ''}</button>`
+          : `<button class="ft-cel vac" data-act="ftDia" data-d="${d}"><span>${ic('plus')}</span><span class="ft-cel-d">${n}</span></button>`; }).join('')}</div></div>`; }).join('');
+  return pills + cmp + `<div class="ft-galh"><b>Días de fotos</b><button class="btn ghost sm" data-act="ftNuevoDia">${ic('plus')} Nuevo día</button></div>${gal}
+    <p class="muted small ft-pie">${all.length} foto${all.length === 1 ? '' : 's'} en ${dias.length} día${dias.length === 1 ? '' : 's'} · solo en este dispositivo, no se suben a Nextcloud.</p>`;
+}
+let ftDiaSel = null;
+function ftDiaHoja(d){
+  ftDiaSel = d; const hay = ftL().some(f => f.d === d);
+  coHoja(`${coCab(hay ? 'Día de fotos' : 'Nuevo día de fotos')}
+    <div class="fields"><div class="field"><label for="ftDia">Día</label><input type="date" id="ftDia" value="${d}" max="${TODAY()}"></div></div>
+    <div class="ft-slots">${FT_POSES.map(([k, n, ds]) => { const f = ftDe(d, k);
+      return `<div class="ft-slot ${f ? 'on' : ''}"><label class="ft-slot-i">${f ? ftImg(f) : `<span>${ic('camera')}<small>Añadir</small></span>`}<input type="file" class="ft-file" data-pose="${k}" accept="image/*" hidden></label>
+        <b>${n}</b><small>${ds}</small>${f ? `<div class="ft-slot-b"><button class="btn ghost sm" data-act="ftVer" data-id="${esc(f.id)}">Ver</button><button class="btn ghost sm danger" data-act="ftQuitar" data-id="${esc(f.id)}" aria-label="Quitar foto de ${n}">${ic('trash')}</button></div>` : ''}</div>`; }).join('')}</div>
+    <p class="muted small" style="margin:10px 2px 0">Cada foto queda en este día y en su pose; toca una que ya tenga foto para cambiarla. La comparación es siempre entre la misma pose.</p>
+    <div class="sheet-f">${hay ? `<button class="btn ghost danger" data-act="ftDiaBorrar" data-d="${d}">Borrar el día</button>` : '<span></span>'}<button class="btn" data-act="closeSheet">Listo</button></div>`, 'co-ed');
+  ftPintar();
+}
+function ftMoverDia(de, a){
+  if (!/^\d{4}-\d\d-\d\d$/.test(a || '') || a === de) return;
+  const l = ftL().filter(f => f.d === de), choca = l.filter(f => ftDe(a, f.pose));
+  if (choca.length){ toast(`El ${ftFecha(a)} ya tiene ${choca.map(f => ftPoseN(f.pose).toLowerCase()).join(', ')}: borra esas fotos antes`); ftDiaHoja(de); return; }
+  l.forEach(f => { f.d = a; }); ftDiaSel = a; save(); render(); ftDiaHoja(a); if (l.length) toast(`Fotos movidas al ${ftFecha(a)}`);
+}
+async function ftAnadir(files, pose, d){
+  const f = files[0]; if (!f || !pose || !d) return;
+  if (!/^image\//.test(f.type || 'image/')){ toast(`«${f.name}» no es una imagen`); return; }
+  try {
+    const b = await dnReducir(f), id = 'f' + uid() + uid(); await ADJ.put('ft-' + id, b);
+    const old = ftDe(d, pose); if (old) ADJ.del('ft-' + old.id);
+    S.health.fotos = [...ftL().filter(x => x !== old), {id, d, pose, nota:''}]; S.ui.ftPose = pose;
+    if (old){ if (S.ui.ftA === old.id) S.ui.ftA = id; if (S.ui.ftB === old.id) S.ui.ftB = id; }
+    save(); render(); ftDiaHoja(d); toast(`${ftPoseN(pose)} del ${ftFecha(d)} ${old ? 'cambiada' : 'guardada'}`);
+  } catch (_) { toast('No se pudo guardar la foto en este dispositivo'); }
 }
 function ftHoja(id){
   const f = ftL().find(x => x.id === id); if (!f) return; const w = ftPeso(f.d), {A, B} = ftPar();
-  coHoja(`${coCab('Foto de progreso')}
+  coHoja(`${coCab(ftPoseN(f.pose) + ' · ' + ftFecha(f.d))}
     <div class="ft-big">${ftImg(f)}</div>
-    <div class="fields" style="margin-top:12px"><div class="field half"><label for="ftD">Fecha</label><input type="date" id="ftD" value="${f.d}"></div>
-      <div class="field half"><label for="ftP">Pose</label><select id="ftP">${FT_POSES.map(([k, n]) => `<option value="${k}" ${f.pose === k ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
-      <div class="field"><label for="ftN">Nota</label><input id="ftN" value="${esc(f.nota || '')}" placeholder="p. ej. en ayunas, después de entrenar" autocomplete="off"></div></div>
-    <p class="muted small" style="margin:2px 2px 10px">${w ? `Pesada más cercana: ${fmtKg(w.kg)}${w.fat ? ' · grasa ' + String(w.fat).replace('.', ',') + ' %' : ''} (${fmtShort(w.t.slice(0, 10))})` : 'No hay pesadas a menos de 4 días de esta foto.'}</p>
-    <div class="row-btns"><button class="btn ghost sm ${A && A.id === f.id ? 'on' : ''}" data-act="ftComo" data-id="${esc(f.id)}" data-v="A">Poner como «Antes»</button><button class="btn ghost sm ${B && B.id === f.id ? 'on' : ''}" data-act="ftComo" data-id="${esc(f.id)}" data-v="B">Poner como «Después»</button></div>
-    <div class="sheet-f"><button class="btn ghost danger" data-act="ftBorrar" data-id="${esc(f.id)}">Eliminar</button><button class="btn" data-act="ftGuardar" data-id="${esc(f.id)}">Guardar</button></div>`, 'co-ed');
+    <p class="muted small" style="margin:10px 2px">${(FT_POSES.find(p => p[0] === f.pose) || [])[2] || ''} · ${w ? `pesada más cercana: ${fmtKg(w.kg)}${w.fat ? ' · grasa ' + String(w.fat).replace('.', ',') + ' %' : ''} (${fmtShort(w.t.slice(0, 10))})` : 'sin pesadas a menos de 4 días'}</p>
+    <div class="fields"><div class="field"><label for="ftN">Nota</label><input id="ftN" value="${esc(f.nota || '')}" placeholder="p. ej. en ayunas, después de entrenar" autocomplete="off"></div></div>
+    <div class="row-btns" style="margin-top:10px"><button class="btn ghost sm ${A && A.id === f.id ? 'on' : ''}" data-act="ftComo" data-id="${esc(f.id)}" data-v="A">Poner como «Antes»</button><button class="btn ghost sm ${B && B.id === f.id ? 'on' : ''}" data-act="ftComo" data-id="${esc(f.id)}" data-v="B">Poner como «Después»</button></div>
+    <div class="sheet-f"><button class="btn ghost" data-act="ftDia" data-d="${f.d}">Ver el día</button><button class="btn" data-act="ftGuardar" data-id="${esc(f.id)}">Guardar</button></div>`, 'co-ed');
   ftPintar();
-}
-async function ftAnadir(files){
-  const nuevas = [];
-  for (const f of files){
-    if (!/^image\//.test(f.type || 'image/')){ toast(`«${f.name}» no es una imagen`); continue; }
-    try { const b = await dnReducir(f), id = 'f' + uid() + uid(); await ADJ.put('ft-' + id, b);
-      const lm = f.lastModified ? iso(new Date(f.lastModified)) : TODAY();
-      nuevas.push({id, d:/^\d{4}-\d\d-\d\d$/.test(lm) && lm <= TODAY() ? lm : TODAY(), pose:S.ui.ftPose || 'frente', nota:''});
-    } catch (_) { toast('No se pudo guardar la foto en este dispositivo'); }
-  }
-  if (!nuevas.length) return;
-  S.health.fotos = [...ftL(), ...nuevas]; S.ui.ftPose = nuevas[0].pose; S.ui.ftB = nuevas[nuevas.length - 1].id; save(); render();
-  if (nuevas.length === 1) ftHoja(nuevas[0].id); else toast(`${nuevas.length} fotos añadidas: toca cada una para cambiar su fecha o su pose`);
 }
 /* ---------- Pasos diarios: Health Connect (Android, p. ej. Podómetro) · app Salud del iPhone (con Atajos) ---------- */
 const fmtSteps = n => n == null || isNaN(n) ? '–' : String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
@@ -4584,10 +4662,14 @@ const COMIDA_ACTS = {
   ftComo(el){ const f = ftL().find(x => x.id === el.dataset.id); if (!f) return; const {A, B} = ftPar(); S.ui.ftPose = f.pose;
     if (el.dataset.v === 'A'){ S.ui.ftA = f.id; if (B && B.id === f.id) S.ui.ftB = ''; } else { S.ui.ftB = f.id; if (A && A.id === f.id) S.ui.ftA = ''; }
     closeSheet(); render(); toast(`Foto del ${fmtShort(f.d)} como «${el.dataset.v === 'A' ? 'Antes' : 'Después'}»`); },
-  ftGuardar(el){ const f = (S.health.fotos || []).find(x => x.id === el.dataset.id); if (!f) return; const d = ($('#ftD') || {}).value;
-    if (/^\d{4}-\d\d-\d\d$/.test(d || '')) f.d = d; f.pose = ($('#ftP') || {}).value || f.pose; f.nota = (($('#ftN') || {}).value || '').trim(); S.ui.ftPose = f.pose; save(); closeSheet(); render(); toast('Foto guardada'); },
-  ftBorrar(el){ const id = el.dataset.id; if (!confirm('¿Eliminar esta foto? No se puede recuperar.')) return; S.health.fotos = (S.health.fotos || []).filter(x => x.id !== id); ADJ.del('ft-' + id);
-    if (S.ui.ftA === id) S.ui.ftA = ''; if (S.ui.ftB === id) S.ui.ftB = ''; save(); closeSheet(); render(); toast('Foto eliminada'); },
+  ftGuardar(el){ const f = (S.health.fotos || []).find(x => x.id === el.dataset.id); if (!f) return; f.nota = (($('#ftN') || {}).value || '').trim(); save(); closeSheet(); render(); toast('Foto guardada'); },
+  ftQuitar(el){ const id = el.dataset.id, f = ftL().find(x => x.id === id); if (!f || !confirm(`¿Quitar la foto de ${ftPoseN(f.pose).toLowerCase()} del ${fmtShort(f.d)}? No se puede recuperar.`)) return;
+    S.health.fotos = ftL().filter(x => x.id !== id); ADJ.del('ft-' + id); if (S.ui.ftA === id) S.ui.ftA = ''; if (S.ui.ftB === id) S.ui.ftB = ''; save(); render(); ftDiaHoja(f.d); toast('Foto quitada'); },
+  ftDiaBorrar(el){ const d = el.dataset.d, l = ftL().filter(f => f.d === d); if (!l.length || !confirm(`¿Borrar las ${l.length} fotos del ${fmtShort(d)}? No se pueden recuperar.`)) return;
+    l.forEach(f => ADJ.del('ft-' + f.id)); S.health.fotos = ftL().filter(f => f.d !== d); save(); closeSheet(); render(); toast('Día de fotos borrado'); },
+  ftDia(el){ ftDiaHoja(el.dataset.d); },
+  ftNuevoDia(){ ftDiaHoja(TODAY()); },
+  mtVista(el){ S.ui.mtVista = el.dataset.v; save(); render(); },
   salaMas(el){ const b = salaBicho(el.dataset.id); if (!b || b.est === 'libre') return; const pr = salaProg(b), m = +el.dataset.v || 15;
     if (pr.fin){ b.dur = Math.ceil((Date.now() - b.ini) / 60000) + m; } else b.dur += m; b.avisado = false; salaLog(`${b.n}: +${m} min`); save(); render(); },
   salaBorrar(el){ const D = salaD(), b = salaBicho(el.dataset.id); if (!b || !confirm(`¿Quitar a ${b.n} de la sala?`)) return;
@@ -4693,6 +4775,8 @@ const COMIDA_ACTS = {
      hucha:{n, obj},
      presuCta: cuenta desde la que se reparte el presupuesto a las cuentas de gasto (cierre de mes, paso 3),
      cierres:{'AAAA-MM':{f, aho, tr}} → meses cerrados con el asistente de cierre (dnCierreAbrir),
+     notas:{'AAAA-MM':{txt, de:'mes en cuyo cierre se escribió', f, res:'ok'|'medias'|'no'}} → la meta de cada mes (se ve arriba en Finanzas ese mes),
+     huchas[].acum:true → hucha de «solo acumular» (sin objetivo),
      v
    }
    → Nextcloud: ajustes/dinero (un archivo; si crece mucho, pasar los movimientos a una entidad por mes en modelo.js
@@ -4907,7 +4991,7 @@ function dnHucha(id){ // nivel: lo ahorrado (de una hucha o de todas) frente a s
 }
 function dnHuchaHoja(id){ // ver una hucha: lo ahorrado, su objetivo y sus aportaciones con fecha
   const h = dnHuchaDe(id); if (!h) return; const x = dnHucha(id), l = dnAportes(id), c = dnCta(h.cta);
-  coHoja(`${coCab('🐷 ' + esc(h.n))}<div class="dn-remh ok"><b>${fmtEur(x.saldo)}</b><small>ahorrado${x.obj ? ` de ${fmtEur0(x.obj)} · ${Math.round(x.pct * 100)} %` : ''}${c ? ` · en ${esc(c.n)}` : ''}</small></div>
+  coHoja(`${coCab('🐷 ' + esc(h.n))}<div class="dn-remh ok"><b>${fmtEur(x.saldo)}</b><small>${dnHuAcum(h) ? 'acumulado · solo acumular' : 'ahorrado'}${x.obj ? ` de ${fmtEur0(x.obj)} · ${Math.round(x.pct * 100)} %` : ''}${c ? ` · en ${esc(c.n)}` : ''}</small></div>${dnHuEtaTxt(id) ? `<p class="muted small" style="margin:8px 2px 0">${dnHuEtaTxt(id)}</p>` : ''}
     ${x.obj ? `<i class="dn-bar dn-hbar" style="margin:10px 0"><em style="width:${Math.round(x.pct * 100)}%;--c:${h.color || '#F2A7C3'}"></em></i>` : ''}
     <div class="dn-lbl" style="margin-top:12px">Aportaciones (${l.length})</div>
     ${l.length ? `<div class="dn-inv-l">${l.map(m => `<button data-act="dnMovEditar" data-id="${m.id}"><span>${fmtShort(m.f)} · ${esc(m.nota || 'Ahorro')}</span><b>${fmtEur(m.imp)}</b></button>`).join('')}</div>` : '<p class="muted small">Aún no hay aportaciones. Usa «Aportar» o una transferencia marcada como ahorro.</p>'}
@@ -4919,9 +5003,10 @@ function dnHuchaEdHoja(id){
   coHoja(`${coCab(id ? 'Editar hucha' : 'Nueva hucha')}
     <div class="fields"><div class="field"><label for="dnHuN">Propósito</label><input id="dnHuN" value="${esc(h.n)}" placeholder="p. ej. Fondo de emergencia, Viaje, Coche" autocomplete="off"></div>
       <div class="field half"><label for="dnHuC">Cuenta donde está</label><select id="dnHuC"><option value="">Sin cuenta</option>${ctas}</select></div>
-      <div class="field half"><label for="dnHuO">Objetivo</label><input id="dnHuO" inputmode="decimal" enterkeyhint="done" value="${h.obj ? dnNum(dnParse(h.obj)) : ''}" placeholder="p. ej. 6.000"></div>
+      <div class="field half"><label for="dnHuT">Tipo</label><select id="dnHuT"><option value="obj" ${id && dnHuAcum(h) ? '' : 'selected'}>Con objetivo</option><option value="acum" ${id && dnHuAcum(h) ? 'selected' : ''}>Solo acumular</option></select></div>
+      <div class="field half dn-huo" ${id && dnHuAcum(h) ? 'hidden' : ''}><label for="dnHuO">Objetivo</label><input id="dnHuO" inputmode="decimal" enterkeyhint="done" value="${h.obj ? dnNum(dnParse(h.obj)) : ''}" placeholder="p. ej. 6.000"></div>
       <div class="field half"><label for="dnHuK">Color</label><input type="color" id="dnHuK" value="${esc(h.color || '#F2A7C3')}"></div></div>
-    <p class="muted small" style="margin:4px 2px 0">Cuenta como ahorro lo que transfieres a esta hucha, no el saldo de la cuenta: si la cuenta gasta, lo ahorrado se queda.</p>
+    <p class="muted small" style="margin:4px 2px 0">«Solo acumular»: sin objetivo; el cerdito se ve lleno en cuanto tenga dinero. Cuenta como ahorro lo que transfieres a esta hucha, no el saldo de la cuenta: si la cuenta gasta, lo ahorrado se queda.</p>
     <div class="sheet-f">${id ? `<button class="btn ghost danger" data-act="dnHuchaBorrar" data-id="${id}">Eliminar</button>` : '<span></span>'}<button class="btn" data-act="dnHuchaGuardar" data-id="${id || ''}">Guardar</button></div>`, 'co-ed dn-sheet');
 }
 function dnRacha(){ // meses seguidos (hasta este) ahorrando (o apartando lo que tocaba, si el ahorro es una cifra fija)
@@ -5010,7 +5095,7 @@ function dnCiPend(){ // mes por cerrar: hoy si es el último día; los 10 primer
 }
 const dnCiMes = () => { const h = TODAY(); return dnCiPend() || (+h.slice(8, 10) <= 10 ? dnMesMas(h.slice(0, 7), -1) : h.slice(0, 7)); };
 let dnCi = null;
-const DN_CI_PASOS = [['aho', 'Ahorro'], ['presu', 'Presupuesto'], ['tr', 'Transferencias']];
+const DN_CI_PASOS = [['sal', 'Saldos'], ['rep', 'Repaso'], ['aho', 'Ahorro'], ['presu', 'Presupuesto'], ['tr', 'Transferencias']];
 /* Lo que sobra en cada cuenta de gasto: lo asignado − lo gastado − lo ya llevado a huchas desde ella ese mes */
 function dnCiSobras(ym){
   const D = S.dinero, pc = dnPresuCtas(ym), out = [];
@@ -5024,7 +5109,7 @@ function dnCierreAbrir(ym){
   const A = dnAhoP(ym), hu = dnHuchas(), aho = {}, h1 = hu.find(h => h.cta) || hu[0];
   hu.forEach(h => { aho[h.id] = h === h1 ? A.falta : 0; });
   const sig = dnMesMas(ym, 1);
-  dnCi = {ym, sig, paso:0, aho, hecho:{}, res:{aho:0, tr:0, n:0}};
+  dnCi = {ym, sig, paso:0, aho, sal:{}, nota:null, hecho:{}, res:{aho:0, tr:0, n:0, aj:0}};
   dnPE = dnPEnuevo(dnPresu(sig), sig);
   let ov = $('#dnCi'); if (!ov){ ov = document.createElement('div'); ov.id = 'dnCi'; ov.className = 'dc-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); document.body.appendChild(ov); }
   document.body.classList.add('locked', 'dc-on'); dnCiPintar();
@@ -5041,7 +5126,8 @@ function dnCiTransfs(){ // paso 3: una transferencia por cuenta de gasto (menos 
 }
 function dnCiPaso(){
   const D = S.dinero, C = dnCi, mes = n => parseISO(n + '-01').toLocaleDateString('es-ES', {month:'long'}), M = mes(C.ym), N = mes(C.sig);
-  if (C.paso === 0){
+  const K = dnCiK(); if (K === 'sal') return dnCiSal(); if (K === 'rep') return dnCiRep();
+  if (K === 'aho'){
     const A = dnAhoP(C.ym), hu = dnHuchas(), so = dnCiSobras(C.ym), rep = dnRed(Object.values(C.aho).reduce((s, v) => s + (v || 0), 0));
     const max = Math.max(A.asig, A.gas), w = v => (Math.max(0, v) / Math.max(1, max) * 100).toFixed(1);
     const hero = C.hecho.aho ? ['🎉', `¡${fmtEur0(C.res.aho)} a salvo!`, `Ya está en tus huchas. Lo que quedó sin apartar sigue en tus cuentas de gasto.`]
@@ -5054,18 +5140,18 @@ function dnCiPaso(){
     if (C.hecho.aho) body += `<div class="dc-done">✓ Transferencias de ahorro apuntadas</div>`;
     else if (A.falta > 0 && hu.length){
       body += `<div class="dc-lbl">¿A qué hucha va?</div><div class="dc-hus">${hu.map(h => { const x = dnHucha(h.id);
-        return `<label class="dc-hu" style="--c:${h.color || '#F2A7C3'}"><span class="dc-hu-i">🐷</span><span class="dc-hu-t"><b>${esc(h.n)}</b><small>${fmtEur0(x.saldo)}${x.obj ? ` de ${fmtEur0(x.obj)}` : ''}</small>${x.obj ? `<i><em style="width:${Math.round(x.pct * 100)}%"></em></i>` : ''}</span><span class="dc-in"><input inputmode="decimal" enterkeyhint="done" data-ciaho="${h.id}" value="${C.aho[h.id] ? dnNum(C.aho[h.id]) : ''}" placeholder="0"><i>€</i></span></label>`; }).join('')}</div>
+        return `<label class="dc-hu" style="--c:${h.color || '#F2A7C3'}"><span class="dc-hu-i">${dnCerdito(dnHuVis(h.id), h.color || '#F2A7C3', '-ci' + h.id)}</span><span class="dc-hu-t"><b>${esc(h.n)}</b><small>${fmtEur0(x.saldo)}${x.obj ? ` de ${fmtEur0(x.obj)}` : ' · solo acumular'}</small>${x.obj ? `<small class="dc-eta">${dnHuEtaTxt(h.id)}</small>` : ''}${x.obj ? `<i><em style="width:${Math.round(x.pct * 100)}%"></em></i>` : ''}</span><span class="dc-in"><input inputmode="decimal" enterkeyhint="done" data-ciaho="${h.id}" value="${C.aho[h.id] ? dnNum(C.aho[h.id]) : ''}" placeholder="0"><i>€</i></span></label>`; }).join('')}</div>
         <div class="dc-sum" id="dcSum">${dnCiSumHTML(rep, A.falta)}</div>
         ${so.some(x => x.v > 0) ? `<p class="dc-tip">💡 Sale de lo que sobró en cada cuenta: ${so.filter(x => x.v > 0).map(x => `${esc(dnCta(x.cta).n)} <b>${fmtEur0(x.v)}</b>`).join(' · ')}</p>` : ''}`;
     } else if (A.falta > 0) body += `<p class="dc-tip">💡 Aún no tienes huchas. Créalas en Finanzas → Ahorro y vuelve a este paso.</p>`;
     return {hero, body};
   }
-  if (C.paso === 1){
+  if (K === 'presu'){
     const ref = dnMesDatos(C.ym).cat;
     return {hero:['🧭', `Prepara ${N}`, `Ajusta cuánto quieres gastar en cada categoría y con qué cuenta. A la derecha ves lo que gastaste en ${M} para comparar.`],
       body:`<div class="dc-card dc-pe">${dnPEHtml(ref)}</div>`};
   }
-  if (C.paso === 2){
+  if (K === 'tr'){
     const T = dnCiTransfs(), o = dnCta(T.orig), tot = dnRed(C.tr.filter(t => t.on && !t.hecho).reduce((s, t) => s + (t.imp || 0), 0));
     const hero = C.hecho.tr ? ['✅', 'Dinero repartido', `Cada cuenta de gasto ya tiene lo suyo para ${N}.`] : ['💸', `Reparte el dinero de ${N}`, `Desde ${o ? esc(o.n) : 'tu cuenta de reparto'} a cada cuenta de gasto, lo que le toca según el presupuesto.`];
     let body = `<div class="dc-card"><div class="field"><label for="dcOrig">Sale de</label><select id="dcOrig">${dnCtaOpts(T.orig, 'Elige la cuenta de reparto')}</select></div></div>`;
@@ -5081,20 +5167,21 @@ function dnCiPaso(){
   }
   const r = C.res;
   return {hero:['🏁', `¡${M[0].toUpperCase() + M.slice(1)} cerrado!`, `Todo listo para empezar ${N} con buen pie.`],
-    body:`<div class="dc-fin"><div><span>🐷</span><b>${fmtEur0(r.aho)}</b><small>a tus huchas</small></div><div><span>🧭</span><b>${fmtEur0(dnPresuTot(C.sig))}</b><small>presupuesto de ${N}</small></div><div><span>💸</span><b>${fmtEur0(r.tr)}</b><small>${r.n} transferencia${r.n === 1 ? '' : 's'}</small></div></div>`};
+    body:`<div class="dc-fin"><div><span>🐷</span><b>${fmtEur0(r.aho)}</b><small>a tus huchas</small></div><div><span>🧭</span><b>${fmtEur0(dnPresuTot(C.sig))}</b><small>presupuesto de ${N}</small></div><div><span>💸</span><b>${fmtEur0(r.tr)}</b><small>${r.n} transferencia${r.n === 1 ? '' : 's'}</small></div></div>${r.aj ? `<p class="dc-tip">🔍 ${r.aj} ajuste${r.aj === 1 ? '' : 's'} de saldo apuntado${r.aj === 1 ? '' : 's'}.</p>` : ''}${(D.notas || {})[C.sig] ? `<div class="dn-meta" style="margin-top:12px"><span>📝</span><div><small>Tu meta para ${N}</small><b>${esc(D.notas[C.sig].txt)}</b></div></div>` : ''}<div style="margin-top:12px">${dnPatriHTML(C.ym, true)}</div>`};
 }
 const dnCiSumHTML = (rep, falta) => `<span>Repartido</span><b class="${rep > falta + .005 ? 'off' : ''}">${fmtEur(rep)} <small>de ${fmtEur(falta)}</small></b>${rep < falta - .005 ? `<small class="muted">${fmtEur(dnRed(falta - rep))} se quedan en tus cuentas</small>` : rep > falta + .005 ? '<small class="off">Es más de lo que sobró</small>' : ''}`;
 function dnCiPintar(){
-  const ov = $('#dnCi'); if (!ov || !dnCi) return; const C = dnCi, fin = C.paso >= 3, {hero, body} = dnCiPaso();
+  const ov = $('#dnCi'); if (!ov || !dnCi) return; const C = dnCi, fin = C.paso >= DN_CI_PASOS.length, {hero, body} = dnCiPaso(), K = dnCiK();
   const pasoTxt = fin ? 'Cierre completado' : `Paso ${C.paso + 1} de ${DN_CI_PASOS.length} · ${DN_CI_PASOS[C.paso][1]}`;
-  const sigTxt = fin ? 'Volver a Finanzas' : C.paso === 0 ? (C.hecho.aho || !(dnAhoP(C.ym).falta > 0) || !dnHuchas().length ? 'Siguiente' : '🐷 Llevar a las huchas') : C.paso === 1 ? 'Guardar presupuesto' : C.hecho.tr || !(C.tr || []).some(t => t.on && !t.hecho && t.imp > 0) ? 'Terminar' : '💸 Hacer transferencias';
+  const sigTxt = fin ? 'Volver a Finanzas' : K === 'sal' ? dnCiSalBtn() : K === 'rep' ? 'Siguiente' : K === 'aho' ? (C.hecho.aho || !(dnAhoP(C.ym).falta > 0) || !dnHuchas().length ? 'Siguiente' : '🐷 Apartar') : K === 'presu' ? 'Guardar presupuesto' : C.hecho.tr || !(C.tr || []).some(t => t.on && !t.hecho && t.imp > 0) ? 'Terminar' : '💸 Hacer transferencias';
   ov.innerHTML = `<div class="dc-top"><div class="dc-prog" role="progressbar" aria-valuemin="0" aria-valuemax="${DN_CI_PASOS.length}" aria-valuenow="${Math.min(C.paso + 1, DN_CI_PASOS.length)}">${DN_CI_PASOS.map((p, i) => `<i class="${i < C.paso || fin ? 'ok' : i === C.paso ? 'on' : ''}"></i>`).join('')}</div>
       <div class="dc-top-r"><small>${pasoTxt}</small><button class="icon-btn" data-act="dnCiX" aria-label="Salir del cierre">${ic('x')}</button></div></div>
     <div class="dc-body" id="dcBody"><div class="dc-kicker">Cierre de ${dnMesTxt(C.ym)}</div><div class="dc-hero"><span class="dc-emo">${hero[0]}</span><h1>${hero[1]}</h1><p>${hero[2]}</p></div>${body}</div>
-    <div class="dc-foot">${C.paso > 0 && !fin ? `<button class="btn ghost" data-act="dnCiAtras">${ic('left')} Atrás</button>` : '<span></span>'}${C.paso === 0 && !C.hecho.aho && dnAhoP(C.ym).falta > 0 && dnHuchas().length ? '<button class="btn ghost" data-act="dnCiSaltar">Ahora no</button>' : ''}<button class="btn dc-go" data-act="dnCiSig">${sigTxt}</button></div>`;
+    <div class="dc-foot">${C.paso > 0 && !fin ? `<button class="btn ghost" data-act="dnCiAtras">${ic('left')} Atrás</button>` : '<span></span>'}${K === 'aho' && !C.hecho.aho && dnAhoP(C.ym).falta > 0 && dnHuchas().length ? '<button class="btn ghost" data-act="dnCiSaltar">Ahora no</button>' : ''}<button class="btn dc-go" data-act="dnCiSig">${sigTxt}</button></div>`;
   const b = $('#dcBody'); if (b) b.scrollTop = 0;
-  if (C.paso === 1) dnPESuma();
+  if (K === 'presu') dnPESuma();
 }
+const dnCiSalBtn = () => dnCiCtasSal().some(c => { const d = dnCiSalDif(c.id); return d != null && Math.abs(d) >= .01; }) ? '🔍 Apuntar ajustes y seguir' : 'Siguiente';
 /* Paso 1 → transferencias marcadas como ahorro: de cada hucha, desde las cuentas donde sobró (si no llega, la de reparto) */
 function dnCiAhorrar(){
   const D = S.dinero, C = dnCi, fecha = C.ym === TODAY().slice(0, 7) ? TODAY() : dnUltDia(C.ym), mes = parseISO(C.ym + '-01').toLocaleDateString('es-ES', {month:'long'});
@@ -5110,12 +5197,123 @@ function dnCiAhorrar(){
 }
 function dnPERepCat(cid, foco){ // repinta solo el bloque de una categoría (sin mover el scroll)
   const el = $('#pe-' + cid), c = dnCat(cid); if (!el || !c) return;
-  el.outerHTML = dnPECat(c, dnCi && dnCi.paso === 1 ? dnMesDatos(dnCi.ym).cat : null); dnPESuma();
+  el.outerHTML = dnPECat(c, dnCiK() === 'presu' ? dnMesDatos(dnCi.ym).cat : null); dnPESuma();
   if (foco){ const l = document.querySelectorAll(`[data-pev="${cid}"]`); if (l.length) l[l.length - 1].focus(); }
 }
 function dnCiBanner(){
   const ym = dnCiPend(); if (!ym) return ''; const A = dnAhoP(ym), mes = parseISO(ym + '-01').toLocaleDateString('es-ES', {month:'long'});
-  return `<button class="dc-ban" data-act="dnCierre" data-v="${ym}"><span class="dc-ban-e">🗓️</span><span><b>${ym === TODAY().slice(0, 7) ? 'Hoy toca cerrar ' + mes : 'Cierra ' + mes}</b><small>3 pasos: ${A.falta > 0 ? 'ahorrar ' + fmtEur0(A.falta) : 'ahorro'}, presupuesto y transferencias</small></span>${ic('chev')}</button>`;
+  return `<button class="dc-ban" data-act="dnCierre" data-v="${ym}"><span class="dc-ban-e">🗓️</span><span><b>${ym === TODAY().slice(0, 7) ? 'Hoy toca cerrar ' + mes : 'Cierra ' + mes}</b><small>5 pasos: saldos, repaso, ${A.falta > 0 ? 'ahorrar ' + fmtEur0(A.falta) : 'ahorro'}, presupuesto y transferencias</small></span>${ic('chev')}</button>`;
+}
+
+/* ---- Cierre de mes · pasos nuevos (16-12-2026): cuadrar saldos y repaso del mes ----
+   Saldos: cada cuenta (las subcuentas, con su madre) con lo que dice Axis hoy y el saldo que ves en el banco; la diferencia se
+   apunta como gasto o ingreso «Ajuste del cierre» (sin categoría) para que lo que sobra del presupuesto sea real.
+   Repaso: semáforo de categorías (gastado frente a presupuesto), tu meta del mes que cierras (¿la cumpliste?), patrimonio (suma
+   de los saldos de todas las cuentas a fin de mes, con 12 meses) y la meta para el mes siguiente → dinero.notas[AAAA-MM] =
+   {txt, de, f, res:'ok'|'medias'|'no'}, que se ve arriba en Finanzas todo ese mes. */
+const dnCiK = () => dnCi ? (DN_CI_PASOS[dnCi.paso] || ['fin'])[0] : '';
+const dnCiCtasSal = () => S.dinero.cuentas.filter(c => !c.arch && !dnMadre(c));
+const dnNumS = v => (v < 0 ? '-' : '') + dnNum(v);
+const dnCiDifTxt = d => d == null ? '' : Math.abs(d) < .01 ? '✓ Cuadra' : d < 0 ? `Faltan ${fmtEur(-d)} · ajuste de gasto` : `Sobran ${fmtEur(d)} · ajuste de ingreso`;
+function dnCiSalDif(id){ const v = dnCi.sal[id]; if (v == null || String(v).trim() === '') return null; const b = dnParse(v); return b == null ? null : dnRed(b - dnSaldoG(id, TODAY())); }
+function dnCiSal(){
+  const C = dnCi, l = dnCiCtasSal(), hoy = TODAY();
+  const fila = c => { const ax = dnSaldoG(c.id, hoy), v = C.sal[c.id], dif = dnCiSalDif(c.id), hj = dnHijas(c.id).length;
+    return `<div class="dc-sal ${dif == null ? '' : Math.abs(dif) < .01 ? 'ok' : 'dif'}" id="dcS-${c.id}" style="--c:${c.color || '#2F80ED'}">${dnIco(c)}
+      <span class="dc-sal-t"><b>${esc(c.n)}</b><small>En Axis: ${fmtEur(ax)}${hj ? ` · con ${hj} subcuenta${hj === 1 ? '' : 's'}` : ''}</small><small class="dc-sal-d" id="dcSd-${c.id}">${dnCiDifTxt(dif)}</small></span>
+      <span class="dc-in"><input inputmode="decimal" enterkeyhint="done" data-cisal="${c.id}" value="${v != null ? esc(v) : ''}" placeholder="${dnNumS(ax)}" aria-label="Saldo en el banco de ${esc(c.n)}"><i>€</i></span>
+      <button class="dc-ok" data-act="dnCiSalOk" data-id="${c.id}" aria-label="Cuadra con Axis">${ic('check')}</button></div>`; };
+  const fecha = C.ym < hoy.slice(0, 7) ? 'con fecha ' + fmtShort(dnUltDia(C.ym)) : 'con fecha de hoy';
+  return {hero:['🔍', 'Cuadra tus cuentas', 'Antes de ahorrar, comprueba que Axis dice lo mismo que tu banco. Escribe el saldo que ves ahora en cada cuenta, o toca ✓ si coincide.'],
+    body:l.length ? `<div class="dc-sals">${l.map(fila).join('')}</div>
+      <p class="dc-tip">💡 Si falta dinero, se apunta un gasto «Ajuste del cierre» sin categoría (${fecha}) y lo que sobra del presupuesto baja a lo real. Si sobra, un ingreso. Si prefieres buscar el movimiento que falta, deja la cuenta vacía.</p>`
+      : `<p class="dc-tip">💡 Aún no tienes cuentas en Finanzas.</p>`};
+}
+function dnCiAjustar(){ // crea los ajustes de las cuentas que no cuadran; devuelve cuántos
+  const D = S.dinero, C = dnCi, f = C.ym < TODAY().slice(0, 7) ? dnUltDia(C.ym) : TODAY(); let n = 0;
+  dnCiCtasSal().forEach(c => { const dif = dnCiSalDif(c.id); if (dif == null || Math.abs(dif) < .01) return;
+    D.movs.push({id:uid() + uid(), ts:Date.now(), tipo:dif < 0 ? 'gasto' : 'ingreso', imp:Math.abs(dif), cta:c.id, cat:'', f, nota:'Ajuste del cierre', adj:[]}); n++; });
+  C.res.aj = (C.res.aj || 0) + n; if (n){ dnTocar(); save(); }
+  return n;
+}
+const dnPatri = hasta => dnRed(S.dinero.cuentas.reduce((s, c) => s + dnSaldo(c.id, hasta), 0));
+const dnFinMes = ym => ym === TODAY().slice(0, 7) ? TODAY() : dnUltDia(ym);
+function dnPatriSerie(ym, n = 12){ // [{ym, v}] de los últimos n meses (desde el primero con movimientos)
+  const pri = dnMeses()[0] || ym, out = [];
+  for (let i = n - 1; i >= 0; i--){ const y = dnMesMas(ym, -i); if (y < pri) continue; out.push({ym:y, v:dnPatri(dnFinMes(y))}); }
+  return out;
+}
+function dnPatriHTML(ym, corto){
+  const S0 = dnPatriSerie(ym), act = S0[S0.length - 1] || {v:dnPatri(dnFinMes(ym))}, ant = S0.length > 1 ? S0[S0.length - 2].v : null, dp = ant == null ? null : dnRed(act.v - ant);
+  const med = S0.length > 1 ? dnRed((act.v - S0[0].v) / (S0.length - 1)) : null, M = dnMesDatos(ym), tasa = M.ing > 0 && dp != null ? dp / M.ing : null;
+  const lo = Math.min(...S0.map(x => x.v)), hi = Math.max(...S0.map(x => x.v)), h = v => hi > lo ? 18 + (v - lo) / (hi - lo) * 82 : 60;
+  const sg = v => (v > 0 ? '+' : v < 0 ? '−' : '') + fmtEur0(Math.abs(v));
+  return `<div class="dc-card dc-pat"><div class="dc-pat-h"><span>🏦</span><div><small>Patrimonio a fin de ${parseISO(ym + '-01').toLocaleDateString('es-ES', {month:'long'})}</small><b>${fmtEur0(act.v)}</b></div>${dp != null ? `<em class="${dp >= 0 ? 'ok' : 'off'}">${sg(dp)}</em>` : ''}</div>
+    ${S0.length > 1 ? `<div class="dc-pat-g">${S0.map((x, i) => `<i class="${i === S0.length - 1 ? 'on' : ''}" style="height:${h(x.v).toFixed(0)}%" title="${dnMesTxt(x.ym)}: ${fmtEur0(x.v)}"><s>${parseISO(x.ym + '-01').toLocaleDateString('es-ES', {month:'narrow'})}</s></i>`).join('')}</div>` : ''}
+    ${corto ? '' : `<div class="dc-pat-l">${med != null ? `<span><small>Media de ${S0.length - 1} mes${S0.length === 2 ? '' : 'es'}</small><b class="${med >= 0 ? 'ok' : 'off'}">${sg(med)}/mes</b></span>` : ''}<span><small>Ingresado en el mes</small><b>${fmtEur0(M.ing)}</b></span>${tasa != null ? `<span><small>Tasa de ahorro</small><b>${Math.round(tasa * 100)} %</b></span>` : ''}</div>
+      <small class="muted">La suma de los saldos de todas tus cuentas. Con ingresos que cambian cada mes, fíjate más en la media de lo que crece que en la tasa (es solo orientativa).</small>`}</div>`;
+}
+const DN_SEM = g => g == null ? 'sin' : g <= .9 ? 'ok' : g <= 1 ? 'amb' : 'off';
+function dnCiRep(){
+  const D = S.dinero, C = dnCi, ym = C.ym, P = dnPresu(ym), M = dnMesDatos(ym), mes = y => parseISO(y + '-01').toLocaleDateString('es-ES', {month:'long'});
+  const l = D.cats.map(c => ({c, a:dnPV(P[c.id]), g:dnRed(M.cat.get(c.id) || 0)})).filter(x => x.a > 0 || x.g > 0);
+  if (M.cat.get('')) l.push({c:{n:'Sin categoría', ico:'📦', color:'#6B7280'}, a:0, g:dnRed(M.cat.get(''))});
+  l.forEach(x => { x.r = x.a > 0 ? x.g / x.a : null; x.s = DN_SEM(x.r); });
+  const ord = {off:0, amb:1, sin:2, ok:3}; l.sort((x, y) => ord[x.s] - ord[y.s] || (y.r || 0) - (x.r || 0));
+  const nOff = l.filter(x => x.s === 'off').length;
+  const sem = l.map(x => `<div class="dc-sem ${x.s}"><i></i>${dnIco(x.c)}<span><b>${esc(x.c.n)}</b><small>${fmtEur0(x.g)}${x.a ? ' de ' + fmtEur0(x.a) : ' sin presupuesto'}</small></span><em>${x.r != null ? Math.round(x.r * 100) + ' %' : '–'}</em></div>`).join('');
+  const prev = (D.notas || {})[ym], N = C.nota != null ? C.nota : ((D.notas || {})[C.sig] || {}).txt || '';
+  const res = prev && prev.txt ? `<div class="dc-card dc-meta"><small>Tu meta para ${mes(ym)}</small><b>«${esc(prev.txt)}»</b><div class="dc-meta-r">${[['ok', '✓ La cumplí'], ['medias', '≈ A medias'], ['no', '✗ No']].map(([k, t]) => `<button class="${prev.res === k ? 'on ' + k : ''}" data-act="dnCiMetaRes" data-v="${k}">${t}</button>`).join('')}</div></div>` : '';
+  return {hero:[nOff ? '🚦' : '🌿', nOff ? `Te pasaste en ${nOff} categoría${nOff === 1 ? '' : 's'}` : `${mes(ym)[0].toUpperCase() + mes(ym).slice(1)} bajo control`, 'Mira en qué se fue el dinero, cómo va tu patrimonio y apunta qué quieres cambiar el mes que viene.'],
+    body:`${res}<div class="dc-lbl">Categorías</div>${l.length ? `<div class="dc-sems">${sem}</div><div class="dc-leg"><span class="ok"><i></i>hasta el 90 %</span><span class="amb"><i></i>90–100 %</span><span class="off"><i></i>te pasaste</span></div>` : '<p class="dc-tip">No hay gastos ni presupuesto en este mes.</p>'}
+      <div class="dc-lbl">Patrimonio</div>${dnPatriHTML(ym)}
+      <div class="dc-lbl">Tu meta para ${mes(C.sig)}</div>
+      <div class="dc-card"><textarea id="dcNota" rows="2" placeholder="p. ej. Restaurantes por debajo de 150 €">${esc(N)}</textarea><small class="muted">La verás arriba en Finanzas durante todo ${mes(C.sig)}, y en el próximo cierre te preguntaré si la cumpliste.</small></div>`};
+}
+function dnCiRepLeer(){ const t = $('#dcNota'); if (t && dnCi) dnCi.nota = t.value; }
+function dnCiRepGuardar(){ const D = S.dinero, C = dnCi; dnCiRepLeer(); const t = (C.nota || '').trim(); D.notas = D.notas || {};
+  if (t) D.notas[C.sig] = {...(D.notas[C.sig] || {}), txt:t, de:C.ym, f:TODAY()}; else delete D.notas[C.sig]; dnTocar(); save(); }
+function dnNotaCard(){
+  const ym = TODAY().slice(0, 7), n = (S.dinero.notas || {})[ym]; if (!n || !n.txt) return '';
+  return `<div class="dn-meta"><span>📝</span><div><small>Tu meta para ${parseISO(ym + '-01').toLocaleDateString('es-ES', {month:'long'})}${n.de ? ' · del cierre de ' + parseISO(n.de + '-01').toLocaleDateString('es-ES', {month:'long'}) : ''}</small><b>${esc(n.txt)}</b></div></div>`;
+}
+/* ---- Huchas (16-12-2026): cada una con su cerdito de su color, en un carrusel; con objetivo o «solo acumular» ----
+   h.acum = true (o sin objetivo) → hucha de acumulación: sin barra ni %, el cerdito se ve lleno en cuanto tiene dinero.
+   Ritmo: lo aportado en los últimos 6 meses (o desde la primera aportación) / meses → fecha estimada para el objetivo. */
+const dnHuAcum = h => !!h && (!!h.acum || !(dnParse(h.obj) > 0));
+function dnHuVis(id){ const h = dnHuchaDe(id), x = dnHucha(id); return dnHuAcum(h) ? (x.saldo > 0 ? .9 : 0) : x.pct; }
+function dnHuRitmo(id){
+  const l = dnAportes(id); if (!l.length) return null; const hoy = TODAY().slice(0, 7), desde = dnMesMas(hoy, -5);
+  const pri = l.reduce((a, m) => dnF(m).slice(0, 7) < a ? dnF(m).slice(0, 7) : a, hoy), ini = pri > desde ? pri : desde;
+  const meses = Math.max(1, (+hoy.slice(0, 4) - +ini.slice(0, 4)) * 12 + (+hoy.slice(5, 7) - +ini.slice(5, 7)) + 1);
+  const tot = l.filter(m => dnF(m).slice(0, 7) >= ini).reduce((s, m) => s + m.imp, 0);
+  return dnRed(tot / meses);
+}
+function dnHuEtaTxt(id){
+  const h = dnHuchaDe(id); if (!h || dnHuAcum(h)) return ''; const x = dnHucha(id), falta = dnRed((dnParse(h.obj) || 0) - (x.saldo || 0));
+  if (falta <= 0) return '🎉 Objetivo conseguido';
+  const r = dnHuRitmo(id); if (!(r > 0)) return 'Sin aportaciones en los últimos 6 meses';
+  const n = Math.ceil(falta / r), ym = dnMesMas(TODAY().slice(0, 7), n);
+  return `A este ritmo (≈ ${fmtEur0(r)}/mes): ${dnMesTxt(ym)}`;
+}
+function dnHuSlide(hu){
+  const x = dnHucha(hu.id), ac = dnHuAcum(hu), p = Math.round(x.pct * 100), col = hu.color || '#F2A7C3', c = dnCta(hu.cta), hitos = [25, 50, 75, 100], sig = hitos.find(v => v > p);
+  const msg = ac ? (x.saldo > 0 ? 'Hucha para acumular: sin objetivo, todo lo que entra suma.' : 'Aún vacía: aporta lo que quieras, sin objetivo.')
+    : p >= 100 ? '🎉 ¡Objetivo conseguido! Ponte uno nuevo cuando quieras.' : `Te faltan <b>${fmtEur0(Math.max(0, (dnParse(hu.obj) || 0) - x.saldo))}</b>${sig ? ` · próximo hito: <b>${sig} %</b>` : ''}`;
+  return `<div class="dn-hsl" data-id="${hu.id}" style="--c:${col}">
+    <div class="dn-hsl-n"><b>${esc(hu.n)}</b><small>${ac ? 'Solo acumular' : 'Objetivo ' + fmtEur0(dnParse(hu.obj))}${c ? ' · ' + esc(c.n) : ''}</small></div>
+    <div class="dn-pig-w" data-act="dnPig" data-id="${hu.id}">${dnCerdito(dnHuVis(hu.id), col, '-' + hu.id)}<div class="dn-coins" id="dnCoins-${hu.id}"></div></div>
+    <div class="dn-hucha-n"><b>${ac ? fmtEur0(x.saldo) : p + ' %'}</b><span>${ac ? 'acumulado' : fmtEur(x.saldo) + ' de ' + fmtEur0(dnParse(hu.obj))}</span></div>
+    ${ac ? '' : `<i class="dn-bar dn-hbar"><em style="width:${Math.min(100, p)}%"></em>${hitos.map(v => `<b class="${p >= v ? 'on' : ''}" style="left:${v}%"></b>`).join('')}</i>`}
+    <p class="dn-hucha-m">${msg}</p>${ac ? '' : `<p class="dn-hucha-eta">${dnHuEtaTxt(hu.id)}</p>`}
+    <div class="row-btns dn-hsl-b"><button class="btn ghost sm" data-act="dnHuchaVer" data-id="${hu.id}">Ver aportaciones</button><button class="btn sm" data-act="dnHuchaAportar" data-id="${hu.id}">🐷 Aportar</button></div></div>`;
+}
+function dnHuCarrusel(){
+  const L = dnHuchas(); if (!L.length) return '';
+  const sel = Math.max(0, L.findIndex(h => h.id === S.ui.dnHuSel));
+  setTimeout(() => { const c = $('#dnHcar'); if (c && sel) c.scrollLeft = sel * c.clientWidth; });
+  return `<div class="dn-hcar" id="dnHcar">${L.map(dnHuSlide).join('')}</div>
+    ${L.length > 1 ? `<div class="dn-hdots" id="dnHdots">${L.map((h, i) => `<button class="${i === sel ? 'on' : ''}" style="--c:${h.color || '#F2A7C3'}" data-act="dnHuIr" data-i="${i}" aria-label="${esc(h.n)}"></button>`).join('')}</div>` : ''}`;
 }
 
 /* ---- Adjuntos: en este dispositivo (IndexedDB) ---- */
@@ -5151,7 +5349,7 @@ function viewDinero(){
   const t = S.ui.dnTab || 'cuentas';
   if (dnRecAplicar()){ dnTocar(); save(); }
   const seg = `<div class="seg dn-seg" role="tablist">${[['cuentas', 'Cuentas'], ['movs', 'Movimientos'], ['presu', 'Presupuesto'], ['ahorro', 'Ahorro']].map(([k, l]) => `<button class="${t === k ? 'on' : ''}" data-act="dnTab" data-v="${k}" role="tab">${l}</button>`).join('')}</div>`;
-  const ban = dnCiBanner();
+  const ban = dnCiBanner() + dnNotaCard();
   if (t === 'movs') return ban + seg + viewDnMovs();
   if (t === 'presu') return ban + seg + viewDnPresu();
   if (t === 'ahorro') return ban + seg + viewDnAhorro();
@@ -5281,17 +5479,18 @@ function viewDnPresu(){
     <div class="row-btns" style="margin-top:14px"><button class="btn ghost sm" data-act="dnCierre">🗓️ Cierre de mes</button></div>`;
 }
 /* Hucha: un cerdito que se llena (monedas doradas con su ola) hasta el objetivo. Se mece, parpadea y, al tocarlo, le cae una moneda. */
-function dnCerdito(pct){
+function dnCerdito(pct, col = '#F2A7C3', k = ''){
   const top = 46, bot = 176, y = bot - (bot - top) * pct;
-  return `<svg class="dn-pig" viewBox="0 0 260 210" role="img" aria-label="Hucha al ${Math.round(pct * 100)} %">
-    <defs><clipPath id="pigClip"><ellipse cx="132" cy="112" rx="92" ry="68"/></clipPath>
-      <linearGradient id="pigOro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset="1" stop-color="#E9A800"/></linearGradient></defs>
+  const v = `--pb:${slSh(col, 1.3)};--pe:${slSh(col, .93)};--pk:${col};--pl:${slSh(col, .78)};--pn:${slSh(col, .62)};--pc:${slSh(col, .9)};--ps:${slSh(col, .45)}`;
+  return `<svg class="dn-pig" viewBox="0 0 260 210" role="img" aria-label="Hucha al ${Math.round(pct * 100)} %" style="${v}">
+    <defs><clipPath id="pigClip${k}"><ellipse cx="132" cy="112" rx="92" ry="68"/></clipPath>
+      <linearGradient id="pigOro${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset="1" stop-color="#E9A800"/></linearGradient></defs>
     <g class="pig-legs"><rect x="66" y="160" width="24" height="34" rx="9"/><rect x="104" y="166" width="22" height="30" rx="9"/><rect x="150" y="166" width="22" height="30" rx="9"/><rect x="184" y="160" width="24" height="34" rx="9"/></g>
     <path class="pig-tail" d="M222 104c14-6 20 6 12 12-8 6-14-4-4-10 8-5 16-2 18 4"/>
     <path class="pig-ear" d="M72 58 82 20 112 50z"/><path class="pig-ear b" d="M150 48 170 16 186 54z"/>
     <ellipse class="pig-body" cx="132" cy="112" rx="92" ry="68"/>
-    <g clip-path="url(#pigClip)"><g id="pigLiq" class="pig-liq" style="transform:translateY(${y.toFixed(1)}px)">
-      <path class="pig-wave" d="M-130 8 q16 -10 32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 V200 H-130z" fill="url(#pigOro)"/>
+    <g clip-path="url(#pigClip${k})"><g id="pigLiq${k}" class="pig-liq" style="transform:translateY(${y.toFixed(1)}px)">
+      <path class="pig-wave" d="M-130 8 q16 -10 32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 t32 0 V200 H-130z" fill="url(#pigOro${k})"/>
       <g class="pig-coins"><circle cx="70" cy="40" r="7"/><circle cx="120" cy="60" r="6"/><circle cx="170" cy="34" r="7"/><circle cx="200" cy="70" r="5"/><circle cx="96" cy="86" r="6"/><circle cx="150" cy="96" r="7"/></g></g></g>
     <ellipse class="pig-shine" cx="104" cy="72" rx="34" ry="12" transform="rotate(-18 104 72)"/>
     <ellipse class="pig-line" cx="132" cy="112" rx="92" ry="68"/>
@@ -5333,15 +5532,10 @@ function viewDnAhorro(){
       <i class="dn-pbar sm">${x.asig > 0 && !x.fuera ? `<s style="width:${(x.asig / mx * 100).toFixed(1)}%"></s>${barraP(x, mx)}` : ''}</i>
       <small>${x.fuera ? '<b>–</b>no cuenta' : `<b class="${x.asig > 0 ? (x.aho < 0 ? 'off' : 'ok') : ''}">${x.asig > 0 ? fmtEur0(x.aho) : '–'}</b>${x.asig > 0 ? `${pc(x.pct)} de ${fmtEur0(x.asig)}` : 'sin presupuesto'}`}${x.M.aho ? ` · 🐷 ${fmtEur0(x.M.aho)}` : ''}</small></button>`).join('');
   return `<div class="dn-hucha">
-      <div class="dn-hucha-h"><b>${dnHuchas().length === 1 ? esc(dnHuchas()[0].n) : dnHuchas().length ? 'Tus huchas' : 'Mi hucha'}</b><button class="icon-btn" data-act="dnRepartoEditar" aria-label="Ajustar ahorro e inversión">${ic('sliders')}</button></div>
-      <div class="dn-pig-w" data-act="dnPig">${dnCerdito(h.pct)}<div class="dn-coins" id="dnCoins"></div></div>
-      ${listo ? `<div class="dn-hucha-n"><b id="dnPct">${pctTxt} %</b><span>${fmtEur(h.saldo)}${h.obj ? ` de ${fmtEur0(h.obj)}` : ''}</span></div>
-        <i class="dn-bar dn-hbar"><em style="width:${pctTxt}%"></em>${hitos.map(x => `<b class="${pctTxt >= x ? 'on' : ''}" style="left:${x}%"></b>`).join('')}</i>
-        <p class="dn-hucha-m">${!h.obj ? 'Ponle un objetivo a tus huchas para verlas llenarse.' : pctTxt >= 100 ? '🎉 ¡Objetivo conseguido! Ponte uno nuevo cuando quieras.' : `Te faltan <b>${fmtEur0(falta)}</b>${sig ? ` · próximo hito: <b>${sig} %</b>` : ''}`}</p>`
-        : '<p class="dn-hucha-m">Crea una hucha por cada propósito (fondo de emergencia, viaje…): se llena con las transferencias que marques como ahorro.</p>'}
-      <div class="dn-hus">${dnHuchas().map(hu => { const x = dnHucha(hu.id), p = Math.round(x.pct * 100);
-        return `<button class="dn-hu" data-act="dnHuchaVer" data-id="${hu.id}" style="--c:${hu.color || '#F2A7C3'}"><span class="dn-hu-t"><b>${esc(hu.n)}</b><small>${fmtEur0(x.saldo)}${x.obj ? ` de ${fmtEur0(x.obj)}` : ''}${(dnCta(hu.cta) || {}).n ? ' · ' + esc(dnCta(hu.cta).n) : ''}</small></span>${x.obj ? `<i class="dn-bar"><em style="width:${p}%;--c:${hu.color || '#F2A7C3'}"></em></i>` : ''}</button>`; }).join('')}
-        <button class="btn ghost sm" data-act="dnHuchaEditar" data-id="">${ic('plus')} Nueva hucha</button></div>
+      <div class="dn-hucha-h"><b>${listo ? (dnHuchas().length === 1 ? 'Tu hucha' : 'Tus huchas') : 'Mi hucha'}</b><button class="icon-btn" data-act="dnRepartoEditar" aria-label="Ajustar ahorro e inversión">${ic('sliders')}</button></div>
+      ${listo ? dnHuCarrusel() + (dnHuchas().length > 1 ? `<p class="dn-hucha-tot">Entre todas: <b>${fmtEur(dnAhorrado())}</b> · desliza para ver cada una</p>` : '')
+        : `<div class="dn-pig-w" data-act="dnPig" data-id="">${dnCerdito(0)}<div class="dn-coins" id="dnCoins"></div></div><p class="dn-hucha-m">Crea una hucha por cada propósito (fondo de emergencia, viaje…), con objetivo o solo para acumular: se llena con las transferencias que marques como ahorro.</p>`}
+      <div class="row-btns dn-hnew"><button class="btn ghost sm" data-act="dnHuchaEditar" data-id="">${ic('plus')} Nueva hucha</button></div>
       <div class="dn-logros"><span><b class="${med.pct > 0 ? 'ok' : ''}">${pc(med.pct)}</b><small>del presupuesto ahorrado de media${med.meses ? ` (${med.meses} mes${med.meses === 1 ? '' : 'es'})` : ''}</small></span><span><b>${fmtEur0(Math.max(0, I.pend))}</b><small>por invertir</small></span></div>
       ${med12.meses && med12.meses < med.meses ? `<p class="dn-hucha-m" style="margin-top:8px">Últimos 12 meses: <b>${pc(med12.pct)}</b> ahorrado · ${fmtEur0(med12.aho)} de ${fmtEur0(med12.asig)} presupuestados</p>` : med.meses ? `<p class="dn-hucha-m" style="margin-top:8px">${fmtEur0(med.aho)} ahorrados de ${fmtEur0(med.asig)} presupuestados</p>` : ''}
     </div>
@@ -5546,21 +5740,25 @@ async function dnAdjVer(id){
   const l = document.createElement('a'); l.href = u; l.target = '_blank'; l.rel = 'noopener'; if (a) l.download = a.n; l.click();
 }
 /* Animación de apartar: monedas que caen en la ranura y la hucha sube hasta su nuevo nivel; confeti al pasar un hito */
-function dnMonedas(n = 6){
-  const box = $('#dnCoins'); if (!box) return;
+function dnMonedas(n = 6, id){
+  const box = $('#dnCoins' + (id ? '-' + id : '')); if (!box) return;
   for (let i = 0; i < n; i++){ const c = document.createElement('i'); c.textContent = '€'; c.style.cssText = `--x:${(Math.random() * 30 - 15).toFixed(0)}px;--r:${(Math.random() * 300 - 150).toFixed(0)}deg;animation-delay:${(i * .13).toFixed(2)}s`; box.appendChild(c); setTimeout(() => c.remove(), 1400 + i * 130); }
-  const pig = document.querySelector('.dn-pig'); if (pig){ pig.classList.remove('wiggle'); void pig.getBoundingClientRect(); pig.classList.add('wiggle'); }
+  const pig = box.parentElement && box.parentElement.querySelector('.dn-pig'); if (pig){ pig.classList.remove('wiggle'); void pig.getBoundingClientRect(); pig.classList.add('wiggle'); }
 }
-function dnSubir(antes){ // la hucha se pinta con el nivel anterior y sube al nuevo
-  const h = dnHucha(), liq = $('#pigLiq'); if (!liq) return;
+function dnSubir(antes, id){ // la hucha se pinta con el nivel anterior y sube al nuevo
+  const liq = $('#pigLiq' + (id ? '-' + id : '')); if (!liq) return; const h = id && dnHuchaDe(id), nv = id ? dnHuVis(id) : dnHucha().pct;
   const y = p => (176 - 130 * p).toFixed(1);
   liq.style.transition = 'none'; liq.style.transform = `translateY(${y(antes)}px)`; void liq.getBoundingClientRect();
-  liq.style.transition = ''; setTimeout(() => { liq.style.transform = `translateY(${y(h.pct)}px)`; }, 650);
-  const hito = [25, 50, 75, 100].filter(x => antes * 100 < x && h.pct * 100 >= x).pop();
-  if (hito) setTimeout(() => { confetti(); toast(hito === 100 ? '🎉 ¡Hucha llena! Objetivo conseguido' : `🐷 ¡Hucha al ${hito} %!`); }, 1700);
+  liq.style.transition = ''; setTimeout(() => { liq.style.transform = `translateY(${y(nv)}px)`; }, 650);
+  if (h && dnHuAcum(h)){ if (!(antes > 0) && nv > 0) setTimeout(() => { confetti(); toast(`🐷 ¡${h.n} ya tiene dinero!`); }, 1700); return; }
+  const hito = [25, 50, 75, 100].filter(x => antes * 100 < x && nv * 100 >= x).pop();
+  if (hito) setTimeout(() => { confetti(); toast(hito === 100 ? `🎉 ¡${h ? h.n : 'Hucha'} llena! Objetivo conseguido` : `🐷 ¡${h ? h.n : 'Hucha'} al ${hito} %!`); }, 1700);
 }
 
 /* ---- Eventos ---- */
+document.addEventListener('scroll', e => { const c = e.target; if (!c || c.id !== 'dnHcar') return; // carrusel de huchas: punto activo y la elegida
+  const i = Math.round(c.scrollLeft / Math.max(1, c.clientWidth)), h = dnHuchas()[i]; if (h) S.ui.dnHuSel = h.id;
+  document.querySelectorAll('#dnHdots button').forEach((b, j) => b.classList.toggle('on', j === i)); }, true);
 document.addEventListener('input', e => {
   const el = e.target;
   if (el.id === 'ftRange'){ const sl = $('#ftSl'); if (sl) sl.style.setProperty('--x', el.value + '%'); return; }
@@ -5568,6 +5766,8 @@ document.addEventListener('input', e => {
   if (el.id === 'dnBusca'){ S.ui.dnBusca = el.value; const l = $('#dnLista'); if (l) l.innerHTML = dnListaHTML(); return; }
   if (el.dataset && el.dataset.dnpre != null){ dnPresuSuma(); return; }
   if (el.dataset && (el.dataset.pev != null || el.dataset.pes != null) || el.id === 'dnPorig'){ dnPESuma(); return; }
+  if (el.dataset && el.dataset.cisal != null && dnCi){ const id = el.dataset.cisal; dnCi.sal[id] = el.value; const d = dnCiSalDif(id), r = $('#dcS-' + id), t = $('#dcSd-' + id), g = document.querySelector('.dc-go');
+    if (r) r.className = 'dc-sal ' + (d == null ? '' : Math.abs(d) < .01 ? 'ok' : 'dif'); if (t) t.textContent = dnCiDifTxt(d); if (g) g.textContent = dnCiSalBtn(); return; }
   if (el.dataset && el.dataset.ciaho != null && dnCi){ dnCi.aho[el.dataset.ciaho] = dnParse(el.value) || 0; const sm = $('#dcSum'); if (sm) sm.innerHTML = dnCiSumHTML(dnRed(Object.values(dnCi.aho).reduce((a, v) => a + (v || 0), 0)), dnAhoP(dnCi.ym).falta); return; }
   if (el.dataset && el.dataset.citr != null && dnCi && dnCi.tr){ const t = dnCi.tr[+el.dataset.citr]; if (t) t.imp = dnParse(el.value) || 0; const tt = $('#dcTrTot'); if (tt) tt.textContent = fmtEur(dnRed(dnCi.tr.filter(x => x.on && !x.hecho).reduce((a, x) => a + (x.imp || 0), 0))); return; }
   if (el.id === 'dcOrig' && dnCi){ S.dinero.presuCta = el.value; dnCi.tr = null; dnTocar(); save(); dnCiPintar(); return; }
@@ -5577,7 +5777,9 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('change', async e => {
   const el = e.target;
-  if (el.classList && el.classList.contains('ft-file')){ const fs = [...el.files]; el.value = ''; if (fs.length) await ftAnadir(fs); return; }
+  if (el.classList && el.classList.contains('ft-file')){ const fs = [...el.files]; el.value = ''; const d = ($('#ftDia') || {}).value || ftDiaSel; if (fs.length) await ftAnadir(fs, el.dataset.pose, d); return; }
+  if (el.id === 'ftDia' && ftDiaSel){ ftMoverDia(ftDiaSel, el.value); return; }
+  if (el.id === 'dnHuT'){ const o = document.querySelector('.dn-huo'); if (o) o.hidden = el.value === 'acum'; return; }
   if (/^dnR(inv|aho)m$/.test(el.id)){ dnRepartoPrev(); return; }
   if (el.id === 'dnPend'){ const w = document.querySelector('.dn-fcw'); if (w){ w.hidden = el.checked; const i = $('#dnFc'); if (!el.checked && i && dnEd && dnEd.eraPend) i.value = TODAY(); } return; }
   if (el.dataset && el.dataset.dning){ el.parentElement.classList.toggle('on', el.checked); return; }
@@ -5661,16 +5863,16 @@ const DINERO_ACTS = {
     if (!o.cta){ toast('Elige la cuenta'); return; }
     if (o.tipo === 'trans'){ if (!o.dest || o.dest === o.cta){ toast('Elige dos cuentas distintas'); return; } o.cat = ''; delete o.pend; } else delete o.dest;
     o.imp = dnRed(o.imp); if (!o.f) o.f = TODAY();
-    const antes = dnHucha().pct;
+    const huA = dnMovHucha(o), antes = huA ? dnHuVis(huA.id) : 0;
     if (E.id){ const x = D.movs.find(m => m.id === E.id); if (x){ Object.keys(x).forEach(k => delete x[k]); Object.assign(x, o, {id:E.id}); } }
     else { const m = {...o, id:uid() + uid(), ts:Date.now()};
       if (E.rep && DN_CADA[E.rep]){ const r = {id:'r' + uid(), tipo:o.tipo, imp:o.imp, cta:o.cta, cat:o.cat || '', nota:o.nota || '', cada:E.rep, desde:o.f, hasta:'', ult:o.f};
         if (o.tipo === 'trans') r.dest = o.dest; D.recur.push(r); m.rec = r.id; delete m.pend; }
       D.movs.push(m); if (E.rep) dnRecAplicar(); }
     E.quitados.forEach(id => ADJ.del(id));
-    const tocaHucha = !!dnMovHucha(o);
+    const tocaHucha = !!huA; if (huA) S.ui.dnHuSel = huA.id;
     dnTocar(); dnEd = null; closeSheet(); render(); toast(E.id ? 'Movimiento guardado' : o.tipo === 'gasto' ? 'Gasto apuntado' : o.tipo === 'ingreso' ? 'Ingreso apuntado' : 'Transferencia apuntada');
-    if (tocaHucha && S.ui.dnTab === 'ahorro'){ dnMonedas(); dnSubir(antes); }
+    if (tocaHucha && S.ui.dnTab === 'ahorro') setTimeout(() => { dnMonedas(6, huA.id); dnSubir(antes, huA.id); }, 60);
   },
   dnMovDup(){ dnMovLeer(); dnEd.id = null; dnEd.obj = {...JSON.parse(JSON.stringify(dnEd.obj)), f:TODAY(), adj:[]}; dnMovHoja(); toast('Copia con fecha de hoy: cámbiala y guarda'); },
   dnMovBorrar(){
@@ -5768,19 +5970,20 @@ const DINERO_ACTS = {
     const orig = R.ctaMain && R.ctaMain !== dest ? R.ctaMain : (D.cuentas.find(c => !c.arch && c.id !== dest && c.id !== R.ctaAho && c.id !== R.ctaInv) || {}).id;
     if (!orig){ toast('Elige de qué cuenta sale (ajustes de la hucha: «Los ingresos entran en»)'); dnRepartoHoja(); return; }
     if (!(imp > 0) || !dest) return;
-    const antes = dnHucha().pct, mes = parseISO(ym + '-01').toLocaleDateString('es-ES', {month:'long'});
+    const antes = hu ? dnHuVis(hu.id) : dnHucha().pct, mes = parseISO(ym + '-01').toLocaleDateString('es-ES', {month:'long'});
     const fin = ym === TODAY().slice(0, 7) ? TODAY() : iso(new Date(+ym.slice(0, 4), +ym.slice(5, 7), 0));
     D.movs.push({id:uid() + uid(), ts:Date.now(), tipo:'trans', imp:dnRed(imp), cta:orig, dest, cat:'', f:fin, nota:(k === 'aho' ? 'Ahorro de ' : 'Inversión de ') + mes, adj:[], ...(hu ? {aho:hu.id} : {})});
-    dnTocar(); render(); toast(`${fmtEur(imp)} ${k === 'aho' ? 'a la hucha 🐷' : 'a inversión 📈'}`);
-    if (k === 'aho'){ dnMonedas(8); dnSubir(antes); } else confetti();
+    if (hu) S.ui.dnHuSel = hu.id; dnTocar(); render(); toast(`${fmtEur(imp)} ${k === 'aho' ? 'a ' + (hu ? hu.n : 'la hucha') + ' 🐷' : 'a inversión 📈'}`);
+    if (k === 'aho') setTimeout(() => { dnMonedas(8, hu && hu.id); dnSubir(antes, hu && hu.id); }, 60); else confetti();
   },
-  dnPig(){ dnMonedas(1); },
-  dnHuchaVer(el){ dnHuchaHoja(el.dataset.id); },
+  dnPig(el){ dnMonedas(1, el.dataset.id); },
+  dnHuchaVer(el){ S.ui.dnHuSel = el.dataset.id; dnHuchaHoja(el.dataset.id); },
   dnHuchaEditar(el){ dnHuchaEdHoja(el.dataset.id || null); },
   dnHuchaGuardar(el){
     const D = dnD(), id = el.dataset.id, n = ($('#dnHuN').value || '').trim(); if (!n){ toast('Ponle un propósito'); return; }
-    const o = {n, cta:$('#dnHuC').value, obj:dnParse($('#dnHuO').value) || '', color:$('#dnHuK').value || '#F2A7C3'};
-    const h = dnHuchaDe(id); if (h) Object.assign(h, o); else D.huchas.push({id:'hu' + uid(), ...o});
+    const acum = ($('#dnHuT') || {}).value === 'acum', o = {n, cta:$('#dnHuC').value, obj:acum ? '' : dnParse($('#dnHuO').value) || '', acum, color:$('#dnHuK').value || '#F2A7C3'};
+    if (!acum && !o.obj){ toast('Pon un objetivo o elige «Solo acumular»'); return; }
+    const h = dnHuchaDe(id); if (h) Object.assign(h, o); else { const nid = 'hu' + uid(); D.huchas.push({id:nid, ...o}); S.ui.dnHuSel = nid; }
     D.reparto.ctaAho = (D.huchas.find(x => x.cta) || {}).cta || ''; dnTocar(); closeSheet(); render(); toast('Hucha guardada');
   },
   dnHuchaBorrar(el){ const D = dnD(), h = dnHuchaDe(el.dataset.id); if (!h || !confirm(`¿Eliminar la hucha «${h.n}»? Sus transferencias se quedan, pero ya no contarán como ahorro de esta hucha.`)) return;
@@ -5790,28 +5993,35 @@ const DINERO_ACTS = {
     const orig = (dnCta(R.ctaMain) && R.ctaMain !== h.cta ? R.ctaMain : (D.cuentas.find(c => !c.arch && c.id !== h.cta) || {}).id) || '';
     dnMovEditar(null, 'trans'); if (!dnEd) return; Object.assign(dnEd.obj, {cta:orig, dest:h.cta || orig, aho:h.id, f:TODAY(), nota:'Ahorro · ' + h.n}); dnMovHoja(); },
   dnCierre(el){ dnCierreAbrir(el.dataset.v || dnCiMes()); },
-  dnCiX(){ if (dnCi && dnCi.paso > 0 && dnCi.paso < 3 && !confirm('¿Salir del cierre? Lo que ya hiciste se queda guardado; podrás terminarlo luego.')) return; dnCiCerrar(); },
-  dnCiAtras(){ if (!dnCi) return; if (dnCi.paso === 1) dnPELeer(); dnCi.paso = Math.max(0, dnCi.paso - 1); dnCiPintar(); },
-  dnCiSaltar(){ if (!dnCi) return; dnCi.paso = 1; dnCiPintar(); },
+  dnCiX(){ if (dnCi && dnCi.paso > 0 && dnCi.paso < DN_CI_PASOS.length && !confirm('¿Salir del cierre? Lo que ya hiciste se queda guardado; podrás terminarlo luego.')) return; dnCiCerrar(); },
+  dnCiAtras(){ if (!dnCi) return; if (dnCiK() === 'presu') dnPELeer(); if (dnCiK() === 'rep') dnCiRepLeer(); dnCi.paso = Math.max(0, dnCi.paso - 1); dnCiPintar(); },
+  dnCiSaltar(){ if (!dnCi) return; dnCi.paso = DN_CI_PASOS.findIndex(p => p[0] === 'presu'); dnCiPintar(); },
+  dnCiSalOk(el){ if (!dnCi) return; dnCi.sal[el.dataset.id] = dnNumS(dnSaldoG(el.dataset.id, TODAY())); const b = $('#dcBody'), y = b ? b.scrollTop : 0; dnCiPintar(); const b2 = $('#dcBody'); if (b2) b2.scrollTop = y; },
+  dnCiMetaRes(el){ const n = dnCi && (S.dinero.notas || {})[dnCi.ym]; if (!n) return; dnCiRepLeer(); n.res = n.res === el.dataset.v ? '' : el.dataset.v; dnTocar(); save();
+    const b = $('#dcBody'), y = b ? b.scrollTop : 0; dnCiPintar(); const b2 = $('#dcBody'); if (b2) b2.scrollTop = y; },
+  dnHuIr(el){ const c = $('#dnHcar'); if (c) c.scrollTo({left:+el.dataset.i * c.clientWidth, behavior:calmMotion() ? 'auto' : 'smooth'}); },
   dnCiTr(el){ const t = dnCi && dnCi.tr && dnCi.tr[+el.dataset.i]; if (!t || t.hecho) return; t.on = !t.on; const b = $('#dcBody'), y = b ? b.scrollTop : 0; dnCiPintar(); const b2 = $('#dcBody'); if (b2) b2.scrollTop = y; },
   dnCiSig(){
     const C = dnCi; if (!C) return; const D = dnD();
-    if (C.paso === 0){
+    const K = dnCiK();
+    if (K === 'sal'){ const n = dnCiAjustar(); if (n) toast(`${n} ajuste${n === 1 ? '' : 's'} de saldo apuntado${n === 1 ? '' : 's'}`); C.paso++; dnCiPintar(); return; }
+    if (K === 'rep'){ dnCiRepGuardar(); C.paso++; dnCiPintar(); return; }
+    if (K === 'aho'){
       const A = dnAhoP(C.ym), rep = dnRed(Object.values(C.aho).reduce((s, v) => s + (v || 0), 0));
       if (!C.hecho.aho && A.falta > 0 && dnHuchas().length && rep > 0){
         if (rep > A.falta + .005){ toast('Es más de lo que sobró este mes'); return; }
         const t = dnCiAhorrar(); toast(`${fmtEur(t)} a tus huchas 🐷`); }
-      C.paso = 1; dnCiPintar(); return; }
-    if (C.paso === 1){
+      C.paso++; dnCiPintar(); return; }
+    if (K === 'presu'){
       dnPELeer(); const P = dnPEObj();
       if (JSON.stringify(P) !== JSON.stringify(dnPresu(C.sig))){ dnPresuSet(P, C.sig); toast('Presupuesto de ' + parseISO(C.sig + '-01').toLocaleDateString('es-ES', {month:'long'}) + ' guardado'); }
-      D.presuCta = dnPE.orig || ''; C.tr = null; dnTocar(); save(); C.paso = 2; dnCiPintar(); return; }
-    if (C.paso === 2){
+      D.presuCta = dnPE.orig || ''; C.tr = null; dnTocar(); save(); C.paso++; dnCiPintar(); return; }
+    if (K === 'tr'){
       const T = dnCiTransfs(), l = C.hecho.tr ? [] : C.tr.filter(t => t.on && !t.hecho && t.imp > 0);
       if (l.length && !T.orig){ toast('Elige de qué cuenta sale'); return; }
       l.forEach(t => { D.movs.push({id:uid() + uid(), ts:Date.now(), tipo:'trans', imp:dnRed(t.imp), cta:T.orig, dest:t.dest, cat:'', f:TODAY(), nota:'Presupuesto de ' + T.mes, adj:[], aho:''}); t.hecho = true; C.res.tr = dnRed(C.res.tr + t.imp); C.res.n++; });
       C.hecho.tr = true; D.cierres = D.cierres || {}; D.cierres[C.ym] = {f:TODAY(), aho:C.res.aho, tr:C.res.tr};
-      dnTocar(); save(); C.paso = 3; dnCiPintar(); confetti(); return; }
+      dnTocar(); save(); C.paso++; dnCiPintar(); confetti(); return; }
     dnCiCerrar();
   },
   dnPELin(el){ dnPELeer(); const cid = el.dataset.c, L = dnPE && dnPE.L[cid]; if (!L) return; const usadas = L.map(l => l.cta), c = S.dinero.cuentas.find(x => !x.arch && !usadas.includes(x.id));
@@ -5819,14 +6029,17 @@ const DINERO_ACTS = {
   dnPELinX(el){ dnPELeer(); const cid = el.dataset.c, L = dnPE && dnPE.L[cid]; if (!L || L.length < 2) return; L.splice(+el.dataset.i, 1); dnPERepCat(cid); },
 };
 
+const mtSwitch = () => { const f = S.ui.mtVista === 'fotos';
+  return `<div class="mt-sw"><b>${f ? 'Fotos de progreso' : 'Peso y composición'}</b><div class="dv-switch" role="tablist" aria-label="Qué ver en Métricas"><button class="${f ? '' : 'on'}" data-act="mtVista" data-v="peso" role="tab" aria-label="Peso">${ic('scale')}</button><button class="${f ? 'on' : ''}" data-act="mtVista" data-v="fotos" role="tab" aria-label="Fotos de progreso">${ic('camera')}</button></div></div>`; };
 function viewMetricas(){
+  if (S.ui.mtVista === 'fotos') return mtSwitch() + viewFotos();
   const H = S.health, all = weights(), last = all[all.length - 1];
   const {a, b, ws, pts} = healthSeries(), wk = H.mode === 'semana';
   const first = pts[0], end = pts[pts.length - 1];
   const kgs = ws.map(w => w.kg), avg = kgs.length ? kgs.reduce((s, v) => s + v, 0) / kgs.length : null;
   const diff = first && end && pts.length > 1 ? end.kg - first.kg : null;
   const synced = all.some(w => w.src === 'renpho');
-  return `
+  return mtSwitch() + `
     ${healthHero(last)}
     ${semanaStrip()}
     <div class="seg" role="tablist">${[['dia', 'Día a día'], ['semana', 'Media semanal']].map(([k, l]) => `<button class="${H.mode === k ? 'on' : ''}" data-act="healthMode" data-m="${k}" role="tab">${l}</button>`).join('')}</div>
@@ -6788,7 +7001,7 @@ function viewBarra(){
     </div>`).join('')}</div>
     <div class="rm-sub" style="margin-top:24px">Pestañas de Health</div>
     <p class="muted" style="margin-top:6px">Elige qué pestañas ves en Health. Lo que ocultes sigue guardado.</p>
-    <div class="ncard">${HEALTH_TABS.map(([k, l]) => { const on = !(S.health.tabsOff || []).includes(k); return `<div class="navcfg ${on ? '' : 'off'}"><span class="navcfg-ic">${ic({metricas:'scale', nutricion:'flame', fuerza:'bars', pasos:'route', fotos:'camera'}[k])}</span><b>${l}</b>
+    <div class="ncard">${HEALTH_TABS.map(([k, l]) => { const on = !(S.health.tabsOff || []).includes(k); return `<div class="navcfg ${on ? '' : 'off'}"><span class="navcfg-ic">${ic({metricas:'scale', nutricion:'flame', fuerza:'bars', pasos:'route'}[k])}</span><b>${l}</b>
       <input type="checkbox" class="switch" data-act="healthTabToggle" data-k="${k}" ${on ? 'checked' : ''} aria-label="Mostrar ${l}"></div>`; }).join('')}</div>`;
 }
 
