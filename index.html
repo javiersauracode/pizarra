@@ -1664,6 +1664,22 @@ body.kb-on .co-pk-ay{display:none}
 .row-btns .btn.on{border-color:var(--brand);color:var(--brand)}
 /* Sala → Semana */
 .sl-tabs{margin:4px 0 12px}
+.pl-modo{margin:0 0 10px} .pl-sub{margin:16px 2px 6px} .pl-ayu{margin:-2px 2px 8px}
+.pl-nav{display:flex;align-items:center;gap:6px;margin:0 0 4px} .pl-nav b{flex:1;text-align:center;font-size:15px} .pl-nav .icon-btn svg{width:20px;height:20px} .pl-nav .icon-btn[disabled]{opacity:.3}
+.pl-dia{display:flex;flex-direction:column;gap:6px}
+.pl-it{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 10px;border-radius:10px;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--bc)}
+.pl-it > div{flex:1;min-width:0;display:flex;flex-direction:column} .pl-it b{font-size:14px;overflow-wrap:anywhere} .pl-it small{color:var(--muted);font-size:12px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.pl-it small i{width:9px;height:9px;border-radius:50%;flex:none} .pl-h{flex:none;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;width:84px}
+.pl-it.hecho{opacity:.55} .pl-it.ya .pl-h{color:var(--accent)}
+.pl-x{flex:none;width:30px;height:30px;border-radius:8px;border:1px solid var(--line);font-size:17px;line-height:1;color:var(--muted)}
+.pl-sem{display:flex;flex-direction:column;gap:10px} .pl-sd{padding:10px;border-radius:12px;background:var(--surface2);display:flex;flex-direction:column;gap:6px} .pl-sd.pas{opacity:.55} .pl-sd.hoy{outline:2px solid var(--accent)}
+.pl-sdh{display:flex;align-items:center;gap:8px} .pl-sdh b{text-transform:capitalize} .pl-sdh span{color:var(--muted);font-size:12px;margin-right:auto} .pl-sd .pl-it .pl-h{width:78px} .pl-sd .muted{margin:0}
+.pl-g{margin:0 0 8px;border-radius:12px;background:var(--surface);border:1px solid var(--line);overflow:hidden}
+.pl-gh{display:flex;align-items:center;gap:8px;width:100%;padding:10px 12px;text-align:left} .pl-gh i{width:11px;height:11px;border-radius:50%;background:var(--bc);flex:none} .pl-gh b{flex:1;min-width:0;overflow-wrap:anywhere} .pl-gh span{color:var(--muted);font-size:13px}
+.pl-gc{display:grid;transition:transform .2s} .pl-gc.open{transform:rotate(90deg)} .pl-gc svg{width:16px;height:16px}
+.pl-gl{display:flex;flex-direction:column} .pl-tk{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;text-align:left;padding:9px 12px 9px 31px;border-top:1px solid var(--line)}
+.pl-tk b{font-size:14px;font-weight:600;overflow-wrap:anywhere} .pl-tk small{color:var(--muted);font-size:12px} .pl-tk.ese{background:color-mix(in srgb, var(--bc) 14%, transparent)} .pl-tk.pl-libre b{color:var(--muted)}
+.pl-bs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px} .pl-bs button{display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:20px;border:1px solid var(--line);font-weight:600;font-size:14px} .pl-bs button i{width:10px;height:10px;border-radius:50%;background:var(--bc)} .pl-bs button.on{border-color:var(--bc);box-shadow:inset 0 0 0 1px var(--bc);background:color-mix(in srgb, var(--bc) 15%, transparent)}
 .field.sl-chk{flex-direction:row;align-items:center;gap:8px;font-weight:600;padding-top:22px;cursor:pointer} .field.sl-chk input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--brand)}
 .sl-tkb{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface2);color:var(--text);text-align:left}
 .sl-tkb > span:nth-child(2){flex:1;min-width:0;display:flex;flex-direction:column} .sl-tkb b{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .sl-tkb small{color:var(--muted);font-size:12px}
@@ -1687,7 +1703,7 @@ body.kb-on .co-pk-ay{display:none}
 .sl-ahora{flex-wrap:wrap} .sl-ahora-g{display:flex;gap:8px} .sl-ahora-b{width:100%;margin:0;justify-content:flex-end;flex-wrap:wrap;gap:6px}
 .sl-modos{margin:0 0 12px} .sl-modos button{font-size:13.5px}
 .sl-sheet .sl-cola{margin:0 0 4px} .sl-sheet .sl-cola button{border-color:#2e2538;color:#2e2538}
-.sl-sub{font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--muted);margin:14px 2px 6px;text-transform:uppercase}
+.pl-sub,.sl-sub{font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--muted);margin:14px 2px 6px;text-transform:uppercase}
 .field[hidden]{display:none!important}
 .av-ban{display:flex;flex-direction:column;gap:8px;margin:0 0 14px}
 .av-it{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--brand) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--brand) 40%,var(--line))}
@@ -2332,7 +2348,10 @@ function ensureDefaults(d){
   d.calendario.vincular = Object.assign({publicaciones:true, tareas:true, hitos:true}, d.calendario.vincular || {});
   if (!Array.isArray(d.habitArchive)) d.habitArchive = []; // hábitos de hojas que ya no están en uso, con su histórico
   if (!Array.isArray(d.tareasRec)) d.tareasRec = [];         // tareas que se repiten (series); cada sesión es una tarea normal (17-12-2026)
-  if (!Array.isArray(d.recordatorios)) d.recordatorios = [{id:'planificar', t:'Programa mañana en la Sala de mando: qué hará cada MINION y a qué hora', h:'22:00', dias:[], on:true, ir:'sala'}];
+  if (!Array.isArray(d.recordatorios)) d.recordatorios = [{id:'planificar', t:'Programa mañana en la Sala de mando: qué hará cada MINION y a qué hora', h:'22:00', dias:[], on:true, ir:'plan', v2:1}];
+  { const L = d.recordatorios, pl = L.find(r => r.id === 'planificar'); // 16-12-2026: el de cada noche abre Planificar y llega el de la semana (domingo 20:00)
+    if (pl && !pl.v2){ pl.v2 = 1; if (pl.ir === 'sala') pl.ir = 'plan'; }
+    if (pl && !L.some(r => r.id === 'planSemana') && !pl.v3){ pl.v3 = 1; L.push({id:'planSemana', t:'Programa la semana que viene en la Sala de mando → Planificar', h:'20:00', dias:[0], on:true, ir:'planSem'}); } }
   // Barra lateral configurable: orden y apartados visibles (Configuración → Barra)
   const navCfg = Array.isArray(d.navCfg) ? d.navCfg.filter(x => NAV_DEFS[x.k]) : [];
   Object.keys(NAV_DEFS).forEach(k => { if (!navCfg.some(x => x.k === k)) navCfg.push({k, on:true}); });
@@ -4812,14 +4831,8 @@ const COMIDA_ACTS = {
     if (!/^\d{4}-\d\d-\d\d$/.test(val('slId')) || !/^\d\d:\d\d$/.test(val('slIh'))){ toast('Pon el día y la hora de empezar'); return; }
     const ini = new Date(val('slId') + 'T' + val('slIh')).getTime(); if (!(ini > ahora + 60000)){ toast('Esa hora ya ha llegado: usa «▶ Ejecutar»'); return; }
     const fin = slFinDe(ini, val('slFt')); if (!fin){ toast('Pon a qué hora acabará'); return; }
-    const tk = val('slT') && task(val('slT')), pn = (project(pid) || {}).name || '';
-    const ch = (b.cola || []).find(q => (!tk || q.tid !== tk.id) && ini < q.fin && q.at < fin);
-    if (ch){ toast(`Se solapa con lo programado ${slCuando(ch.at)}`); return; }
-    if (tk) recQuitarCola(new Set([tk.id])); // la misma tarea ya programada (en este u otro MINION) se mueve aquí
-    let deja = false; if (tk){ salaD().bichos.forEach(o => { if (o.est === 'trabaja' && o.tid === tk.id){ salaParar(o); delete o.pausa; deja = true; } if (o.pausa && o.pausa.tid === tk.id) delete o.pausa; }); }
-    const cola = b.cola = Array.isArray(b.cola) ? b.cola : [];
-    cola.push({id:'q' + uid(), at:ini, fin, pid, tid:tk ? tk.id : ''}); cola.sort((x, y) => x.at - y.at); if (tk) salaFechar(tk, ini, fin);
-    salaLog(`${b.n} tiene programado ${slCuando(ini)}–${slHM(fin)} · ${pn}${tk ? ' / ' + tk.title : ''}`); save(); closeSheet(); render(); toast(`${deja ? 'Reprogramada' : 'Programado'}: ${slCuando(ini)} hasta las ${slHM(fin)}`); },
+    const tk = val('slT') && task(val('slT')), r = salaProgramarEn(b, pid, tk, ini, fin); if (r.err){ toast(r.err); return; }
+    save(); closeSheet(); render(); toast(`${r.deja ? 'Reprogramada' : 'Programado'}: ${slCuando(ini)} hasta las ${slHM(fin)}`); },
   salaHoras(el){ const b = salaBicho(el.dataset.id); if (!b || b.est === 'libre') return; const val = id => ($('#' + id) || {}).value || '', ahora = Date.now();
     let ini = b.ini; if (/^\d\d:\d\d$/.test(val('slFi'))){ const t = new Date(iso(new Date(b.ini)) + 'T' + val('slFi')).getTime(); if (t > ahora + 60000){ toast('La hora de empezar no puede ser futura'); return; } ini = t; }
     const fin = slFinDe(ini, val('slFa')); if (!fin){ toast('Pon a qué hora acaba'); return; }
@@ -4848,7 +4861,23 @@ const COMIDA_ACTS = {
     if (hecho && tk){ salaMarcar(tk); salaLog(`${b.n} completó «${tk.title}» · ${slHM(b.ini)}–${slHM(fin)}`); b.tid = ''; } else salaLog(`${b.n} termina · ${slHM(b.ini)}–${slHM(fin)}${nota ? ' · ' + nota : ''}`);
     Object.assign(b, {est:'libre', ini:0, dur:0, avisado:false}); save(); closeSheet(); render(); toast(min ? `${slH(min)} sumados a ${pj ? pj.name : 'la semana'}` : 'Terminado sin tiempo'); },
   salaFinNo(el){ const b = salaBicho(el.dataset.id); if (!b) return; salaLog(`${b.n} termina (sin contar el tiempo)`); Object.assign(b, {est:'libre', ini:0, dur:0, avisado:false}); save(); closeSheet(); render(); },
-  salaTab(el){ S.ui.slTab = el.dataset.v; render(); scrollTo(0, 0); },
+  salaTab(el){ S.ui.slTab = el.dataset.v; if (el.dataset.v === 'plan') plPonDef(); render(); scrollTo(0, 0); },
+  plModo(el){ S.ui.plModo = el.dataset.v; render(); },
+  plIr(el){ const n = +el.dataset.v || 0, hoy = TODAY();
+    if (S.ui.plModo === 'semana'){ const x = iso(addDays(parseISO(S.ui.plSem || plSemDef()), n)); S.ui.plSem = x < isoWeekStart(hoy) ? isoWeekStart(hoy) : x; }
+    else { const x = iso(addDays(parseISO(S.ui.plDia || hoy), n)); S.ui.plDia = x < hoy ? hoy : x; } render(); },
+  plAbrirDia(el){ S.ui.plModo = 'dia'; S.ui.plDia = el.dataset.d; render(); scrollTo(0, 0); },
+  plPlegar(el){ const C = S.ui.plCerr = {...(S.ui.plCerr || {})}; if (C[el.dataset.id]) delete C[el.dataset.id]; else C[el.dataset.id] = 1; render(); },
+  plTk(el){ planHoja(el.dataset.id || '', el.dataset.pid || ''); },
+  plB(el){ S.ui.plB = el.dataset.id; const v = id => ($('#' + id) || {}).value || ''; planHoja(v('plTid'), v('plPid'), v('plD'), el.dataset.id); },
+  plGuardar(el){ const b = salaBicho(el.dataset.id); if (!b) return; const v = id => ($('#' + id) || {}).value || '';
+    const pid = v('plPid'), tk = v('plTid') && task(v('plTid')), d = v('plD');
+    if (!/^\d{4}-\d\d-\d\d$/.test(d) || !/^\d\d:\d\d$/.test(v('plI'))){ toast('Pon el día y la hora de empezar'); return; }
+    const ini = new Date(d + 'T' + v('plI')).getTime(), fin = slFinDe(ini, v('plF')); if (!fin){ toast('Pon a qué hora acabará'); return; }
+    const r = salaProgramarEn(b, pid, tk, ini, fin); if (r.err){ toast(r.err); return; }
+    S.ui.plB = b.id; save(); closeSheet(); render(); toast(`${b.n}: ${slCuando(ini)}–${slHM(fin)}${tk ? ' · ' + tk.title : ''}`); },
+  plQuitar(el){ const b = salaBicho(el.dataset.id); if (!b || !Array.isArray(b.cola)) return; const q = b.cola.find(x => x.id === el.dataset.q); if (!q) return;
+    b.cola = b.cola.filter(x => x !== q); salaLog(`${b.n}: quitado lo programado ${slCuando(q.at)}`); save(); render(); toast('Quitado: la tarea vuelve a «Por programar»'); },
   salaSem(el){ const hoy = isoWeekStart(TODAY()), cur = S.ui.slSem && S.ui.slSem <= hoy ? S.ui.slSem : hoy, n = iso(addDays(parseISO(cur), 7 * (+el.dataset.v || 0))); S.ui.slSem = n > hoy ? hoy : n; render(); },
   salaSes(el){ salaSesHoja(el.dataset.id); },
   salaPasado(el){ salaPasadoHoja(el.dataset.id || (S.ui.slPasB || '')); },
@@ -8240,10 +8269,12 @@ function salaEscena(B){
 }
 function viewSala(){
   if (salaSnap()) save();
-  const tabs = `<div class="seg sl-tabs" role="tablist">${[['sala', 'Sala'], ['semana', 'Semana']].map(([k, l]) => `<button class="${(S.ui.slTab === 'semana' ? 'semana' : 'sala') === k ? 'on' : ''}" data-act="salaTab" data-v="${k}" role="tab">${l}</button>`).join('')}</div>`;
+  const tab = ['semana', 'plan'].includes(S.ui.slTab) ? S.ui.slTab : 'sala';
+  const tabs = `<div class="seg sl-tabs" role="tablist">${[['sala', 'Sala'], ['plan', 'Planificar'], ['semana', 'Horas']].map(([k, l]) => `<button class="${tab === k ? 'on' : ''}" data-act="salaTab" data-v="${k}" role="tab">${l}</button>`).join('')}</div>`;
   salaCola();
-  if (S.ui.slTab === 'semana') return tabs + viewSalaSemana();
-  const D = salaD(), B = D.bichos, tr = B.filter(b => b.est === 'trabaja').length, es = B.reduce((s, b) => s + (b.cola || []).length, 0);
+  if (tab === 'semana') return tabs + viewSalaSemana();
+  if (tab === 'plan') return tabs + viewSalaPlan();
+  const D = salaD(), B = D.bichos, tr = B.filter(b => b.est === 'trabaja').length, hoyQ = q => iso(new Date(q.at)) === TODAY(), es = B.reduce((s, b) => s + (b.cola || []).filter(hoyQ).length, 0);
   const pids = [...new Set(B.map(b => b.pid).filter(Boolean))], pend = pids.reduce((s, p) => s + salaPend(p).length, 0);
   const cons = b => { const pj = project(b.pid), pr = salaProg(b), tk = b.tid && task(b.tid), l = pj ? salaPend(pj.id) : [];
     const pa = b.est === 'libre' && b.pausa, pt = pa && pa.tid && task(pa.tid);
@@ -8253,7 +8284,8 @@ function viewSala(){
       <div class="sl-con-l">▸ ${pj ? esc(pj.name) : 'sin proyecto asignado'}${tk ? ` / ${esc(tk.title)}` : ''}${pa ? ` <span class="sl-mut">(quedaban ${slH(pa.resta / 60000)})</span>` : ''}${b.est === 'espera' && b.motivo ? ` <span class="sl-mut">(${esc(b.motivo)})</span>` : ''}</div>
       ${b.est !== 'libre' ? `<div class="sl-bar ${b.est}"><em style="width:${Math.min(100, pr.p * 100).toFixed(1)}%" data-slbar="${b.id}"></em><span data-sltxt="${b.id}">${pr.fin ? (b.est === 'trabaja' ? 'hecho · revísalo' : 'ya puedes seguir') : salaT(pr.resta) + ' · ' + Math.round(pr.p * 100) + ' %'}</span></div>` : ''}
       ${pj ? `<div class="sl-con-l sl-mut">${l.length} tarea${l.length === 1 ? '' : 's'} pendiente${l.length === 1 ? '' : 's'}${l.length ? ': ' + l.slice(0, 3).map(t => esc(t.title)).join(' · ') + (l.length > 3 ? '…' : '') : ''}</div>` : ''}
-      ${(b.cola || []).length ? `<div class="sl-cola">${b.cola.map(q => { const qt = q.tid && task(q.tid); return `<span>🗓 ${slCuando(q.at)}–${slHM(q.fin)} · ${esc(qt ? qt.title : (project(q.pid) || {}).name || '')}<button data-act="salaColaQuitar" data-id="${b.id}" data-q="${q.id}" aria-label="Quitar lo programado">×</button></span>`; }).join('')}</div>` : ''}
+      ${(b.cola || []).filter(hoyQ).length ? `<div class="sl-cola">${b.cola.filter(hoyQ).map(q => { const qt = q.tid && task(q.tid); return `<span>🗓 ${slCuando(q.at)}–${slHM(q.fin)} · ${esc(qt ? qt.title : (project(q.pid) || {}).name || '')}<button data-act="salaColaQuitar" data-id="${b.id}" data-q="${q.id}" aria-label="Quitar lo programado">×</button></span>`; }).join('')}</div>` : ''}
+      ${(n => n ? `<div class="sl-con-l sl-mut">🗓 ${n} programada${n === 1 ? '' : 's'} para otros días (Planificar)</div>` : '')((b.cola || []).filter(q => !hoyQ(q)).length)}
       ${b.come ? `<div class="sl-con-l sl-mut">${(c => c ? `🍽 Comiendo (${esc(c.t.n)}) hasta las ${slHM(c.fin)}` : (n => n ? `🍽 Próxima comida: ${esc(n.t.n)} a las ${n.h}` : '🍽 Hoy no quedan comidas con hora')(salaComida(1)))(salaComidaYa())}</div>` : ''}
       <div class="sl-con-b">${pa ? `<button class="sl-btn pri" data-act="salaSeguir" data-id="${b.id}">▶ Seguir</button><button class="sl-btn" data-act="salaReprog" data-id="${b.id}">🗓 Reprogramar</button>` : b.est === 'libre' ? `<button class="sl-btn pri" data-act="salaVer" data-id="${b.id}" data-v="eje">▶ Ejecutar</button><button class="sl-btn" data-act="salaVer" data-id="${b.id}" data-v="prog">🗓 Programar</button>`
         : `<button class="sl-btn pri" data-act="salaTerminar" data-id="${b.id}">✓ Terminar</button><button class="sl-btn" data-act="salaPausar" data-id="${b.id}">⏸ Pausar</button><button class="sl-btn" data-act="salaReprog" data-id="${b.id}" aria-label="Reprogramar">🗓</button>`}<button class="sl-btn" data-act="salaVer" data-id="${b.id}" data-v="ed" aria-label="Editar a ${esc(b.n)}">✎</button></div></div>`; };
@@ -8261,7 +8293,7 @@ function viewSala(){
       <div class="sl-room">
         <div class="sl-top"><span class="sl-live"><i></i>LIVE</span><span class="sl-cnt">${B.length} MINION${B.length === 1 ? '' : 'S'}</span><button class="sl-add" data-act="salaNuevo" aria-label="Nuevo MINION">${ic('plus')}</button></div>
         <div class="sl-scroll" id="slScroll">${salaEscena(B)}</div>
-        <div class="sl-hud"><span class="c-t"><b>${tr}</b> ejecutando</span><span class="c-e"><b>${es}</b> programad${es === 1 ? 'a' : 'as'}</span><span><b>${pend}</b> pendientes</span></div>
+        <div class="sl-hud"><span class="c-t"><b>${tr}</b> ejecutando</span><span class="c-e"><b>${es}</b> programad${es === 1 ? 'a' : 'as'} hoy</span><span><b>${pend}</b> pendientes</span></div>
       </div>
       <div class="sl-cons">${B.length ? B.map(cons).join('') : '<p class="muted">La Sala de mando está vacía: añade un MINION con el +.</p>'}</div>
       ${D.log.length ? `<div class="sl-log"><div class="sl-log-h">REGISTRO</div>${D.log.slice(0, 8).map(x => `<div><span>${new Date(x.t).toLocaleString('es-ES', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'})}</span>${esc(x.txt)}</div>`).join('')}</div>` : ''}
@@ -8285,7 +8317,7 @@ function salaReloj(){
    S.sala.ses = [{id, b, bn, pid, tid, tt:título de la tarea, tipo:'trabaja'|'espera', ini:ms, fin:ms, min, hecho, nota:qué avanzaste}]
    S.sala.prog = {lunes:{pid:[hechas, total]}}: el avance de cada proyecto al empezar la semana (se guarda la primera vez
    que se abre Axis esa semana), para medir cuánto avanzó cada proyecto frente al tiempo que le dedicaste.
-   Sala → «Semana»: horas por proyecto y por día, avance de cada proyecto, tareas en las que se fue el tiempo y lo que avanzaste. */
+   Sala → «Horas» (antes «Semana»): horas por proyecto y por día, avance de cada proyecto, tareas en las que se fue el tiempo y lo que avanzaste. */
 function salaSnap(){
   const D = S.sala && typeof S.sala === 'object' ? S.sala : (S.sala = {}); if (!D.prog || typeof D.prog !== 'object') D.prog = {};
   const k = isoWeekStart(TODAY()), P = D.prog[k] = D.prog[k] || {}; let c = false;
@@ -8314,7 +8346,7 @@ function salaFinHoja(id){
     <div class="fields"><div class="field half"><label for="slFf">Terminó a las</label><input type="time" id="slFf" value="${slHM(f)}"></div>
       ${tk ? `<label class="field half sl-chk"><input type="checkbox" id="slFh"><span>Tarea completada</span></label>` : ''}
       <div class="field"><label for="slFn">¿Qué has avanzado?</label><input id="slFn" placeholder="p. ej. guion cerrado, 3 escenas montadas" autocomplete="off"></div></div>
-    <p class="muted small" style="margin:4px 2px 0">El tiempo se suma a la semana de ${pj ? esc(pj.name) : 'este proyecto'} en Sala de mando → Semana${tk ? ', y la tarea queda con este día y estas horas en PROYECTOS y en el calendario' : ''}.</p>
+    <p class="muted small" style="margin:4px 2px 0">El tiempo se suma a la semana de ${pj ? esc(pj.name) : 'este proyecto'} en Sala de mando → Horas${tk ? ', y la tarea queda con este día y estas horas en PROYECTOS y en el calendario' : ''}.</p>
     <div class="sheet-f"><button class="btn ghost" data-act="salaFinNo" data-id="${b.id}">No contar este tiempo</button><button class="btn" data-act="salaFin" data-id="${b.id}">✓ Guardar y liberar</button></div>`, 'co-ed sl-sheet');
 }
 function salaSesHoja(id){
@@ -8426,7 +8458,7 @@ function salaPasadoHoja(bid, v){
   const h0 = usa ? tI : new Date(ahora.getTime() - 60 * 60000); if (!usa) h0.setMinutes(Math.floor(h0.getMinutes() / 5) * 5, 0, 0);
   const f0 = Math.min(ahora.getTime(), usa && tkP.end > tkP.time ? new Date(tkP.due + 'T' + tkP.end).getTime() : h0.getTime() + 45 * 60000);
   coHoja(`${coCab('Apuntar sesión pasada')}
-    <p class="muted small" style="margin:-4px 2px 10px">Para lo que hiciste y se te olvidó apuntar: cuándo empezó y a qué hora terminó. Cuenta en Sala de mando → Semana como cualquier otra sesión, y la tarea queda con ese día y esas horas.</p>
+    <p class="muted small" style="margin:-4px 2px 10px">Para lo que hiciste y se te olvidó apuntar: cuándo empezó y a qué hora terminó. Cuenta en Sala de mando → Horas como cualquier otra sesión, y la tarea queda con ese día y esas horas.</p>
     <div class="fields"><div class="field half"><label for="slPb">Quién</label><select id="slPb">${D.bichos.map(x => `<option value="${x.id}" ${b && x.id === b.id ? 'selected' : ''}>${esc(x.n)}</option>`).join('')}</select></div>
       <div class="field half"><label for="slP">Proyecto</label><select id="slP"><option value="">Elige…</option>${S.projects.map(p => `<option value="${p.id}" ${p.id === pid ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select></div>
       ${slTkBtn(pid, tid)}
@@ -8634,6 +8666,99 @@ function salaHoja(id, v, modo){
   }
   coHoja(`${coCab(esc(b.n))}${ahoraB}${tabs}<input type="hidden" id="slBid" value="${b.id}"><input type="hidden" id="slMo" value="${modo}">${body}<div class="sheet-f">${pie}</div>`, 'co-ed sl-sheet');
   slPonVals(v); const mo = $('#slMo'); if (mo) mo.value = modo;
+}
+/* ---- Planificar (16-12-2026): programar el día (o la semana) entero desde todas las tareas pendientes ----
+   Sala de mando → «Planificar». Día: lo programado ese día (y lo ya hecho), y debajo todas las tareas pendientes de los proyectos que aún
+   no tiene ningún MINION, agrupadas por proyecto. Semana: los 7 días con lo programado y la misma lista. Toca una tarea → eliges MINION,
+   día y horas → queda programada (salaProgramarEn, lo mismo que «🗓 Programar» en la ficha del MINION).
+   Al entrar se abre en el día que toca planificar: hoy, o mañana a partir de las 17:00; la semana, la que viene desde el viernes.
+   S.ui.plModo 'dia'|'semana', plDia, plSem, plB (último MINION elegido), plCerr {pid:1} (proyectos plegados): solo de este dispositivo. */
+const plDiaDef = () => new Date().getHours() >= 17 ? iso(addDays(parseISO(TODAY()), 1)) : TODAY();
+const plSemDef = () => iso(addDays(parseISO(isoWeekStart(TODAY())), [0, 5, 6].includes(new Date().getDay()) ? 7 : 0));
+function plPonDef(modo){ S.ui.plDia = plDiaDef(); S.ui.plSem = plSemDef(); if (modo) S.ui.plModo = modo; }
+function plDe(d){ // lo de un día: programado, en marcha y hecho → [{b, at, fin, pid, tid, q?, ya?, hecho?}]
+  const D = salaD(), out = [];
+  D.bichos.forEach(b => { (b.cola || []).forEach(q => { if (iso(new Date(q.at)) === d) out.push({b, at:q.at, fin:q.fin, pid:q.pid, tid:q.tid, q}); });
+    if (b.est === 'trabaja' && b.ini && iso(new Date(b.ini)) === d) out.push({b, at:b.ini, fin:b.ini + b.dur * 60000, pid:b.pid, tid:b.tid, ya:1}); });
+  (D.ses || []).forEach(s => { if (s.tipo !== 'espera' && iso(new Date(s.ini)) === d) out.push({b:salaBicho(s.b) || {n:s.bn, color:'#8A8A93'}, at:s.ini, fin:s.fin, pid:s.pid, tid:s.tid, tt:s.tt, hecho:1}); });
+  return out.sort((x, y) => x.at - y.at);
+}
+function plPendientes(){ // tareas pendientes que no tiene ningún MINION (ni programadas ni en marcha), por proyecto
+  const D = salaD(), ya = new Set(); D.bichos.forEach(b => { (b.cola || []).forEach(q => q.tid && ya.add(q.tid)); if (b.est === 'trabaja' && b.tid) ya.add(b.tid); });
+  const k = t => t.due ? '0' + t.due + (t.time || '99') : '1' + String(t.order || 0).padStart(6, '0');
+  return S.projects.map(p => ({p, l:salaPend(p.id).filter(t => !(t.rm && t.rm.ph) && !ya.has(t.id)).sort((a, b) => k(a) < k(b) ? -1 : 1)})).filter(g => g.l.length);
+}
+const plMin = l => l.reduce((s, x) => s + Math.max(0, (x.fin - x.at) / 60000), 0);
+function plFila(x, compact){
+  const tk = x.tid && task(x.tid), pn = (project(x.pid) || {}).name || '', t = tk ? tk.title : x.tt || '';
+  return `<div class="pl-it ${x.hecho ? 'hecho' : ''} ${x.ya ? 'ya' : ''}" style="--bc:${slPcol(x.pid)}"><span class="pl-h">${slHM(x.at)}–${slHM(x.fin)}</span>
+    <div><b>${esc(t || pn)}</b>${compact || !t ? '' : `<small>${esc(pn)}</small>`}<small><i style="background:${esc(x.b.color || '#8A8A93')}"></i>${esc(x.b.n || '')}${x.hecho ? ' · ✓ hecho' : x.ya ? ' · ejecutando' : ''}</small></div>
+    ${x.q ? `<button class="pl-x" data-act="plQuitar" data-id="${x.b.id}" data-q="${x.q.id}" aria-label="Quitar lo programado">×</button>` : ''}</div>`;
+}
+function plLista(dRef){
+  const G = plPendientes(), hoy = TODAY(), C = S.ui.plCerr || {}, n = G.reduce((s, g) => s + g.l.length, 0);
+  if (!n) return `<div class="pl-sub">Por programar</div><p class="muted small">No queda ninguna tarea pendiente sin MINION en tus proyectos.</p>`;
+  return `<div class="pl-sub">Por programar · ${n} tarea${n === 1 ? '' : 's'}</div><p class="muted small pl-ayu">Todas las tareas pendientes de tus proyectos que aún no tiene ningún MINION. Toca una para darle MINION y hora.</p>
+    ${G.map(({p, l}) => { const cerr = !!C[p.id], col = p.color || pColor(p.profileId);
+      return `<div class="pl-g" style="--bc:${col}"><button class="pl-gh" data-act="plPlegar" data-id="${p.id}" aria-expanded="${!cerr}"><i></i><b>${esc(p.name)}</b><span>${l.length}</span><span class="pl-gc ${cerr ? '' : 'open'}">${ic('chev')}</span></button>
+        ${cerr ? '' : `<div class="pl-gl">${l.map(t => { const i = slTkInfo(t.id), tarde = t.due && t.due < hoy, ese = t.due && t.due === dRef;
+          return `<button class="pl-tk ${ese ? 'ese' : ''}" data-act="plTk" data-id="${t.id}"><b>${esc(t.title)}</b><small>${t.rec ? '🔁 ' : ''}${t.due ? (tarde ? '⚠ ' : '') + fmtShort(t.due) + (t.time ? ' · ' + timeRange(t.time, t.end) : '') : 'Sin fecha'}${i && i.ph ? ' · ' + esc(i.ph.name) : ''}</small></button>`; }).join('')}
+          <button class="pl-tk pl-libre" data-act="plTk" data-pid="${p.id}"><b>+ Tiempo para el proyecto</b><small>sin tarea concreta</small></button></div>`}</div>`; }).join('')}`;
+}
+function viewSalaPlan(){
+  const modo = S.ui.plModo === 'semana' ? 'semana' : 'dia', hoy = TODAY();
+  if (!S.ui.plDia || S.ui.plDia < hoy) S.ui.plDia = plDiaDef();
+  if (!S.ui.plSem || S.ui.plSem < isoWeekStart(hoy)) S.ui.plSem = plSemDef();
+  const seg = `<div class="seg pl-modo" role="tablist">${[['dia', 'Día'], ['semana', 'Semana']].map(([k, l]) => `<button class="${modo === k ? 'on' : ''}" data-act="plModo" data-v="${k}" role="tab">${l}</button>`).join('')}</div>`;
+  if (!salaD().bichos.length) return seg + '<p class="muted">Añade antes un MINION en la pestaña Sala.</p>';
+  if (modo === 'dia'){
+    const d = S.ui.plDia, l = plDe(d), dt = parseISO(d), nom = d === hoy ? 'Hoy' : d === iso(addDays(parseISO(hoy), 1)) ? 'Mañana' : '';
+    const tit = (nom ? nom + ', ' : '') + dt.toLocaleDateString('es-ES', {weekday:'long', day:'numeric', month:'long'});
+    return `${seg}<div class="pl-nav"><button class="icon-btn" data-act="plIr" data-v="-1" aria-label="Día anterior" ${d <= hoy ? 'disabled' : ''}>${ic('left')}</button><b>${esc(tit.charAt(0).toUpperCase() + tit.slice(1))}</b><button class="icon-btn" data-act="plIr" data-v="1" aria-label="Día siguiente">${ic('chev')}</button></div>
+      <div class="pl-sub">Programado · ${slH(plMin(l))}</div>
+      <div class="pl-dia">${l.length ? l.map(x => plFila(x)).join('') : '<p class="muted small">Nada programado todavía. Elige tareas de la lista de abajo.</p>'}</div>
+      ${plLista(d)}`;
+  }
+  const lun = S.ui.plSem, dias = [...Array(7)].map((_, i) => iso(addDays(parseISO(lun), i)));
+  const tit = `Semana del ${parseISO(lun).toLocaleDateString('es-ES', {day:'numeric', month:'short'})} al ${parseISO(dias[6]).toLocaleDateString('es-ES', {day:'numeric', month:'short'})}`;
+  return `${seg}<div class="pl-nav"><button class="icon-btn" data-act="plIr" data-v="-7" aria-label="Semana anterior" ${lun <= isoWeekStart(hoy) ? 'disabled' : ''}>${ic('left')}</button><b>${esc(tit)}</b><button class="icon-btn" data-act="plIr" data-v="7" aria-label="Semana siguiente">${ic('chev')}</button></div>
+    <div class="pl-sem">${dias.map(d => { const l = plDe(d), pas = d < hoy;
+      return `<div class="pl-sd ${pas ? 'pas' : ''} ${d === hoy ? 'hoy' : ''}"><div class="pl-sdh"><b>${parseISO(d).toLocaleDateString('es-ES', {weekday:'short', day:'numeric'})}</b><span>${l.length ? slH(plMin(l)) : ''}</span>${pas ? '' : `<button class="btn ghost sm" data-act="plAbrirDia" data-d="${d}">Abrir día</button>`}</div>
+        ${l.length ? l.map(x => plFila(x, 1)).join('') : `<p class="muted small">${pas ? '—' : 'Nada programado'}</p>`}</div>`; }).join('')}</div>
+    ${plLista('')}`;
+}
+function plHoras(b, d, tk){ // horas propuestas: las de la tarea si es ese día; si no, tras lo último que tenga ese MINION ese día (desde las 09:00)
+  const dur = tk && tk.time && tk.end && tk.end > tk.time ? (new Date('2000-01-01T' + tk.end) - new Date('2000-01-01T' + tk.time)) : 60 * 60000;
+  if (tk && tk.due === d && /^\d\d:\d\d$/.test(tk.time || '')){ const i = new Date(d + 'T' + tk.time).getTime(); if (i > Date.now() + 60000) return {i, f:i + dur}; }
+  const ult = Math.max(0, ...plDe(d).filter(x => x.b.id === b.id && !x.hecho).map(x => x.fin));
+  const i = slA5(Math.max(new Date(d + 'T09:00').getTime(), d === TODAY() ? Date.now() + 5 * 60000 : 0, ult)); return {i, f:i + dur};
+}
+function planHoja(tid, pid, d, bid){
+  const tk = tid && task(tid); pid = tk ? tk.projectId : pid; const p = project(pid); if (!p) return; const B = salaD().bichos; if (!B.length) return;
+  const b = B.find(x => x.id === (bid || S.ui.plB)) || B[0], hoy = TODAY();
+  if (!d) d = S.ui.plModo === 'semana' ? (tk && tk.due >= S.ui.plSem && tk.due < iso(addDays(parseISO(S.ui.plSem), 7)) && tk.due >= hoy ? tk.due : S.ui.plSem < hoy ? hoy : S.ui.plSem) : S.ui.plDia || hoy;
+  const h = plHoras(b, d, tk), i = tk && slTkInfo(tk.id), otras = plDe(d).filter(x => x.b.id === b.id && !x.hecho);
+  coHoja(`${coCab('Programar')}
+    <div class="sl-ahora" style="--bc:${slPcol(pid)}"><div><small>${esc(p.name)}${i && i.ph ? ' · ' + esc(i.ph.name) : ''}</small><b>${tk ? esc(tk.title) : 'Tiempo para el proyecto (sin tarea concreta)'}</b></div></div>
+    <input type="hidden" id="plTid" value="${tk ? tk.id : ''}"><input type="hidden" id="plPid" value="${pid}">
+    <div class="pl-sub">¿Qué MINION?</div><div class="pl-bs">${B.map(x => `<button type="button" class="${x.id === b.id ? 'on' : ''}" data-act="plB" data-id="${x.id}" style="--bc:${esc(x.color)}"><i></i>${esc(x.n)}</button>`).join('')}</div>
+    <div class="fields"><div class="field"><label for="plD">Día</label><input type="date" id="plD" value="${d}" min="${hoy}"></div>
+      <div class="field half"><label for="plI">Empieza</label><input type="time" id="plI" value="${slHM(h.i)}"></div>
+      <div class="field half"><label for="plF">Acabará a las</label><input type="time" id="plF" value="${slHM(h.f)}"></div></div>
+    ${otras.length ? `<div class="pl-sub">${esc(b.n)} ya tiene ese día</div><div class="pl-dia">${otras.map(x => plFila(x, 1)).join('')}</div>` : ''}
+    <div class="sheet-f"><span></span><button class="btn" data-act="plGuardar" data-id="${b.id}">🗓 Programar</button></div>`, 'co-ed sl-sheet');
+  const dI = $('#plD'); if (dI) dI.addEventListener('change', () => { if (/^\d{4}-\d\d-\d\d$/.test(dI.value)) planHoja(tid, pid, dI.value, b.id); });
+}
+function salaProgramarEn(b, pid, tk, ini, fin){ // programa en la cola del MINION; {err} o {deja:true si era lo que tenía entre manos}
+  if (!(ini > Date.now() + 60000)) return {err:'Esa hora ya ha llegado: ponlo con «▶ Ejecutar» en la Sala'};
+  const ch = (b.cola || []).find(q => (!tk || q.tid !== tk.id) && ini < q.fin && q.at < fin);
+  if (ch) return {err:`${b.n} ya tiene algo ${slCuando(ch.at)}–${slHM(ch.fin)}: cambia la hora o elige otro MINION`};
+  if (tk) recQuitarCola(new Set([tk.id])); // la misma tarea ya programada (en este u otro MINION) se mueve aquí
+  let deja = false; if (tk){ salaD().bichos.forEach(o => { if (o.est === 'trabaja' && o.tid === tk.id){ salaParar(o); delete o.pausa; deja = true; } if (o.pausa && o.pausa.tid === tk.id) delete o.pausa; }); }
+  const cola = b.cola = Array.isArray(b.cola) ? b.cola : [];
+  cola.push({id:'q' + uid(), at:ini, fin, pid, tid:tk ? tk.id : ''}); cola.sort((x, y) => x.at - y.at); if (tk) salaFechar(tk, ini, fin);
+  salaLog(`${b.n} tiene programado ${slCuando(ini)}–${slHM(fin)} · ${(project(pid) || {}).name || ''}${tk ? ' / ' + tk.title : ''}`);
+  return {deja};
 }
 /* ---------- Render ---------- */
 /* Animación de entrada solo al cambiar de pantalla, proyecto o pestaña (no al marcar cosas) */
@@ -9313,14 +9438,14 @@ function recForm(r){
    En Android llegan como notificación (computeEvents). En el iPhone (web sin servidor, no puede avisar con la app cerrada) salen arriba
    al abrir Axis desde su hora hasta medianoche, hasta que tocas «Hecho». S.ui.recVisto = {id:'AAAA-MM-DD'} es de cada dispositivo.
    Viene uno de serie: cada noche a las 22:00, programar mañana en la Sala de mando. */
-const REC_IR = [['', 'Solo avisar'], ['sala', 'Abrir la Sala de mando'], ['calendario', 'Abrir el calendario']];
+const REC_IR = [['', 'Solo avisar'], ['plan', 'Planificar el día (Sala de mando)'], ['planSem', 'Planificar la semana (Sala de mando)'], ['sala', 'Abrir la Sala de mando'], ['calendario', 'Abrir el calendario']];
 const recordToca = (r, d) => !!r.on && /^\d\d:\d\d$/.test(r.h || '') && (!(r.dias || []).length || r.dias.map(Number).includes(parseISO(d).getDay()));
 let avKey = '';
 function avisosDe(){ const L = S.recordatorios; if (!Array.isArray(L) || VIS) return []; const hoy = TODAY(), hm = slHM(Date.now()), V = S.ui.recVisto || {};
   return L.filter(r => recordToca(r, hoy) && r.h <= hm && V[r.id] !== hoy); }
 function avisosBanner(){
   const l = avisosDe(); avKey = l.map(r => r.id).join(','); if (!l.length) return '';
-  return `<div class="av-ban">${l.map(r => `<div class="av-it"><span class="av-i">${ic('bell')}</span><div><small>${esc(r.h)} · Recordatorio</small><b>${esc(r.t)}</b></div><div class="av-b">${r.ir && r.ir !== S.ui.view ? `<button class="btn sm" data-act="avIr" data-id="${r.id}">${r.ir === 'sala' ? 'Ir a la Sala de mando' : 'Abrir'}</button>` : ''}<button class="btn ghost sm" data-act="avHecho" data-id="${r.id}">Hecho</button></div></div>`).join('')}</div>`;
+  return `<div class="av-ban">${l.map(r => `<div class="av-it"><span class="av-i">${ic('bell')}</span><div><small>${esc(r.h)} · Recordatorio</small><b>${esc(r.t)}</b></div><div class="av-b">${r.ir && (r.ir === 'plan' || r.ir === 'planSem' ? !(S.ui.view === 'sala' && S.ui.slTab === 'plan') : r.ir !== S.ui.view) ? `<button class="btn sm" data-act="avIr" data-id="${r.id}">${r.ir === 'plan' ? 'Planificar el día' : r.ir === 'planSem' ? 'Planificar la semana' : r.ir === 'sala' ? 'Ir a la Sala de mando' : 'Abrir'}</button>` : ''}<button class="btn ghost sm" data-act="avHecho" data-id="${r.id}">Hecho</button></div></div>`).join('')}</div>`;
 }
 setInterval(() => { try { if (!S || $('#sheet').classList.contains('open')) return; if (avisosDe().map(r => r.id).join(',') !== avKey) render(); } catch (e) {} }, 30000); // aparece a su hora aunque la app ya esté abierta
 function recordForm(r){
@@ -9531,7 +9656,8 @@ const actions = {
   taskNew(){ taskForm(null, S.ui.projectId, ''); },
   recNew(el){ taskForm(null, (el && el.dataset.p) || S.ui.projectId, '', false, {rep:'semana', n:1}); },
   avIr(el){ const r = (S.recordatorios || []).find(x => x.id === el.dataset.id); if (!r) return; S.ui.recVisto = {...(S.ui.recVisto || {}), [r.id]:TODAY()};
-    S.ui.view = r.ir || S.ui.view; if (r.ir === 'sala') S.ui.slTab = 'sala'; closeNav(); render(); scrollTo(0, 0); if (r.ir === 'sala') toast('Abre cada MINION y usa «🗓 Programar» para lo de mañana'); },
+    if (r.ir === 'plan' || r.ir === 'planSem'){ S.ui.view = 'sala'; S.ui.slTab = 'plan'; plPonDef(r.ir === 'planSem' ? 'semana' : 'dia'); }
+    else { S.ui.view = r.ir || S.ui.view; if (r.ir === 'sala') S.ui.slTab = 'sala'; } closeNav(); render(); scrollTo(0, 0); },
   avHecho(el){ S.ui.recVisto = {...(S.ui.recVisto || {}), [el.dataset.id]:TODAY()}; render(); },
   recordNuevo(){ recordForm(null); },
   recordVer(el){ recordForm((S.recordatorios || []).find(x => x.id === el.dataset.id)); },
