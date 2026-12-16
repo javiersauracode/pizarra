@@ -1681,6 +1681,13 @@ body.kb-on .co-pk-ay{display:none}
 .sl-tkf-bar{display:block;height:4px;border-radius:4px;background:var(--line);margin:0 2px 10px;overflow:hidden} .sl-tkf-bar em{display:block;height:100%;background:var(--brand)}
 .sl-tks{margin:14px 2px 8px;font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 .sl-pas{margin-top:10px} .slw-pas{width:100%;margin:10px 0 2px}
+.sl-ahora{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;margin-bottom:12px;border-radius:12px;background:var(--surface2);border-left:5px solid var(--bc)}
+.sl-ahora > div:first-child{display:flex;flex-direction:column;min-width:0} .sl-ahora small{color:var(--muted);font-size:12px} .sl-ahora b{font-size:14px;overflow-wrap:anywhere}
+.sl-ahora-f{flex:none;width:112px;margin:0}
+.sl-cola{display:flex;flex-direction:column;gap:4px;margin-top:8px} .sl-cola span{display:flex;align-items:center;gap:6px;padding:3px 3px 3px 8px;border-radius:7px;background:#e6eefc;border:1.5px dashed #6d93d6;font-size:11.5px;font-weight:700;overflow-wrap:anywhere}
+.sl-cola button{margin-left:auto;flex:none;width:24px;height:24px;border-radius:6px;border:1.5px solid var(--sl-ink);background:#fff;color:var(--sl-ink);font:700 14px/1 system-ui,sans-serif;cursor:pointer}
+.sl-tkn{margin-bottom:10px;border-radius:14px;border:1px dashed color-mix(in srgb,var(--brand) 50%,var(--line));padding:0 10px;background:var(--surface)} .sl-tkn[open]{padding-bottom:10px}
+.sl-tkn summary{display:flex;align-items:center;gap:8px;padding:11px 2px;cursor:pointer;list-style:none;font-weight:700;color:var(--brand)} .sl-tkn summary::-webkit-details-marker{display:none} .sl-tkn summary .i{width:16px;height:16px} .sl-tkn .btn{width:100%;margin-top:4px}
 .sl-neon{filter:drop-shadow(0 0 2px #ff4f8b) drop-shadow(0 0 5px #ff4f8b)}
 .sl-fin-c{display:flex;flex-direction:column;gap:2px;padding:10px 12px;margin-bottom:12px;border-radius:12px;background:var(--surface2);border-left:5px solid var(--bc)} .sl-fin-c small{color:var(--muted)}
 .slw{font-variant-numeric:tabular-nums}
@@ -4769,45 +4776,71 @@ const COMIDA_ACTS = {
   salaVer(el){ salaHoja(el.dataset.id); },
   salaNuevo(){ const D = salaD(), n = ['Nano', 'Giga', 'Kilo', 'Mega', 'Tera', 'Zip', 'Lux', 'Rex'].find(x => !D.bichos.some(b => b.n === x)) || 'Bicho ' + (D.bichos.length + 1);
     const b = {id:'b' + uid(), n, color:SALA_COL[D.bichos.length % SALA_COL.length], skin:SL_SKINS[D.bichos.length % SL_SKINS.length], pid:'', tid:'', est:'libre'}; D.bichos.push(b); salaLog(n + ' entra en la sala'); save(); render(); salaHoja(b.id); },
-  salaGuardar(el){ const b = salaBicho(el.dataset.id); if (!b) return; const prev = b.est !== 'libre' && b.ini ? {...b} : null, est = el.dataset.v, val = id => ($('#' + id) || {}).value || '';
-    b.n = val('slN').trim() || b.n; b.color = val('slC') || b.color; const sk0 = salaSkin(b); b.skin = val('slS') || b.skin; const z = val('slZ'); if (z === 'gym' && b.zona !== 'gym' && b.skin === sk0) b.skin = 'gym'; if (z) b.zona = z; else delete b.zona; const pid = val('slP'); if (pid !== b.pid){ b.pid = pid; b.tid = ''; }
-    b.tid = val('slT'); b.motivo = val('slM').trim();
-    if (est){ if (!b.pid){ toast('Asígnale antes un proyecto'); return; }
-      const min = Math.max(1, Math.round(parseFloat(val(est === 'trabaja' ? 'slD' : 'slE').replace(',', '.')) || (est === 'trabaja' ? 25 : 60)));
+  salaGuardar(el){ const b = salaBicho(el.dataset.id); if (!b) return; const est = el.dataset.v, val = id => ($('#' + id) || {}).value || '', ahora = Date.now();
+    const ini0 = $('#slIh') ? new Date((val('slId') || TODAY()) + 'T' + (val('slIh') || slHM(ahora))).getTime() : ahora, prog = est === 'trabaja' && ini0 > ahora + 60000;
+    if (est && !val('slP')){ toast('Asígnale antes un proyecto'); return; }
+    if (est && !slFinDe(prog ? ini0 : ahora, val('slFt'))){ toast('Pon a qué hora acabará'); return; }
+    b.n = val('slN').trim() || b.n; b.color = val('slC') || b.color; const sk0 = salaSkin(b); b.skin = val('slS') || b.skin; const z = val('slZ'); if (z === 'gym' && b.zona !== 'gym' && b.skin === sk0) b.skin = 'gym'; if (z) b.zona = z; else delete b.zona;
+    if ($('#slCo')){ if ($('#slCo').checked) b.come = true; else delete b.come; }
+    const pid = val('slP'), tk = val('slT') && task(val('slT')), pn = (project(pid) || {}).name || '';
+    if (prog){ // día u hora futuros → se programa y lo hará solo cuando llegue
+      const fin = slFinDe(ini0, val('slFt')), cola = b.cola = Array.isArray(b.cola) ? b.cola : [], ch = cola.find(q => ini0 < q.fin && q.at < fin);
+      if (ch){ toast(`Se solapa con lo programado ${slCuando(ch.at)}`); return; }
+      cola.push({id:'q' + uid(), at:ini0, fin, pid, tid:tk ? tk.id : ''}); cola.sort((x, y) => x.at - y.at); if (tk) salaFechar(tk, ini0, fin);
+      salaLog(`${b.n} tiene programado ${slCuando(ini0)}–${slHM(fin)} · ${pn}${tk ? ' / ' + tk.title : ''}`); save(); closeSheet(); render(); toast(`Programado: ${slCuando(ini0)} hasta las ${slHM(fin)}`); return; }
+    const prev = b.est !== 'libre' && b.ini ? {...b} : null;
+    if (pid !== b.pid){ b.pid = pid; b.tid = ''; } b.tid = tk ? tk.id : ''; b.motivo = val('slM').trim();
+    if (est){ const fin = slFinDe(ahora, val('slFt')), min = Math.max(1, (fin - ahora) / 60000);
       if (prev) salaSesion(prev, salaMinReal(prev));   // lo que estaba haciendo queda apuntado
-      Object.assign(b, {est, ini:Date.now(), dur:min, avisado:false}); const tk = b.tid && task(b.tid);
-      salaLog(`${b.n} ${est === 'trabaja' ? 'ejecuta' : 'espera'} ${min} min · ${(project(b.pid) || {}).name || ''}${tk ? ' / ' + tk.title : ''}${est === 'espera' && b.motivo ? ' (' + b.motivo + ')' : ''}`); }
+      Object.assign(b, {est, ini:ahora, dur:min, avisado:false}); if (est === 'trabaja' && tk) salaFechar(tk, ahora, fin);
+      salaLog(`${b.n} ${est === 'trabaja' ? 'ejecuta' : 'espera'} hasta las ${slHM(fin)} · ${pn}${tk ? ' / ' + tk.title : ''}${est === 'espera' && b.motivo ? ' (' + b.motivo + ')' : ''}`); }
     else if (!b.pid) b.est = 'libre';
+    else if (prev && $('#slFa')){ const fin = slFinDe(b.ini, val('slFa')); // corrige la hora de fin sobre la marcha
+      if (fin && Math.abs(fin - (b.ini + b.dur * 60000)) >= 60000){ b.dur = Math.max(1, (fin - b.ini) / 60000); if (fin > ahora) b.avisado = false;
+        const t2 = b.est === 'trabaja' && b.tid && task(b.tid); if (t2) salaFechar(t2, b.ini, fin); salaLog(`${b.n}: ahora acaba a las ${slHM(fin)}`); toast(`${b.n} acabará a las ${slHM(fin)}`); } }
     save(); closeSheet(); render(); },
   salaTerminar(el){ const b = salaBicho(el.dataset.id); if (!b) return;
     if (b.est === 'trabaja'){ salaFinHoja(b.id); return; }   // al terminar de trabajar: minutos, si acabó la tarea y qué avanzó
     const m = salaMinReal(b); salaSesion(b, m); salaLog(`${b.n} termina la espera · ${slH(m)}`);
     Object.assign(b, {est:'libre', ini:0, dur:0, avisado:false}); save(); render(); },
   salaFin(el){ const b = salaBicho(el.dataset.id); if (!b) return; const val = id => ($('#' + id) || {}).value || '';
-    const min = Math.max(0, Math.round(parseFloat(val('slFm').replace(',', '.')) || 0)), hecho = !!($('#slFh') || {}).checked, nota = val('slFn').trim(), tk = b.tid && task(b.tid), pj = project(b.pid);
-    salaSesion(b, min, {hecho:!!(hecho && tk), nota});
-    if (hecho && tk){ salaMarcar(tk); salaLog(`${b.n} completó «${tk.title}» · ${slH(min)}`); b.tid = ''; } else salaLog(`${b.n} termina · ${slH(min)}${nota ? ' · ' + nota : ''}`);
+    const f = slFinDe(b.ini, val('slFf')), fin = f && f <= Date.now() + 60000 ? f : Math.min(Date.now(), b.ini + b.dur * 60000), min = Math.max(0, Math.round((fin - b.ini) / 60000));
+    const hecho = !!($('#slFh') || {}).checked, nota = val('slFn').trim(), tk = b.tid && task(b.tid), pj = project(b.pid);
+    salaSesion(b, min, {hecho:!!(hecho && tk), nota, fin}); if (tk && min) salaFechar(tk, b.ini, fin);
+    if (hecho && tk){ salaMarcar(tk); salaLog(`${b.n} completó «${tk.title}» · ${slHM(b.ini)}–${slHM(fin)}`); b.tid = ''; } else salaLog(`${b.n} termina · ${slHM(b.ini)}–${slHM(fin)}${nota ? ' · ' + nota : ''}`);
     Object.assign(b, {est:'libre', ini:0, dur:0, avisado:false}); save(); closeSheet(); render(); toast(min ? `${slH(min)} sumados a ${pj ? pj.name : 'la semana'}` : 'Terminado sin tiempo'); },
   salaFinNo(el){ const b = salaBicho(el.dataset.id); if (!b) return; salaLog(`${b.n} termina (sin contar el tiempo)`); Object.assign(b, {est:'libre', ini:0, dur:0, avisado:false}); save(); closeSheet(); render(); },
   salaTab(el){ S.ui.slTab = el.dataset.v; render(); scrollTo(0, 0); },
   salaSem(el){ const hoy = isoWeekStart(TODAY()), cur = S.ui.slSem && S.ui.slSem <= hoy ? S.ui.slSem : hoy, n = iso(addDays(parseISO(cur), 7 * (+el.dataset.v || 0))); S.ui.slSem = n > hoy ? hoy : n; render(); },
   salaSes(el){ salaSesHoja(el.dataset.id); },
   salaPasado(el){ salaPasadoHoja(el.dataset.id || (S.ui.slPasB || '')); },
-  salaPasadoOk(){ const v = slVals(), b = salaBicho(v.slPb), min = Math.round(parseFloat(String(v.slPm || '').replace(',', '.')));
-    if (!b){ toast('Elige quién lo hizo'); return; } if (!v.slP){ toast('Elige el proyecto'); return; } if (!(min > 0)){ toast('Pon los minutos que tardó'); return; }
-    const ini = new Date((v.slPd || TODAY()) + 'T' + (v.slPh || '09:00')).getTime(); if (!(ini <= Date.now())){ toast('Esa hora aún no ha llegado'); return; }
+  salaPasadoOk(){ const v = slVals(), b = salaBicho(v.slPb);
+    if (!b){ toast('Elige quién lo hizo'); return; } if (!v.slP){ toast('Elige el proyecto'); return; }
+    const ini = new Date((v.slPd || TODAY()) + 'T' + (v.slPh || '09:00')).getTime(), fin = slFinDe(ini, v.slPf), min = fin ? Math.round((fin - ini) / 60000) : 0;
+    if (!(ini <= Date.now())){ toast('Esa hora aún no ha llegado'); return; } if (!(min > 0)){ toast('Pon a qué hora terminó'); return; } if (fin > Date.now() + 60000){ toast('Esa hora de fin aún no ha llegado'); return; }
     const tk = v.slT && task(v.slT), Dd = salaD(); if (!Array.isArray(Dd.ses)) Dd.ses = [];
-    Dd.ses.push({id:'s' + uid(), b:b.id, bn:b.n, pid:v.slP, tid:tk ? tk.id : '', tt:tk ? tk.title : '', tipo:'trabaja', ini, fin:ini + min * 60000, min, hecho:!!(v.slPx && tk), nota:(v.slPn || '').trim(), pas:1});
-    salaSnap(); if (v.slPx && tk && !tk.done) salaMarcar(tk); S.ui.slPasB = b.id;
-    salaLog(`${b.n} (apuntado después) · ${slH(min)}${tk ? ' · ' + tk.title : ''}`); save(); closeSheet(); render();
-    toast(`${slH(min)} apuntados el ${parseISO(v.slPd || TODAY()).toLocaleDateString('es-ES', {weekday:'long', day:'numeric', month:'short'})} a las ${v.slPh || '09:00'}`); },
+    Dd.ses.push({id:'s' + uid(), b:b.id, bn:b.n, pid:v.slP, tid:tk ? tk.id : '', tt:tk ? tk.title : '', tipo:'trabaja', ini, fin, min, hecho:!!(v.slPx && tk), nota:(v.slPn || '').trim(), pas:1});
+    salaSnap(); if (tk) salaFechar(tk, ini, fin); if (v.slPx && tk && !tk.done) salaMarcar(tk); S.ui.slPasB = b.id;
+    salaLog(`${b.n} (apuntado después) · ${slHM(ini)}–${slHM(fin)}${tk ? ' · ' + tk.title : ''}`); save(); closeSheet(); render();
+    toast(`Apuntado: ${parseISO(v.slPd || TODAY()).toLocaleDateString('es-ES', {weekday:'long', day:'numeric', month:'short'})} de ${slHM(ini)} a ${slHM(fin)}`); },
   slTkVer(){ const v = slVals(); if (!v.slP){ toast('Elige antes un proyecto'); return; } const g = document.querySelector('#sheet [data-act="salaGuardar"]'), bid = g ? g.dataset.id : '';
     slPick = {v, vuelve:$('#slPb') ? x => salaPasadoHoja(null, x) : x => salaHoja(bid, x)}; salaTkHoja(v.slP, v.slT); },
   slTkElige(el){ if (!slPick) return closeSheet(); slPick.v.slT = el.dataset.id; const p = slPick; slPick = null; p.vuelve(p.v); },
+  slTkCrear(el){ const tt = (($('#slNt') || {}).value || '').trim(), pid = el.dataset.p, p = project(pid); if (!p) return; if (!tt){ toast('Escribe qué hay que hacer'); return; }
+    const fid = ($('#slNf') || {}).value || '', R = p.roadmap, ph = fid && R ? R.data.phases.find(x => x.id === fid) : null, hoy = TODAY(); let tk;
+    if (ph){ const sid = 'u' + uid(), d = hoy >= ph.start && hoy <= ph.end ? hoy : ph.start < hoy ? hoy : ph.start; ph.steps.push({id:sid, title:tt, date:d});
+      tk = {id:uid(), projectId:pid, parentId:'', title:tt, priority:'media', due:d, time:'', end:'', notes:'', done:false, order:999, rm:{s:sid}}; touched(R); }
+    else tk = {id:uid(), projectId:pid, parentId:'', title:tt, priority:'media', due:'', time:'', end:'', notes:'', done:false, order:nextOrder(pid, '')};
+    S.tasks.push(tk); syncRoadmapTasks(p); save(); toast(ph ? `Tarea creada en «${ph.name}»` : 'Tarea creada');
+    if (!slPick) return closeSheet(); slPick.v.slT = tk.id; const k = slPick; slPick = null; k.vuelve(k.v); },
+  salaColaQuitar(el){ const b = salaBicho(el.dataset.id); if (!b || !Array.isArray(b.cola)) return; const q = b.cola.find(x => x.id === el.dataset.q); if (!q || !confirm(`¿Quitar lo programado ${slCuando(q.at)}?`)) return;
+    b.cola = b.cola.filter(x => x !== q); salaLog(`${b.n}: quitado lo programado ${slCuando(q.at)}`); save(); render(); },
   slTkVuelve(){ if (!slPick) return closeSheet(); const p = slPick; slPick = null; p.vuelve(p.v); },
-  salaSesGuardar(el){ const s = (salaD().ses || []).find(x => x.id === el.dataset.id); if (!s) return; const m = Math.round(parseFloat((($('#slSm') || {}).value || '').replace(',', '.')));
-    if (m > 0) s.min = m; const sd = ($('#slSd') || {}).value, st = ($('#slSt') || {}).value; if (/^\d{4}-\d\d-\d\d$/.test(sd || '') && /^\d\d:\d\d$/.test(st || '')){ const t = new Date(sd + 'T' + st).getTime(); if (t <= Date.now()) s.ini = t; } s.fin = s.ini + s.min * 60000;
-    if ($('#slSh')) s.hecho = $('#slSh').checked; if ($('#slSn')) s.nota = $('#slSn').value.trim(); save(); closeSheet(); render(); toast('Sesión guardada'); },
+  salaSesGuardar(el){ const s = (salaD().ses || []).find(x => x.id === el.dataset.id); if (!s) return; const val = id => ($('#' + id) || {}).value || '';
+    const sd = val('slSd'), st = val('slSt'); if (/^\d{4}-\d\d-\d\d$/.test(sd) && /^\d\d:\d\d$/.test(st)){ const t = new Date(sd + 'T' + st).getTime(); if (t <= Date.now()) s.ini = t; }
+    const f = slFinDe(s.ini, val('slSf')); if (f && f - s.ini >= 60000){ s.fin = f; s.min = Math.round((f - s.ini) / 60000); } else s.fin = s.ini + s.min * 60000;
+    if ($('#slSh')) s.hecho = $('#slSh').checked; if ($('#slSn')) s.nota = $('#slSn').value.trim();
+    const tk = s.tipo !== 'espera' && s.tid && task(s.tid); if (tk) salaFechar(tk, s.ini, s.fin); save(); closeSheet(); render(); toast('Sesión guardada'); },
   salaSesBorrar(el){ if (!confirm('¿Eliminar esta sesión? Su tiempo deja de contar en la semana.')) return; const D = salaD(); D.ses = (D.ses || []).filter(x => x.id !== el.dataset.id); save(); closeSheet(); render(); toast('Sesión eliminada'); },
   coVista(el){ S.ui.coVista = el.dataset.v; save(); render(); },
   ftPoseF(el){ S.ui.ftPose = el.dataset.v; S.ui.ftA = S.ui.ftB = ''; render(); },
@@ -4837,7 +4870,8 @@ const COMIDA_ACTS = {
   ftNuevoDia(){ ftDiaHoja(TODAY()); },
   mtVista(el){ S.ui.mtVista = el.dataset.v; save(); render(); },
   salaMas(el){ const b = salaBicho(el.dataset.id); if (!b || b.est === 'libre') return; const pr = salaProg(b), m = +el.dataset.v || 15;
-    if (pr.fin){ b.dur = Math.ceil((Date.now() - b.ini) / 60000) + m; } else b.dur += m; b.avisado = false; salaLog(`${b.n}: +${m} min`); save(); render(); },
+    if (pr.fin){ b.dur = Math.ceil((Date.now() - b.ini) / 60000) + m; } else b.dur += m; b.avisado = false; const fin = b.ini + b.dur * 60000, tk = b.est === 'trabaja' && b.tid && task(b.tid);
+    if (tk) salaFechar(tk, b.ini, fin); salaLog(`${b.n}: +${m} min · acaba a las ${slHM(fin)}`); save(); render(); toast(`${b.n} acabará a las ${slHM(fin)}`); },
   salaBorrar(el){ const D = salaD(), b = salaBicho(el.dataset.id); if (!b || !confirm(`¿Quitar a ${b.n} de la sala?`)) return;
     D.bichos = D.bichos.filter(x => x.id !== b.id); salaLog(b.n + ' sale de la sala'); save(); closeSheet(); render(); },
   coQuitar(el){ const l = S.comida.diario[el.dataset.d][el.dataset.t]; l.splice(+el.dataset.i, 1); coTocar(); render(); },
@@ -5939,6 +5973,7 @@ document.addEventListener('input', e => {
   if (el.dataset && el.dataset.citr != null && dnCi && dnCi.tr){ const t = dnCi.tr[+el.dataset.citr]; if (t) t.imp = dnParse(el.value) || 0; const tt = $('#dcTrTot'); if (tt) tt.textContent = fmtEur(dnRed(dnCi.tr.filter(x => x.on && !x.hecho).reduce((a, x) => a + (x.imp || 0), 0))); return; }
   if (el.id === 'dcOrig' && dnCi){ S.dinero.presuCta = el.value; dnCi.tr = null; dnTocar(); save(); dnCiPintar(); return; }
   if (/^dnR(inv|aho)m?$/.test(el.id)) dnRepartoPrev();
+  if (el.id === 'slId' || el.id === 'slIh') slGoLbl();
   if (el.id === 'slP' && $('#slT')){ $('#slT').value = ''; const tb = $('#slTb'); if (tb){ tb.innerHTML = slTkBtnIn(el.value, ''); tb.disabled = !el.value; } }
   if (el.id === 'dnDest' && $('#dnAho')){ const h = dnHuchas().find(x => x.cta && dnGrupo(x.cta).includes(el.value)); $('#dnAho').value = h ? h.id : ''; }
 });
@@ -7830,7 +7865,8 @@ function viewAvisos(){
 /* ---------- Sala de mando (15-12-2026): una sala vista en 3/4 con «bichos» que trabajan en tus proyectos ----------
    No trabajan solos: tú les asignas un proyecto y una tarea, cuánto va a durar (ejecución) o cuánto toca esperar,
    y la sala lo enseña con barras que avanzan en tiempo real. S.sala (→ Nextcloud: ajustes/sala) = {
-     bichos:[{id, n, color, pid:proyecto, tid:tarea, est:'libre'|'trabaja'|'espera', ini:ms, dur:min, motivo, avisado}],
+     bichos:[{id, n, color, pid:proyecto, tid:tarea, est:'libre'|'trabaja'|'espera', ini:ms, dur:min, motivo, avisado,
+              zona:'gym'?, come:true? (come a las horas de HEALTH), cola:[{id, at:ms, fin:ms, pid, tid}] (lo programado)}],
      log:[{t:ms, txt}]   las últimas 40 cosas que han pasado
    } */
 const SALA_COL = ['#2F80ED', '#2BD47D', '#F2A7C3', '#9B51E0', '#F2C94C', '#56CCF2', '#EB5757', '#6FCF97'];
@@ -7985,16 +8021,17 @@ function salaHuman(b, k, Q){
 }
 /* ---- Movimiento: cada persona va a su sitio por pasillos (puerta del tabique, pasillo de las mesas, delante del sofá) ---- */
 const salaRT = {}; let salaRAF = 0, salaLastT = 0;
-const SL_FIJA = ['mesa', 'sofa', 'sentadilla', 'correr', 'pesas', 'shaker'];
+const SL_FIJA = ['mesa', 'sofa', 'sentadilla', 'correr', 'pesas', 'shaker', 'comer'];
 const slMesa = i => ({x:6.1 + (i % 2) * 2.75, y:1.9 + Math.floor(i / 2) * 2.6});
-const slZona = p => p.x > SL_GYM_X ? 'G' : p.x > 5.3 ? 'W' : p.y < 3.6 ? 'S' : 'E';
+const slZona = p => p.x > SL_COM_X ? 'C' : p.x > SL_GYM_X ? 'G' : p.x > 5.3 ? 'W' : p.y < 3.6 ? 'S' : 'E';
+const slAla = z => z === 'G' || z === 'C';
 const slPasillo = p => { let a = .8; for (let k = 0; k < 20; k++){ const v = .8 + 2.6 * k; if (v <= p.y + .05) a = v; } return a; };
 const slAlAzar = Dd => ({x:1.3 + Math.random() * 3.1, y:5.7 + Math.random() * (Math.min(Dd - .8, 9.6) - 5.7)});
 function slRuta(p, t){
   const zp = slZona(p), zt = slZona(t), GD = 3.4;
-  if (zp === 'G' && zt === 'G') return [{x:p.x, y:GD}, {x:t.x, y:GD}, t];
-  if (zp === 'G') return [{x:p.x, y:GD}].concat(slRuta({x:5.75, y:GD}, t));
-  if (zt === 'G') return slRuta(p, {x:5.75, y:GD}).concat([{x:t.x, y:GD}, t]);
+  if (slAla(zp) && slAla(zt)) return [{x:p.x, y:GD}, {x:t.x, y:GD}, t];
+  if (slAla(zp)) return [{x:p.x, y:GD}].concat(slRuta({x:5.75, y:GD}, t));
+  if (slAla(zt)) return slRuta(p, {x:5.75, y:GD}).concat([{x:t.x, y:GD}, t]);
   if (zp === 'W' && zt === 'W'){ const a = slPasillo(p), b = slPasillo(t); return [{x:p.x, y:a}, {x:5.75, y:a}, {x:5.75, y:b}, {x:t.x, y:b}, t]; }
   if (zp === 'S' && zt === 'S') return [{x:p.x, y:3.5}, {x:t.x, y:3.5}, t];
   const sal = zp === 'W' ? (a => [{x:p.x, y:a}, {x:5.75, y:a}, {x:5.75, y:6.9}, {x:4.6, y:6.9}])(slPasillo(p)) : zp === 'S' ? [{x:p.x, y:3.5}, {x:1.4, y:3.5}, {x:1.4, y:5.5}] : [];
@@ -8002,6 +8039,8 @@ function slRuta(p, t){
   return sal.concat(ent);
 }
 function slMeta(b, i, B){ // a dónde va y qué hace al llegar
+  if (slComiendo(b)){ const j = B.filter(slComiendo).indexOf(b), c = SL_COM_SEAT[j], pie = [[18.0, 1.3], [18.8, 1.3], [19.4, 2.2]][(j - SL_COM_SEAT.length) % 3] || [18, 1.3];
+    return c ? {k:'come' + j, x:c.x, y:c.y, pose:'comer', yaw:c.yaw} : {k:'comep' + j, x:pie[0], y:pie[1], pose:'pie'}; }
   if (slEsGym(b) && b.est === 'trabaja'){ const j = B.filter(x => slEsGym(x) && x.est === 'trabaja').indexOf(b), n = (j + Math.floor(Date.now() / 40000)) % SL_GYM_ST.length, st = SL_GYM_ST[n]; return {k:'gym' + n, x:st.x, y:st.y, pose:st.pose}; }
   if (slEsGym(b) && b.est === 'libre'){ const j = B.filter(x => slEsGym(x) && x.est === 'libre').indexOf(b); return {k:'gyml' + j, x:15.4 - j * .7, y:7.0, pose:'shaker'}; }
   if (b.est === 'trabaja'){ const m = slMesa(i); return {k:'mesa', x:m.x + 1.32, y:m.y - .45, pose:'mesa'}; }
@@ -8022,7 +8061,7 @@ function slPaso(b, i, B, dt, Dd){
     else if (Math.abs(dy) > .001){ r.y += Math.sign(dy) * Math.min(st, Math.abs(dy)); r.ty = dy > 0 ? Math.PI / 2 : -Math.PI / 2; }
     if (Math.abs(p.x - r.x) <= .001 && Math.abs(p.y - r.y) <= .001){ r.x = p.x; r.y = p.y; r.path.shift(); }
     anda = true; }
-  if (!r.path.length){ if (SL_FIJA.includes(g.pose)) r.ty = Math.PI / 2; else if (r.cafe) r.ty = Math.PI; }
+  if (!r.path.length){ if (g.yaw != null) r.ty = g.yaw; else if (SL_FIJA.includes(g.pose)) r.ty = Math.PI / 2; else if (r.cafe) r.ty = Math.PI; }
   let dv = r.ty - r.yaw; dv = Math.atan2(Math.sin(dv), Math.cos(dv)); r.yaw += Math.sign(dv) * Math.min(Math.abs(dv), dt * 12);
   r.ph += dt * 10; r.t += dt;
   return {r, g, anda};
@@ -8041,12 +8080,13 @@ function slPose(svg, b, r, g, anda, ts){
   else if (pose === 'correr'){ const a = Math.sin(r.ph * 1.7) * 46; Object.assign(q, {la:a, ra:-a, kl:Math.min(0, a) * 1.2, kr:Math.min(0, -a) * 1.2, al:-a * .9, ar:a * .9, lift:2.6 + Math.abs(Math.cos(r.ph * 1.7)) * 1.3, hp:4}); }
   else if (pose === 'pesas'){ const c = Math.sin(t * 2.6); Object.assign(q, {al:Math.max(0, c) * 115, ar:Math.max(0, -c) * 115, sl:-6, sr:6, hp:-4, prop:'pesas', lift:Math.sin(t * 2) * .15}); }
   else if (pose === 'shaker'){ const sorbo = Math.sin(t * .8) > .45; Object.assign(q, {ar:sorbo ? 128 : 35, sr:sorbo ? -14 : 2, hp:sorbo ? 12 : 0, hy:sorbo ? 0 : Math.sin(t * .5) * 25, prop:'shaker', lift:Math.sin(t * 2) * .15}); }
+  else if (pose === 'comer'){ const bo = Math.sin(t * 1.3) > .55; Object.assign(q, {lift:-5.6, la:90, ra:90, kl:-90, kr:-90, al:70, ar:bo ? 128 : 72, sr:bo ? -16 : 0, hp:bo ? 8 : -8, hy:bo ? 0 : Math.sin(t * .4) * 12}); }
   else if (pose === 'cafe'){ const sorbo = Math.sin(t * .9) > .4; Object.assign(q, {ar:sorbo ? 128 : 40, sr:sorbo ? -14 : 2, hp:sorbo ? 12 : 0, prop:'taza', lift:Math.sin(t * 2) * .2}); }
   else { const hola = Math.sin(t * .23) > .93; Object.assign(q, {hy:Math.sin(t * .55) * 30, lift:Math.sin(t * 2) * .15, al:Math.sin(t * 1.1) * 3, ar:hola ? 0 : -Math.sin(t * 1.1) * 3, sr:hola ? 150 + Math.sin(t * 12) * 18 : 3}); }
   const [sx, sy] = slP(r.x, r.y, 0), lift = (q.lift || 0) * SLV * 16;
   el.setAttribute('transform', `translate(${sx.toFixed(1)},${sy.toFixed(1)})`);
   if (!r.dw || ts - r.dw >= 40 || ts < r.dw){ r.dw = ts || 1; const vx = el.querySelector('.hm-vx'); if (vx) vx.innerHTML = slVxDraw(r.mdl, q); }
-  const sh = el.querySelector('.hm-sh'); if (sh) sh.setAttribute('rx', (pose === 'mesa' || pose === 'sofa' ? 8 : 9.5 - Math.max(0, lift) * .3).toFixed(1));
+  const sh = el.querySelector('.hm-sh'); if (sh) sh.setAttribute('rx', (pose === 'mesa' || pose === 'sofa' || pose === 'comer' ? 8 : 9.5 - Math.max(0, lift) * .3).toFixed(1));
   el.dataset.dep = (pose === 'sofa' ? 5.5 + r.x * .01 : r.x + r.y + (pose === 'correr' ? .35 : .05)).toFixed(3);
   return {sx, sy:sy - Math.max(0, lift), el};
 }
@@ -8068,14 +8108,14 @@ function salaAnim(ts){
 }
 /* Dónde está cada bicho: trabajando, en su mesa; esperando, en la zona de sofás; libre, junto a la cafetera */
 function salaEscena(B){
-  const W = 17, rows = Math.max(3, Math.ceil(B.length / 2)), D = Math.max(10, 1.8 + rows * 2.6), H = 3.2, P = slP, it = [], add = (dep, svg) => it.push([dep, svg]);
+  const W = 22, rows = Math.max(3, Math.ceil(B.length / 2)), D = Math.max(10, 1.8 + rows * 2.6), H = 3.2, P = slP, it = [], add = (dep, svg) => it.push([dep, svg]);
   const wood = '#b8834f', cream = '#efe7d8';
   let s = '';
   // suelo: losa, zonas y alfombra
   s += slPoly([P(0, D, 0), P(W, D, 0), P(W, D, -.45), P(0, D, -.45)], '#cdbfa6') + slPoly([P(W, 0, 0), P(W, D, 0), P(W, D, -.45), P(W, 0, -.45)], '#b6a68b');
   for (let i = 0; i < W; i++) for (let j = 0; j < Math.ceil(D); j++){
     const y1 = Math.min(D, j + 1), lounge = i < 5 && j < 6, entr = i < 5 && j >= 6, alt = (i + j) % 2;
-    const f = i >= 12 ? (alt ? '#3d414a' : '#363a42') : lounge ? (alt ? '#c99f72' : '#bd9265') : entr ? (alt ? '#f3eee5' : '#e4ddcf') : (alt ? '#ebe5d9' : '#e2dacb');
+    const f = i >= 17 ? (alt ? '#e6cfa9' : '#dcc39b') : i >= 12 ? (alt ? '#3d414a' : '#363a42') : lounge ? (alt ? '#c99f72' : '#bd9265') : entr ? (alt ? '#f3eee5' : '#e4ddcf') : (alt ? '#ebe5d9' : '#e2dacb');
     s += slFlat(i, j, i + 1, y1, 0, f, `stroke="${slSh(f, .93)}" stroke-width=".5"`);
   }
   s += slFlat(1, 2.5, 4.7, 5.3, .01, '#d9772f') + slFlat(1.2, 2.7, 4.5, 5.1, .02, '#2d4596', '') + slFlat(1.5, 3, 4.2, 4.8, .03, 'none', 'stroke="#5f78c9" stroke-width="1" stroke-dasharray="3 3"');
@@ -8094,7 +8134,7 @@ function salaEscena(B){
   // remates de las paredes
   s += slPoly([P(-.3, -.3, H), P(W, -.3, H), P(W, 0, H), P(0, 0, H), P(0, D, H), P(-.3, D, H)], '#d8cbb3')
      + slPoly([P(-.3, D, H), P(0, D, H), P(0, D, -.45), P(-.3, D, -.45)], '#c7b89c') + slPoly([P(W, -.3, H), P(W, 0, H), P(W, 0, -.45), P(W, -.3, -.45)], '#ad9d80');
-  s += slGimnasio(W, D, add);
+  s += slGimnasio(W, D, add) + slComedor(W, D, add);
   // estanterías con libros
   const shelf = (x0, w) => { let g = slBox(x0, .05, 0, w, .55, 2.4, wood);
     [.15, .9, 1.65].forEach((z, r) => { let x = x0 + .08; let n = 0;
@@ -8140,7 +8180,7 @@ function salaEscena(B){
   B.forEach((b, i) => {
     const r = salaRT[b.id], g = slMeta(b, i, B), p = r || (g.k === 'paseo' ? {x:2.5, y:7} : g), [sx, sy] = slP(p.x, p.y, 0), pr = salaProg(b), dep = p.x + p.y + .05;
     it.push([dep, `<g class="sl-ch" id="hm-${b.id}" data-dep="${dep.toFixed(3)}" data-act="salaVer" data-id="${b.id}" role="button" aria-label="${esc(b.n)}" transform="translate(${sx.toFixed(1)},${sy.toFixed(1)})"><ellipse class="hm-sh" cx="0" cy="0" rx="10" ry="3.6" fill="rgba(46,37,56,.28)"/><g class="hm-body">${salaHuman(b, 'r' + b.id)}</g></g>`, 1]);
-    const t = b.est === 'trabaja' ? (pr.fin ? '✓ ¡Hecho!' : '⌨ ' + salaT(pr.resta)) : b.est === 'espera' ? (pr.fin ? '⏰ ¡Ya!' : '⏳ ' + salaT(pr.resta)) : (slEsGym(b) ? '💪' : b.pid ? '☕' : 'zZ');
+    const t = b.est === 'trabaja' ? (pr.fin ? '✓ ¡Hecho!' : '⌨ ' + salaT(pr.resta)) : b.est === 'espera' ? (pr.fin ? '⏰ ¡Ya!' : '⏳ ' + salaT(pr.resta)) : (slComiendo(b) ? '🍽 ' + salaComidaYa().t.n : slEsGym(b) ? '💪' : b.pid ? '☕' : 'zZ');
     const len = (b.n.length + 3 + t.length) * 5.6 + 12, cls = pr.fin ? 'ok' : b.est;
     bub.push(`<g class="sl-bub2 ${cls}" id="hb-${b.id}" data-w="${len.toFixed(0)}" data-act="salaVer" data-id="${b.id}" transform="translate(${sx.toFixed(1)},${(sy - SL_ALTO - 12).toFixed(1)})"><rect x="${(-len / 2).toFixed(1)}" y="-16" width="${len.toFixed(1)}" height="16" rx="3"/>
       <polygon points="-4,-.5 4,-.5 0,4"/><text x="0" y="-4.5" text-anchor="middle"><tspan class="sl-bn">${esc(b.n)}</tspan> <tspan data-slbub="${b.id}">${t}</tspan></text></g>`);
@@ -8152,16 +8192,19 @@ function salaEscena(B){
 function viewSala(){
   if (salaSnap()) save();
   const tabs = `<div class="seg sl-tabs" role="tablist">${[['sala', 'Sala'], ['semana', 'Semana']].map(([k, l]) => `<button class="${(S.ui.slTab === 'semana' ? 'semana' : 'sala') === k ? 'on' : ''}" data-act="salaTab" data-v="${k}" role="tab">${l}</button>`).join('')}</div>`;
+  salaCola();
   if (S.ui.slTab === 'semana') return tabs + viewSalaSemana();
   const D = salaD(), B = D.bichos, tr = B.filter(b => b.est === 'trabaja').length, es = B.filter(b => b.est === 'espera').length;
   const pids = [...new Set(B.map(b => b.pid).filter(Boolean))], pend = pids.reduce((s, p) => s + salaPend(p).length, 0);
   const cons = b => { const pj = project(b.pid), pr = salaProg(b), tk = b.tid && task(b.tid), l = pj ? salaPend(pj.id) : [];
-    const est = b.est === 'trabaja' ? (pr.fin ? 'TERMINADO' : 'EJECUTANDO') : b.est === 'espera' ? (pr.fin ? 'ESPERA CUMPLIDA' : 'EN ESPERA') : pj ? 'PREPARADO' : 'LIBRE';
+    const est = b.est === 'trabaja' ? (pr.fin ? 'TERMINADO' : 'EJECUTANDO') : b.est === 'espera' ? (pr.fin ? 'ESPERA CUMPLIDA' : 'EN ESPERA') : slComiendo(b) ? 'COMIENDO' : pj ? 'PREPARADO' : 'LIBRE';
     return `<div class="sl-con ${b.est} ${pr.fin ? 'fin' : ''}" style="--bc:${b.color}">
       <div class="sl-con-h"><button class="sl-ava" data-act="salaVer" data-id="${b.id}" aria-label="Abrir ${esc(b.n)}"><svg viewBox="-14 -47 28 32">${salaHuman(b, 'av' + b.id)}</svg></button><b>${esc(b.n)}</b><span class="sl-est">${est}</span></div>
       <div class="sl-con-l">▸ ${pj ? esc(pj.name) : 'sin proyecto asignado'}${tk ? ` / ${esc(tk.title)}` : ''}${b.est === 'espera' && b.motivo ? ` <span class="sl-mut">(${esc(b.motivo)})</span>` : ''}</div>
       ${b.est !== 'libre' ? `<div class="sl-bar ${b.est}"><em style="width:${Math.min(100, pr.p * 100).toFixed(1)}%" data-slbar="${b.id}"></em><span data-sltxt="${b.id}">${pr.fin ? (b.est === 'trabaja' ? 'hecho · revísalo' : 'ya puedes seguir') : salaT(pr.resta) + ' · ' + Math.round(pr.p * 100) + ' %'}</span></div>` : ''}
       ${pj ? `<div class="sl-con-l sl-mut">${l.length} tarea${l.length === 1 ? '' : 's'} pendiente${l.length === 1 ? '' : 's'}${l.length ? ': ' + l.slice(0, 3).map(t => esc(t.title)).join(' · ') + (l.length > 3 ? '…' : '') : ''}</div>` : ''}
+      ${(b.cola || []).length ? `<div class="sl-cola">${b.cola.map(q => { const qt = q.tid && task(q.tid); return `<span>🗓 ${slCuando(q.at)}–${slHM(q.fin)} · ${esc(qt ? qt.title : (project(q.pid) || {}).name || '')}<button data-act="salaColaQuitar" data-id="${b.id}" data-q="${q.id}" aria-label="Quitar lo programado">×</button></span>`; }).join('')}</div>` : ''}
+      ${b.come ? `<div class="sl-con-l sl-mut">${(c => c ? `🍽 Comiendo (${esc(c.t.n)}) hasta las ${slHM(c.fin)}` : (n => n ? `🍽 Próxima comida: ${esc(n.t.n)} a las ${n.h}` : '🍽 Hoy no quedan comidas con hora')(salaComida(1)))(salaComidaYa())}</div>` : ''}
       <div class="sl-con-b">${!pj ? `<button class="sl-btn pri" data-act="salaVer" data-id="${b.id}">Asignar proyecto</button>`
         : b.est === 'libre' ? `<button class="sl-btn pri" data-act="salaVer" data-id="${b.id}">▶ Ejecutar</button><button class="sl-btn" data-act="salaVer" data-id="${b.id}">⏳ Esperar</button>`
         : `<button class="sl-btn pri" data-act="salaTerminar" data-id="${b.id}">✓ Terminar</button><button class="sl-btn" data-act="salaMas" data-id="${b.id}" data-v="15">+15 min</button><button class="sl-btn" data-act="salaVer" data-id="${b.id}">Cambiar</button>`}</div></div>`; };
@@ -8179,7 +8222,8 @@ function viewSala(){
 let salaTick = null, salaScrollX = null;
 function salaReloj(){
   if (S.ui.view !== 'sala'){ clearInterval(salaTick); salaTick = null; return; }
-  let cambio = false;
+  let cambio = salaCola();
+  const ck = ((salaComidaYa() || {}).t || {}).id || ''; if (slComK !== null && ck !== slComK && salaD().bichos.some(b => b.come)) cambio = true; slComK = ck;
   salaD().bichos.forEach(b => { if (b.est === 'libre') return; const pr = salaProg(b);
     document.querySelectorAll(`[data-slbar="${b.id}"]`).forEach(e => { e.style.width = Math.min(100, pr.p * 100).toFixed(1) + '%'; });
     const tx = document.querySelector(`[data-sltxt="${b.id}"]`); if (tx && !pr.fin) tx.textContent = salaT(pr.resta) + ' · ' + Math.round(pr.p * 100) + ' %';
@@ -8210,23 +8254,23 @@ function salaSesion(b, min, extra = {}){
 const slH = m => { m = Math.round(m || 0); const h = Math.floor(m / 60), r = m % 60; return h ? `${h} h${r ? ' ' + r + ' min' : ''}` : `${r} min`; };
 const slPcol = pid => { const p = project(pid); return p ? p.color || pColor(p.profileId) : '#8A8A93'; };
 function salaFinHoja(id){
-  const b = salaBicho(id); if (!b) return; const pj = project(b.pid), tk = b.tid && task(b.tid), m = salaMinReal(b);
+  const b = salaBicho(id); if (!b) return; const pj = project(b.pid), tk = b.tid && task(b.tid), est = b.ini + b.dur * 60000, f = Math.min(Date.now(), est);
   coHoja(`${coCab('Terminar · ' + esc(b.n))}
-    <div class="sl-fin-c" style="--bc:${slPcol(b.pid)}"><b>${pj ? esc(pj.name) : 'Sin proyecto'}</b>${tk ? `<span>${esc(tk.title)}</span>` : ''}<small>Empezó a las ${new Date(b.ini).toLocaleTimeString('es-ES', {hour:'2-digit', minute:'2-digit'})} · tenía ${b.dur} min</small></div>
-    <div class="fields"><div class="field half"><label for="slFm">Minutos dedicados</label><input id="slFm" inputmode="numeric" enterkeyhint="done" value="${m}"></div>
+    <div class="sl-fin-c" style="--bc:${slPcol(b.pid)}"><b>${pj ? esc(pj.name) : 'Sin proyecto'}</b>${tk ? `<span>${esc(tk.title)}</span>` : ''}<small>Empezó a las ${slHM(b.ini)} · iba a acabar a las ${slHM(est)}</small></div>
+    <div class="fields"><div class="field half"><label for="slFf">Terminó a las</label><input type="time" id="slFf" value="${slHM(f)}"></div>
       ${tk ? `<label class="field half sl-chk"><input type="checkbox" id="slFh"><span>Tarea completada</span></label>` : ''}
       <div class="field"><label for="slFn">¿Qué has avanzado?</label><input id="slFn" placeholder="p. ej. guion cerrado, 3 escenas montadas" autocomplete="off"></div></div>
-    <p class="muted small" style="margin:4px 2px 0">Este tiempo se suma a la semana de ${pj ? esc(pj.name) : 'este proyecto'} en Sala → Semana.</p>
+    <p class="muted small" style="margin:4px 2px 0">El tiempo se suma a la semana de ${pj ? esc(pj.name) : 'este proyecto'} en Sala → Semana${tk ? ', y la tarea queda con este día y estas horas en el calendario' : ''}.</p>
     <div class="sheet-f"><button class="btn ghost" data-act="salaFinNo" data-id="${b.id}">No contar este tiempo</button><button class="btn" data-act="salaFin" data-id="${b.id}">✓ Guardar y liberar</button></div>`, 'co-ed sl-sheet');
 }
 function salaSesHoja(id){
-  const s = (salaD().ses || []).find(x => x.id === id); if (!s) return; const pj = project(s.pid);
+  const s = (salaD().ses || []).find(x => x.id === id); if (!s) return; const pj = project(s.pid), fin = s.fin || s.ini + s.min * 60000;
   coHoja(`${coCab(s.tipo === 'espera' ? 'Espera' : 'Sesión de trabajo')}
-    <div class="sl-fin-c" style="--bc:${slPcol(s.pid)}"><b>${pj ? esc(pj.name) : '(proyecto borrado)'}</b>${s.tt ? `<span>${esc(s.tt)}</span>` : ''}<small>${new Date(s.ini).toLocaleString('es-ES', {weekday:'long', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'})} · ${esc(s.bn || '')}</small></div>
-    <div class="fields"><div class="field half"><label for="slSd">Día</label><input type="date" id="slSd" value="${iso(new Date(s.ini))}" max="${TODAY()}"></div>
-      <div class="field half"><label for="slSt">Empezó a las</label><input type="time" id="slSt" value="${new Date(s.ini).toTimeString().slice(0, 5)}"></div>
-      <div class="field half"><label for="slSm">Minutos</label><input id="slSm" inputmode="numeric" enterkeyhint="done" value="${s.min}"></div>
-      ${s.tipo !== 'espera' ? `<label class="field half sl-chk"><input type="checkbox" id="slSh" ${s.hecho ? 'checked' : ''}><span>Completó la tarea</span></label>
+    <div class="sl-fin-c" style="--bc:${slPcol(s.pid)}"><b>${pj ? esc(pj.name) : '(proyecto borrado)'}</b>${s.tt ? `<span>${esc(s.tt)}</span>` : ''}<small>${new Date(s.ini).toLocaleString('es-ES', {weekday:'long', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'})} · ${slH(s.min)} · ${esc(s.bn || '')}</small></div>
+    <div class="fields"><div class="field"><label for="slSd">Día</label><input type="date" id="slSd" value="${iso(new Date(s.ini))}" max="${TODAY()}"></div>
+      <div class="field half"><label for="slSt">Empezó a las</label><input type="time" id="slSt" value="${slHM(s.ini)}"></div>
+      <div class="field half"><label for="slSf">Terminó a las</label><input type="time" id="slSf" value="${slHM(fin)}"></div>
+      ${s.tipo !== 'espera' ? `<label class="field sl-chk"><input type="checkbox" id="slSh" ${s.hecho ? 'checked' : ''}><span>Completó la tarea</span></label>
       <div class="field"><label for="slSn">Qué avanzaste</label><input id="slSn" value="${esc(s.nota || '')}" autocomplete="off"></div>` : ''}</div>
     <div class="sheet-f"><button class="btn ghost danger" data-act="salaSesBorrar" data-id="${s.id}">Eliminar</button><button class="btn" data-act="salaSesGuardar" data-id="${s.id}">Guardar</button></div>`, 'co-ed sl-sheet');
 }
@@ -8299,37 +8343,41 @@ function salaTkHoja(pid, sel){
   const tOf = sid => S.tasks.find(t => t.projectId === pid && t.rm && t.rm.s === sid);
   const card = (t, s, ph) => { const done = t ? t.done : R && R.done[s.id], due = t ? t.due : '', on = t && t.id === sel, tarde = !done && due && due < hoy;
     return `<button class="sl-tk ${done ? 'hecha' : ''} ${on ? 'on' : ''}" ${done || !t ? 'disabled' : `data-act="slTkElige" data-id="${t.id}"`}>
-      <small>${done ? '✓ Hecha' : due ? (tarde ? '⚠ ' : '') + fmtShort(due) + (t.time ? ' · ' + t.time : '') : 'Sin fecha'}</small><b>${esc(t ? t.title : s.title)}</b>${(s && s.note) || (t && t.notes) ? `<span>${esc((s && s.note) || t.notes)}</span>` : ''}${on ? '<i>Elegida</i>' : ''}</button>`; };
-  let fases = '';
-  if (R && R.data.phases.length){
-    const ps = R.data.phases; let cur = ps.findIndex(ph => hoy >= ph.start && hoy <= ph.end); if (cur < 0){ const nx = ps.findIndex(ph => ph.start > hoy); cur = nx >= 0 ? nx : ps.length - 1; }
-    fases = ps.map((ph, i) => { const st = ph.steps, dn = st.filter(s => R.done[s.id]).length, pend = st.length - dn, abierta = i === cur || st.some(s => { const t = tOf(s.id); return t && t.id === sel; }) || (pend && i < cur);
-      return `<details class="sl-tkf ${i === cur ? 'now' : ''}" ${abierta ? 'open' : ''}><summary><span><small>Fase ${i + 1} · ${shortRange(ph.start, ph.end)}${i === cur ? ' · AHORA' : ''}</small><b>${esc(ph.name)}</b></span><em>${dn}/${st.length}</em></summary>
-        <i class="sl-tkf-bar"><em style="width:${st.length ? dn / st.length * 100 : 0}%"></em></i>
-        ${st.length ? `<div class="sl-tkg">${st.map(s => card(tOf(s.id), s, ph)).join('')}</div>` : '<p class="muted small">Esta fase no tiene pasos.</p>'}</details>`; }).join('');
-  }
+      <small>${done ? '✓ Hecha' : due ? (tarde ? '⚠ ' : '') + fmtShort(due) + (t.time ? ' · ' + timeRange(t.time, t.end) : '') : 'Sin fecha'}</small><b>${esc(t ? t.title : s.title)}</b>${(s && s.note) || (t && t.notes) ? `<span>${esc((s && s.note) || t.notes)}</span>` : ''}${on ? '<i>Elegida</i>' : ''}</button>`; };
+  const ps = R && R.data.phases.length ? R.data.phases : [];
+  let cur = ps.findIndex(ph => hoy >= ph.start && hoy <= ph.end); if (cur < 0 && ps.length){ const nx = ps.findIndex(ph => ph.start > hoy); cur = nx >= 0 ? nx : ps.length - 1; }
+  const fases = ps.map((ph, i) => { const st = ph.steps, dn = st.filter(s => R.done[s.id]).length, pend = st.length - dn, abierta = i === cur || st.some(s => { const t = tOf(s.id); return t && t.id === sel; }) || (pend && i < cur);
+    return `<details class="sl-tkf ${i === cur ? 'now' : ''}" ${abierta ? 'open' : ''}><summary><span><small>Fase ${i + 1} · ${shortRange(ph.start, ph.end)}${i === cur ? ' · AHORA' : ''}</small><b>${esc(ph.name)}</b></span><em>${dn}/${st.length}</em></summary>
+      <i class="sl-tkf-bar"><em style="width:${st.length ? dn / st.length * 100 : 0}%"></em></i>
+      ${st.length ? `<div class="sl-tkg">${st.map(s => card(tOf(s.id), s, ph)).join('')}</div>` : '<p class="muted small">Esta fase no tiene pasos.</p>'}</details>`; }).join('');
   const otras = salaPend(pid).filter(t => !t.rm);
+  const nueva = `<details class="sl-tkn"><summary>${ic('plus')} Nueva tarea</summary>
+    <div class="fields"><div class="field"><label for="slNt">Qué hay que hacer</label><input id="slNt" autocomplete="off" enterkeyhint="done" placeholder="p. ej. Montar la intro del episodio 6"></div>
+      ${ps.length ? `<div class="field"><label for="slNf">Dónde va</label><select id="slNf">${ps.map((ph, i) => `<option value="${ph.id}" ${i === cur ? 'selected' : ''}>Fase ${i + 1} · ${esc(ph.name)}</option>`).join('')}<option value="">Tarea suelta (fuera de la hoja de ruta)</option></select></div>` : ''}</div>
+    <button class="btn sm" data-act="slTkCrear" data-p="${pid}">Crear y elegir</button></details>`;
   coHoja(`${coCab('¿Qué va a hacer?')}
     <div class="sl-tkh" style="--bc:${col}"><b>${esc(p.name)}</b><span>${R ? 'Hoja de ruta' : 'Tareas del proyecto'}</span></div>
+    ${nueva}
     <button class="sl-tk sl-tk0 ${sel ? '' : 'on'}" data-act="slTkElige" data-id=""><b>Sin tarea concreta</b><span>Trabaja en el proyecto en general</span></button>
     ${fases}
     ${otras.length ? `<div class="sl-tks">${R ? 'Otras tareas del proyecto' : 'Pendientes'}</div><div class="sl-tkg">${otras.map(t => card(t, null, null)).join('')}</div>` : ''}
-    ${!fases && !otras.length ? '<div class="empty"><b>No hay tareas pendientes</b>Añade pasos a la hoja de ruta del proyecto o tareas sueltas.</div>' : ''}
+    ${!fases && !otras.length ? '<div class="empty"><b>No hay tareas pendientes</b>Crea una arriba, en «Nueva tarea».</div>' : ''}
     <div class="sheet-f"><span></span><button class="btn ghost" data-act="slTkVuelve">Volver</button></div>`, 'co-ed sl-sheet');
 }
 const salaMarcar = tk => { const p = project(tk.projectId); if (tk.rm && tk.rm.s && p && p.roadmap){ setDone(p, tk.rm.s, true); touched(p.roadmap); } tk.done = true; };
 function salaPasadoHoja(bid, v){
   const D = salaD(), b = salaBicho(bid) || D.bichos[0], ahora = new Date(), h0 = new Date(ahora.getTime() - 60 * 60000);
+  h0.setMinutes(Math.floor(h0.getMinutes() / 5) * 5, 0, 0); const f0 = h0.getTime() + 45 * 60000;
   const pid = v ? v.slP : b ? b.pid : '', tid = v ? v.slT : b && b.est === 'libre' ? b.tid : '';
   coHoja(`${coCab('Apuntar sesión pasada')}
-    <p class="muted small" style="margin:-4px 2px 10px">Para lo que hiciste y se te olvidó apuntar: cuándo empezó y cuánto tardó. Cuenta en Sala → Semana como cualquier otra sesión.</p>
+    <p class="muted small" style="margin:-4px 2px 10px">Para lo que hiciste y se te olvidó apuntar: cuándo empezó y a qué hora terminó. Cuenta en Sala → Semana como cualquier otra sesión, y la tarea queda con ese día y esas horas.</p>
     <div class="fields"><div class="field half"><label for="slPb">Quién</label><select id="slPb">${D.bichos.map(x => `<option value="${x.id}" ${b && x.id === b.id ? 'selected' : ''}>${esc(x.n)}</option>`).join('')}</select></div>
       <div class="field half"><label for="slP">Proyecto</label><select id="slP"><option value="">Elige…</option>${S.projects.map(p => `<option value="${p.id}" ${p.id === pid ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select></div>
       ${slTkBtn(pid, tid)}
-      <div class="field half"><label for="slPd">Día</label><input type="date" id="slPd" value="${iso(h0)}" max="${TODAY()}"></div>
-      <div class="field half"><label for="slPh">Empezó a las</label><input type="time" id="slPh" value="${String(h0.getHours()).padStart(2, '0')}:${String(Math.floor(h0.getMinutes() / 5) * 5).padStart(2, '0')}"></div>
-      <div class="field half"><label for="slPm">Minutos que tardó</label><input id="slPm" inputmode="numeric" enterkeyhint="done" value="45"></div>
-      <label class="field half sl-chk"><input type="checkbox" id="slPx"><span>Completó la tarea</span></label>
+      <div class="field"><label for="slPd">Día</label><input type="date" id="slPd" value="${iso(h0)}" max="${TODAY()}"></div>
+      <div class="field half"><label for="slPh">Empezó a las</label><input type="time" id="slPh" value="${slHM(h0)}"></div>
+      <div class="field half"><label for="slPf">Terminó a las</label><input type="time" id="slPf" value="${slHM(f0)}"></div>
+      <label class="field sl-chk"><input type="checkbox" id="slPx"><span>Completó la tarea</span></label>
       <div class="field"><label for="slPn">¿Qué avanzaste?</label><input id="slPn" placeholder="p. ej. guion cerrado" autocomplete="off"></div></div>
     <div class="sheet-f"><span></span><button class="btn" data-act="salaPasadoOk">Guardar sesión</button></div>`, 'co-ed sl-sheet');
   slPonVals(v);
@@ -8375,24 +8423,119 @@ function slGimnasio(W, D, add){
 }
 function plantG(add, x, y){ const P = slP; add(x + y + .45, slBox(x, y, 0, .42, .42, .36, '#3a3f4b') + [[.21, .21, .55, 7], [.05, .3, .75, 6], [.35, .1, .8, 6], [.2, .25, 1.0, 5]].map(([dx, dy, z, r], i) =>
   `<circle cx="${P(x + dx, y + dy, z)[0]}" cy="${P(x + dx, y + dy, z)[1]}" r="${r}" fill="${i % 2 ? '#3f8a45' : '#56a957'}" ${SL_ST}/>`).join('')); }
+/* ---- Hora de fin, fechas de las tareas, lo programado y las comidas (16-12-2026) ----
+   · Al ejecutar no se ponen minutos: se pone a qué hora acabará (estimada) y se corrige sobre la marcha («Acaba a las»).
+   · La tarea que hace un bicho toma su día, su hora de inicio y su hora de fin (así sale en el calendario y en la hoja de ruta).
+   · b.cola = [{id, at:ms, fin:ms, pid, tid}]: ejecuciones programadas; al llegar la hora, el bicho (si está libre) se pone con ella.
+   · b.come = true: a las horas de las tomas de HEALTH (Nutrición) va a la salita a comer durante SL_COME_MIN minutos. */
+const SL_COME_MIN = 30;
+const slHM = t => { const d = new Date(t); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+const slA5 = t => Math.ceil(t / 300000) * 300000;
+const slCuando = t => { const d = iso(new Date(t)), h = slHM(t); return d === TODAY() ? 'hoy ' + h : d === iso(addDays(parseISO(TODAY()), 1)) ? 'mañana ' + h : new Date(t).toLocaleDateString('es-ES', {weekday:'short', day:'numeric'}) + ' ' + h; };
+function slFinDe(ini, hhmm){ // la hora «hh:mm» contada desde ini (si ese día ya ha pasado, es la del día siguiente)
+  if (!/^\d\d:\d\d$/.test(hhmm || '')) return 0; const d = new Date(ini), [h, m] = hhmm.split(':').map(Number);
+  let f = new Date(d.getFullYear(), d.getMonth(), d.getDate(), h, m).getTime(); if (f <= ini) f += 86400000; return f;
+}
+function salaFechar(tk, ini, fin){ // la tarea (y su paso de la ruta o su publicación) pasa a tener el día y las horas del bicho
+  if (!tk || !ini) return; const d = iso(new Date(ini)), D = salaD();
+  if ((D.ses || []).some(x => x.tid === tk.id && x.tipo !== 'espera' && iso(new Date(x.ini)) > d) || D.bichos.some(b => (b.cola || []).some(q => q.tid === tk.id && iso(new Date(q.at)) > d))) return; // ya tiene algo más tarde
+  const mismas = (D.ses || []).filter(x => x.tid === tk.id && x.tipo !== 'espera' && iso(new Date(x.ini)) === d);   // varias sesiones el mismo día: de la primera a la última
+  const a = Math.min(ini, ...mismas.map(x => x.ini)), z = fin ? Math.max(fin, ...mismas.map(x => x.fin || 0)) : 0, h0 = slHM(a), h1 = z && iso(new Date(z)) === d ? slHM(z) : '';
+  const p = project(tk.projectId);
+  if (tk.rm && tk.rm.s && p && p.roadmap){ const R = p.roadmap, ph = R.data.phases.find(x => x.steps.some(s => s.id === tk.rm.s)), s = ph && ph.steps.find(x => x.id === tk.rm.s);
+    if (s){ const lc = linkedContent(p, s.id);
+      if (lc){ lc.date = d; lc.time = h0; lc.end = h1; }
+      else { R.dates = R.dates || {}; R.dates[s.id] = d; setRmTime(R, s.id, s.time || (s.pub && s.pub.time), h0); setRmEnd(R, s.id, s.end || (s.pub && s.pub.end), h1); }
+      touched(R); } }
+  Object.assign(tk, {due:d, time:h0, end:h1 > h0 ? h1 : ''});
+}
+function salaCola(){ // arranca lo programado cuya hora ya llegó (si el bicho está libre); true si cambió algo
+  let c = false; const ahora = Date.now(), D = salaD();
+  D.bichos.forEach(b => { if (!Array.isArray(b.cola) || !b.cola.length || b.est !== 'libre') return;
+    b.cola.sort((x, y) => x.at - y.at); const q = b.cola[0]; if (q.at > ahora) return;
+    b.cola.shift(); c = true; const tk = q.tid && task(q.tid);
+    if (q.tid && (!tk || tk.done)){ salaLog(`${b.n}: lo programado ya estaba hecho`); return; }
+    const ult = Math.max(0, ...(D.ses || []).filter(s => s.b === b.id).map(s => s.fin || 0)), ini = Math.max(q.at, Math.min(ult, ahora)), fin = ini + (q.fin - q.at);
+    Object.assign(b, {est:'trabaja', pid:q.pid, tid:tk ? tk.id : '', ini, dur:Math.max(1, (fin - ini) / 60000), avisado:false});
+    if (tk) salaFechar(tk, ini, fin);
+    salaLog(`${b.n} empieza lo programado · ${(project(q.pid) || {}).name || ''}${tk ? ' / ' + tk.title : ''}`); toast(`${b.n} se pone con lo programado`);
+  });
+  return c;
+}
+function salaComida(prox){ // la toma de HEALTH que toca ahora ({t, h, a, fin}); con prox, la siguiente de hoy
+  let sig = null;
+  try {
+    const T = S.comida && Array.isArray(S.comida.tomas) ? S.comida.tomas : [], d = TODAY(), ahora = Date.now();
+    for (const t of T){ const h = coHoraDe(d, t.id).h; if (!/^\d\d:\d\d$/.test(h || '')) continue; const a = new Date(d + 'T' + h).getTime(), fin = a + SL_COME_MIN * 60000;
+      if (!prox && ahora >= a && ahora < fin) return {t, h, a, fin};
+      if (prox && a > ahora && (!sig || a < sig.a)) sig = {t, h, a, fin}; }
+  } catch (e){ return null; }
+  return prox ? sig : null;
+}
+let slComC = {t:0, v:null}, slComK = null;
+const salaComidaYa = () => { const n = Date.now(); if (n - slComC.t > 1000) slComC = {t:n, v:salaComida()}; return slComC.v; };
+const slComiendo = b => !!(b.come && b.est !== 'trabaja' && salaComidaYa());
+function slGoLbl(){ const g = $('#slGo'), d = $('#slId'), h = $('#slIh'); if (!g || !d || !h) return;
+  const t = new Date((d.value || TODAY()) + 'T' + (h.value || '00:00')).getTime(); g.textContent = t > Date.now() + 60000 ? '🗓 Programar' : '▶ Ejecutar'; }
+/* ---- Salita con mesa de comer, a la derecha del gimnasio (puerta en el mismo pasillo, y = 3.4) ---- */
+const SL_COM_X = 17.05, SL_COM_SEAT = [{x:18.8, y:4.3, yaw:Math.PI / 2}, {x:19.6, y:4.3, yaw:Math.PI / 2}, {x:20.4, y:4.3, yaw:Math.PI / 2}, {x:17.8, y:5.25, yaw:0}, {x:21.2, y:5.25, yaw:Math.PI}];
+function slComedor(W, D, add){
+  const P = slP, wood = '#b8834f', cream = '#efe7d8', mueble = ['#e8e1d3', '#f4efe5', '#ddd5c4']; let s = '';
+  // alfombra bajo la mesa
+  s += slFlat(17.5, 3.75, 21.75, 6.6, .01, '#b5523f') + slFlat(17.7, 3.95, 21.55, 6.4, .02, 'none', 'stroke="#e9b48a" stroke-width="1" stroke-dasharray="4 2"');
+  // cuadro y letrero en la pared del fondo
+  s += slQY(20.75, 21.75, .02, 1.3, 2.3, '#6b4a2f') + slQY(20.85, 21.65, .03, 1.4, 2.2, '#f6d58b') + slQY(20.85, 21.65, .04, 1.4, 1.75, '#6fa86a', '') + slQY(21.2, 21.4, .04, 1.85, 2.05, '#e5484d', '');
+  const [tx, ty] = P(17.45, .05, 2.75);
+  s += `<text transform="matrix(1 .5 0 1 ${tx.toFixed(1)} ${ty.toFixed(1)})" font-size="7.5" font-weight="900" font-family="system-ui,sans-serif" letter-spacing="1.5" fill="#8d6b4b">COMEDOR</text>`;
+  // cocinita: encimera con fregadero y hervidor, armarios altos y nevera
+  add(17.4 + .95 + .3 + .3, slBox(17.4, .05, 0, 1.9, .6, .9, mueble) + slBox(17.4, .05, .9, 1.9, .62, .06, '#8d6b4b') + slFlat(17.65, .18, 18.2, .55, .965, '#9aa6b8', '')
+    + slBox(18.65, .15, .96, .25, .22, .28, '#e5484d') + slBox(17.4, .05, 1.75, 1.9, .38, .65, mueble) + slQY(18.33, 18.37, .44, 1.85, 2.3, '#c9bfae', ''));
+  add(19.5 + .45 + .35, slBox(19.5, .05, 0, .85, .72, 2.1, ['#dfe4ea', '#f2f5f8', '#cfd6de']) + slQY(19.5, 20.35, .78, 1.35, 1.38, '#b9c1ca', '') + slQY(19.6, 19.65, .78, .8, 1.25, '#9aa0ab', '') + slQY(19.6, 19.65, .78, 1.5, 1.9, '#9aa0ab', ''));
+  // mesa con platos, frutero y jarra
+  const pata = (x, y) => slBox(x, y, 0, .08, .08, .52, '#6b4a2f');
+  let mesa = pata(18.35, 4.8) + pata(20.67, 4.8) + pata(18.35, 5.62) + pata(20.67, 5.62) + slBox(18.3, 4.75, .52, 2.5, 1.0, .06, wood);
+  [[18.65, 4.82], [19.45, 4.82], [20.25, 4.82]].forEach(([x, y]) => { mesa += slFlat(x, y, x + .3, y + .3, .585, '#fbf8f2', 'stroke="#d8d0c2" stroke-width=".5"'); });
+  mesa += slFlat(18.4, 5.1, 18.7, 5.4, .585, '#fbf8f2', 'stroke="#d8d0c2" stroke-width=".5"') + slFlat(20.4, 5.1, 20.7, 5.4, .585, '#fbf8f2', 'stroke="#d8d0c2" stroke-width=".5"');
+  mesa += slBox(19.2, 5.25, .58, .18, .18, .3, '#bfe3f7');
+  const [fx, fy] = P(19.85, 5.35, .62);
+  mesa += `<ellipse cx="${fx.toFixed(1)}" cy="${fy.toFixed(1)}" rx="6" ry="3" fill="#d9a33a" ${SL_ST}/><circle cx="${(fx - 2).toFixed(1)}" cy="${(fy - 2).toFixed(1)}" r="2.2" fill="#e5484d" ${SL_ST}/><circle cx="${(fx + 2.2).toFixed(1)}" cy="${(fy - 2.4).toFixed(1)}" r="2.2" fill="#F2C94C" ${SL_ST}/><circle cx="${(fx + .2).toFixed(1)}" cy="${(fy - 3.8).toFixed(1)}" r="2" fill="#56a957" ${SL_ST}/>`;
+  add(19.55 + 5.25, mesa);
+  // sillas (el respaldo, detrás de quien se sienta)
+  SL_COM_SEAT.forEach(c => { const {x, y} = c, sea = '#c0603a';
+    if (c.yaw === 0) add(x + y - .1, slBox(x - .35, y - .27, .35, .1, .55, .6, wood) + slBox(x - .3, y - .27, 0, .5, .55, .35, sea));
+    else if (c.yaw === Math.PI){ add(x + y - .1, slBox(x - .2, y - .27, 0, .5, .55, .35, sea)); add(x + y + .3, slBox(x + .25, y - .27, .35, .1, .55, .6, wood)); }
+    else add(x + y - .1, slBox(x - .27, y - .35, .35, .55, .1, .6, wood) + slBox(x - .27, y - .3, 0, .55, .5, .35, sea)); });
+  plantC(add, 21.35, 7.6);
+  // tabique con puerta en y 2.9…3.9
+  for (let y = 0; y < 2.89; y += 1) add(SL_COM_X + .1 + y + .5, slBox(SL_COM_X, y, 0, .16, Math.min(1, 2.9 - y), .95, cream));
+  for (let y = 3.9; y < D - .01; y += 1) add(SL_COM_X + .1 + y + .5, slBox(SL_COM_X, y, 0, .16, Math.min(1, D - y), .95, cream));
+  return s;
+}
+function plantC(add, x, y){ const P = slP; add(x + y + .45, slBox(x, y, 0, .42, .42, .36, '#c4703f') + [[.21, .21, .55, 7], [.05, .3, .75, 6], [.35, .1, .8, 6], [.2, .25, 1.0, 5]].map(([dx, dy, z, r], i) =>
+  `<circle cx="${P(x + dx, y + dy, z)[0]}" cy="${P(x + dx, y + dy, z)[1]}" r="${r}" fill="${i % 2 ? '#3f8a45' : '#56a957'}" ${SL_ST}/>`).join('')); }
 function salaHoja(id, v){
-  const b = salaBicho(id); if (!b) return; const pid0 = v ? v.slP : b.pid, tid0 = v ? v.slT : b.tid;
+  const b = salaBicho(id); if (!b) return; const pid0 = v ? v.slP : b.pid, tid0 = v ? v.slT : b.tid, ocup = b.est !== 'libre' && b.ini, ahora = Date.now();
+  const finA = ocup ? b.ini + b.dur * 60000 : 0, i0 = ocup ? Math.max(slA5(finA), slA5(ahora)) : ahora, f0 = slA5(i0 + 30 * 60000), tkA = ocup && b.tid && task(b.tid);
   coHoja(`${coCab(esc(b.n))}
+    ${ocup ? `<div class="sl-ahora" style="--bc:${slPcol(b.pid)}"><div><small>${b.est === 'trabaja' ? 'Ejecutando' : 'Esperando'} desde las ${slHM(b.ini)}</small><b>${esc((project(b.pid) || {}).name || '')}${tkA ? ' / ' + esc(tkA.title) : ''}</b></div>
+      <div class="field sl-ahora-f"><label for="slFa">Acaba a las</label><input type="time" id="slFa" value="${slHM(finA)}"></div></div>
+      <p class="muted small" style="margin:-4px 2px 12px">¿Vas más lento o más rápido de lo previsto? Cambia «Acaba a las» y pulsa Guardar.</p>` : ''}
     <div class="fields"><div class="field half"><label for="slN">Nombre</label><input id="slN" value="${esc(b.n)}" autocomplete="off"></div>
       <div class="field half"><label for="slC">Color</label><input type="color" id="slC" value="${esc(b.color)}"></div>
       <div class="field half"><label for="slS">Aspecto</label><select id="slS">${SL_SKINS.map(k => `<option value="${k}" ${k === salaSkin(b) ? 'selected' : ''}>${SL_SPR[k].n}</option>`).join('')}</select></div>
       <div class="field half"><label for="slZ">Dónde trabaja</label><select id="slZ"><option value="">Oficina</option><option value="gym" ${b.zona === 'gym' ? 'selected' : ''}>Gimnasio</option></select></div>
+      <label class="field sl-chk"><input type="checkbox" id="slCo" ${b.come ? 'checked' : ''}><span>Va a comer a la salita a las horas de HEALTH</span></label>
       <div class="field"><label for="slP">Proyecto</label><select id="slP" data-id="${b.id}"><option value="">Sin proyecto</option>${S.projects.map(p => `<option value="${p.id}" ${p.id === pid0 ? 'selected' : ''}>${esc(p.name)} (${salaPend(p.id).length} pendientes)</option>`).join('')}</select></div>
       ${slTkBtn(pid0, tid0)}
-      <div class="field half"><label for="slD">Minutos de ejecución</label><input id="slD" inputmode="numeric" value="${b.est === 'trabaja' && b.dur ? b.dur : 25}"></div>
-      <div class="field half"><label for="slE">Minutos de espera</label><input id="slE" inputmode="numeric" value="${b.est === 'espera' && b.dur ? b.dur : 60}"></div>
-      <div class="field"><label for="slM">Motivo de la espera</label><input id="slM" value="${esc(b.motivo || '')}" placeholder="p. ej. respuesta del cliente, render, revisión" autocomplete="off"></div></div>
-    <p class="muted small" style="margin:4px 2px 0">«Ejecutar» arranca la barra con los minutos de ejecución; «Esperar», con los de espera. Avanzan solas en tiempo real.</p>
+      <div class="field half"><label for="slId">Día</label><input type="date" id="slId" value="${iso(new Date(i0))}" min="${TODAY()}"></div>
+      <div class="field half"><label for="slIh">Empieza</label><input type="time" id="slIh" value="${slHM(i0)}"></div>
+      <div class="field half"><label for="slFt">Acabará a las (estimado)</label><input type="time" id="slFt" value="${slHM(f0)}"></div>
+      <div class="field half"><label for="slM">Motivo de la espera</label><input id="slM" value="${esc(b.motivo || '')}" placeholder="cliente, render…" autocomplete="off"></div></div>
+    <p class="muted small" style="margin:4px 2px 0">«Ejecutar» empieza ya y acaba a la hora que pongas. Si eliges un día u hora que aún no ha llegado, se <b>programa</b>: lo hará solo cuando llegue el momento. «Esperar» empieza ya, hasta esa hora.</p>
     <button class="btn ghost sm sl-pas" data-act="salaPasado" data-id="${b.id}">${ic('clock')} Apuntar algo que ya hizo</button>
-    <div class="sheet-f"><button class="btn ghost danger" data-act="salaBorrar" data-id="${b.id}">Quitar</button><div class="row-btns" style="margin:0"><button class="btn ghost" data-act="salaGuardar" data-id="${b.id}" data-v="espera">⏳ Esperar</button><button class="btn ghost" data-act="salaGuardar" data-id="${b.id}" data-v="">Guardar</button><button class="btn" data-act="salaGuardar" data-id="${b.id}" data-v="trabaja">▶ Ejecutar</button></div></div>`, 'co-ed sl-sheet');
-  slPonVals(v);
+    <div class="sheet-f"><button class="btn ghost danger" data-act="salaBorrar" data-id="${b.id}">Quitar</button><div class="row-btns" style="margin:0"><button class="btn ghost" data-act="salaGuardar" data-id="${b.id}" data-v="espera">⏳ Esperar</button><button class="btn ghost" data-act="salaGuardar" data-id="${b.id}" data-v="">Guardar</button><button class="btn" id="slGo" data-act="salaGuardar" data-id="${b.id}" data-v="trabaja">▶ Ejecutar</button></div></div>`, 'co-ed sl-sheet');
+  slPonVals(v); slGoLbl();
 }
-
 /* ---------- Render ---------- */
 /* Animación de entrada solo al cambiar de pantalla, proyecto o pestaña (no al marcar cosas) */
 let enterKey = '', enterTimer;
