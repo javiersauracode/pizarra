@@ -1448,7 +1448,7 @@ b.ok,.hl-d.ok{color:var(--ok)} b.off,.hl-d.off{color:var(--off)}
 .sl-room::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(46,37,56,.05) 1px,transparent 1px);background-size:5px 5px}
 .sl-scroll{position:relative;z-index:1;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch} .sl-scroll::-webkit-scrollbar{display:none}
 .sl-svg{display:block;width:100%;height:auto}
-@media (max-width:700px){.sl-svg{width:580px;max-width:none}}
+@media (max-width:700px){.sl-svg{width:calc(var(--slw,380) * 1.53px);max-width:none}}
 .sl-top{position:absolute;top:10px;left:12px;right:12px;display:flex;align-items:center;gap:10px;z-index:2}
 .sl-live{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border-radius:999px;background:#e3f1f4;border:2px solid #b9dbe2;color:var(--sl-ink);font:700 13px/1 "Courier New",ui-monospace,monospace;letter-spacing:.18em}
 .sl-live i{width:10px;height:10px;border-radius:50%;background:#1d8fa6;box-shadow:0 0 0 3px rgba(29,143,166,.25);animation:slPulse 1.6s ease-in-out infinite}
@@ -1665,6 +1665,23 @@ body.kb-on .co-pk-ay{display:none}
 /* Sala → Semana */
 .sl-tabs{margin:4px 0 12px}
 .field.sl-chk{flex-direction:row;align-items:center;gap:8px;font-weight:600;padding-top:22px;cursor:pointer} .field.sl-chk input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--brand)}
+.sl-tkb{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface2);color:var(--text);text-align:left}
+.sl-tkb > span:nth-child(2){flex:1;min-width:0;display:flex;flex-direction:column} .sl-tkb b{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .sl-tkb small{color:var(--muted);font-size:12px}
+.sl-tkb[disabled]{opacity:.55} .sl-tkb > .i{width:16px;height:16px;color:var(--muted)}
+.sl-tkb-i{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:10px;background:var(--surface);color:var(--muted)} .sl-tkb-i.on{background:var(--brand);color:#fff} .sl-tkb-i .i{width:18px;height:18px}
+.sl-tkh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:10px 12px;margin-bottom:10px;border-radius:12px;background:var(--surface2);border-left:5px solid var(--bc)} .sl-tkh span{color:var(--muted);font-size:12px}
+.sl-tk{position:relative;display:flex;flex-direction:column;gap:3px;padding:10px 11px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);text-align:left;min-height:64px}
+.sl-tk small{color:var(--muted);font-size:11px;font-weight:600} .sl-tk b{font-size:13.5px;line-height:1.25} .sl-tk span{color:var(--muted);font-size:11.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sl-tk.on{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand) inset;background:color-mix(in srgb,var(--brand) 14%,var(--surface))} .sl-tk i{position:absolute;top:8px;right:8px;font-style:normal;font-size:10px;font-weight:800;color:var(--brand)}
+.sl-tk.hecha{opacity:.45} .sl-tk.hecha b{text-decoration:line-through} .sl-tk0{width:100%;min-height:0;margin-bottom:10px}
+.sl-tkg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sl-tkf{margin-bottom:10px;border-radius:14px;border:1px solid var(--line);padding:0 10px 10px;background:var(--surface2)} .sl-tkf.now{border-color:color-mix(in srgb,var(--brand) 55%,var(--line))}
+.sl-tkf summary{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 2px 6px;cursor:pointer;list-style:none} .sl-tkf summary::-webkit-details-marker{display:none}
+.sl-tkf summary span{display:flex;flex-direction:column} .sl-tkf summary small{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.02em} .sl-tkf.now summary small{color:var(--brand)} .sl-tkf summary em{font-style:normal;color:var(--muted);font-size:12.5px;font-weight:700}
+.sl-tkf-bar{display:block;height:4px;border-radius:4px;background:var(--line);margin:0 2px 10px;overflow:hidden} .sl-tkf-bar em{display:block;height:100%;background:var(--brand)}
+.sl-tks{margin:14px 2px 8px;font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.sl-pas{margin-top:10px} .slw-pas{width:100%;margin:10px 0 2px}
+.sl-neon{filter:drop-shadow(0 0 2px #ff4f8b) drop-shadow(0 0 5px #ff4f8b)}
 .sl-fin-c{display:flex;flex-direction:column;gap:2px;padding:10px 12px;margin-bottom:12px;border-radius:12px;background:var(--surface2);border-left:5px solid var(--bc)} .sl-fin-c small{color:var(--muted)}
 .slw{font-variant-numeric:tabular-nums}
 .slw-nav{display:flex;align-items:center;gap:10px} .slw-nav div{flex:1;text-align:center;display:flex;flex-direction:column} .slw-nav b{font-size:16px} .slw-nav small{color:var(--muted)}
@@ -4753,7 +4770,7 @@ const COMIDA_ACTS = {
   salaNuevo(){ const D = salaD(), n = ['Nano', 'Giga', 'Kilo', 'Mega', 'Tera', 'Zip', 'Lux', 'Rex'].find(x => !D.bichos.some(b => b.n === x)) || 'Bicho ' + (D.bichos.length + 1);
     const b = {id:'b' + uid(), n, color:SALA_COL[D.bichos.length % SALA_COL.length], skin:SL_SKINS[D.bichos.length % SL_SKINS.length], pid:'', tid:'', est:'libre'}; D.bichos.push(b); salaLog(n + ' entra en la sala'); save(); render(); salaHoja(b.id); },
   salaGuardar(el){ const b = salaBicho(el.dataset.id); if (!b) return; const prev = b.est !== 'libre' && b.ini ? {...b} : null, est = el.dataset.v, val = id => ($('#' + id) || {}).value || '';
-    b.n = val('slN').trim() || b.n; b.color = val('slC') || b.color; b.skin = val('slS') || b.skin; const pid = val('slP'); if (pid !== b.pid){ b.pid = pid; b.tid = ''; }
+    b.n = val('slN').trim() || b.n; b.color = val('slC') || b.color; const sk0 = salaSkin(b); b.skin = val('slS') || b.skin; const z = val('slZ'); if (z === 'gym' && b.zona !== 'gym' && b.skin === sk0) b.skin = 'gym'; if (z) b.zona = z; else delete b.zona; const pid = val('slP'); if (pid !== b.pid){ b.pid = pid; b.tid = ''; }
     b.tid = val('slT'); b.motivo = val('slM').trim();
     if (est){ if (!b.pid){ toast('Asígnale antes un proyecto'); return; }
       const min = Math.max(1, Math.round(parseFloat(val(est === 'trabaja' ? 'slD' : 'slE').replace(',', '.')) || (est === 'trabaja' ? 25 : 60)));
@@ -4769,14 +4786,28 @@ const COMIDA_ACTS = {
   salaFin(el){ const b = salaBicho(el.dataset.id); if (!b) return; const val = id => ($('#' + id) || {}).value || '';
     const min = Math.max(0, Math.round(parseFloat(val('slFm').replace(',', '.')) || 0)), hecho = !!($('#slFh') || {}).checked, nota = val('slFn').trim(), tk = b.tid && task(b.tid), pj = project(b.pid);
     salaSesion(b, min, {hecho:!!(hecho && tk), nota});
-    if (hecho && tk){ tk.done = true; salaLog(`${b.n} completó «${tk.title}» · ${slH(min)}`); b.tid = ''; } else salaLog(`${b.n} termina · ${slH(min)}${nota ? ' · ' + nota : ''}`);
+    if (hecho && tk){ salaMarcar(tk); salaLog(`${b.n} completó «${tk.title}» · ${slH(min)}`); b.tid = ''; } else salaLog(`${b.n} termina · ${slH(min)}${nota ? ' · ' + nota : ''}`);
     Object.assign(b, {est:'libre', ini:0, dur:0, avisado:false}); save(); closeSheet(); render(); toast(min ? `${slH(min)} sumados a ${pj ? pj.name : 'la semana'}` : 'Terminado sin tiempo'); },
   salaFinNo(el){ const b = salaBicho(el.dataset.id); if (!b) return; salaLog(`${b.n} termina (sin contar el tiempo)`); Object.assign(b, {est:'libre', ini:0, dur:0, avisado:false}); save(); closeSheet(); render(); },
   salaTab(el){ S.ui.slTab = el.dataset.v; render(); scrollTo(0, 0); },
   salaSem(el){ const hoy = isoWeekStart(TODAY()), cur = S.ui.slSem && S.ui.slSem <= hoy ? S.ui.slSem : hoy, n = iso(addDays(parseISO(cur), 7 * (+el.dataset.v || 0))); S.ui.slSem = n > hoy ? hoy : n; render(); },
   salaSes(el){ salaSesHoja(el.dataset.id); },
+  salaPasado(el){ salaPasadoHoja(el.dataset.id || (S.ui.slPasB || '')); },
+  salaPasadoOk(){ const v = slVals(), b = salaBicho(v.slPb), min = Math.round(parseFloat(String(v.slPm || '').replace(',', '.')));
+    if (!b){ toast('Elige quién lo hizo'); return; } if (!v.slP){ toast('Elige el proyecto'); return; } if (!(min > 0)){ toast('Pon los minutos que tardó'); return; }
+    const ini = new Date((v.slPd || TODAY()) + 'T' + (v.slPh || '09:00')).getTime(); if (!(ini <= Date.now())){ toast('Esa hora aún no ha llegado'); return; }
+    const tk = v.slT && task(v.slT), Dd = salaD(); if (!Array.isArray(Dd.ses)) Dd.ses = [];
+    Dd.ses.push({id:'s' + uid(), b:b.id, bn:b.n, pid:v.slP, tid:tk ? tk.id : '', tt:tk ? tk.title : '', tipo:'trabaja', ini, fin:ini + min * 60000, min, hecho:!!(v.slPx && tk), nota:(v.slPn || '').trim(), pas:1});
+    salaSnap(); if (v.slPx && tk && !tk.done) salaMarcar(tk); S.ui.slPasB = b.id;
+    salaLog(`${b.n} (apuntado después) · ${slH(min)}${tk ? ' · ' + tk.title : ''}`); save(); closeSheet(); render();
+    toast(`${slH(min)} apuntados el ${parseISO(v.slPd || TODAY()).toLocaleDateString('es-ES', {weekday:'long', day:'numeric', month:'short'})} a las ${v.slPh || '09:00'}`); },
+  slTkVer(){ const v = slVals(); if (!v.slP){ toast('Elige antes un proyecto'); return; } const g = document.querySelector('#sheet [data-act="salaGuardar"]'), bid = g ? g.dataset.id : '';
+    slPick = {v, vuelve:$('#slPb') ? x => salaPasadoHoja(null, x) : x => salaHoja(bid, x)}; salaTkHoja(v.slP, v.slT); },
+  slTkElige(el){ if (!slPick) return closeSheet(); slPick.v.slT = el.dataset.id; const p = slPick; slPick = null; p.vuelve(p.v); },
+  slTkVuelve(){ if (!slPick) return closeSheet(); const p = slPick; slPick = null; p.vuelve(p.v); },
   salaSesGuardar(el){ const s = (salaD().ses || []).find(x => x.id === el.dataset.id); if (!s) return; const m = Math.round(parseFloat((($('#slSm') || {}).value || '').replace(',', '.')));
-    if (m > 0) s.min = m; if ($('#slSh')) s.hecho = $('#slSh').checked; if ($('#slSn')) s.nota = $('#slSn').value.trim(); save(); closeSheet(); render(); toast('Sesión guardada'); },
+    if (m > 0) s.min = m; const sd = ($('#slSd') || {}).value, st = ($('#slSt') || {}).value; if (/^\d{4}-\d\d-\d\d$/.test(sd || '') && /^\d\d:\d\d$/.test(st || '')){ const t = new Date(sd + 'T' + st).getTime(); if (t <= Date.now()) s.ini = t; } s.fin = s.ini + s.min * 60000;
+    if ($('#slSh')) s.hecho = $('#slSh').checked; if ($('#slSn')) s.nota = $('#slSn').value.trim(); save(); closeSheet(); render(); toast('Sesión guardada'); },
   salaSesBorrar(el){ if (!confirm('¿Eliminar esta sesión? Su tiempo deja de contar en la semana.')) return; const D = salaD(); D.ses = (D.ses || []).filter(x => x.id !== el.dataset.id); save(); closeSheet(); render(); toast('Sesión eliminada'); },
   coVista(el){ S.ui.coVista = el.dataset.v; save(); render(); },
   ftPoseF(el){ S.ui.ftPose = el.dataset.v; S.ui.ftA = S.ui.ftB = ''; render(); },
@@ -5908,7 +5939,7 @@ document.addEventListener('input', e => {
   if (el.dataset && el.dataset.citr != null && dnCi && dnCi.tr){ const t = dnCi.tr[+el.dataset.citr]; if (t) t.imp = dnParse(el.value) || 0; const tt = $('#dcTrTot'); if (tt) tt.textContent = fmtEur(dnRed(dnCi.tr.filter(x => x.on && !x.hecho).reduce((a, x) => a + (x.imp || 0), 0))); return; }
   if (el.id === 'dcOrig' && dnCi){ S.dinero.presuCta = el.value; dnCi.tr = null; dnTocar(); save(); dnCiPintar(); return; }
   if (/^dnR(inv|aho)m?$/.test(el.id)) dnRepartoPrev();
-  if (el.id === 'slP' && $('#slT')){ $('#slT').innerHTML = '<option value="">Sin tarea concreta</option>' + salaPend(el.value).map(t => `<option value="${t.id}">${esc(t.title)}</option>`).join(''); }
+  if (el.id === 'slP' && $('#slT')){ $('#slT').value = ''; const tb = $('#slTb'); if (tb){ tb.innerHTML = slTkBtnIn(el.value, ''); tb.disabled = !el.value; } }
   if (el.id === 'dnDest' && $('#dnAho')){ const h = dnHuchas().find(x => x.cta && dnGrupo(x.cta).includes(el.value)); $('#dnAho').value = h ? h.id : ''; }
 });
 document.addEventListener('change', async e => {
@@ -7851,6 +7882,7 @@ const SL_LOOK = {
   barba:{n:'Barba', skin:'#c68a62', hair:'#2b2522', pants:'#24324a', st:'barba'},
   melena:{n:'Melena', skin:'#a86f4c', hair:'#3a2418', pants:'#2f3e36', st:'melena'},
   canas:{n:'Pelo canoso', skin:'#efc3a4', hair:'#c9c9cf', pants:'#3b3b46', st:'corto'},
+  gym:{n:'Gym · streetwear', skin:'#d9a27c', hair:'#1e1a18', pants:'#1c1d22', st:'gym'},
 };
 const SL_SPR = SL_LOOK, SL_SKINS = Object.keys(SL_LOOK), SLV = .085, SL_ALTO = 28 * SLV * 16;
 const salaSkin = b => SL_LOOK[b.skin] ? b.skin : SL_SKINS[Math.max(0, salaD().bichos.indexOf(b)) % SL_SKINS.length];
@@ -7881,7 +7913,12 @@ function slVxModel(b, k){
     aS:['TTT', 'TTT', 'TtT', 'ttt', 'SSS', 'SSS', 'SSS', 'SSS', 'SSS', 'sss'], aT:['TTT', 'TTT', 'TTT'],
     tS:['PPPP', 'PPPP', 'PpPP', 'PPPP', 'PPPP'], sS:['PPPP', 'PPPP', 'pppp', 'KKKK', 'KKKK'], sF:['PPPP', 'PPPP', 'pppp', 'kKKk', 'KKKK'],
     sk:['S'], hr:['H'], pa:['P'], kk:['K'], cp:['c'], ph:['#'], cu:['W'], cf:['M']};
-  pal['#'] = '#22262f'; pal.M = pal.M;
+  pal['#'] = '#22262f'; pal.M = pal.M; Object.assign(pal, {L:'#ffffff', g:'#7c818c', G:'#c9ccd3', R:'#e5484d', B:'#1d1f24'}); Object.assign(tex, {rd:['R'], sh:['B']});
+  if (st === 'gym'){ // camiseta entallada con logo en el pecho, muñequera, jogger con franja lateral y zapatillas blancas
+    Object.assign(tex, {bF:['TTSSSSTT', 'TTTSSTTT', 'TLTTTTTT', 'TTTTTTTT', 'TTTTTTTT', 'TTTTTTTT', 'TTTTTTTT', 'tttttttt', 'pppppppp', 'PPPLLPPP'],
+      bB:['TTTTTTTT', 'TTTTTTTT', 'TTTTTTTT', 'TTTTTTTT', 'TTTTTTTT', 'TTTTTTTT', 'TTTTTTTT', 'tttttttt', 'pppppppp', 'PPPPPPPP'],
+      aS:['TTT', 'TTT', 'ttt', 'SSS', 'SSS', 'SSS', 'SSS', 'CCC', 'SSS', 'sss'], tG:['PgPP', 'PgPP', 'PgPP', 'PgPP', 'PgPP'],
+      sF:['PPPP', 'PPPP', 'pppp', 'LLLL', 'GGGG'], sS:['PgPP', 'PgPP', 'pppp', 'LLLL', 'GGGG']}); }
   let defs = '';
   for (const n in tex){ const R = tex[n]; dim[n] = [R[0].length, R.length]; let g = '';
     R.forEach((row, v) => { let u = 0; while (u < row.length){ let e = u; while (e < row.length && row[e] === row[u]) e++;
@@ -7891,9 +7928,13 @@ function slVxModel(b, k){
   const parts = [
     P('head', [-4, 4, -4, 4, 20, 28], 'hF', 'hB', 'hS', 'hT', 'sk'), P('body', [-4, 4, -2, 2, 10, 20], 'bF', 'bB', 'bS', 'bT', 'pa'),
     P('armL', [-7, -4, -1.5, 1.5, 10, 20], 'aS', 'aS', 'aS', 'aT', 'sk'), P('armR', [4, 7, -1.5, 1.5, 10, 20], 'aS', 'aS', 'aS', 'aT', 'sk'),
-    P('thL', [-4, 0, -2, 2, 5, 10], 'tS', 'tS', 'tS', 'pa', 'pa'), P('thR', [0, 4, -2, 2, 5, 10], 'tS', 'tS', 'tS', 'pa', 'pa'),
+    P('thL', [-4, 0, -2, 2, 5, 10], 'tS', 'tS', st === 'gym' ? 'tG' : 'tS', 'pa', 'pa'), P('thR', [0, 4, -2, 2, 5, 10], 'tS', 'tS', st === 'gym' ? 'tG' : 'tS', 'pa', 'pa'),
     P('shL', [-4, 0, -2, 2, 0, 5], 'sF', 'sS', 'sS', 'pa', 'kk'), P('shR', [0, 4, -2, 2, 0, 5], 'sF', 'sS', 'sS', 'pa', 'kk'),
-    P('armR', [4.6, 6.4, 1.5, 2.3, 7, 11], 'ph', 'ph', 'ph', 'ph', 'ph', 'movil'), P('armR', [4.2, 6.8, -1.2, 1.4, 6.6, 10], 'cu', 'cu', 'cu', 'cf', 'cu', 'taza')];
+    P('armR', [4.6, 6.4, 1.5, 2.3, 7, 11], 'ph', 'ph', 'ph', 'ph', 'ph', 'movil'), P('armR', [4.2, 6.8, -1.2, 1.4, 6.6, 10], 'cu', 'cu', 'cu', 'cf', 'cu', 'taza'),
+    P('armR', [4.6, 6.4, -1, 1, 6.0, 10.4], 'sh', 'sh', 'sh', 'cu', 'sh', 'shaker')];
+  [[-6.9, -4.1, 'armL'], [4.1, 6.9, 'armR']].forEach(([a, b2, g]) => parts.push(P(g, [a + .6, b2 - .6, -2.4, 2.4, 9, 9.8], 'ph', 'ph', 'ph', 'ph', 'ph', 'pesas'),
+    P(g, [a, b2, 1.6, 2.8, 8, 10.8], 'kk', 'kk', 'kk', 'kk', 'kk', 'pesas'), P(g, [a, b2, -2.8, -1.6, 8, 10.8], 'kk', 'kk', 'kk', 'kk', 'kk', 'pesas')));
+  parts.push(P('body', [-13, 13, -3, -2.2, 19.4, 20.2], 'ph', 'ph', 'ph', 'ph', 'ph', 'barra'), P('body', [-12.6, -11, -5.2, 0, 17.2, 22.4], 'rd', 'rd', 'rd', 'rd', 'rd', 'barra'), P('body', [11, 12.6, -5.2, 0, 17.2, 22.4], 'rd', 'rd', 'rd', 'rd', 'rd', 'barra'));
   if (st === 'coleta') parts.push(P('head', [-1.2, 1.2, -5.6, -4, 20.5, 26], 'hr', 'hr', 'hr', 'hr', 'hr'));
   if (st === 'mono') parts.push(P('head', [-2, 2, -3, 1, 28, 30.5], 'hr', 'hr', 'hr', 'hr', 'hr'));
   if (st === 'melena') parts.push(P('head', [-4, 4, -5.2, -4, 17, 27.5], 'hr', 'hr', 'hr', 'hr', 'hr'));
@@ -7944,12 +7985,16 @@ function salaHuman(b, k, Q){
 }
 /* ---- Movimiento: cada persona va a su sitio por pasillos (puerta del tabique, pasillo de las mesas, delante del sofá) ---- */
 const salaRT = {}; let salaRAF = 0, salaLastT = 0;
+const SL_FIJA = ['mesa', 'sofa', 'sentadilla', 'correr', 'pesas', 'shaker'];
 const slMesa = i => ({x:6.1 + (i % 2) * 2.75, y:1.9 + Math.floor(i / 2) * 2.6});
-const slZona = p => p.x > 5.3 ? 'W' : p.y < 3.6 ? 'S' : 'E';
+const slZona = p => p.x > SL_GYM_X ? 'G' : p.x > 5.3 ? 'W' : p.y < 3.6 ? 'S' : 'E';
 const slPasillo = p => { let a = .8; for (let k = 0; k < 20; k++){ const v = .8 + 2.6 * k; if (v <= p.y + .05) a = v; } return a; };
 const slAlAzar = Dd => ({x:1.3 + Math.random() * 3.1, y:5.7 + Math.random() * (Math.min(Dd - .8, 9.6) - 5.7)});
 function slRuta(p, t){
-  const zp = slZona(p), zt = slZona(t);
+  const zp = slZona(p), zt = slZona(t), GD = 3.4;
+  if (zp === 'G' && zt === 'G') return [{x:p.x, y:GD}, {x:t.x, y:GD}, t];
+  if (zp === 'G') return [{x:p.x, y:GD}].concat(slRuta({x:5.75, y:GD}, t));
+  if (zt === 'G') return slRuta(p, {x:5.75, y:GD}).concat([{x:t.x, y:GD}, t]);
   if (zp === 'W' && zt === 'W'){ const a = slPasillo(p), b = slPasillo(t); return [{x:p.x, y:a}, {x:5.75, y:a}, {x:5.75, y:b}, {x:t.x, y:b}, t]; }
   if (zp === 'S' && zt === 'S') return [{x:p.x, y:3.5}, {x:t.x, y:3.5}, t];
   const sal = zp === 'W' ? (a => [{x:p.x, y:a}, {x:5.75, y:a}, {x:5.75, y:6.9}, {x:4.6, y:6.9}])(slPasillo(p)) : zp === 'S' ? [{x:p.x, y:3.5}, {x:1.4, y:3.5}, {x:1.4, y:5.5}] : [];
@@ -7957,6 +8002,8 @@ function slRuta(p, t){
   return sal.concat(ent);
 }
 function slMeta(b, i, B){ // a dónde va y qué hace al llegar
+  if (slEsGym(b) && b.est === 'trabaja'){ const j = B.filter(x => slEsGym(x) && x.est === 'trabaja').indexOf(b), n = (j + Math.floor(Date.now() / 40000)) % SL_GYM_ST.length, st = SL_GYM_ST[n]; return {k:'gym' + n, x:st.x, y:st.y, pose:st.pose}; }
+  if (slEsGym(b) && b.est === 'libre'){ const j = B.filter(x => slEsGym(x) && x.est === 'libre').indexOf(b); return {k:'gyml' + j, x:15.4 - j * .7, y:7.0, pose:'shaker'}; }
   if (b.est === 'trabaja'){ const m = slMesa(i); return {k:'mesa', x:m.x + 1.32, y:m.y - .45, pose:'mesa'}; }
   if (b.est === 'espera'){ const n = B.filter(x => x.est === 'espera').indexOf(b), sof = [[2.05, 2.8], [2.8, 2.8], [3.55, 2.8]], pie = [[2.2, 5.3], [3.4, 5.3], [4.2, 6]];
     const [x, y] = n < 3 ? sof[n] : pie[(n - 3) % 3]; return {k:'esp' + n, x, y, pose:n < 3 ? 'sofa' : 'pie'}; }
@@ -7975,7 +8022,7 @@ function slPaso(b, i, B, dt, Dd){
     else if (Math.abs(dy) > .001){ r.y += Math.sign(dy) * Math.min(st, Math.abs(dy)); r.ty = dy > 0 ? Math.PI / 2 : -Math.PI / 2; }
     if (Math.abs(p.x - r.x) <= .001 && Math.abs(p.y - r.y) <= .001){ r.x = p.x; r.y = p.y; r.path.shift(); }
     anda = true; }
-  if (!r.path.length){ if (g.pose === 'mesa' || g.pose === 'sofa') r.ty = Math.PI / 2; else if (r.cafe) r.ty = Math.PI; }
+  if (!r.path.length){ if (SL_FIJA.includes(g.pose)) r.ty = Math.PI / 2; else if (r.cafe) r.ty = Math.PI; }
   let dv = r.ty - r.yaw; dv = Math.atan2(Math.sin(dv), Math.cos(dv)); r.yaw += Math.sign(dv) * Math.min(Math.abs(dv), dt * 12);
   r.ph += dt * 10; r.t += dt;
   return {r, g, anda};
@@ -7984,19 +8031,23 @@ function slPose(svg, b, r, g, anda, ts){
   let el = r.el; if (!el || el.ownerSVGElement !== svg || !el.isConnected){ el = r.el = svg.getElementById('hm-' + b.id); r.mdl = null; r.dw = 0; } if (!el) return null;
   if (!r.mdl) r.mdl = slVxModel(b, 'r' + b.id);
   const pr = salaProg(b), fin = pr.fin && b.est !== 'libre', t = r.t;
-  const pose = anda ? 'anda' : fin ? 'fiesta' : g.pose === 'mesa' || g.pose === 'sofa' ? g.pose : r.cafe ? 'cafe' : 'pie';
+  const pose = anda ? 'anda' : fin ? 'fiesta' : SL_FIJA.includes(g.pose) ? g.pose : r.cafe ? 'cafe' : 'pie';
   const q = {yaw:r.yaw, prop:''};
   if (pose === 'anda'){ const a = Math.sin(r.ph) * 34; Object.assign(q, {la:a, ra:-a, kl:Math.min(0, a) * .9, kr:Math.min(0, -a) * .9, al:-a * .85, ar:a * .85, lift:Math.abs(Math.cos(r.ph)) * .9}); }
   else if (pose === 'mesa') Object.assign(q, {lift:-5.6, la:90, ra:90, kl:-90, kr:-90, al:68 + Math.sin(t * 15) * 7, ar:68 + Math.sin(t * 15 + 1.7) * 7, hp:-6 + Math.sin(t * .5) * 3, hy:Math.sin(t * .37) * 8});
   else if (pose === 'sofa'){ const mv = Math.sin(t * .4) > .3; Object.assign(q, {lift:-5.2, la:90, ra:90, kl:-90, kr:-90, al:12, ar:mv ? 100 : 14, sr:mv ? -12 : 3, hp:mv ? -18 : 0, hy:mv ? 0 : Math.sin(t * .6) * 25, prop:mv ? 'movil' : ''}); }
   else if (pose === 'fiesta'){ const w = Math.sin(t * 9) * 14; Object.assign(q, {al:170, ar:170, sl:-18 - w, sr:18 + w, lift:Math.abs(Math.sin(t * 7)) * 3.5, hp:10}); }
+  else if (pose === 'sentadilla'){ const k = (1 - Math.cos(t * 2.1)) / 2, a = 95 * k; Object.assign(q, {la:a, ra:a, kl:-a, kr:-a, lift:-5 * (1 - Math.cos(a * Math.PI / 180)), al:205, ar:205, sl:-48, sr:48, hp:4, prop:'barra'}); }
+  else if (pose === 'correr'){ const a = Math.sin(r.ph * 1.7) * 46; Object.assign(q, {la:a, ra:-a, kl:Math.min(0, a) * 1.2, kr:Math.min(0, -a) * 1.2, al:-a * .9, ar:a * .9, lift:2.6 + Math.abs(Math.cos(r.ph * 1.7)) * 1.3, hp:4}); }
+  else if (pose === 'pesas'){ const c = Math.sin(t * 2.6); Object.assign(q, {al:Math.max(0, c) * 115, ar:Math.max(0, -c) * 115, sl:-6, sr:6, hp:-4, prop:'pesas', lift:Math.sin(t * 2) * .15}); }
+  else if (pose === 'shaker'){ const sorbo = Math.sin(t * .8) > .45; Object.assign(q, {ar:sorbo ? 128 : 35, sr:sorbo ? -14 : 2, hp:sorbo ? 12 : 0, hy:sorbo ? 0 : Math.sin(t * .5) * 25, prop:'shaker', lift:Math.sin(t * 2) * .15}); }
   else if (pose === 'cafe'){ const sorbo = Math.sin(t * .9) > .4; Object.assign(q, {ar:sorbo ? 128 : 40, sr:sorbo ? -14 : 2, hp:sorbo ? 12 : 0, prop:'taza', lift:Math.sin(t * 2) * .2}); }
   else { const hola = Math.sin(t * .23) > .93; Object.assign(q, {hy:Math.sin(t * .55) * 30, lift:Math.sin(t * 2) * .15, al:Math.sin(t * 1.1) * 3, ar:hola ? 0 : -Math.sin(t * 1.1) * 3, sr:hola ? 150 + Math.sin(t * 12) * 18 : 3}); }
   const [sx, sy] = slP(r.x, r.y, 0), lift = (q.lift || 0) * SLV * 16;
   el.setAttribute('transform', `translate(${sx.toFixed(1)},${sy.toFixed(1)})`);
   if (!r.dw || ts - r.dw >= 40 || ts < r.dw){ r.dw = ts || 1; const vx = el.querySelector('.hm-vx'); if (vx) vx.innerHTML = slVxDraw(r.mdl, q); }
   const sh = el.querySelector('.hm-sh'); if (sh) sh.setAttribute('rx', (pose === 'mesa' || pose === 'sofa' ? 8 : 9.5 - Math.max(0, lift) * .3).toFixed(1));
-  el.dataset.dep = (pose === 'sofa' ? 5.5 + r.x * .01 : r.x + r.y + .05).toFixed(3);
+  el.dataset.dep = (pose === 'sofa' ? 5.5 + r.x * .01 : r.x + r.y + (pose === 'correr' ? .35 : .05)).toFixed(3);
   return {sx, sy:sy - Math.max(0, lift), el};
 }
 function salaAnim(ts){
@@ -8017,14 +8068,14 @@ function salaAnim(ts){
 }
 /* Dónde está cada bicho: trabajando, en su mesa; esperando, en la zona de sofás; libre, junto a la cafetera */
 function salaEscena(B){
-  const W = 12, rows = Math.max(3, Math.ceil(B.length / 2)), D = Math.max(10, 1.8 + rows * 2.6), H = 3.2, P = slP, it = [], add = (dep, svg) => it.push([dep, svg]);
+  const W = 17, rows = Math.max(3, Math.ceil(B.length / 2)), D = Math.max(10, 1.8 + rows * 2.6), H = 3.2, P = slP, it = [], add = (dep, svg) => it.push([dep, svg]);
   const wood = '#b8834f', cream = '#efe7d8';
   let s = '';
   // suelo: losa, zonas y alfombra
   s += slPoly([P(0, D, 0), P(W, D, 0), P(W, D, -.45), P(0, D, -.45)], '#cdbfa6') + slPoly([P(W, 0, 0), P(W, D, 0), P(W, D, -.45), P(W, 0, -.45)], '#b6a68b');
   for (let i = 0; i < W; i++) for (let j = 0; j < Math.ceil(D); j++){
     const y1 = Math.min(D, j + 1), lounge = i < 5 && j < 6, entr = i < 5 && j >= 6, alt = (i + j) % 2;
-    const f = lounge ? (alt ? '#c99f72' : '#bd9265') : entr ? (alt ? '#f3eee5' : '#e4ddcf') : (alt ? '#ebe5d9' : '#e2dacb');
+    const f = i >= 12 ? (alt ? '#3d414a' : '#363a42') : lounge ? (alt ? '#c99f72' : '#bd9265') : entr ? (alt ? '#f3eee5' : '#e4ddcf') : (alt ? '#ebe5d9' : '#e2dacb');
     s += slFlat(i, j, i + 1, y1, 0, f, `stroke="${slSh(f, .93)}" stroke-width=".5"`);
   }
   s += slFlat(1, 2.5, 4.7, 5.3, .01, '#d9772f') + slFlat(1.2, 2.7, 4.5, 5.1, .02, '#2d4596', '') + slFlat(1.5, 3, 4.2, 4.8, .03, 'none', 'stroke="#5f78c9" stroke-width="1" stroke-dasharray="3 3"');
@@ -8043,6 +8094,7 @@ function salaEscena(B){
   // remates de las paredes
   s += slPoly([P(-.3, -.3, H), P(W, -.3, H), P(W, 0, H), P(0, 0, H), P(0, D, H), P(-.3, D, H)], '#d8cbb3')
      + slPoly([P(-.3, D, H), P(0, D, H), P(0, D, -.45), P(-.3, D, -.45)], '#c7b89c') + slPoly([P(W, -.3, H), P(W, 0, H), P(W, 0, -.45), P(W, -.3, -.45)], '#ad9d80');
+  s += slGimnasio(W, D, add);
   // estanterías con libros
   const shelf = (x0, w) => { let g = slBox(x0, .05, 0, w, .55, 2.4, wood);
     [.15, .9, 1.65].forEach((z, r) => { let x = x0 + .08; let n = 0;
@@ -8074,6 +8126,7 @@ function salaEscena(B){
   const pos = [], esp = [[1.7, 5.25], [2.9, 5.45], [4.1, 5.2], [2.3, 6.2], [3.6, 6.3]], lib = [[1.5, 7.3], [2.6, 8.1], [3.8, 7.4], [1.9, 9], [3.3, 9.1]];
   let ne = 0, nl = 0;
   B.forEach((b, i) => {
+    if (slEsGym(b)) return;   // el del gimnasio no tiene mesa
     const x = 6.1 + (i % 2) * 2.75, y = 1.9 + Math.floor(i / 2) * 2.6, pj = project(b.pid), pc = pj ? (pj.color || pColor(pj.profileId)) : '#5b6170', pr = salaProg(b), on = b.est === 'trabaja';
     add(x + y + .78, slBox(x + 1.05, y - .8, .35, .55, .1, .6, '#2f4aa0') + slBox(x + 1.05, y - .75, 0, .55, .5, .35, '#3a5bc0'));
     let desk = slBox(x, y, 0, 1.75, .8, .55, wood) + slBox(x + .15, y + .3, .55, .62, .1, .5, '#2d3240') + slBox(x + .4, y + .32, .55, .12, .1, .08, '#2d3240');
@@ -8087,14 +8140,14 @@ function salaEscena(B){
   B.forEach((b, i) => {
     const r = salaRT[b.id], g = slMeta(b, i, B), p = r || (g.k === 'paseo' ? {x:2.5, y:7} : g), [sx, sy] = slP(p.x, p.y, 0), pr = salaProg(b), dep = p.x + p.y + .05;
     it.push([dep, `<g class="sl-ch" id="hm-${b.id}" data-dep="${dep.toFixed(3)}" data-act="salaVer" data-id="${b.id}" role="button" aria-label="${esc(b.n)}" transform="translate(${sx.toFixed(1)},${sy.toFixed(1)})"><ellipse class="hm-sh" cx="0" cy="0" rx="10" ry="3.6" fill="rgba(46,37,56,.28)"/><g class="hm-body">${salaHuman(b, 'r' + b.id)}</g></g>`, 1]);
-    const t = b.est === 'trabaja' ? (pr.fin ? '✓ ¡Hecho!' : '⌨ ' + salaT(pr.resta)) : b.est === 'espera' ? (pr.fin ? '⏰ ¡Ya!' : '⏳ ' + salaT(pr.resta)) : (b.pid ? '☕' : 'zZ');
+    const t = b.est === 'trabaja' ? (pr.fin ? '✓ ¡Hecho!' : '⌨ ' + salaT(pr.resta)) : b.est === 'espera' ? (pr.fin ? '⏰ ¡Ya!' : '⏳ ' + salaT(pr.resta)) : (slEsGym(b) ? '💪' : b.pid ? '☕' : 'zZ');
     const len = (b.n.length + 3 + t.length) * 5.6 + 12, cls = pr.fin ? 'ok' : b.est;
     bub.push(`<g class="sl-bub2 ${cls}" id="hb-${b.id}" data-w="${len.toFixed(0)}" data-act="salaVer" data-id="${b.id}" transform="translate(${sx.toFixed(1)},${(sy - SL_ALTO - 12).toFixed(1)})"><rect x="${(-len / 2).toFixed(1)}" y="-16" width="${len.toFixed(1)}" height="16" rx="3"/>
       <polygon points="-4,-.5 4,-.5 0,4"/><text x="0" y="-4.5" text-anchor="middle"><tspan class="sl-bn">${esc(b.n)}</tspan> <tspan data-slbub="${b.id}">${t}</tspan></text></g>`);
   });
   it.sort((a, b2) => a[0] - b2[0]);
   const x0 = P(0, D)[0] - 14, x1 = P(W, 0)[0] + 14, y0 = P(0, 0, H)[1] - 62, y1 = P(W, D, -.45)[1] + 12;
-  return `<svg class="sl-svg" data-d="${D}" viewBox="${x0.toFixed(0)} ${y0.toFixed(0)} ${(x1 - x0).toFixed(0)} ${(y1 - y0).toFixed(0)}" xmlns="http://www.w3.org/2000/svg">${s}<g class="sl-items">${it.map(x => x[2] ? x[1] : `<g data-dep="${x[0].toFixed(3)}">${x[1]}</g>`).join('')}</g>${bub.join('')}</svg>`;
+  return `<svg class="sl-svg" data-d="${D}" style="--slw:${(x1 - x0).toFixed(0)}" viewBox="${x0.toFixed(0)} ${y0.toFixed(0)} ${(x1 - x0).toFixed(0)} ${(y1 - y0).toFixed(0)}" xmlns="http://www.w3.org/2000/svg">${s}<g class="sl-items">${it.map(x => x[2] ? x[1] : `<g data-dep="${x[0].toFixed(3)}">${x[1]}</g>`).join('')}</g>${bub.join('')}</svg>`;
 }
 function viewSala(){
   if (salaSnap()) save();
@@ -8170,7 +8223,9 @@ function salaSesHoja(id){
   const s = (salaD().ses || []).find(x => x.id === id); if (!s) return; const pj = project(s.pid);
   coHoja(`${coCab(s.tipo === 'espera' ? 'Espera' : 'Sesión de trabajo')}
     <div class="sl-fin-c" style="--bc:${slPcol(s.pid)}"><b>${pj ? esc(pj.name) : '(proyecto borrado)'}</b>${s.tt ? `<span>${esc(s.tt)}</span>` : ''}<small>${new Date(s.ini).toLocaleString('es-ES', {weekday:'long', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'})} · ${esc(s.bn || '')}</small></div>
-    <div class="fields"><div class="field half"><label for="slSm">Minutos</label><input id="slSm" inputmode="numeric" enterkeyhint="done" value="${s.min}"></div>
+    <div class="fields"><div class="field half"><label for="slSd">Día</label><input type="date" id="slSd" value="${iso(new Date(s.ini))}" max="${TODAY()}"></div>
+      <div class="field half"><label for="slSt">Empezó a las</label><input type="time" id="slSt" value="${new Date(s.ini).toTimeString().slice(0, 5)}"></div>
+      <div class="field half"><label for="slSm">Minutos</label><input id="slSm" inputmode="numeric" enterkeyhint="done" value="${s.min}"></div>
       ${s.tipo !== 'espera' ? `<label class="field half sl-chk"><input type="checkbox" id="slSh" ${s.hecho ? 'checked' : ''}><span>Completó la tarea</span></label>
       <div class="field"><label for="slSn">Qué avanzaste</label><input id="slSn" value="${esc(s.nota || '')}" autocomplete="off"></div>` : ''}</div>
     <div class="sheet-f"><button class="btn ghost danger" data-act="salaSesBorrar" data-id="${s.id}">Eliminar</button><button class="btn" data-act="salaSesGuardar" data-id="${s.id}">Guardar</button></div>`, 'co-ed sl-sheet');
@@ -8212,6 +8267,7 @@ function viewSalaSemana(){
       <div><b>${lun === hoy ? 'Esta semana' : 'Semana del ' + parseISO(lun).toLocaleDateString('es-ES', {day:'numeric', month:'short'})}</b><small>${fmtShort(lun)} – ${fmtShort(iso(addDays(parseISO(lun), 6)))}</small></div>
       <button class="icon-btn" data-act="salaSem" data-v="1" aria-label="Semana siguiente" ${lun >= hoy ? 'disabled' : ''}>${ic('chev')}</button></div>
     ${tiles}
+    <button class="btn ghost sm slw-pas" data-act="salaPasado">${ic('clock')} Apuntar sesión pasada</button>
     ${tr.length ? `<div class="slw-sec">Horas por día</div>${graf}` : ''}
     <div class="slw-sec">Proyectos · tiempo y avance</div>
     ${proy || `<div class="empty" style="margin-top:4px"><b>Sin tiempo registrado esta semana</b>Pon a un bicho a ejecutar una tarea y, al terminar, apunta los minutos y lo que avanzaste.</div>`}
@@ -8219,19 +8275,122 @@ function viewSalaSemana(){
     ${ses.length ? `<details class="slw-ses"><summary>Todas las sesiones (${ses.length})</summary>${ses.slice().reverse().map(s => `<button data-act="salaSes" data-id="${s.id}" style="--bc:${slPcol(s.pid)}"><i></i><span>${new Date(s.ini).toLocaleString('es-ES', {weekday:'short', hour:'2-digit', minute:'2-digit'})} · ${esc(s.bn || '')}<small>${esc((project(s.pid) || {}).name || '')}${s.tt ? ' / ' + esc(s.tt) : ''}${s.tipo === 'espera' ? ' · espera' : ''}</small></span><em>${slH(s.min)}</em></button>`).join('')}</details>` : ''}
   </div>`;
 }
-function salaHoja(id){
-  const b = salaBicho(id); if (!b) return; const pj = project(b.pid), l = pj ? salaPend(pj.id) : [];
+/* ---- Selector visual de tareas y sesiones pasadas (16-12-2026) ----
+   El campo «Tarea» de las hojas de la sala es un botón: abre la hoja de ruta del proyecto (fases con sus pasos en tarjetas,
+   la fase actual abierta) y las demás tareas del proyecto; al tocar una vuelve a la hoja de antes con lo que ya habías escrito.
+   «Apuntar sesión pasada» guarda en S.sala.ses una sesión con día, hora y minutos que tú pones (por si se te olvidó en su momento). */
+let slPick = null;
+const slVals = () => { const v = {}; document.querySelectorAll('#sheet input[id],#sheet select[id],#sheet textarea[id]').forEach(e => { v[e.id] = e.type === 'checkbox' ? e.checked : e.value; }); return v; };
+const slPonVals = v => { if (!v) return; Object.entries(v).forEach(([k, x]) => { const e = document.getElementById(k); if (!e) return; if (e.type === 'checkbox') e.checked = !!x; else e.value = x; }); };
+function slTkInfo(tid){ // título y de qué fase viene una tarea
+  const t = tid && task(tid); if (!t) return null; const p = project(t.projectId);
+  const ph = t.rm && t.rm.s && p && p.roadmap ? p.roadmap.data.phases.find(x => x.steps.some(s => s.id === t.rm.s)) : null;
+  return {t, ph};
+}
+function slTkBtnIn(pid, tid){
+  const i = slTkInfo(tid);
+  if (!pid) return `<span class="sl-tkb-i">${ic('tasks')}</span><span><b>Elige antes un proyecto</b></span>`;
+  if (!i) return `<span class="sl-tkb-i">${ic('tasks')}</span><span><b>Sin tarea concreta</b><small>Toca para elegir en la hoja de ruta · ${salaPend(pid).filter(t => !(t.rm && t.rm.ph)).length} pendientes</small></span>${ic('chev')}`;
+  return `<span class="sl-tkb-i on">${ic('check')}</span><span><b>${esc(i.t.title)}</b><small>${i.ph ? esc(i.ph.name) : 'Tarea del proyecto'}${i.t.due ? ' · ' + fmtShort(i.t.due) : ''}</small></span>${ic('chev')}`;
+}
+const slTkBtn = (pid, tid) => `<div class="field"><label>Tarea</label><input type="hidden" id="slT" value="${esc(tid || '')}"><button type="button" class="sl-tkb" id="slTb" data-act="slTkVer" ${pid ? '' : 'disabled'}>${slTkBtnIn(pid, tid)}</button></div>`;
+function salaTkHoja(pid, sel){
+  const p = project(pid); if (!p) return; const R = p.roadmap, hoy = TODAY(), col = p.color || pColor(p.profileId);
+  const tOf = sid => S.tasks.find(t => t.projectId === pid && t.rm && t.rm.s === sid);
+  const card = (t, s, ph) => { const done = t ? t.done : R && R.done[s.id], due = t ? t.due : '', on = t && t.id === sel, tarde = !done && due && due < hoy;
+    return `<button class="sl-tk ${done ? 'hecha' : ''} ${on ? 'on' : ''}" ${done || !t ? 'disabled' : `data-act="slTkElige" data-id="${t.id}"`}>
+      <small>${done ? '✓ Hecha' : due ? (tarde ? '⚠ ' : '') + fmtShort(due) + (t.time ? ' · ' + t.time : '') : 'Sin fecha'}</small><b>${esc(t ? t.title : s.title)}</b>${(s && s.note) || (t && t.notes) ? `<span>${esc((s && s.note) || t.notes)}</span>` : ''}${on ? '<i>Elegida</i>' : ''}</button>`; };
+  let fases = '';
+  if (R && R.data.phases.length){
+    const ps = R.data.phases; let cur = ps.findIndex(ph => hoy >= ph.start && hoy <= ph.end); if (cur < 0){ const nx = ps.findIndex(ph => ph.start > hoy); cur = nx >= 0 ? nx : ps.length - 1; }
+    fases = ps.map((ph, i) => { const st = ph.steps, dn = st.filter(s => R.done[s.id]).length, pend = st.length - dn, abierta = i === cur || st.some(s => { const t = tOf(s.id); return t && t.id === sel; }) || (pend && i < cur);
+      return `<details class="sl-tkf ${i === cur ? 'now' : ''}" ${abierta ? 'open' : ''}><summary><span><small>Fase ${i + 1} · ${shortRange(ph.start, ph.end)}${i === cur ? ' · AHORA' : ''}</small><b>${esc(ph.name)}</b></span><em>${dn}/${st.length}</em></summary>
+        <i class="sl-tkf-bar"><em style="width:${st.length ? dn / st.length * 100 : 0}%"></em></i>
+        ${st.length ? `<div class="sl-tkg">${st.map(s => card(tOf(s.id), s, ph)).join('')}</div>` : '<p class="muted small">Esta fase no tiene pasos.</p>'}</details>`; }).join('');
+  }
+  const otras = salaPend(pid).filter(t => !t.rm);
+  coHoja(`${coCab('¿Qué va a hacer?')}
+    <div class="sl-tkh" style="--bc:${col}"><b>${esc(p.name)}</b><span>${R ? 'Hoja de ruta' : 'Tareas del proyecto'}</span></div>
+    <button class="sl-tk sl-tk0 ${sel ? '' : 'on'}" data-act="slTkElige" data-id=""><b>Sin tarea concreta</b><span>Trabaja en el proyecto en general</span></button>
+    ${fases}
+    ${otras.length ? `<div class="sl-tks">${R ? 'Otras tareas del proyecto' : 'Pendientes'}</div><div class="sl-tkg">${otras.map(t => card(t, null, null)).join('')}</div>` : ''}
+    ${!fases && !otras.length ? '<div class="empty"><b>No hay tareas pendientes</b>Añade pasos a la hoja de ruta del proyecto o tareas sueltas.</div>' : ''}
+    <div class="sheet-f"><span></span><button class="btn ghost" data-act="slTkVuelve">Volver</button></div>`, 'co-ed sl-sheet');
+}
+const salaMarcar = tk => { const p = project(tk.projectId); if (tk.rm && tk.rm.s && p && p.roadmap){ setDone(p, tk.rm.s, true); touched(p.roadmap); } tk.done = true; };
+function salaPasadoHoja(bid, v){
+  const D = salaD(), b = salaBicho(bid) || D.bichos[0], ahora = new Date(), h0 = new Date(ahora.getTime() - 60 * 60000);
+  const pid = v ? v.slP : b ? b.pid : '', tid = v ? v.slT : b && b.est === 'libre' ? b.tid : '';
+  coHoja(`${coCab('Apuntar sesión pasada')}
+    <p class="muted small" style="margin:-4px 2px 10px">Para lo que hiciste y se te olvidó apuntar: cuándo empezó y cuánto tardó. Cuenta en Sala → Semana como cualquier otra sesión.</p>
+    <div class="fields"><div class="field half"><label for="slPb">Quién</label><select id="slPb">${D.bichos.map(x => `<option value="${x.id}" ${b && x.id === b.id ? 'selected' : ''}>${esc(x.n)}</option>`).join('')}</select></div>
+      <div class="field half"><label for="slP">Proyecto</label><select id="slP"><option value="">Elige…</option>${S.projects.map(p => `<option value="${p.id}" ${p.id === pid ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select></div>
+      ${slTkBtn(pid, tid)}
+      <div class="field half"><label for="slPd">Día</label><input type="date" id="slPd" value="${iso(h0)}" max="${TODAY()}"></div>
+      <div class="field half"><label for="slPh">Empezó a las</label><input type="time" id="slPh" value="${String(h0.getHours()).padStart(2, '0')}:${String(Math.floor(h0.getMinutes() / 5) * 5).padStart(2, '0')}"></div>
+      <div class="field half"><label for="slPm">Minutos que tardó</label><input id="slPm" inputmode="numeric" enterkeyhint="done" value="45"></div>
+      <label class="field half sl-chk"><input type="checkbox" id="slPx"><span>Completó la tarea</span></label>
+      <div class="field"><label for="slPn">¿Qué avanzaste?</label><input id="slPn" placeholder="p. ej. guion cerrado" autocomplete="off"></div></div>
+    <div class="sheet-f"><span></span><button class="btn" data-act="salaPasadoOk">Guardar sesión</button></div>`, 'co-ed sl-sheet');
+  slPonVals(v);
+}
+/* ---- Zona de gimnasio (16-12-2026): a la derecha de la sala, tras un tabique con puerta (pasillo y = 3.4).
+   Un bicho con b.zona === 'gym' entrena ahí al ejecutar (sentadilla, cinta y mancuernas, cambia cada 40 s) y, libre,
+   se queda bebiendo de su shaker junto a las taquillas. */
+const SL_GYM_X = 12.05, SL_GYM_ST = [{x:13.8, y:2.2, pose:'sentadilla'}, {x:15.6, y:4.6, pose:'correr'}, {x:14.1, y:6.4, pose:'pesas'}];
+const slEsGym = b => b.zona === 'gym';
+function slGimnasio(W, D, add){
+  const P = slP, met = '#2b2f38', rojo = '#e5484d'; let s = '';
+  // espejo y letrero de neón en la pared del fondo
+  s += slQY(12.4, 15.3, .02, .5, 2.6, '#9aa6b8') + slQY(12.5, 15.2, .03, .6, 2.5, '#cfe3f2');
+  [[12.8, 13.4], [14.1, 14.6]].forEach(([a, b]) => { s += slQY(a, b, .04, 1.9, 2.4, 'rgba(255,255,255,.55)', ''); });
+  const [tx, ty] = P(12.55, .05, 2.85);
+  s += `<text transform="matrix(1 .5 0 1 ${tx.toFixed(1)} ${ty.toFixed(1)})" font-size="8.5" font-weight="900" font-family="system-ui,sans-serif" letter-spacing="1.2" fill="#ff4f8b" class="sl-neon">TRAIN HARD</text>`;
+  // taquillas en la esquina del fondo
+  let tq = slBox(15.55, .05, 0, 1.4, .6, 2.3, ['#3d4b6e', '#33405e', '#2a3550']);
+  for (let k = 0; k < 2; k++) tq += slQY(15.6 + k * .7, 16.25 + k * .7, .66, .1, 2.2, 'none', 'stroke="#1f2840" stroke-width=".7"') + slQY(16.05 + k * .7, 16.15 + k * .7, .67, 1.1, 1.3, '#c9ccd3', '');
+  add(16.25 + .35, tq);
+  // estantería de mancuernas bajo el espejo
+  let dr = slBox(12.6, .25, 0, 1.8, .55, .45, met) + slBox(12.6, .25, .45, 1.8, .55, .05, '#4a4f5c');
+  for (let k = 0; k < 7; k++){ const x = 12.7 + k * .24, c = ['#e5484d', '#2F80ED', '#F2C94C'][k % 3]; dr += slBox(x, .32, .5, .1, .14, .14, c) + slBox(x, .62, .5, .1, .14, .14, c) + slBox(x + .03, .4, .55, .04, .3, .04, '#9aa0ab'); }
+  add(13.5 + .5 + .3, dr);
+  // jaula de sentadillas: dos postes detrás, travesaño y discos
+  add(13.0 + 1.3, slBox(13.0, 1.25, 0, .14, .14, 2.5, met) + slBox(14.5, 1.25, 0, .14, .14, 2.5, met) + slBox(13.0, 1.25, 2.5, 1.64, .14, .12, met)
+    + slBox(13.05, 1.45, 0, .5, .08, .5, rojo) + slBox(14.1, 1.45, 0, .5, .08, .5, '#2F80ED'));
+  // cinta de correr (mira hacia +y): base, banda y consola delante
+  add(15.6 + 3.9 + .4, slBox(15.2, 3.85, 0, .8, 1.75, .22, met) + slFlat(15.28, 3.9, 15.92, 5.5, .225, '#1a1c21', '') + slFlat(15.28, 4.0, 15.92, 4.02, .23, '#3a3f4b', ''));
+  add(15.6 + 5.55 + .2, slBox(15.23, 5.42, .22, .08, .08, 1.15, met) + slBox(15.89, 5.42, .22, .08, .08, 1.15, met) + slBox(15.18, 5.32, 1.3, .9, .22, .2, '#3a3f4b')
+    + slQY(15.3, 15.95, 5.55, 1.34, 1.47, '#2BD47D', 'stroke="none" class="sl-led"'));
+  // banco plano y mancuernas en el suelo
+  add(13.1 + 6.4, slBox(12.9, 5.75, 0, .14, .14, .35, met) + slBox(12.9, 6.95, 0, .14, .14, .35, met) + slBox(12.8, 5.7, .35, .4, 1.45, .14, rojo));
+  add(14.9 + 7.4, slBox(14.8, 7.3, 0, .12, .3, .14, met) + slBox(15.2, 7.3, 0, .12, .3, .14, met) + slBox(14.9, 7.38, .03, .32, .1, .06, '#9aa0ab'));
+  [[13.0, 8.4, '#F2C94C'], [13.4, 8.5, '#2BD47D']].forEach(([x, y, c]) => add(x + y + .3, slBox(x, y, 0, .26, .26, .26, c) + slBox(x + .08, y + .08, .26, .1, .1, .1, met)));
+  // esterilla
+  s += slFlat(14.6, 8.4, 16.4, 9.2, .01, '#2F80ED', '') + slFlat(14.7, 8.5, 16.3, 9.1, .015, 'none', 'stroke="#5f9bf0" stroke-width=".6"');
+  // tabique de cristal con puerta en y 2.9…3.9
+  for (let y = 0; y < 2.89; y += 1) add(SL_GYM_X + .1 + y + .5, slBox(SL_GYM_X, y, 0, .16, Math.min(1, 2.9 - y), .95, ['#d9e6ef', '#c6d5e0', '#b3c3cf']));
+  for (let y = 3.9; y < D - .01; y += 1) add(SL_GYM_X + .1 + y + .5, slBox(SL_GYM_X, y, 0, .16, Math.min(1, D - y), .95, ['#d9e6ef', '#c6d5e0', '#b3c3cf']));
+  plantG(add, 16.4, 1.6);
+  return s;
+}
+function plantG(add, x, y){ const P = slP; add(x + y + .45, slBox(x, y, 0, .42, .42, .36, '#3a3f4b') + [[.21, .21, .55, 7], [.05, .3, .75, 6], [.35, .1, .8, 6], [.2, .25, 1.0, 5]].map(([dx, dy, z, r], i) =>
+  `<circle cx="${P(x + dx, y + dy, z)[0]}" cy="${P(x + dx, y + dy, z)[1]}" r="${r}" fill="${i % 2 ? '#3f8a45' : '#56a957'}" ${SL_ST}/>`).join('')); }
+function salaHoja(id, v){
+  const b = salaBicho(id); if (!b) return; const pid0 = v ? v.slP : b.pid, tid0 = v ? v.slT : b.tid;
   coHoja(`${coCab(esc(b.n))}
     <div class="fields"><div class="field half"><label for="slN">Nombre</label><input id="slN" value="${esc(b.n)}" autocomplete="off"></div>
       <div class="field half"><label for="slC">Color</label><input type="color" id="slC" value="${esc(b.color)}"></div>
-      <div class="field"><label for="slS">Aspecto</label><select id="slS">${SL_SKINS.map(k => `<option value="${k}" ${k === salaSkin(b) ? 'selected' : ''}>${SL_SPR[k].n}</option>`).join('')}</select></div>
-      <div class="field"><label for="slP">Proyecto</label><select id="slP" data-id="${b.id}"><option value="">Sin proyecto</option>${S.projects.map(p => `<option value="${p.id}" ${p.id === b.pid ? 'selected' : ''}>${esc(p.name)} (${salaPend(p.id).length} pendientes)</option>`).join('')}</select></div>
-      <div class="field"><label for="slT">Tarea</label><select id="slT"><option value="">Sin tarea concreta</option>${l.map(t => `<option value="${t.id}" ${t.id === b.tid ? 'selected' : ''}>${esc(t.title)}</option>`).join('')}</select></div>
+      <div class="field half"><label for="slS">Aspecto</label><select id="slS">${SL_SKINS.map(k => `<option value="${k}" ${k === salaSkin(b) ? 'selected' : ''}>${SL_SPR[k].n}</option>`).join('')}</select></div>
+      <div class="field half"><label for="slZ">Dónde trabaja</label><select id="slZ"><option value="">Oficina</option><option value="gym" ${b.zona === 'gym' ? 'selected' : ''}>Gimnasio</option></select></div>
+      <div class="field"><label for="slP">Proyecto</label><select id="slP" data-id="${b.id}"><option value="">Sin proyecto</option>${S.projects.map(p => `<option value="${p.id}" ${p.id === pid0 ? 'selected' : ''}>${esc(p.name)} (${salaPend(p.id).length} pendientes)</option>`).join('')}</select></div>
+      ${slTkBtn(pid0, tid0)}
       <div class="field half"><label for="slD">Minutos de ejecución</label><input id="slD" inputmode="numeric" value="${b.est === 'trabaja' && b.dur ? b.dur : 25}"></div>
       <div class="field half"><label for="slE">Minutos de espera</label><input id="slE" inputmode="numeric" value="${b.est === 'espera' && b.dur ? b.dur : 60}"></div>
       <div class="field"><label for="slM">Motivo de la espera</label><input id="slM" value="${esc(b.motivo || '')}" placeholder="p. ej. respuesta del cliente, render, revisión" autocomplete="off"></div></div>
     <p class="muted small" style="margin:4px 2px 0">«Ejecutar» arranca la barra con los minutos de ejecución; «Esperar», con los de espera. Avanzan solas en tiempo real.</p>
+    <button class="btn ghost sm sl-pas" data-act="salaPasado" data-id="${b.id}">${ic('clock')} Apuntar algo que ya hizo</button>
     <div class="sheet-f"><button class="btn ghost danger" data-act="salaBorrar" data-id="${b.id}">Quitar</button><div class="row-btns" style="margin:0"><button class="btn ghost" data-act="salaGuardar" data-id="${b.id}" data-v="espera">⏳ Esperar</button><button class="btn ghost" data-act="salaGuardar" data-id="${b.id}" data-v="">Guardar</button><button class="btn" data-act="salaGuardar" data-id="${b.id}" data-v="trabaja">▶ Ejecutar</button></div></div>`, 'co-ed sl-sheet');
+  slPonVals(v);
 }
 
 /* ---------- Render ---------- */
@@ -8371,7 +8530,7 @@ function openForm({title, fields, values = {}, onSave, onDelete, note, preview, 
   form.onsubmit = e => {
     e.preventDefault();
     const v = readForm(form, fields);
-    if (fields.some(f => f.key === 'end')) cleanEnd(v); // la hora de fin solo vale si hay inicio y es posterior
+    if (fields.some(f => f.key === 'end' && f.type !== 'date')) cleanEnd(v); // la hora de fin solo vale si hay inicio y es posterior
     const missing = fields.find(f => f.required && !v[f.key]);
     if (missing){ const el = form.querySelector(`[name="${missing.key}"]`); el && el.focus(); toast(`Falta: ${missing.label}`); return; }
     onSave(v); closeSheet(); render();
