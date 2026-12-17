@@ -1450,6 +1450,12 @@ b.ok,.hl-d.ok{color:var(--ok)} b.off,.hl-d.off{color:var(--off)}
 body.v-sala main,body.v-sala main :is(button,input,select,textarea,b,small,span,p,div,label),body.v-sala header{font-family:var(--sl-font)}
 .sala{--sl-ink:#27304a;--sl-paper:#ffffff;--sl-blue:#3f6fe0;--sl-blue-d:#2849a8;font-variant-numeric:tabular-nums}
 body.v-sala main{padding-bottom:0}
+/* La Sala ocupa exactamente la pantalla: la página no se desliza, solo el mapa (17-12-2026) */
+html:has(body.v-sala),body.v-sala{overflow:hidden;overscroll-behavior:none}
+body.v-sala #app{height:100dvh;min-height:0;overflow:hidden}
+body.v-sala #main{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+@media (max-height:520px){ body.v-sala .av-ban{display:none} body.v-sala #view{padding-top:10px} }
+body.v-sala #view{padding-bottom:0;width:100%;box-sizing:border-box;flex:1;min-height:0;overflow:hidden}
 .sl-room{position:relative;border-radius:24px;overflow:hidden;background:#3c5c33;height:70vh}
 .sl-scroll{position:absolute;inset:0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .sl-room.zoom .sl-scroll{cursor:grab}
@@ -8764,7 +8770,7 @@ let slG = null, slNoClick = 0, slT = null, slIn = null, slPts = null, slRafG = 0
 function slVista(){
   const sv = document.querySelector('.sl-svg'); if (!sv) return;
   const room = sv.closest('.sl-room');
-  if (!room.style.height || (!slG && !slT && !slIn)){ const alto = Math.max(340, Math.round(innerHeight - room.getBoundingClientRect().top - scrollY - 10));
+  if (!room.style.height || (!slG && !slT && !slIn)){ const alto = Math.max(180, Math.round(innerHeight - room.getBoundingClientRect().top - scrollY - 10));
     if (room.style.height !== alto + 'px') room.style.height = alto + 'px'; }
   if (!sv.clientWidth) return;
   const [bx, by, bw, bh] = sv.dataset.vb.split(' ').map(Number), vw = bw / slZ.s, vh = vw * sv.clientHeight / sv.clientWidth;
