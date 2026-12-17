@@ -1516,8 +1516,7 @@ body.v-sala #view{padding-bottom:0;width:100%;box-sizing:border-box;flex:1;min-h
 .nv-ck{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;border:3px solid #b9c6ee;background:#fff;color:#fff} .nv-ck svg{width:20px;height:20px;stroke-width:3.5}
 .nv-ck.on{background:#4a63e7;border-color:#4a63e7}
 .nv-m.cob .nv-mt{opacity:.55}
-.nv-rec{flex:none;padding:9px 14px;border-radius:999px;background:#22b45a;color:#fff;font:800 13px var(--sl-font);box-shadow:0 3px 0 #168240;animation:nvPulse 1.6s ease-in-out infinite}
-@keyframes nvPulse{50%{transform:scale(1.06)}}
+
 /* botones redondos: blancos con icono azul, o azules con icono blanco, con su canto */
 .sl-tools{position:absolute;top:56px;right:12px;z-index:3;display:flex;flex-direction:column;gap:12px}
 .sl-tool{width:46px;height:46px;padding:0;border-radius:50%;border:0;background:#fff;color:#4a63e7;display:grid;place-items:center;box-shadow:0 3px 0 #3f55c4,0 6px 12px rgba(0,0,0,.25);cursor:pointer;transition:opacity .2s,transform .1s}
@@ -5359,7 +5358,6 @@ const COMIDA_ACTS = {
   salaFoco(el){ slLista = false; slVuela(4); slFoco = el.dataset.id; slSigue = true; render(); },
   plModo(el){ S.ui.plModo = el.dataset.v; render(); },
   nvAbrir(){ S.ui.slTab = 'plan'; slLista = false; slWinSc = 0; plPonDef('misiones'); render(); scrollTo(0, 0); },
-  nvReclamar(el){ nvReclama(el.dataset.k); },
   plIr(el){ const n = +el.dataset.v || 0, hoy = TODAY();
     if (S.ui.plModo === 'semana'){ const x = iso(addDays(parseISO(S.ui.plSem || plSemDef()), n)); S.ui.plSem = x < isoWeekStart(hoy) ? isoWeekStart(hoy) : x; }
     else { const x = iso(addDays(parseISO(S.ui.plDia || hoy), n)); S.ui.plDia = x < hoy ? hoy : x; } render(); },
@@ -9584,11 +9582,10 @@ function nvMisiones(){
   const sH = ses.filter(s => dia(s) === hoy), sS = ses.filter(s => dia(s) >= lun && dia(s) < sig), suma = l => l.reduce((x, s) => x + (s.min || 0), 0), ya = nvMinYa();
   const manana = D.bichos.reduce((n, b) => n + (b.cola || []).filter(q => iso(new Date(q.at)) === man).length, 0);
   const m = (k, a, t, d, xp, prog, meta, fmt) => { const clave = (a === 'd' ? 'd:' + hoy : 's:' + lun) + ':' + k, p = Math.min(prog, meta);
-    return {k:clave, t, d, xp, p, meta, ok:prog >= meta, cob:!!N.cob[clave], txt:fmt ? fmt(p) + ' / ' + fmt(meta) : Math.floor(p) + ' / ' + meta, a}; };
+    return {k:clave, t, d, xp, p, meta, ok:prog >= meta, cob:N.cob[clave] !== undefined, txt:fmt ? fmt(p) + ' / ' + fmt(meta) : Math.floor(p) + ' / ' + meta, a}; };
   const hm = x => x >= 60 ? slH(x) : Math.round(x) + ' min';
   return [
     m('prog', 'd', 'Programa mañana', 'Deja al menos una tarea programada para mañana', 30, manana, 1),
-    m('dia', 'd', 'Llena el día', 'Ten 3 tareas programadas o hechas hoy', 20, plDe(hoy).length, 3),
     m('hora', 'd', 'Trabaja una hora', 'Suma 60 minutos de ejecución hoy', 30, suma(sH) + ya, 60, hm),
     m('tareas', 'd', 'Termina 2 tareas', 'Marca 2 tareas como completadas al terminar sesiones hoy', 40, sH.filter(s => s.hecho).length, 2),
     m('horas', 's', 'Trabaja 10 horas', 'Suma 10 horas de ejecución esta semana', 150, suma(sS) + ya, 600, hm),
@@ -9596,11 +9593,13 @@ function nvMisiones(){
     m('hechas', 's', 'Termina 8 tareas', 'Completa 8 tareas esta semana', 150, sS.filter(s => s.hecho).length, 8)];
 }
 const nvListas = () => nvMisiones().filter(x => x.ok && !x.cob).length;
-function nvReclama(k){
-  const x = nvMisiones().find(y => y.k === k), N = nvD(); if (!x || !x.ok || x.cob) return;
-  const a = nvInfo().L; N.cob[k] = Date.now(); N.xp = (N.xp || 0) + x.xp;
-  Object.keys(N.cob).sort().slice(0, -120).forEach(c => delete N.cob[c]);
-  const b = nvInfo().L; salaLog('Misión cumplida: ' + x.t + ' (+' + x.xp + ' XP)'); save(); toast(b > a ? '¡Nivel ' + b + '! · +' + x.xp + ' XP' : '+' + x.xp + ' XP · ' + x.t); render();
+function nvSync(){ // las misiones cumplidas suman solas, sin botones ni fanfarria; lo cumplido antes de estrenar el sistema no puntúa
+  const N = nvD(); let c = false, g = 0, tit = '';
+  if (!N.ini){ N.ini = 1; c = true; if (!N.xp) nvMisiones().filter(x => x.ok).forEach(x => { N.cob[x.k] = 0; }); }
+  const a = nvInfo().L;
+  nvMisiones().filter(x => x.ok && !x.cob).forEach(x => { N.cob[x.k] = Date.now(); N.xp = (N.xp || 0) + x.xp; g += x.xp; tit = x.t; c = true; salaLog('Misión hecha: ' + x.t + ' (+' + x.xp + ' XP)'); });
+  if (c){ Object.keys(N.cob).sort().slice(0, -120).forEach(k => delete N.cob[k]); save(); }
+  if (g){ const b = nvInfo().L; toast(b > a ? 'Nivel ' + b + ' · ' + tit : tit + ' · +' + g + ' XP'); }
 }
 function nvBicho(b){ // nivel propio del MINION: horas trabajadas en total
   const D = salaD(), hoy = TODAY(), l = (D.ses || []).filter(s => s.b === b.id && s.tipo !== 'espera');
@@ -9610,23 +9609,24 @@ function nvBicho(b){ // nivel propio del MINION: horas trabajadas en total
 }
 const SL_STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.9 6.2 6.7.8-4.9 4.7 1.3 6.7L12 17.4l-6 3.4 1.3-6.7L2.4 9.4l6.7-.8z"/></svg>';
 function nvPill(){
-  const n = nvInfo(), ls = nvListas();
-  return `<button type="button" class="sl-nv" data-act="nvAbrir" aria-label="Nivel ${n.L}: ${n.r} de ${n.need} XP${ls ? ', ' + ls + ' misiones por reclamar' : ''}"><span class="sl-nv-s">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= Math.min(5, n.L) ? 'on' : ''}">${SL_STAR}</i>`).join('')}<b>Nv ${n.L}</b></span><span class="sl-nv-b"><u style="width:${Math.max(3, Math.round(n.p * 100))}%"></u></span>${ls ? `<em>${ls}</em>` : ''}</button>`;
+  nvSync();
+  const n = nvInfo();
+  return `<button type="button" class="sl-nv" data-act="nvAbrir" aria-label="Nivel ${n.L}: ${n.r} de ${n.need} XP"><span class="sl-nv-s">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= Math.min(5, n.L) ? 'on' : ''}">${SL_STAR}</i>`).join('')}<b>Nv ${n.L}</b></span><span class="sl-nv-b"><u style="width:${Math.max(3, Math.round(n.p * 100))}%"></u></span></button>`;
 }
 function viewSalaMisiones(){
-  const n = nvInfo(), M = nvMisiones(), fila = x => `<div class="nv-m ${x.cob ? 'cob' : x.ok ? 'lista' : ''}"><div class="nv-mt"><b>${esc(x.t)}</b><span>${esc(x.d)}</span>
+  nvSync(); const n = nvInfo(), M = nvMisiones(), fila = x => `<div class="nv-m ${x.cob ? 'cob' : x.ok ? 'lista' : ''}"><div class="nv-mt"><b>${esc(x.t)}</b><span>${esc(x.d)}</span>
       <small>Recompensa: <i class="nv-xp">${SL_STAR}</i> ${x.xp} XP</small>${x.cob ? '' : `<div class="nv-pb"><u style="width:${Math.round(x.p / x.meta * 100)}%"></u></div><em>${x.txt}</em>`}</div>
-      ${x.cob ? `<span class="nv-ck on">${ic('check')}</span>` : x.ok ? `<button type="button" class="nv-rec" data-act="nvReclamar" data-k="${esc(x.k)}">Reclamar</button>` : '<span class="nv-ck"></span>'}</div>`;
+      ${x.cob ? `<span class="nv-ck on">${ic('check')}</span>` : '<span class="nv-ck"></span>'}</div>`;
   const sec = (tt, a) => `<div class="nv-sec">${tt}</div>${M.filter(x => x.a === a).map(fila).join('')}`;
   return `<div class="nv-h"><svg viewBox="0 0 48 56" class="nv-cl" aria-hidden="true"><rect x="4" y="8" width="40" height="46" rx="5" fill="#fff" stroke="#27304a" stroke-width="3"/><rect x="15" y="2" width="18" height="10" rx="3" fill="#27304a"/><path d="M12 24h5M12 34h5M12 44h5" stroke="#4a63e7" stroke-width="3" stroke-linecap="round"/><path d="M22 24h14M22 34h14M22 44h9" stroke="#27304a" stroke-width="3" stroke-linecap="round"/><circle cx="38" cy="46" r="9" fill="#4a63e7" stroke="#fff" stroke-width="2"/><path d="M34 46l3 3 5-6" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <div><b>Nivel ${n.L}</b><span>${n.r} / ${n.need} XP para el nivel ${n.L + 1}</span><div class="nv-pb big"><u style="width:${Math.max(2, Math.round(n.p * 100))}%"></u></div></div></div>
-    <p class="nv-ay">Completa las misiones, reclama su recompensa y sube de nivel. Se cumplen solas con lo que haces en la Sala.</p>${sec('Misiones de hoy', 'd')}${sec('Misiones de la semana', 's')}`;
+    <p class="nv-ay">Tu nivel sube con lo que de verdad haces: planificar, trabajar y terminar tareas. Las misiones se apuntan solas; no hay nada que pulsar ni prisa.</p>${sec('Misiones de hoy', 'd')}${sec('Misiones de la semana', 's')}`;
 }
 function viewSalaPlan(){
   const modo = ['semana', 'ordenar', 'misiones'].includes(S.ui.plModo) ? S.ui.plModo : 'dia', hoy = TODAY(), nOrd = plSinOrdenar().filter(t => !t.done).length;
   if (!S.ui.plDia || S.ui.plDia < hoy) S.ui.plDia = plDiaDef();
   if (!S.ui.plSem || S.ui.plSem < isoWeekStart(hoy)) S.ui.plSem = plSemDef();
-  const seg = `<div class="seg pl-modo" role="tablist">${[['dia', 'Día'], ['semana', 'Semana'], ['ordenar', 'Por ordenar' + (nOrd ? ` <em class="po-n">${nOrd}</em>` : '')], ['misiones', 'Misiones' + (nvListas() ? ` <em class="po-n">${nvListas()}</em>` : '')]].map(([k, l]) => `<button class="${modo === k ? 'on' : ''}" data-act="plModo" data-v="${k}" role="tab">${l}</button>`).join('')}</div>`;
+  const seg = `<div class="seg pl-modo" role="tablist">${[['dia', 'Día'], ['semana', 'Semana'], ['ordenar', 'Por ordenar' + (nOrd ? ` <em class="po-n">${nOrd}</em>` : '')], ['misiones', 'Misiones']].map(([k, l]) => `<button class="${modo === k ? 'on' : ''}" data-act="plModo" data-v="${k}" role="tab">${l}</button>`).join('')}</div>`;
   if (modo === 'ordenar') return seg + viewSalaOrdenar();
   if (modo === 'misiones') return seg + viewSalaMisiones();
   if (!salaD().bichos.length) return seg + '<p class="muted">Añade antes un MINION con el botón del muñeco, en la sala.</p>';
