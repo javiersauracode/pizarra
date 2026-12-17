@@ -1448,7 +1448,7 @@ b.ok,.hl-d.ok{color:var(--ok)} b.off,.hl-d.off{color:var(--off)}
 body.v-sala main,body.v-sala main :is(button,input,select,textarea,b,small,span,p,div,label),body.v-sala header{font-family:var(--sl-font)}
 .sala{--sl-ink:#27304a;--sl-paper:#ffffff;--sl-blue:#3f6fe0;--sl-blue-d:#2849a8;font-variant-numeric:tabular-nums}
 body.v-sala main{padding-bottom:0}
-.sl-room{position:relative;border-radius:24px;overflow:hidden;background:#79b84f;height:70vh}
+.sl-room{position:relative;border-radius:24px;overflow:hidden;background:#3c5c33;height:70vh}
 .sl-scroll{position:absolute;inset:0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .sl-room.zoom .sl-scroll{cursor:grab}
 .sl-svg{display:block;width:100%;height:100%}
@@ -1457,11 +1457,12 @@ body.v-sala main{padding-bottom:0}
 .sl-cnt i{display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:#f2b632;color:#fff}
 .sl-cnt i svg{width:17px;height:17px}
 .sl-cnt em{display:grid;transform:rotate(90deg);transition:transform .2s} .sl-cnt em.ab{transform:rotate(-90deg)} .sl-cnt em svg{width:16px;height:16px}
-.sl-lista{display:flex;flex-direction:column;gap:6px;width:215px;max-width:100%;max-height:46vh;overflow-y:auto;overscroll-behavior:contain;padding:8px;border-radius:20px;background:rgba(28,32,46,.88);box-shadow:0 8px 20px rgba(0,0,0,.3)}
-.sl-lista button{display:flex;align-items:center;gap:10px;padding:5px;border-radius:14px;border:0;background:rgba(255,255,255,.08);color:#fff;text-align:left;font-family:var(--sl-font);cursor:pointer}
-.sl-lista button>span:last-child{display:flex;flex-direction:column;min-width:0}
-.sl-lista b{font-size:14px} .sl-lista small{font-size:10.5px;letter-spacing:.06em;color:#aebbe0;font-weight:700}
-.sl-lista p{margin:4px;color:#fff;font-size:13px}
+.sl-lista{display:flex;flex-direction:column;gap:4px;width:158px;max-width:100%;max-height:42vh;overflow-y:auto;overscroll-behavior:contain;padding:6px;border-radius:16px;background:rgba(28,32,46,.88);box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.sl-lista button{display:flex;align-items:center;gap:7px;padding:3px;border-radius:11px;border:0;background:rgba(255,255,255,.08);color:#fff;text-align:left;font-family:var(--sl-font);cursor:pointer}
+.sl-lista .sl-ava{width:28px;height:28px;flex:none;border-radius:9px;border-width:2px}
+.sl-lista button>span:last-child{display:flex;flex-direction:column;min-width:0;line-height:1.15}
+.sl-lista b{font-size:12.5px} .sl-lista small{font-size:9px;letter-spacing:.05em;color:#aebbe0;font-weight:700}
+.sl-lista p{margin:4px;color:#fff;font-size:12px}
 .sl-tools{position:absolute;top:10px;right:10px;z-index:3;display:flex;flex-direction:column;gap:10px}
 .sl-tool{width:46px;height:46px;padding:0;border-radius:50%;border:3px solid #fff;background:linear-gradient(#5a89f2,var(--sl-blue));color:#fff;display:grid;place-items:center;box-shadow:0 4px 0 var(--sl-blue-d),0 6px 12px rgba(0,0,0,.25);cursor:pointer;transition:opacity .2s}
 .sl-tool svg{width:24px;height:24px}
@@ -1469,17 +1470,42 @@ body.v-sala main{padding-bottom:0}
 .sl-room:not(.zoom) .sl-fit{opacity:.55}
 .sl-hud{position:absolute;left:10px;right:84px;bottom:12px;z-index:2;display:flex;flex-wrap:wrap;gap:6px;font-size:12px;font-weight:700;color:#fff;pointer-events:none}
 .sl-hud span{padding:6px 12px;border-radius:999px;background:rgba(28,32,46,.78)} .sl-hud b{font-weight:900} .sl-hud .c-t b{color:#6fe08a} .sl-hud .c-e b{color:#ffd24a}
-.sl-foco{position:absolute;left:10px;right:10px;bottom:10px;z-index:5;max-height:46%;overflow-y:auto;overscroll-behavior:contain;border-radius:20px;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.3);animation:slFocoIn .25s ease}
+.sl-foco-w{position:absolute;left:10px;right:10px;bottom:10px;z-index:5;max-height:54%;display:flex;flex-direction:column;gap:6px;pointer-events:none}
+.sl-fles{display:flex;justify-content:space-between;flex:none}
+.sl-fle{pointer-events:auto;width:38px;height:38px;padding:0;border-radius:50%;border:0;background:rgba(28,32,46,.42);color:rgba(255,255,255,.85);display:grid;place-items:center;cursor:pointer;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.sl-fle svg{width:22px;height:22px} .sl-fle.izq svg{transform:scaleX(-1)}
+.sl-fle:active{background:rgba(28,32,46,.7)}
+.sl-foco{position:relative;pointer-events:auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;border-radius:20px;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.3);animation:slFocoIn .25s ease}
 .sl-foco .sl-con{box-shadow:none} .sl-foco .sl-con-h{padding-right:34px}
 .sl-foco-x{position:absolute;top:9px;right:9px;z-index:2;width:32px;height:32px;border-radius:50%;border:0;background:#edf1f9;color:#27304a;display:grid;place-items:center;cursor:pointer} .sl-foco-x svg{width:18px;height:18px}
 @keyframes slFocoIn{from{opacity:0;transform:translateY(16px)}}
-.sl-win{position:fixed;inset:0;z-index:45;background:var(--bg);animation:slWinIn .22s ease}
+.sl-win{position:fixed;inset:0;z-index:45;background:var(--bg,#eaf0fb);animation:slWinIn .22s ease}
 @keyframes slWinIn{from{opacity:0;transform:translateY(20px)}}
 .sl-win-b{height:100%;box-sizing:border-box;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;max-width:900px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 14px calc(40px + env(safe-area-inset-bottom))}
 .sl-win-h{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .sl-win-h h2{flex:1;margin:0;font-size:21px;font-weight:800}
 .sl-win .sl-cons{margin-top:0;margin-bottom:12px}
 .sl-win .sl-sueno{width:100%}
+body.v-sala :is(#sheet,.sheet-ghost,.sl-win){color-scheme:light;
+  --bg:#eaf0fb; --surface:#ffffff; --surface2:#e9eef9; --text:#27304a; --muted:#66708f; --line:#d7dfef; --brand:#3f6fe0; --brand-strong:#2849a8; --accent:#3f6fe0;
+  --surface-inverse:#27304a; --text-inverse:#fff; color:var(--text);font-family:var(--sl-font)}
+body.v-sala :is(#sheet,.sheet-ghost,.sl-win) :is(button,input,select,textarea,b,small,span,p,div,label,h2,h3,summary){font-family:var(--sl-font)}
+body.v-sala :is(#sheet,.sheet-ghost) .sheet{background:var(--bg);border-radius:26px 26px 0 0;box-shadow:0 -4px 0 #b9c3d8}
+body.v-sala :is(#sheet,.sheet-ghost,.sl-win) :is(h2,h3){font-weight:800;color:var(--text)}
+body.v-sala :is(#sheet,.sheet-ghost,.sl-win) .btn{border-radius:999px;font-weight:800;background:linear-gradient(#5a89f2,#3f6fe0);color:#fff;box-shadow:0 3px 0 #2849a8}
+body.v-sala :is(#sheet,.sheet-ghost,.sl-win) .btn.ghost{background:#fff;color:var(--text);box-shadow:0 3px 0 #c3cde1}
+body.v-sala :is(#sheet,.sheet-ghost,.sl-win) .btn.danger{color:#d3363b}
+body.v-sala :is(#sheet,.sheet-ghost,.sl-win) .btn:disabled{opacity:.5}
+body.v-sala :is(#sheet,.sheet-ghost,.sl-win) .icon-btn{background:#fff;color:var(--text);border-radius:50%;box-shadow:0 3px 0 #c3cde1}
+body.v-sala :is(#sheet,.sheet-ghost,.sl-win) .seg{background:#dde5f4;border-radius:999px}
+body.v-sala :is(#sheet,.sheet-ghost,.sl-win) .seg button{border-radius:999px;color:var(--muted)}
+body.v-sala :is(#sheet,.sheet-ghost,.sl-win) .seg button.on{background:#fff;color:#2849a8;box-shadow:0 3px 0 #b9c3d8;font-weight:800}
+body.v-sala :is(#sheet,.sheet-ghost,.sl-win) .field :is(input:not([type=checkbox]),select,textarea){background:#fff;color:var(--text);border:2px solid var(--line);border-radius:14px}
+body.v-sala :is(#sheet,.sheet-ghost,.sl-win) .field label{color:var(--muted);font-weight:700}
+body.v-sala :is(#sheet,.sheet-ghost) :is(.sl-ahora,.sl-tkb,.sl-tkh){background:#fff;border-radius:18px;box-shadow:0 3px 0 #b9c3d8}
+body.v-sala :is(#sheet,.sheet-ghost) .sl-tkb{border-color:transparent}
+body.v-sala :is(#sheet,.sheet-ghost) .sl-ahora .btn.ghost{background:var(--surface2)}
+body.v-sala :is(#sheet,.sheet-ghost) .sheet-f{background:var(--bg)}
 .sl-ch{cursor:pointer} .sl-spr{transform-box:fill-box;transform-origin:bottom center}
 .sl-ch.trabaja .sl-spr{animation:slTecla .36s steps(2) infinite}
 .sl-ch.espera .sl-spr{animation:slRespira 2.4s steps(3) infinite}
@@ -5091,7 +5117,17 @@ const COMIDA_ACTS = {
   slModo(el){ const v = slVals(); ['slMo', 'slIh', 'slFt', 'slId'].forEach(k => delete v[k]); salaHoja(el.dataset.id, v, el.dataset.v); },
   salaAjustar(){ slZ.s = 1; slSigue = false; slLista = false; const h = slFoco; slFoco = null; if (h) render(); else slVista(); },
   salaNuevo(){ const D = salaD(), n = ['Nano', 'Giga', 'Kilo', 'Mega', 'Tera', 'Zip', 'Lux', 'Rex'].find(x => !D.bichos.some(b => b.n === x)) || 'Minion ' + (D.bichos.length + 1);
-    const b = {id:'b' + uid(), n, color:SALA_COL[D.bichos.length % SALA_COL.length], skin:SL_SKINS[D.bichos.length % SL_SKINS.length], pid:'', tid:'', est:'libre'}; D.bichos.push(b); salaLog(n + ' entra en la sala'); save(); render(); salaHoja(b.id); },
+    const col = SALA_COL[D.bichos.length % SALA_COL.length], sk = SL_SKINS[D.bichos.length % SL_SKINS.length];
+    coHoja(`${coCab('Nuevo MINION')}<div class="fields"><div class="field half"><label for="slN">Nombre</label><input id="slN" value="" placeholder="${esc(n)}" data-def="${esc(n)}" autocomplete="off"></div>
+      <div class="field half"><label for="slC">Color</label><input type="color" id="slC" value="${esc(col)}"></div>
+      <div class="field half"><label for="slS">Aspecto</label><select id="slS">${SL_SKINS.map(k => `<option value="${k}" ${k === sk ? 'selected' : ''}>${SL_SPR[k].n}</option>`).join('')}</select></div>
+      <div class="field half"><label for="slZ">Dónde trabaja</label><select id="slZ">${Object.entries(SL_ZONAS).map(([k, z]) => `<option value="${k}">${z.n}</option>`).join('')}</select></div>
+      <label class="field sl-chk"><input type="checkbox" id="slCo"><span>Va a comer al comedor a las horas de HEALTH</span></label></div>
+      <div class="sheet-f"><button class="btn ghost" data-act="closeSheet">Cancelar</button><button class="btn" data-act="salaCrear">Añadir</button></div>`, 'co-ed sl-sheet'); },
+  salaCrear(){ const D = salaD(), val = id => ($('#' + id) || {}).value || '', inp = $('#slN'); if (!inp) return;
+    const n = inp.value.trim() || inp.dataset.def, b = {id:'b' + uid(), n, color:val('slC') || SALA_COL[0], skin:val('slS') || SL_SKINS[0], zona:val('slZ') || 'edit', pid:'', tid:'', est:'libre'};
+    if ($('#slCo') && $('#slCo').checked) b.come = true;
+    D.bichos.push(b); salaLog(n + ' entra en la sala'); save(); closeSheet(); render(); toast(`${n} entra en la sala`); },
   salaEditar(el){ const b = salaBicho(el.dataset.id); if (!b) return; const val = id => ($('#' + id) || {}).value || '';
     b.n = val('slN').trim() || b.n; b.color = val('slC') || b.color; const sk0 = salaSkin(b); b.skin = val('slS') || b.skin; const z = val('slZ'); if ((z === 'gym' || z === 'pista') && b.zona !== z && b.skin === sk0) b.skin = z === 'gym' ? 'gym' : 'arbitro'; if (z) b.zona = z;
     if ($('#slCo')){ if ($('#slCo').checked) b.come = true; else delete b.come; }
@@ -8835,47 +8871,72 @@ function salaEscena(B){
   add(5.3 + D + 1.1, slBox(5.25, D + .75, 0, .26, .26, .55, '#e5484d') + slBox(5.19, D + .69, .55, .38, .38, .16, '#ff7a7f'));
   add(14.5 + D + 1.1, slBox(14.45, D + .65, 0, .38, .38, .6, '#2fa58e') + slBox(14.4, D + .6, .6, .48, .48, .1, '#1f6f60'));
   add(2.9 + RY + 1.6, slBox(2.75, RY + .55, 1.07, .45, .3, .2, '#27304a') + [0, 1, 2, 3, 4, 5].map(i => slQY(2.05 + i * .3, 2.2 + i * .3, RY + 1.155, .36, .5, '#27304a', '')).join(''));
-  /* la ciudad: nuestra manzana, los edificios de detrás y barrios, parques y calles alrededor */
-  const edificio = (x0, x1, y0, y1, h, col, i) => { let g = slBox(x0, y0, 0, x1 - x0, y1 - y0, h, col) + slBox(x0 - .08, y0 - .08, h, x1 - x0 + .16, y1 - y0 + .16, .22, '#e9e2d6');
-    for (let z = .7; z < h - .6; z += 1.3){
-      for (let x = x0 + .4; x < x1 - .7; x += 1.4) g += slQY(x, x + .75, y1 + .005, z, z + .75, slRnd(x * 3 + z + i) > .6 ? '#ffe08a' : '#bfe0ee', '');
-      for (let y = y0 + .4; y < y1 - .7; y += 1.4) g += slQX(x1 + .005, y, y + .75, z, z + .75, slRnd(y * 5 + z + i) > .7 ? '#ffe08a' : '#9ccadd', ''); }
-    if (i % 2) g += slBox(x0 + .8, y0 + .6, h + .22, 1.1, .9, .6, '#c9ced9'); else g += slBox(x1 - 1.6, y0 + .7, h + .22, .8, .8, 1.0, '#7a4a30');
-    return g; };
-  const atras = [], delante = [], COL = ['#c96a4a', '#8fa9a0', '#b9524c', '#d99a5b', '#7f93b5', '#c98fa0', '#6f9c8c', '#e0b36b'];
+  /* el paisaje (se ve, pero la cámara no sale de nuestra zona). Para colocar cosas lejos se usa a = x − y (izquierda-derecha) y c = x + y (arriba-abajo). */
+  const atras = [], delante = [];
   const pon = (x, y, svg) => (x > W + .6 || y > RZ ? delante : atras).push([x + y, svg]);
-  let suelo = slFlat(-70, -70, 85, 85, -.02, '#79b84f', '');
-  const calleX = (y0, y1) => { suelo += slFlat(-70, y0 - .7, 85, y1 + .7, -.01, '#cdd0d8', '') + slFlat(-70, y0, 85, y1, 0, '#5b6070', ''); for (let x = -68; x < 84; x += 2.6) suelo += slFlat(x, (y0 + y1) / 2 - .07, x + 1.2, (y0 + y1) / 2 + .07, .01, '#f2f3f6', ''); };
-  const calleY = (x0, x1) => { suelo += slFlat(x0 - .7, -70, x1 + .7, 85, -.01, '#cdd0d8', '') + slFlat(x0, -70, x1, 85, 0, '#5b6070', ''); for (let y = -68; y < 84; y += 2.6) suelo += slFlat((x0 + x1) / 2 - .07, y, (x0 + x1) / 2 + .07, y + 1.2, .01, '#f2f3f6', ''); };
-  calleX(RY, RZ); calleX(-12, -9.5); calleX(31, 33.5); calleY(-13, -10.5); calleY(25.5, 28);
-  suelo += slFlat(X0 - .8, -3.9, W + .6, -.6, 0, '#cdd0d8', '');
-  [[X0 - .8, -2.2, 6.0], [-2.0, 4.2, 7.3], [4.4, 9.6, 6.3], [9.8, 15.2, 7.6], [15.4, W + .6, 5.4]].forEach(([a, b, h], i) => atras.push([a - 4, edificio(a, b, -3.7, -.75, h, COL[i], i)]));
-  let n = 0;
-  const manzana = (x0, x1, y0, y1, hMin, hMax) => { // rellena una manzana con edificios
-    for (let x = x0; x < x1 - 3.5; x += 6.4) for (let y = y0; y < y1 - 3.5; y += 6.2){ n++;
-      const h = hMin + slRnd(n * 1.7) * (hMax - hMin), w = 4.4 + slRnd(n) * 1.3, d = 4.2 + slRnd(n + 9) * 1.2;
-      pon(x, y, edificio(x, Math.min(x1, x + w), y, Math.min(y1, y + d), h, COL[n % COL.length], n)); } };
-  manzana(-9, 24, -26, -13, 6, 13); manzana(-45, -14, -45, -13, 6, 14); manzana(29, 55, -40, -13, 5, 10); manzana(-9, 24, -45, -28, 9, 16);
-  manzana(-42, -14.2, -8.6, RY - .9, 3, 7); manzana(-42, -14.2, RZ + 1.2, 30, 2, 4);
-  manzana(29.2, 50, -8.6, 30, 1.6, 2.8); manzana(-9, 50, 34.5, 60, 2, 3.5);
-  /* parque enfrente, con su estanque */
-  suelo += slFlat(-8.5, RZ + 1.2, 24, 30, -.005, '#86c65a', '') + slFlat(2.5, 19.5, 12.5, 26, .01, '#7fc4ee', 'stroke="#e9e2d6" stroke-width="3"') + slFlat(14.2, RZ + 1.2, 15.6, 30, .01, '#e8dcc0', '');
-  const copa = (x, y, i) => pon(x, y, slBox(x + .14, y + .14, 0, .18, .18, .8, '#7a4a30') + slBox(x - .25, y - .25, .7, .96, .96, .85, i % 3 ? '#3f9a4c' : '#c8454c') + slBox(x - .07, y - .07, 1.55, .6, .6, .6, i % 3 ? '#57b85a' : '#dd5a5c'));
-  for (let i = 0; i < 26; i++){ const x = -8 + slRnd(i * 3.1) * 31, y = RZ + 1.6 + slRnd(i * 5.7) * 13; if (x > 1.8 && x < 13 && y > 18.8 && y < 26.6) continue; if (x > 13.6 && x < 16) continue; copa(x, y, i); }
-  for (let i = 0; i < 9; i++) copa(-9.7, -8 + i * 2.6, i + 1);
-  for (let i = 0; i < 9; i++) copa(23.6, -8 + i * 2.6, i + 2);
-  const otroCoche = (x, y, col) => pon(x, y, slBox(x, y, .12, 1.9, .9, .5, col) + slBox(x + .45, y + .06, .62, 1.0, .78, .45, slSh(col, 1.25)) + slBox(x + .25, y + .8, 0, .38, .14, .36, '#1d2029') + slBox(x + 1.3, y + .8, 0, .38, .14, .36, '#1d2029'));
-  [[-7, -11.4, '#3f79c9'], [6, -10.6, '#e5484d'], [17, -11.4, '#2fa58e'], [-24, RY + .3, '#e5484d'], [34, RY + 1.3, '#3f79c9'], [8, 31.4, '#f2b632']].forEach(a => otroCoche(...a));
+  const ac = (a, c) => [(a + c) / 2, (c - a) / 2];
+  const poli = (pts, col, extra = '') => `<polygon points="${pts.map(([x, y]) => P(x, y, 0).map(v => v.toFixed(1)).join(',')).join(' ')}" fill="${col}" ${extra}/>`;
+  const orilla = (c0, fase) => { const l = []; for (let a = -75; a <= 80; a += 4) l.push([a, c0 + 3.2 * Math.sin(a / 6.5 + fase) + 1.6 * Math.sin(a / 2.7)]); return l; };
+  const cLago = -50, cRio = 61;
+  let suelo = slFlat(-90, -90, 110, 110, -.02, '#3c5c33', '');
+  for (let i = 0; i < 46; i++){ const [x, y] = ac(-26 + slRnd(i * 2.3) * 56, -38 + slRnd(i * 4.1) * 98), r = 1.5 + slRnd(i) * 3.5;
+    suelo += poli([[x - r, y], [x, y - r], [x + r, y], [x, y + r]], i % 2 ? '#456a38' : '#35522e', 'opacity=".55"'); }
+  const agua = (l, lejos) => { const pts = l.map(([a, c]) => ac(a, c)), fuera = l.slice().reverse().map(([a]) => ac(a, lejos)), dc = lejos < 0 ? 1.4 : -1.4;
+    let g = poli(l.map(([a, c]) => ac(a, c + dc)).concat(fuera), '#6b7f8d') + poli(pts.concat(fuera), '#1d5a93') + poli(l.map(([a, c]) => ac(a, c - dc * 3.5)).concat(fuera), '#184f86');
+    for (let i = 0; i < 26; i++){ const [x, y] = ac(-24 + slRnd(i * 7 + lejos) * 52, l[0][1] - dc * (4 + slRnd(i * 3) * 24)); g += poli([[x, y], [x + 1.6, y - 1.6], [x + 1.75, y - 1.45], [x + .15, y + .15]], '#7fb4e4', 'opacity=".35"'); }
+    return g; };
+  suelo += agua(orilla(cLago, 0), -130) + agua(orilla(cRio, 2), 170);
+  /* caminos de losa que serpentean */
+  const camino = (pts, an = 1.5) => { let g = ''; for (let i = 0; i < pts.length - 1; i++){ const [x0, y0] = pts[i], [x1, y1] = pts[i + 1], d = Math.hypot(x1 - x0, y1 - y0), nx = -(y1 - y0) / d * an / 2, ny = (x1 - x0) / d * an / 2;
+      g += poli([[x0 + nx, y0 + ny], [x1 + nx, y1 + ny], [x1 - nx, y1 - ny], [x0 - nx, y0 - ny]], '#4d5f7c') + poli([[x1 - an / 2, y1], [x1, y1 - an / 2], [x1 + an / 2, y1], [x1, y1 + an / 2]], '#4d5f7c'); }
+    return g; };
+  suelo += camino([[5, -.7], [4.6, -3.6], [2, -6.5], [-2.5, -8], [-6.5, -11], [-8, -15], [-7, -19]]) + camino([[4.6, -3.6], [9, -5.5], [13.5, -5.2], [17, -7.8], [18, -12]]) + camino([[17.5, RZ], [18.5, RZ + 4], [22, RZ + 8], [23.5, RZ + 14], [22, RZ + 19]]);
+  /* carretera delante de casa y aparcamiento */
+  suelo += slFlat(-90, RY - .5, 110, RZ + .5, -.01, '#56627c', '') + slFlat(-90, RY, 110, RZ, 0, '#343a54', '');
+  for (let x = -60; x < 80; x += 2.6) suelo += slFlat(x, (RY + RZ) / 2 - .06, x + 1.2, (RY + RZ) / 2 + .06, .01, '#c9d0e4', 'opacity=".75"');
+  const PX0 = -7, PX1 = 14.5, PY0 = RZ + .5, PY1 = RZ + 15.5;
+  suelo += slFlat(PX0 - .4, PY0, PX1 + .4, PY1 + .4, 0, '#56627c', '') + slFlat(PX0, PY0, PX1, PY1, .005, '#37336f', '');
+  const cocheP = (x, y, col) => pon(x, y, slBox(x, y, .12, .9, 1.8, .48, col) + slBox(x + .07, y + .42, .6, .76, .95, .42, slSh(col, 1.25)));
+  const CC = ['#4d79d9', '#7c8fb8', '#2b3560', '#c9a13d', '#8c5ad0', '#c4525a', '#5aa39b', '#d5dbe8'];
+  [PY0 + 1, PY0 + 6, PY0 + 11].forEach((y, f) => { for (let k = 0; k < 12; k++){ const x = PX0 + .9 + k * 1.7;
+    suelo += slFlat(x - .28, y - .2, x - .18, y + 2.2, .012, '#aab2da', 'opacity=".7"');
+    if (slRnd(k * 3.7 + f * 11) > .42) cocheP(x + .18, y + .1, CC[(k + f * 3) % 8]); } });
+  /* jardín de la derecha con fuente, y estanques detrás */
+  const estanque = (cx, cy, r) => { const o = d => [...Array(14)].map((_, i) => [cx + Math.cos(i / 14 * 6.283) * (r + d), cy + Math.sin(i / 14 * 6.283) * (r + d)]); return poli(o(.35), '#6b7f8d') + poli(o(0), '#1d5a93') + poli(o(-r * .45), '#2a70ad'); };
+  suelo += estanque(19.5, RZ + 9, 2.1) + estanque(10.5, -10.5, 1.9) + estanque(16, -15.5, 2.3) + estanque(5.5, -14.5, 1.4);
+  pon(19.5, RZ + 9, slBox(19.2, RZ + 8.7, 0, .6, .6, .7, '#aab3c5') + slBox(19.35, RZ + 8.85, .7, .3, .3, .5, '#9fd4ff'));
+  /* caseta azul al final del camino */
+  pon(-9.5, -22.5, slBox(-9.5, -22.5, 0, 5, 3.6, 1.7, ['#3b64b8', '#2f55a3', '#25437f']) + slBox(-9.2, -22.2, 1.7, 4.4, 3, .06, '#b7c6de') + slQY(-7.6, -6.6, -18.895, 0, 1.2, '#1b2d55', ''));
+  /* embarcadero con barcas */
+  { const [x, y] = ac(9, 58); let g = slBox(x, y, .1, 1.5, 9, .25, ['#8a4f45', '#6d3c35', '#56302b']) + slBox(x - 3.5, y + 6.2, .1, 8.5, 1.4, .25, ['#8a4f45', '#6d3c35', '#56302b']);
+    [[-3.2, 4.4], [2.3, 4.5], [-2.6, 8]].forEach(([dx, dy]) => { g += slBox(x + dx, y + dy, .05, 2.3, .95, .42, ['#3a4160', '#2a3049', '#1f2438']) + slBox(x + dx + .7, y + dy + .1, .47, .9, .75, .35, '#4f7fd0'); });
+    pon(x, y, g); }
+  /* árboles, piedras y bancos, evitando casa, carretera, aparcamiento y agua */
+  const libre = (x, y) => { const c = x + y; if (c < cLago + 6 || c > cRio - 6) return false;
+    if (x > X0 - 1.5 && x < W + 1.2 && y > -1.6 && y < RZ + .8) return false;
+    if (y > RY - 1.2 && y < RZ + 1) return false;
+    if (x > PX0 - 1 && x < PX1 + 1 && y > PY0 - 1 && y < PY1 + 1) return false;
+    if ([[19.5, RZ + 9, 3], [10.5, -10.5, 2.8], [16, -15.5, 3.2], [5.5, -14.5, 2.3], [-7, -20.7, 4.2]].some(([px, py, r]) => Math.hypot(x - px, y - py) < r)) return false;
+    return true; };
+  const pino = (x, y, i) => { const k = .85 + slRnd(i + 3) * .5, c = [['#1f4632', '#2b5c3c'], ['#1b3d35', '#27534a'], ['#284a28', '#376032']][i % 3];
+    pon(x, y, slBox(x + .14, y + .14, 0, .18, .18, .8 * k, '#3f2d28') + slBox(x - .45 * k, y - .45 * k, .65 * k, 1.35 * k, 1.35 * k, 1.05 * k, c[0]) + slBox(x - .2 * k, y - .2 * k, 1.7 * k, .85 * k, .85 * k, .75 * k, c[1])); };
+  for (let i = 0; i < 110; i++){ const [x, y] = ac(-22 + slRnd(i * 3.1 + 1) * 48, -46 + slRnd(i * 5.7 + 2) * 102); if (libre(x, y)) pino(x, y, i); }
+  for (let i = 0; i < 16; i++){ const [x, y] = ac(-19 + slRnd(i * 9.3) * 42, -30 + slRnd(i * 6.1 + 4) * 84), r = .5 + slRnd(i) * .7; if (!libre(x, y)) continue;
+    pon(x, y, i % 3 ? slBox(x, y, 0, r, r * .8, r * .55, '#66788a') + slBox(x + r * .3, y + r * .2, r * .55, r * .5, r * .45, r * .3, '#8194a5') : slBox(x, y, .25, 1.3, .38, .1, '#6d3c35') + slBox(x + .1, y + .05, 0, .12, .28, .25, '#1d2029') + slBox(x + 1.08, y + .05, 0, .12, .28, .25, '#1d2029')); }
+  /* lucecitas */
+  let luces = '<defs><radialGradient id="slLuz"><stop offset="0" stop-color="#fff6a8" stop-opacity=".95"/><stop offset=".18" stop-color="#ffe766" stop-opacity=".55"/><stop offset="1" stop-color="#ffe766" stop-opacity="0"/></radialGradient></defs>';
+  for (let i = 0; i < 54; i++){ const [x, y] = ac(-20 + slRnd(i * 4.7 + 9) * 45, -31 + slRnd(i * 2.9 + 5) * 87); if (!libre(x, y) && !(x > PX0 && x < PX1 && y > PY0 && y < PY1 && i % 2)) continue;
+    const [sx, sy] = P(x, y, 1.1); luces += `<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="${(13 + slRnd(i) * 10).toFixed(1)}" fill="url(#slLuz)"/>`; }
   const orden = l => l.sort((a, b) => a[0] - b[0]).map(x => x[1]).join('');
   s = suelo + orden(atras) + s;
-  const frente = `<g pointer-events="none">${orden(delante)}</g>`;
+  const frente = `<g pointer-events="none">${orden(delante)}${luces}</g>`;
   /* personas y bocadillos */
   const bub = [];
   B.forEach(b => {
     const r = salaRT[b.id], g = slMeta(b, B), c = slCama(b, B), u = r ? slTumbado(r) : g.k === 'cama' ? 1 : 0;
     const x = u > .6 ? c.lx : r ? r.x : c.x, y = u > .6 ? c.ly : r ? r.y : c.y;
     const [sx, sy] = slP(x, y, 0), dep = u > 0 ? c.bx + c.by + 3.2 : x + y + .05;
-    const at = `data-act="salaVer" data-id="${b.id}" role="button"`;
+    const at = `data-act="salaFoco" data-id="${b.id}" role="button"`;
     it.push([dep, `<g class="sl-ch" id="hm-${b.id}" data-dep="${dep.toFixed(3)}" ${at} aria-label="${esc(b.n)}" transform="translate(${sx.toFixed(1)},${sy.toFixed(1)})"><ellipse class="hm-sh" cx="0" cy="0" rx="${u > 0 ? 0 : 10}" ry="3.6" fill="rgba(46,37,56,.28)"/><g class="hm-body">${salaHuman(b, 'r' + b.id, u >= 1 ? {yaw:0, tilt:90, lift:8.6} : {})}</g><g class="hm-manta">${slManta(b, B, u)}</g></g>`, 1]);
     const pr = salaProg(b), t = slBurbuja(b);
     const len = (b.n.length + 3 + t.length) * 5.6 + 12, cls = pr.fin ? 'ok' : b.est, bx = u > .6 ? sx - 22 : sx, by = u > .6 ? sy - 30 : sy - SL_ALTO - 12;
@@ -8911,6 +8972,8 @@ function viewSala(){
   const pids = [...new Set(B.map(b => b.pid).filter(Boolean))], pend = pids.reduce((s, p) => s + salaPend(p).length, 0);
   const foco = slFoco && B.find(b => b.id === slFoco); if (!foco) slFoco = null;
   const tool = (act, v, icono, txt, cls = '') => `<button type="button" class="sl-tool ${cls}" data-act="${act}" ${v ? `data-v="${v}"` : ''} aria-label="${txt}" title="${txt}">${icono}</button>`;
+  const vecino = k => B[(B.indexOf(foco) + k + B.length) % B.length].id;
+  const flecha = (k, txt) => `<button type="button" class="sl-fle ${k < 0 ? 'izq' : ''}" data-act="salaFoco" data-id="${vecino(k)}" aria-label="${txt}">${ic('chev')}</button>`;
   let win = '';
   if (tab !== 'sala'){
     queueMicrotask(() => { const w = $('#slWinB'); if (w) w.scrollTop = slWinSc; });
@@ -8928,7 +8991,7 @@ function viewSala(){
         <div class="sl-top"><button type="button" class="sl-cnt" data-act="salaLista" aria-expanded="${slLista}"><i>${SL_IC.persona}</i>${B.length} MINION${B.length === 1 ? '' : 'S'}<em class="${slLista ? 'ab' : ''}">${ic('chev')}</em></button>
           ${slLista ? `<div class="sl-lista">${B.map(b => `<button type="button" data-act="salaFoco" data-id="${b.id}" style="--bc:${b.color}"><span class="sl-ava"><svg viewBox="-12 -42 24 27">${salaHuman(b, 'ls' + b.id)}</svg></span><span><b>${esc(b.n)}</b><small>${slEstado(b)}</small></span></button>`).join('') || '<p>Aún no hay MINIONS.</p>'}</div>` : ''}</div>
         <div class="sl-tools">${tool('salaAjustar', '', SL_IC.ajustar, 'Ajustar al ancho', 'sl-fit')}${tool('salaNuevo', '', SL_IC.nuevo, 'Nuevo MINION')}${tool('salaTab', 'plan', SL_IC.plan, 'Planificación')}${tool('salaTab', 'semana', SL_IC.horas, 'Informe horario')}${tool('salaTab', 'panel', SL_IC.lista, 'Todos los MINIONS')}</div>
-        ${foco ? `<div class="sl-foco"><button type="button" class="sl-foco-x" data-act="salaAjustar" aria-label="Cerrar">${ic('x')}</button>${slTarjeta(foco)}</div>`
+        ${foco ? `<div class="sl-foco-w">${B.length > 1 ? `<div class="sl-fles">${flecha(-1, 'MINION anterior')}${flecha(1, 'MINION siguiente')}</div>` : ''}<div class="sl-foco"><button type="button" class="sl-foco-x" data-act="salaAjustar" aria-label="Cerrar">${ic('x')}</button>${slTarjeta(foco)}</div></div>`
         : `<div class="sl-hud"><span class="c-t"><b>${tr}</b> ejecutando</span><span class="c-e"><b>${es}</b> programad${es === 1 ? 'a' : 'as'} hoy</span><span><b>${pend}</b> pendientes</span></div>`}
       </div>
     </div>${win}`;
@@ -9619,7 +9682,7 @@ function render(){
   paintHealthHelp();
   $('#view').dataset.v = S.ui.view; // permite anchos distintos por vista
   document.body.classList.toggle('v-sala', S.ui.view === 'sala');
-  $('#fab').style.display = VIS || S.ui.view === 'health' || S.ui.view === 'sala' && (slFoco || ['plan', 'semana', 'panel'].includes(S.ui.slTab)) || S.ui.view === 'ajustes' &&!['perfiles', 'hojas'].includes(S.ui.setTab) ? 'none' : ''; // el + solo donde crea algo
+  $('#fab').style.display = VIS || S.ui.view === 'health' || S.ui.view === 'sala' || S.ui.view === 'ajustes' &&!['perfiles', 'hojas'].includes(S.ui.setTab) ? 'none' : ''; // el + solo donde crea algo
   $('#view').innerHTML = avisosBanner() + html;
   plTrasRender();
   document.querySelectorAll('.fz-map').forEach(m => { m.scrollLeft = m.scrollWidth; });
