@@ -1565,6 +1565,28 @@ body.v-sala :is(#sheet,.sheet-ghost,.sl-win) .sl-hsec h3{display:flex;align-item
 .sl-htx .sl-bar{margin-top:5px;height:18px} .sl-htx .sl-bar span{line-height:18px;font-size:10px}
 .sl-hmas{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#4a63e7;color:#fff;box-shadow:0 3px 0 #2b3d9f} .sl-hmas .i{width:18px;height:18px}
 .sl-win .sl-hsec + .sl-sueno{margin-top:16px}
+.sl-foco:has(.sl-fc){display:flex;flex-direction:column;overflow:hidden;border-radius:14px}
+.sl-con.sl-fc{display:flex;flex-direction:column;min-height:0;padding:0;border-radius:0}
+.sl-fc-h{flex:none;display:flex;align-items:center;gap:12px;padding:10px 52px 10px 12px;background:linear-gradient(115deg,#1b78e0 58%,#2f95f5 58%);box-shadow:0 3px 0 #1459ad;color:#fff}
+.sl-fc-h .sl-ava{width:54px;height:54px;flex-basis:54px;border-color:#fff;border-radius:10px;cursor:default;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.sl-fc-h .sl-ava svg{width:42px;height:52px}
+.sl-fc-id{min-width:0;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.sl-fc-id > b{font-size:21px;font-weight:600;line-height:1.1;overflow-wrap:anywhere}
+.sl-fc-p{display:flex;align-items:center;gap:6px;max-width:100%;padding:3px 9px 3px 6px;border-radius:999px;background:rgba(10,23,64,.35);font-size:11.5px;font-weight:600}
+.sl-fc-p i{width:10px;height:10px;flex:none;border-radius:50%;background:var(--pc);box-shadow:0 0 0 2px rgba(255,255,255,.7)}
+.sl-fc-p u{text-decoration:none;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sl-foco .sl-fc-h ~ * .sl-est,.sl-fc-b .sl-est{margin:0;align-self:flex-start}
+.sl-fc-b{min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:9px;padding:13px 12px 2px}
+.sl-fc-ya{flex:none;display:flex;flex-direction:column;padding:9px 11px;border-radius:10px;background:color-mix(in srgb,var(--pc) 12%,#fff);border-left:5px solid var(--pc)}
+.sl-fc-ya small{font-size:11px;font-weight:600;color:#62709f;font-variant-numeric:tabular-nums}
+.sl-fc-ya b{font-size:15px;font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+.sl-fc-ya .sl-bar{margin-top:7px}
+.sl-fc-t{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#3b55c9;margin:2px 0 -6px}
+.sl-fc-t em{font-style:normal;font-size:11px;padding:2px 8px;border-radius:999px;background:#e7ecfa}
+.sl-fc-l .sl-hrow{padding:7px 0}
+.sl-fc-0{margin:0 0 2px;font-size:12.5px;color:#62709f}
+.sl-fc > .sl-con-b{flex:none;margin:0;padding:10px 12px 14px}
+.sl-foco:has(.sl-fc) .sl-foco-x{top:19px;right:12px;box-shadow:0 3px 0 rgba(0,0,0,.18)}
 .sl-ch{cursor:pointer} .sl-spr{transform-box:fill-box;transform-origin:bottom center}
 .sl-ch.trabaja .sl-spr{animation:slTecla .36s steps(2) infinite}
 .sl-ch.espera .sl-spr{animation:slRespira 2.4s steps(3) infinite}
@@ -9014,20 +9036,26 @@ function salaEscena(B){
 let slFoco = null, slSigue = false, slLista = false, slWinSc = 0;
 const slEstado = b => { const pr = salaProg(b), pa = b.est === 'libre' && b.pausa;
   return b.est === 'trabaja' ? (pr.fin ? 'TERMINADO' : 'EJECUTANDO') : pa ? 'EN PAUSA' : slComiendo(b) ? 'COMIENDO' : slDuerme(b) ? 'DURMIENDO' : b.pid ? 'PREPARADO' : 'LIBRE'; };
-function slTarjeta(b){ // la ficha al tocar un MINION: quién es, su proyecto, lo de hoy y dos botones
-  const pj = project(b.pid) || (b.pausa && project(b.pausa.pid)), pa = b.est === 'libre' && b.pausa, pr = salaProg(b);
+function slTarjeta(b){ // la ficha al tocar un MINION: cabecera azul, lo que hace ahora, lo que le queda hoy y dos botones
+  const pa = b.est === 'libre' && b.pausa, act = b.est !== 'libre' && b.ini ? b : null, pr = salaProg(b);
+  const pid = b.pid || (pa && pa.pid), pj = project(pid), col = p => p ? slPcol(p) : '#8ba0da';
   const nombre = x => { const t = x.tid && task(x.tid); return t ? t.title : x.tt || (project(x.pid) || {}).name || 'Sin tarea'; };
-  const hoy = [];
-  if (b.est !== 'libre' && b.ini) hoy.push({cuando:`Ahora · hasta las ${slHM(b.ini + b.dur * 60000)}`, txt:nombre(b), pid:b.pid, ya:1});
-  if (pa) hoy.push({cuando:`En pausa · quedaban ${slH(pa.resta / 60000)}`, txt:nombre(pa), pid:pa.pid});
-  (b.cola || []).filter(q => iso(new Date(q.at)) === TODAY()).sort((x, y) => x.at - y.at).forEach(q => hoy.push({cuando:`${slHM(q.at)}–${slHM(q.fin)}`, txt:nombre(q), pid:q.pid}));
+  const cola = (b.cola || []).filter(q => iso(new Date(q.at)) === TODAY()).sort((x, y) => x.at - y.at);
+  let ya = '';
+  if (act) ya = `<div class="sl-fc-ya" style="--pc:${col(b.pid)}"><small>Ahora · ${slHM(b.ini)}–${slHM(b.ini + b.dur * 60000)}</small><b>${esc(nombre(b))}</b>
+      <div class="sl-bar ${b.est}"><em style="width:${Math.min(100, pr.p * 100).toFixed(1)}%" data-slbar="${b.id}"></em><span data-sltxt="${b.id}">${pr.fin ? 'hecho · revísalo' : salaT(pr.resta) + ' · ' + Math.round(pr.p * 100) + ' %'}</span></div></div>`;
+  else if (pa) ya = `<div class="sl-fc-ya" style="--pc:${col(pa.pid)}"><small>En pausa · quedaban ${slH(pa.resta / 60000)}</small><b>${esc(nombre(pa))}</b></div>`;
+  const filas = cola.map(q => { const t = nombre(q), p = (project(q.pid) || {}).name || ''; return `<div class="sl-hrow linea" style="--pc:${col(q.pid)}"><time>${slHM(q.at)}<i>${slHM(q.fin)}</i></time><div class="sl-htx"><b>${esc(t)}</b>${p && p !== t ? `<small>${esc(p)}</small>` : ''}</div></div>`; }).join('');
   const pri = pa ? `<button class="sl-btn pri" data-act="salaSeguir" data-id="${b.id}">▶ Seguir</button>`
-    : b.est !== 'libre' ? `<button class="sl-btn pri" data-act="salaTerminar" data-id="${b.id}">✓ Terminar</button>`
+    : act ? `<button class="sl-btn pri" data-act="salaTerminar" data-id="${b.id}">✓ Terminar</button>`
     : `<button class="sl-btn pri" data-act="salaVer" data-id="${b.id}" data-v="eje">▶ Ejecutar</button>`;
-  return `<div class="sl-con ${b.est} ${pa ? 'pausa' : ''} ${pr.fin ? 'fin' : ''}" style="--bc:${b.color}">
-      <div class="sl-con-h"><span class="sl-ava"><svg viewBox="-12 -42 24 27">${salaHuman(b, 'av' + b.id)}</svg></span><b>${esc(b.n)}</b><span class="sl-est">${slEstado(b)}</span></div>
-      <div class="sl-con-l">▸ ${pj ? esc(pj.name) : 'Sin proyecto asignado'}</div>
-      ${hoy.length ? `<div class="sl-hoyt">${hoy.map(x => `<div class="${x.ya ? 'ya' : ''}" style="--pc:${x.pid ? slPcol(x.pid) : '#8ba0da'}"><small>${x.cuando}</small><b>${esc(x.txt)}</b></div>`).join('')}</div>` : '<div class="sl-con-l sl-mut">Nada programado para hoy</div>'}
+  return `<div class="sl-con sl-fc ${b.est} ${pa ? 'pausa' : ''} ${pr.fin ? 'fin' : ''}" style="--bc:${b.color}">
+      <div class="sl-fc-h"><span class="sl-ava"><svg viewBox="-12 -42 24 27">${salaHuman(b, 'av' + b.id)}</svg></span>
+        <div class="sl-fc-id"><b>${esc(b.n)}</b><span class="sl-fc-p" style="--pc:${col(pid)}"><i></i><u>${pj ? esc(pj.name) : 'Sin proyecto'}</u></span></div></div>
+      <div class="sl-fc-b"><span class="sl-est">${slEstado(b)}</span>
+        ${ya}
+        ${filas ? `<div class="sl-fc-t">${act || pa ? 'Después, hoy' : 'Hoy'} <em>${cola.length}</em></div><div class="sl-fc-l">${filas}</div>` : `<p class="sl-fc-0">${act || pa ? 'Nada más programado para hoy.' : 'Hoy no tiene nada programado.'}</p>`}
+      </div>
       <div class="sl-con-b">${pri}<button class="sl-btn" data-act="salaVer" data-id="${b.id}" data-v="ed"><span class="sl-info">i</span> Detalles</button></div></div>`;
 }
 function viewSalaHoy(){ // el botón de las tres barritas: cómo va el día, de un vistazo
