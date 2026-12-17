@@ -1445,12 +1445,11 @@ b.ok,.hl-d.ok{color:var(--ok)} b.off,.hl-d.off{color:var(--off)}
 .co-x .i{width:15px;height:15px}
 /* ---------- Sala de mando (pixel art isométrico) ---------- */
 .sala{--sl-ink:#2e2538;--sl-paper:#fbf7ef;font-variant-numeric:tabular-nums}
-.sl-room{position:relative;margin-top:4px;border-radius:24px;overflow:hidden;padding:48px 4px 12px;
+.sl-room{position:relative;margin-top:4px;border-radius:24px;overflow:hidden;padding:48px 0 12px;
   background:radial-gradient(circle at 12% 18%,rgba(150,170,220,.55),transparent 42%),radial-gradient(circle at 88% 8%,rgba(242,214,160,.6),transparent 38%),radial-gradient(circle at 90% 92%,rgba(244,184,160,.55),transparent 40%),#f3eee4}
 .sl-room::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(46,37,56,.05) 1px,transparent 1px);background-size:5px 5px}
 .sl-scroll{position:relative;z-index:1;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch} .sl-scroll::-webkit-scrollbar{display:none}
 .sl-svg{display:block;width:100%;height:auto}
-@media (max-width:700px){.sl-svg{width:calc(var(--slw,380) * 1.53px);max-width:none}}
 .sl-top{position:absolute;top:10px;left:12px;right:12px;display:flex;align-items:center;gap:10px;z-index:2}
 .sl-live{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border-radius:999px;background:#e3f1f4;border:2px solid #b9dbe2;color:var(--sl-ink);font:700 13px/1 "Courier New",ui-monospace,monospace;letter-spacing:.18em}
 .sl-live i{width:10px;height:10px;border-radius:50%;background:#1d8fa6;box-shadow:0 0 0 3px rgba(29,143,166,.25);animation:slPulse 1.6s ease-in-out infinite}
@@ -1670,7 +1669,19 @@ body.kb-on .co-pk-ay{display:none}
 .po-n{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;margin-left:4px;border-radius:9px;background:var(--brand);color:#fff;font-size:11px;font-style:normal;font-weight:800}
 .hor{--ph-h:max(280px,calc(100dvh - 520px))}
 .ph-scroll{position:relative;height:var(--ph-h);overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface);overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-.ph-in{min-width:calc(46px + var(--ph-n) * 94px)}
+.ph-in{min-width:0}
+.ph-quien{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.ph-quien button{display:flex;align-items:center;gap:6px;min-height:36px;max-width:100%;padding:6px 11px;border-radius:18px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:13px;font-weight:600}
+.ph-quien i{width:10px;height:10px;flex:none;border-radius:50%;background:var(--bc)}
+.ph-quien span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ph-quien b{min-width:18px;padding:1px 5px;border-radius:9px;background:var(--surface2);font-size:11px;text-align:center}
+.ph-quien button.on{color:var(--text);border-color:var(--bc,var(--text));background:color-mix(in srgb,var(--bc,#888) 18%,var(--surface))}
+.hor.junto .ph-head div{flex-direction:column;gap:3px;font-size:10px;padding:6px 1px;text-overflow:ellipsis}
+.hor.junto .ph-card{left:1px;right:2px;padding:8px 2px 7px 3px;border-left-width:3px;border-radius:8px}
+.hor.junto .ph-card small{font-size:8.5px;letter-spacing:-.03em}
+.hor.junto .ph-card b{font-size:9.5px}
+.hor.junto .ph-x{display:none}
+.hor.junto .ph-asa{right:0} .hor.junto .ph-asa::after{left:50%;width:18px}
 .ph-head{position:sticky;top:0;z-index:6;display:grid;grid-template-columns:46px repeat(var(--ph-n),minmax(0,1fr));background:var(--surface2);border-bottom:1px solid var(--line)}
 .ph-head div{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 4px;font-size:12.5px;font-weight:700;min-width:0;overflow:hidden;white-space:nowrap;border-left:1px solid var(--line)} .ph-head i{width:10px;height:10px;flex:none;border-radius:50%;background:var(--bc)}
 .ph-grid{position:relative;display:grid;grid-template-columns:46px repeat(var(--ph-n),minmax(0,1fr));background:repeating-linear-gradient(var(--line) 0 1px,transparent 1px 84px)}
@@ -1862,6 +1873,24 @@ body.kb-on .co-pk-ay{display:none}
 .co-edtot b{color:var(--text)}
 .co-edtot-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
 .co-et{max-width:100%;padding:6px 8px;border-radius:9px;border:1px solid var(--line);background:var(--surface2);color:var(--text);font-weight:600;font-size:12.5px;font-family:inherit}
+.hl-top{display:flex;align-items:stretch;gap:8px;margin-top:8px}
+.hl-top .seg{flex:1;min-width:0;margin:0}
+.hl-wbtn{flex:none;width:46px;min-height:42px;display:grid;place-items:center;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--muted);padding:0;cursor:pointer}
+.hl-wbtn svg{width:22px;height:22px}
+.hl-wbtn.on{color:var(--text);background:var(--surface2)}
+.hl-win{position:fixed;inset:0;z-index:45;background:var(--bg);animation:hlWinIn .22s ease}
+@keyframes hlWinIn{from{opacity:0;transform:scale(.96);transform-origin:top right}to{opacity:1}}
+.hl-win-b{height:100%;box-sizing:border-box;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;max-width:760px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom))}
+.hl-win-h{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.hl-win-h h2{flex:1;margin:0;font-size:20px}
+.hl-win-acts{margin-bottom:10px;flex-wrap:wrap}
+.co-pleg{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.co-cuad{display:flex;flex-direction:column;align-items:center;gap:5px;width:72px;padding:0;border:0;background:none;color:var(--muted);font-family:inherit;cursor:pointer;min-width:0}
+.co-cuad>span{position:relative;display:grid;place-items:center;width:58px;height:58px;border-radius:16px;border:1px solid var(--line);background:var(--surface2)}
+.co-cuad>span>svg{width:30px;height:30px}
+.co-cuad i{position:absolute;top:-5px;right:-5px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#2FA36B;color:#fff}
+.co-cuad i svg{width:13px;height:13px}
+.co-cuad small{font-size:10.5px;font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .co-sem-et{display:flex;align-items:center;gap:8px;margin:14px 0 4px;flex-wrap:wrap}
 .co-sem-d{margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:14px}
 .co-sem-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
@@ -3531,11 +3560,29 @@ function etapaCard(m, ctx){
 }
 const HEALTH_TABS = [['metricas', 'Métricas'], ['nutricion', 'Nutrición'], ['fuerza', 'Fuerza'], ['pasos', 'Pasos']];
 const healthTabs = () => { const off = new Set(S.health.tabsOff || []), l = HEALTH_TABS.filter(([k]) => !off.has(k)); return l.length ? l : [HEALTH_TABS[0]]; };
+/* Pasos y Planes no son pestañas: viven en un botón de arriba que abre una ventana y al cerrarla se vuelve a plegar en él */
+let hlWinSc = 0;
+const HL_WIN_IC = {
+  pasos:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="7.3" cy="7.4" rx="3" ry="5" transform="rotate(-8 7.3 7.4)"/><ellipse cx="8" cy="15.6" rx="2.2" ry="2.4"/><ellipse cx="16.7" cy="11.2" rx="3" ry="5" transform="rotate(8 16.7 11.2)"/><ellipse cx="16" cy="19.4" rx="2.2" ry="2.4"/></svg>',
+  planes:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4.5" width="14" height="17" rx="2.5"/><path d="M9 4.5V3h6v1.5M9 10h6M9 14h6M9 18h3.5"/></svg>'};
+const hlWinBtn = k => `<button type="button" class="hl-wbtn" data-act="hlWin" data-v="${k}" aria-label="${k === 'pasos' ? 'Pasos' : 'Planes de comida'}" title="${k === 'pasos' ? 'Pasos' : 'Planes de comida'}">${HL_WIN_IC[k]}</button>`;
+function hlVentana(k){
+  queueMicrotask(() => { const b = $('#hlWinB'); if (b) b.scrollTop = hlWinSc; });
+  const acts = k === 'pasos' && !VIS ? `<div class="hl-acts hl-win-acts"><button class="btn ghost sm" data-act="stepsGoal">${ic('flag')} Objetivo</button><button class="btn ghost sm" data-act="hlWinAyuda">¿De dónde salen?</button>
+    <button class="icon-btn hl-hbtn" data-act="stepsImport" aria-label="Añadir o importar pasos">${ic('upload')}</button><button class="btn sm hl-paste" data-act="stepsPaste">${ic('paste')} Pegar</button></div>` : '';
+  return `<div class="hl-win"><div class="hl-win-b" id="hlWinB" onscroll="hlWinSc=this.scrollTop">
+    <div class="hl-win-h"><span class="hl-wbtn on">${HL_WIN_IC[k]}</span><h2>${k === 'pasos' ? 'Pasos' : 'Planes de comida'}</h2><button type="button" class="icon-btn" data-act="hlWinX" aria-label="Cerrar">${ic('x')}</button></div>
+    ${acts}${k === 'pasos' ? viewPasos() : viewPlanes()}</div></div>`;
+}
 function viewHealth(){
   if (S.health.tab === 'macros') S.health.tab = 'nutricion';
   if (S.health.tab === 'fotos'){ S.health.tab = 'metricas'; S.ui.mtVista = 'fotos'; }   // las fotos viven ahora dentro de Métricas
-  if (!healthTabs().some(([k]) => k === S.health.tab)) S.health.tab = healthTabs()[0][0];   // la pestaña Macros ya no existe: sus tarjetas están en Nutrición
-  const t = S.health.tab;
+  if (S.health.tab === 'pasos') S.health.tab = 'metricas';
+  let tabs = healthTabs().filter(([k]) => k !== 'pasos'); if (!tabs.length) tabs = [HEALTH_TABS[0]];
+  if (!tabs.some(([k]) => k === S.health.tab)) S.health.tab = tabs[0][0];
+  const t = S.health.tab, conPasos = !(S.health.tabsOff || []).includes('pasos');
+  let win = S.ui.hlWin;
+  if ((win === 'planes' && (VIS || t !== 'nutricion')) || (win === 'pasos' && !conPasos)) win = S.ui.hlWin = null;
   const vl = NC ? [] : visList();
   const who = NC ? '' : `<div class="pills vis-pills" style="padding-top:4px;padding-bottom:0">
       <button class="pill ${VIS ? '' : 'on'}" data-act="visorVer" data-id="">Yo</button>
@@ -3547,18 +3594,19 @@ function viewHealth(){
         <div class="row-btns" style="margin-top:10px"><button class="btn ghost sm" data-act="visorImportar" data-id="${esc(p.id)}">Actualizar copia</button><button class="btn ghost sm danger" data-act="visorQuitar" data-id="${esc(p.id)}">Quitar</button></div></div>`; })() : ''}`;
   // Arriba a la derecha, en cada pestaña con datos que llegan de fuera: «Pegar» (lee el portapapeles y lo importa
   // directamente) y el botón de importar (despliega la hoja para elegir un archivo o pegar el texto a mano)
-  const imp = VIS || (t === 'metricas' && S.ui.mtVista === 'fotos') ? null : {metricas:['healthPaste', 'healthImport', 'pesadas'], pasos:['stepsPaste', 'stepsImport', 'pasos'], nutricion:['nutriPaste', 'nutriImport', 'nutrición'], fuerza:['fuerzaPaste', 'fuerzaImport', 'entrenos']}[t];
+  const imp = VIS || (t === 'metricas' && S.ui.mtVista === 'fotos') ? null : {metricas:['healthPaste', 'healthImport', 'pesadas'], nutricion:['nutriPaste', 'nutriImport', 'nutrición'], fuerza:['fuerzaPaste', 'fuerzaImport', 'entrenos']}[t];
   const fotos = t === 'metricas' && S.ui.mtVista === 'fotos';
   const acts = fotos ? (VIS ? '' : `<label class="btn ghost sm">${ic('upload')} Importar<input type="file" class="ft-bulk" accept="image/*" multiple hidden></label><button class="btn sm hl-paste" data-act="ftNuevoDia">${ic('camera')} Nuevo día</button>`)
-    : ((t === 'metricas' || t === 'pasos') && !VIS ? `<button class="btn ghost sm" data-act="${t === 'pasos' ? 'stepsGoal' : 'healthGoal'}">${ic('flag')} Objetivo</button>` : '')
+    : (t === 'metricas' && !VIS ? `<button class="btn ghost sm" data-act="healthGoal">${ic('flag')} Objetivo</button>` : '')
     + (imp ? `<button class="icon-btn hl-hbtn" data-act="${imp[1]}" aria-label="Añadir o importar ${imp[2]}" title="Añadir a mano o importar">${ic('upload')}</button>
       <button class="btn sm hl-paste" data-act="${imp[0]}" aria-label="Pegar ${imp[2]} del portapapeles">${ic('paste')} Pegar</button>` : '');
+  const bot = (t === 'nutricion' && !VIS ? hlWinBtn('planes') : '') + (conPasos ? hlWinBtn('pasos') : '');
   const head = `<div class="sec-h"><h1>HEALTH</h1>${acts ? `<div class="hl-acts">${acts}</div>` : ''}</div>${who}
-    <div class="seg" role="tablist" style="margin-top:8px">${healthTabs().map(([k, l]) => `<button class="${t === k ? 'on' : ''}" data-act="healthTab" data-t="${k}" role="tab">${l}</button>`).join('')}</div>`; // quién: justo bajo el título (va en ${who})
-  if (t === 'nutricion') return head + viewNutricion();
-  if (t === 'pasos') return head + viewPasos();
-  if (t === 'fuerza') return head + viewFuerza();
-  return head + viewMetricas();
+    <div class="hl-top"><div class="seg" role="tablist">${tabs.map(([k, l]) => `<button class="${t === k ? 'on' : ''}" data-act="healthTab" data-t="${k}" role="tab">${l}</button>`).join('')}</div>${bot}</div>`;
+  const tail = win ? hlVentana(win) : '';
+  if (t === 'nutricion') return head + viewNutricion() + tail;
+  if (t === 'fuerza') return head + viewFuerza() + tail;
+  return head + viewMetricas() + tail;
 }
 /* ---------- Fotos de progreso (16-12-2026): Health → Métricas → conmutador «peso | fotos» ----------
    Las fotos van por días: cada día tiene un hueco por pose (frente, perfil, espalda y abdomen con los brazos tras la cabeza).
@@ -4133,10 +4181,10 @@ function paintNutriTools(open){
 }
 function viewNutricion(){
   // Subpestañas: Resumen (gráfica y etapas), Diario (lo comido y lo planificado de cada día) y Planes. En el visor, solo Resumen
+  if (S.ui.nuSub === 'planes') S.ui.nuSub = 'diario';
   const sub = VIS ? 'resumen' : S.ui.nuSub || 'resumen';
-  const seg = VIS ? '' : `<div class="pills co-seg" style="padding-top:12px;padding-bottom:0">${[['resumen', 'Resumen'], ['diario', 'Diario'], ['planes', 'Planes']].map(([k, l]) => `<button class="pill ${sub === k ? 'on' : ''}" data-act="nuSub" data-v="${k}">${l}</button>`).join('')}</div>`;
+  const seg = VIS ? '' : `<div class="pills co-seg" style="padding-top:12px;padding-bottom:0">${[['resumen', 'Resumen'], ['diario', 'Diario']].map(([k, l]) => `<button class="pill ${sub === k ? 'on' : ''}" data-act="nuSub" data-v="${k}">${l}</button>`).join('')}</div>`;
   if (sub === 'diario') return seg + viewDiario();
-  if (sub === 'planes') return seg + viewPlanes();
   return seg + viewResumenNu();
 }
 function viewResumenNu(){
@@ -4493,13 +4541,31 @@ function viewDiario(){
     ${Object.values(D).some(l => l && l.length) ? (coSelOn ? `<div class="co-selbar"><div class="co-selbar-h"><b>${coSelSet.size} seleccionado${coSelSet.size === 1 ? '' : 's'}</b><button class="btn sm" data-act="coSel">Listo</button></div>
       <small>${coSelSet.size ? 'Mover a:' : 'Toca lo que quieras mover de toma'}</small>${coSelSet.size ? `<div class="co-selt">${C.tomas.map(t => `<button class="btn ghost sm" data-act="coMover" data-d="${d}" data-t="${t.id}">${esc(t.n)}</button>`).join('')}</div>` : ''}</div>`
       : `<div class="row-btns" style="margin:10px 0 0"><button class="btn ghost sm" data-act="coSel">☑︎ Seleccionar para cambiar de toma</button></div>`) : ''}
-    ${C.tomas.map(t => coTomaCard(d, t, D, obj)).join('')}
+    ${coTomasHTML(d, D, obj)}
     <div class="row-btns co-pie"><button class="btn ghost sm" data-act="coTomas">${ic('edit')} Tomas y reparto de macros</button>${coSemana(d) ? `<button class="btn ghost sm" data-act="coSemEditar" data-id="${coSemana(d).id}">${ic('cal')} Semana «${esc(coSemana(d).n || 'sin nombre')}»</button>` : ''}</div>`;
 }
 /* Lenguaje visual de Comida: cada tipo con su icono fijo (alimento, comida, plan) y cada zona con su título */
 const CO_K = {a:['🥕', 'Alimento'], r:['🍳', 'Comida'], p:['📋', 'Plan'], s:['📅', 'Semana']};
 const coK = (k, cls = '') => `<span class="co-k ${cls}" title="${CO_K[k][1]}" aria-hidden="true">${CO_K[k][0]}</span>`;
 const coSec = (t, extra = '') => `<div class="co-sec"><span>${t}</span>${extra}</div>`;
+/* Una toma comida se pliega en un cuadradito con su símbolo (como los botones de cambiar de vista); tocarlo la despliega */
+const coAbiertas = new Set();
+const CO_TIC = {
+  desayuno:['#F2A93B', '<path d="M5 10h11v3.5a5.5 5.5 0 0 1-11 0z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H15.7M4 21h13M8 7c-1-1.3 1-2.2 0-3.6M12 7c-1-1.3 1-2.2 0-3.6"/>'],
+  pre:['#4FA0FF', '<path d="M7.5 12h9M4.5 8.5v7M7.5 6.5v11M16.5 6.5v11M19.5 8.5v7M2.5 10.5v3M21.5 10.5v3"/>'],
+  comida:['#3FBF7F', '<circle cx="13.5" cy="12" r="7.5"/><circle cx="13.5" cy="12" r="4"/><path d="M3 3v5a1.5 1.5 0 0 0 3 0V3M4.500 9.500V21"/>'],
+  cena:['#9B8CFF', '<path d="M20 14.6A8.2 8.2 0 1 1 9.4 4a6.6 6.6 0 0 0 10.6 10.600z"/><path d="M17.500 3.500v4M15.500 5.500h4"/>'],
+  otra:['#F06C8B', '<path d="M12 7.500C10 5 4.500 5.500 4.500 11.500c0 5 3.500 9.500 7.500 8 4 1.500 7.500-3 7.500-8 0-6-5.500-6.500-7.500-4zM12 7.500c0-2 1-3.500 3-4"/>']};
+function coTomaTipo(t){
+  const n = normTxt(t.n || '');
+  return /desayun/.test(n) ? 'desayuno' : /pre/.test(n) ? 'pre' : /cena/.test(n) ? 'cena' : /comida|almuerzo|post/.test(n) ? 'comida' : 'otra';
+}
+const coTomaIc = t => { const [c, p] = CO_TIC[coTomaTipo(t)]; return `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`; };
+function coTomasHTML(d, D, obj){
+  const L = S.comida.tomas, pl = L.filter(t => !coSelOn && (D[t.id] || []).length && !coAbiertas.has(d + '|' + t.id));
+  return (pl.length ? `<div class="co-pleg">${pl.map(t => `<button type="button" class="co-cuad" data-act="coAbrir" data-d="${d}" data-t="${t.id}" aria-label="${esc(t.n)}, comido. Desplegar"><span>${coTomaIc(t)}<i>${ic('check')}</i></span><small>${esc(t.n)}</small></button>`).join('')}</div>` : '')
+    + L.filter(t => !pl.includes(t)).map(t => coTomaCard(d, t, D, obj)).join('');
+}
 function coTomaCard(d, t, D, obj){
   const reg = D[t.id], {plan, de} = coPlanDe(d, t.id), items = reg || (plan ? plan.items : []), tot = coTotal(items);
   const a = `data-d="${d}" data-t="${t.id}"`, to = coTomaObj(t, obj), est = reg ? 'reg' : plan ? 'pl' : 'vac';
@@ -4516,7 +4582,7 @@ function coTomaCard(d, t, D, obj){
   const itsSec = reg ? coSec('Lo que has comido', `<small>${items.length} ${items.length === 1 ? 'cosa' : 'cosas'}</small>`) : plan ? coSec(`Plan «${esc(plan.n || 'sin nombre')}»`, deTxt ? `<small>${deTxt}</small>` : '') : '';
   const otro = `<button class="btn ghost sm" data-act="coElegirPlan" ${a}>${coK('p', 'xs')} ${plan ? 'Otro plan' : 'Elegir plan'}</button>`;
   const pie = reg
-    ? `<button class="btn sm" data-act="coAnadir" ${a}>${ic('plus')} Añadir algo</button>${reg.length ? `<button class="btn ghost sm" data-act="coGuardarPlan" ${a}>${coK('p', 'xs')} Guardar como plan</button>` : ''}${plan ? `<button class="btn ghost sm" data-act="coReplan" ${a}>Volver al plan</button>` : reg.length ? '' : `<button class="btn ghost sm" data-act="coReplan" ${a}>Quitar</button>`}`
+    ? `${reg.length ? `<button class="btn sm co-comi" data-act="coPlegar" ${a}>${ic('check')} Plegar</button>` : ''}<button class="btn ${reg.length ? 'ghost ' : ''}sm" data-act="coAnadir" ${a}>${ic('plus')} Añadir algo</button>${reg.length ? `<button class="btn ghost sm" data-act="coGuardarPlan" ${a}>${coK('p', 'xs')} Guardar como plan</button>` : ''}${plan ? `<button class="btn ghost sm" data-act="coReplan" ${a}>Volver al plan</button>` : reg.length ? '' : `<button class="btn ghost sm" data-act="coReplan" ${a}>Quitar</button>`}`
     : plan ? `<button class="btn sm co-comi" data-act="coComi" ${a}>${ic('check')} Lo he comido</button><button class="btn ghost sm" data-act="coCambiar" ${a}>Cambiar algo</button>${otro}<button class="btn ghost sm" data-act="coMoverPlanHoja" ${a}>⇄ A otra toma</button>`
     : `<button class="btn sm" data-act="coAnadir" ${a}>${ic('plus')} Apuntar lo comido</button>${ops.length ? '' : otro}`;
   const hr = coHoraDe(d, t.id);
@@ -4969,8 +5035,14 @@ document.addEventListener('change', e => {
 const COMIDA_ACTS = {
   nuSub(el){ S.ui.nuSub = el.dataset.v; render(); },
   coDia(el){ coSelOn = false; coSelSet.clear(); const v = +el.dataset.v; S.ui.coDia = v ? iso(addDays(parseISO(S.ui.coDia || TODAY()), v)) : TODAY(); render(); },
-  coIrDia(el){ S.ui.coDia = el.dataset.d; S.ui.nuSub = 'diario'; render(); scrollTo(0, 0); },
-  coAnadir(el){ coPicker({dest:'dia', d:el.dataset.d, t:el.dataset.t, tab:'a'}); },
+  hlWin(el){ S.ui.hlWin = el.dataset.v; hlWinSc = 0; render(); },
+  hlWinX(){ S.ui.hlWin = null; render(); },
+  hlWinAyuda(){ paintHealthHelp(true); },
+  coIrDia(el){ S.ui.coDia = el.dataset.d; S.ui.hlWin = null; S.ui.nuSub = 'diario'; render(); scrollTo(0, 0); },
+  plVerB(el){ S.ui.plB = el.dataset.id; render(); },
+  coAbrir(el){ coAbiertas.add(el.dataset.d + '|' + el.dataset.t); render(); },
+  coPlegar(el){ coAbiertas.delete(el.dataset.d + '|' + el.dataset.t); render(); },
+  coAnadir(el){ coAbiertas.add(el.dataset.d + '|' + el.dataset.t); coPicker({dest:'dia', d:el.dataset.d, t:el.dataset.t, tab:'a'}); },
   coPickTab(el){ coPicker({...coPick, tab:el.dataset.v}); },
   coPl(el){ S.ui.coPl = el.dataset.v; render(); },
   coPickIt(el){ coAddItem(el.dataset.k, el.dataset.id); },
@@ -5046,8 +5118,8 @@ const COMIDA_ACTS = {
     Object.assign(b, {est:'libre', ini:0, dur:0, avisado:false}); save(); closeSheet(); render(); toast(min ? `${slH(min)} sumados a ${pj ? pj.name : 'la semana'}` : 'Terminado sin tiempo'); },
   salaFinNo(el){ const b = salaBicho(el.dataset.id); if (!b) return; salaLog(`${b.n} termina (sin contar el tiempo)`); Object.assign(b, {est:'libre', ini:0, dur:0, avisado:false}); save(); closeSheet(); render(); },
   salaSueno(){ const s = salaSueno();
-    coHoja(`${coCab('Sueño de los MINIONS')}<p class="muted small" style="margin:-4px 2px 10px">Fuera de estas horas están en su huevo. De día también se meten siempre que no estén ejecutando nada ni comiendo, y salen solos cuando les llega una tarea.</p>
-      <div class="fields"><div class="field half"><label for="slSw">Rompen el huevo</label><input type="time" id="slSw" value="${s.w}"></div><div class="field half"><label for="slSz">Se van a dormir</label><input type="time" id="slSz" value="${s.d}"></div></div>
+    coHoja(`${coCab('Sueño de los MINIONS')}<p class="muted small" style="margin:-4px 2px 10px">Fuera de estas horas están en su cama, en el dormitorio. De día también se acuestan siempre que no estén ejecutando nada ni comiendo, y se levantan solos cuando les llega una tarea.</p>
+      <div class="fields"><div class="field half"><label for="slSw">Se levantan</label><input type="time" id="slSw" value="${s.w}"></div><div class="field half"><label for="slSz">Se acuestan</label><input type="time" id="slSz" value="${s.d}"></div></div>
       <div class="sheet-f"><span></span><button class="btn" data-act="salaSuenoOk">Guardar</button></div>`, 'co-ed sl-sheet'); },
   salaSuenoOk(){ const w = $('#slSw').value, d = $('#slSz').value; if (!/^\d\d:\d\d$/.test(w) || !/^\d\d:\d\d$/.test(d) || w === d){ toast('Pon dos horas distintas'); return; }
     salaD().sueno = {w, d}; save(); closeSheet(); render(); toast('Horario de sueño guardado'); },
@@ -5138,9 +5210,9 @@ const COMIDA_ACTS = {
   salaBorrar(el){ const D = salaD(), b = salaBicho(el.dataset.id); if (!b || !confirm(`¿Quitar a ${b.n} de la sala?`)) return;
     D.bichos = D.bichos.filter(x => x.id !== b.id); salaLog(b.n + ' sale de la sala'); save(); closeSheet(); render(); },
   coQuitar(el){ const l = S.comida.diario[el.dataset.d][el.dataset.t]; l.splice(+el.dataset.i, 1); coTocar(); render(); },
-  coComi(el){ const {d, t} = el.dataset, p = coPlanDe(d, t).plan; if (!p) return;
+  coComi(el){ coAbiertas.delete(el.dataset.d + '|' + el.dataset.t); const {d, t} = el.dataset, p = coPlanDe(d, t).plan; if (!p) return;
     const D = S.comida.diario[d] = S.comida.diario[d] || {}; D[t] = JSON.parse(JSON.stringify(p.items)); coTocar(); render(); toast('Apuntado en tu diario'); },
-  coCambiar(el){ const {d, t} = el.dataset, p = coPlanDe(d, t).plan;
+  coCambiar(el){ coAbiertas.add(el.dataset.d + '|' + el.dataset.t); const {d, t} = el.dataset, p = coPlanDe(d, t).plan;
     const D = S.comida.diario[d] = S.comida.diario[d] || {}; D[t] = JSON.parse(JSON.stringify(p ? p.items : [])); coTocar(); render(); toast('Copiado al diario: cambia cantidades, quita o añade'); },
   coReplan(el){ const {d, t} = el.dataset, D = S.comida.diario[d]; if (D){ delete D[t]; if (!Object.keys(D).length) delete S.comida.diario[d]; } coTocar(); render(); },
   coElegirPlan(el){ coElegirPlan(el.dataset.d, el.dataset.t); },
@@ -6560,14 +6632,14 @@ function viewMetricas(){
    la pantalla quede para los datos. Si en el móvil falta conectar o dar un permiso, el «?» lleva un punto amarillo. */
 function healthHelpPendiente(){
   if (!AND || VIS) return false;
-  const t = S.health.tab, h = andJSON('healthStatus') || {};
+  const t = hlTabAyuda(), h = andJSON('healthStatus') || {};
   if (t === 'metricas') return !h.available || !h.granted;
   if (t === 'pasos') return !h.available || !h.steps;
   if (t === 'nutricion'){ const sp = andJSON('sparkyStatus') || {}; return !sp.conectado || !!sp.error; }
   return false;
 }
 function healthHelpBody(){
-  const t = S.health.tab, sec = (h, b) => `<div class="hp-sec"><div class="rm-sub">${h}</div>${b}</div>`;
+  const t = hlTabAyuda(), sec = (h, b) => `<div class="hp-sec"><div class="rm-sub">${h}</div>${b}</div>`;
   const colores = sec('Cómo leer los colores', `<p class="hint">Azul: la estructura y los datos sin valoración. <b class="ok">Verde</b>: los datos de la gráfica y lo que va hacia tu objetivo (subir en volumen, bajar en definición, quedarte en tu rango en mantenimiento). <b class="off">Amarillo</b>: objetivos, tendencias, datos auxiliares y lo que va en contra del objetivo. Los colores de cada línea de la gráfica están en su botón de filtros.</p>`);
   const importar = VIS ? '' : sec('Importar', `<p class="hint"><b>Pegar</b> (arriba a la derecha) lee lo que tengas copiado y lo importa directamente. El botón de al lado abre la hoja para elegir un archivo o pegar el texto a mano.</p>`);
   if (t === 'pasos') return (VIS ? '' : sec('De dónde salen los pasos', AND ? stepsAndroidNote() : stepsIphoneNote()))
@@ -6592,12 +6664,13 @@ function healthHelpBody(){
     + sec('El resumen', '<p class="hint">Último peso y cuánto ha cambiado en los últimos 30 días (desde el día con pesada más cercano a hace 30 días). Al fondo, tu peso de esos 30 días.</p>')
     + colores;
 }
+const hlTabAyuda = () => S.ui.hlWin === 'pasos' ? 'pasos' : S.health.tab;
 function paintHealthHelp(open){
   const sh = $('#sheet');
   if (!open && !(sh.classList.contains('open') && sh.querySelector('.hp-body'))) return;
   const box = sh.querySelector('.hp-body');
   if (box && sh.classList.contains('open')){ box.innerHTML = healthHelpBody(); return; }   // ya abierta: se refresca (p. ej. tras conectar)
-  const tit = {metricas:'Métricas', pasos:'Pasos', macros:'Macros', nutricion:'Nutrición'}[S.health.tab] || 'HEALTH';
+  const tit = {metricas:'Métricas', pasos:'Pasos', macros:'Macros', nutricion:'Nutrición'}[hlTabAyuda()] || 'HEALTH';
   delete sh.dataset.day; sh.classList.remove('has-pv');
   sh.innerHTML = `<div class="sheet-bg" data-act="closeSheet"></div><div class="sheet"><div class="grab"></div>
     <div class="sheet-h"><h2>${tit} · cómo funciona</h2><button type="button" class="icon-btn" data-act="closeSheet" aria-label="Cerrar">${ic('x')}</button></div>
@@ -8189,7 +8262,7 @@ const salaT = ms => { const s = Math.ceil(ms / 1000), h = Math.floor(s / 3600), 
 /* ---- Escena isométrica en pixel art (16-12-2026) ----
    Coordenadas de mundo: x crece hacia abajo-derecha, y hacia abajo-izquierda, z hacia arriba (1 = una baldosa).
    Todo se dibuja en un SVG con el orden del pintor (lo de más atrás primero). */
-const SL_O = '#2e2538', SL_ST = `stroke="${SL_O}" stroke-width=".8" stroke-linejoin="round"`;
+const SL_O = '#2e2538', SL_ST = `stroke="rgba(40,26,48,.16)" stroke-width=".35" stroke-linejoin="round"`;
 const slP = (x, y, z = 0) => [(x - y) * 16, (x + y) * 8 - z * 16];
 const slPoly = (pts, fill, extra = SL_ST) => `<polygon points="${pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ')}" fill="${fill}" ${extra}/>`;
 function slSh(hex, f){ // f < 1 oscurece, f > 1 aclara (hacia blanco)
@@ -8236,7 +8309,8 @@ function slCabeza(st){
   if (st === 'mono') pon(F, 2, 'SSSSSSSS');
   if (st === 'barba'){ F = F.slice(0, 5).concat(['HSSssSSH', 'HHSMMSHH', 'HHHHHHHH']); S = S.slice(0, 5).concat(['HHHSSHHH', 'HHHHSSHH', 'HHHHHSSS']); }
   if (st === 'melena'){ F = ['HHHHHHHH', 'HHHhHHHH', 'HHSSSSHH', 'HhhSShhH', 'HWESSEWH', 'HSSssSSH', 'HSSMMSSH', 'HSSSSSSH']; S = S.map((r, i) => i < 2 ? r : (i < 4 ? 'S' : 'SS').padEnd(8, 'H').slice(0, 8)); B = B.map((r, i) => i > 5 ? 'HHHhHHHH' : r); }
-  return {F, S, B, T};
+  const liso = A => A.map(r => r.replace(/W/g, 'S').replace(/M/g, 's')); // cara limpia: dos ojos y poco más
+  return {F:liso(F), S:liso(S), B, T};
 }
 /* Modelo de una persona: texturas (defs) y cajas [r0,r1, f0,f1, z0,z1] unidas a un hueso (g) */
 function slVxModel(b, k){
@@ -8245,12 +8319,12 @@ function slVxModel(b, k){
     T:c, t:slSh(c, .8), P:L.pants, p:slSh(L.pants, .72), K:'#2b2430', k:'#4a4152', C:slSh(c, .62), c:slSh(c, .42)};
   const hd = slCabeza(st), dim = {}, tex = {
     hF:hd.F, hS:hd.S, hB:hd.B, hT:hd.T,
-    bF:['TTTSSTTT', 'TTTtSTTT', 'TTTTTTTT', 'TtTTTTTT', 'TTTTTTTT', 'TTTTTTTT', 'TTTTTTTT', 'tttttttt', 'pppppppp', 'PPPPPPPP'],
-    bB:['TTTTTTTT', 'TTTTTTTT', 'TTTtTTTT', 'TTTTTTTT', 'TTTTTtTT', 'TTTTTTTT', 'TTTTTTTT', 'tttttttt', 'pppppppp', 'PPPPPPPP'],
-    bS:['TTTT', 'TTTT', 'TTTT', 'TtTT', 'TTTT', 'TTTT', 'TTTT', 'tttt', 'pppp', 'PPPP'], bT:['TTTTTTTT', 'TTTTTTTT', 'TTTTTTTT', 'TTTTTTTT'],
-    aS:['TTT', 'TTT', 'TtT', 'ttt', 'SSS', 'SSS', 'SSS', 'SSS', 'SSS', 'sss'], aT:['TTT', 'TTT', 'TTT'],
-    tS:['PPPP', 'PPPP', 'PpPP', 'PPPP', 'PPPP'], sS:['PPPP', 'PPPP', 'pppp', 'KKKK', 'KKKK'], sF:['PPPP', 'PPPP', 'pppp', 'kKKk', 'KKKK'],
-    sk:['S'], hr:['H'], pa:['P'], kk:['K'], cp:['c'], ph:['#'], cu:['W'], cf:['M']};
+    bF:['TTLLLLTT', 'TTTLLTTT', 'TTTTTTTT', 'TTTTTTTT', 'TTTTTTTT', 'TTTTTTTT', 'TTTTTTTT', 'TTTTTTTT', 'KKKggKKK', 'PPPPPPPP'],
+    bB:['TTTTTTTT', 'TTTTTTTT', 'TTTTTTTT', 'TTTTTTTT', 'TTTTTTTT', 'TTTTTTTT', 'TTTTTTTT', 'TTTTTTTT', 'KKKKKKKK', 'PPPPPPPP'],
+    bS:['TTTT', 'TTTT', 'TTTT', 'TTTT', 'TTTT', 'TTTT', 'TTTT', 'TTTT', 'KKKK', 'PPPP'], bT:['TTTTTTTT', 'TTTTTTTT', 'TTTTTTTT', 'TTTTTTTT'],
+    aS:['TTT', 'TTT', 'TTT', 'TTT', 'TTT', 'TTT', 'TTT', 'ttt', 'SSS', 'SSS'], aT:['TTT', 'TTT', 'TTT'],
+    tS:['PPPP', 'PPPP', 'PPPP', 'PPPP', 'PPPP'], sS:['PPPP', 'PPPP', 'PPPP', 'PPPP', 'KKKK'], sF:['PPPP', 'PPPP', 'PPPP', 'PPPP', 'KKKK'],
+    sk:['S'], ss:['s'], hr:['H'], pa:['P'], kk:['K'], cp:['c'], ph:['#'], cu:['W'], cf:['M']};
   pal['#'] = '#22262f'; pal.M = pal.M; Object.assign(pal, {L:'#ffffff', g:'#7c818c', G:'#c9ccd3', R:'#e5484d', B:'#1d1f24'}); Object.assign(tex, {rd:['R'], sh:['B']});
   if (st === 'gym'){ // camiseta entallada con logo en el pecho, muñequera, jogger con franja lateral y zapatillas blancas
     Object.assign(tex, {bF:['TTSSSSTT', 'TTTSSTTT', 'TLTTTTTT', 'TTTTTTTT', 'TTTTTTTT', 'TTTTTTTT', 'TTTTTTTT', 'tttttttt', 'pppppppp', 'PPPLLPPP'],
@@ -8264,8 +8338,11 @@ function slVxModel(b, k){
     defs += `<g id="${id}${n}">${g}</g>`; }
   const P = (g, bx, F, B, S, T, D, prop) => ({g, b:bx, t:{F, B, S, T, D}, prop});
   const parts = [
-    P('head', [-4, 4, -4, 4, 20, 28], 'hF', 'hB', 'hS', 'hT', 'sk'), P('body', [-4, 4, -2, 2, 10, 20], 'bF', 'bB', 'bS', 'bT', 'pa'),
-    P('armL', [-7, -4, -1.5, 1.5, 10, 20], 'aS', 'aS', 'aS', 'aT', 'sk'), P('armR', [4, 7, -1.5, 1.5, 10, 20], 'aS', 'aS', 'aS', 'aT', 'sk'),
+    P('head', [-3.6, 3.6, -3.5, 3.5, 20, 27.4], 'hF', 'hB', 'hS', 'hT', 'sk'), P('body', [-4, 4, -2.1, 2.1, 10, 20], 'bF', 'bB', 'bS', 'bT', 'pa'),
+    P('head', [-.6, .6, 3.5, 4.3, 21.6, 23.2], 'ss', 'ss', 'ss', 'ss', 'ss'),
+    P('head', [-4.3, -3.6, -.8, .8, 22, 24], 'ss', 'ss', 'ss', 'ss', 'ss'), P('head', [3.6, 4.3, -.8, .8, 22, 24], 'ss', 'ss', 'ss', 'ss', 'ss'),
+    P('armL', [-6.5, -4, -1.4, 1.4, 10, 20], 'aS', 'aS', 'aS', 'aT', 'sk'), P('armR', [4, 6.5, -1.4, 1.4, 10, 20], 'aS', 'aS', 'aS', 'aT', 'sk'),
+    P('armR', [4.9, 5.7, 1.4, 2.1, 7.5, 13], 'cu', 'cu', 'cu', 'cu', 'cu', 'tenedor'),
     P('thL', [-4, 0, -2, 2, 5, 10], 'tS', 'tS', st === 'gym' ? 'tG' : 'tS', 'pa', 'pa'), P('thR', [0, 4, -2, 2, 5, 10], 'tS', 'tS', st === 'gym' ? 'tG' : 'tS', 'pa', 'pa'),
     P('shL', [-4, 0, -2, 2, 0, 5], 'sF', 'sS', 'sS', 'pa', 'kk'), P('shR', [0, 4, -2, 2, 0, 5], 'sF', 'sS', 'sS', 'pa', 'kk'),
     P('armR', [4.6, 6.4, 1.5, 2.3, 7, 11], 'ph', 'ph', 'ph', 'ph', 'ph', 'movil'), P('armR', [4.2, 6.8, -1.2, 1.4, 6.6, 10], 'cu', 'cu', 'cu', 'cf', 'cu', 'taza'),
@@ -8273,6 +8350,8 @@ function slVxModel(b, k){
   [[-6.9, -4.1, 'armL'], [4.1, 6.9, 'armR']].forEach(([a, b2, g]) => parts.push(P(g, [a + .6, b2 - .6, -2.4, 2.4, 9, 9.8], 'ph', 'ph', 'ph', 'ph', 'ph', 'pesas'),
     P(g, [a, b2, 1.6, 2.8, 8, 10.8], 'kk', 'kk', 'kk', 'kk', 'kk', 'pesas'), P(g, [a, b2, -2.8, -1.6, 8, 10.8], 'kk', 'kk', 'kk', 'kk', 'kk', 'pesas')));
   parts.push(P('body', [-13, 13, -3, -2.2, 19.4, 20.2], 'ph', 'ph', 'ph', 'ph', 'ph', 'barra'), P('body', [-12.6, -11, -5.2, 0, 17.2, 22.4], 'rd', 'rd', 'rd', 'rd', 'rd', 'barra'), P('body', [11, 12.6, -5.2, 0, 17.2, 22.4], 'rd', 'rd', 'rd', 'rd', 'rd', 'barra'));
+  if (st === 'gorra') parts.push(P('head', [-3.9, 3.9, -3.9, 3.8, 25.6, 28.4], 'cp', 'cp', 'cp', 'cp', 'cp'));
+  else { parts.push(P('head', [-3.95, 3.95, -3.9, 3.75, 25.9, st === 'rizos' ? 29.8 : 28.6], 'hr', 'hr', 'hr', 'hr', 'hr'), P('head', [-3.95, 3.95, -4.2, -3.3, st === 'melena' ? 18 : 22.5, 26], 'hr', 'hr', 'hr', 'hr', 'hr')); }
   if (st === 'coleta') parts.push(P('head', [-1.2, 1.2, -5.6, -4, 20.5, 26], 'hr', 'hr', 'hr', 'hr', 'hr'));
   if (st === 'mono') parts.push(P('head', [-2, 2, -3, 1, 28, 30.5], 'hr', 'hr', 'hr', 'hr', 'hr'));
   if (st === 'melena') parts.push(P('head', [-4, 4, -5.2, -4, 17, 27.5], 'hr', 'hr', 'hr', 'hr', 'hr'));
@@ -8291,7 +8370,7 @@ function slVxDraw(m, Q){
   const q = Object.assign({}, SL_POSE0, Q), s = SLV, F = [Math.cos(q.yaw), Math.sin(q.yaw)], R = [-Math.sin(q.yaw), Math.cos(q.yaw)];
   const W = p => [(p[0] * R[0] + p[1] * F[0]) * s, (p[0] * R[1] + p[1] * F[1]) * s, p[2] * s];
   const scr = w => [(w[0] - w[1]) * 16, (w[0] + w[1]) * 8 - w[2] * 16];
-  const root = {M:[[1, 0, 0], [0, 1, 0], [0, 0, 1]], t:[0, 0, q.lift]}, G = {body:root};
+  const root = {M:q.tilt ? slRotV('x', q.tilt, [0, 0, 0]).M : [[1, 0, 0], [0, 1, 0], [0, 0, 1]], t:[0, 0, q.lift]}, G = {body:root};
   G.head = slCo(root, slCo(slRotV('z', q.hy, [0, 0, 20]), slRotV('x', q.hp, [0, 0, 20])));
   G.armL = slCo(root, slCo(slRotV('f', q.sl, [-5.5, 0, 19]), slRotV('x', q.al, [-5.5, 0, 19])));
   G.armR = slCo(root, slCo(slRotV('f', q.sr, [5.5, 0, 19]), slRotV('x', q.ar, [5.5, 0, 19])));
@@ -8311,7 +8390,7 @@ function slVxDraw(m, Q){
       const o = ap(O), u = ap(ad(O, U)), v = ap(ad(O, V)), uv = ap(ad(ad(O, U), V)), [tw, th] = m.dim[tx];
       const sh = Math.max(0, Math.min(.55, .3 - .3 * nw[2] - .16 * nw[1]));
       g += `<use href="#${m.id}${tx}" transform="matrix(${f2((u[0] - o[0]) / tw)} ${f2((u[1] - o[1]) / tw)} ${f2((v[0] - o[0]) / th)} ${f2((v[1] - o[1]) / th)} ${f2(o[0])} ${f2(o[1])})"/>`
-        + `<polygon points="${[o, u, uv, v].map(p => f2(p[0]) + ',' + f2(p[1])).join(' ')}" fill="#000" fill-opacity="${sh.toFixed(2)}" stroke="${SL_O}" stroke-width=".45" stroke-linejoin="round"/>`;
+        + `<polygon points="${[o, u, uv, v].map(p => f2(p[0]) + ',' + f2(p[1])).join(' ')}" fill="#1a1026" fill-opacity="${(sh * .82).toFixed(2)}"/>`;
     });
     out.push([ce[0] + ce[1] + ce[2], g]);
   });
@@ -8319,13 +8398,13 @@ function slVxDraw(m, Q){
 }
 function salaHuman(b, k, Q){
   const m = slVxModel(b, k);
-  return `<defs>${m.defs}</defs><g class="hm-vx" shape-rendering="crispEdges">${slVxDraw(m, Q || {})}</g>`;
+  return `<defs>${m.defs}</defs><g class="hm-vx">${slVxDraw(m, Q || {})}</g>`;
 }
 /* ---- La casa (17-12-2026): estancias contiguas, como un tablero de Cluedo ----
    Arriba: cocina · comedor · gimnasio. Pasillo en medio (y = 5.3). Abajo: salón con el sofá · escritorio de edición.
    Fuera, a la derecha (x > 15): la pista del árbitro. Cada MINION trabaja en la estancia de su b.zona.
    Por estancia: puerta (door, en x), pasillo interior (aisle, en y), puestos (st) y sitios para su huevo (egg). */
-const SL_W = 22, SL_D = 11, SL_HALL = 5.3;
+const SL_W = 22, SL_X0 = -7, SL_D = 11, SL_HALL = 5.3;
 const SL_ZONAS = {
   edit:   {n:'Escritorio de edición', door:11.25, aisle:6.4, pose:'mesa',
     st:[[9.3, 7.15], [11.3, 7.15], [13.3, 7.15], [9.3, 9.2], [11.3, 9.2], [13.3, 9.2]], egg:[[8.0, 6.95], [14.35, 6.9], [8.0, 9.1], [14.4, 9.1], [8.0, 10.3], [14.4, 10.4]]},
@@ -8345,58 +8424,43 @@ const slEsGym = b => b.zona === 'gym';
 function slHuecoDe(b, B){ // qué puesto le toca dentro de su estancia
   const z = slZonaDe(b); return {z, Z:SL_ZONAS[z], j:Math.max(0, B.filter(x => slZonaDe(x) === z).indexOf(b))};
 }
-function slEggSpot(b, B){
-  const {Z, j} = slHuecoDe(b, B), e = Z.egg[j % Z.egg.length], k = Math.floor(j / Z.egg.length);
-  return {x:e[0] + k * .35, y:e[1] + k * .2};
+function slCama(b, B){ // su cama en el dormitorio: (x, y) de pie junto a ella; (lx, ly) los pies cuando está tumbado
+  const i = Math.max(0, B.indexOf(b)), n = i % 10, k = Math.floor(i / 10), bx = n % 2 ? -6.75 : -3.6, by = .45 + Math.floor(n / 2) * 2.12 + k * .2;
+  return {bx, by, x:bx + 2.15, y:by + 1.5, sx:bx + 2.15, sy:by + .95, lx:bx + 2.55, ly:by + .5};
 }
-/* ---- Sueño: de noche, y siempre que no tengan nada entre manos, se meten en su huevo ---- */
-const SL_DESPIERTO_MIN = 30; // lo que se quedan fuera por la mañana, recién salidos, antes de volver al huevo si no tienen nada
+/* ---- Sueño: de noche, y siempre que no tengan nada entre manos, se acuestan en su cama del dormitorio ---- */
+const SL_DESPIERTO_MIN = 30; // lo que se quedan levantados por la mañana antes de volver a la cama si no tienen nada
 const salaSueno = () => { const s = salaD().sueno || {}; return {d:/^\d\d:\d\d$/.test(s.d || '') ? s.d : '23:00', w:/^\d\d:\d\d$/.test(s.w || '') ? s.w : '07:30'}; };
 function slDuerme(b){
   if (b.est === 'trabaja' || slComiendo(b)) return false;
   const n = new Date(), m = n.getHours() * 60 + n.getMinutes(), s = salaSueno(), mn = t => +t.slice(0, 2) * 60 + +t.slice(3);
   return (m - mn(s.w) + 1440) % 1440 >= SL_DESPIERTO_MIN; // solo sigue fuera la primera media hora tras despertarse
 }
-const SL_ROMPE = 2.6; // segundos que tarda en romper el huevo
-function slHuevoSVG(b, r){
-  const c = b.color || '#2F80ED', luz = slSh(c, 1.75), som = slSh(c, 1.35);
-  if (r.hv === 'dentro' || r.hv === 'rompe'){
-    const p = r.hv === 'rompe' ? 1 - r.rt / SL_ROMPE : 0;
-    const a = r.hv === 'rompe' ? Math.sin(r.t * (16 + p * 14)) * (4 + p * 9) : Math.sin(r.t * 1.6) * 2.2;
-    let g = `<ellipse cx="0" cy="1" rx="13" ry="4.6" fill="rgba(46,37,56,.28)"/><g transform="rotate(${a.toFixed(1)})">
-      <path d="M0,-34 C9,-34 14,-19 14,-10 C14,-1 8,2 0,2 C-8,2 -14,-1 -14,-10 C-14,-19 -9,-34 0,-34Z" fill="${luz}" ${SL_ST}/>
-      <ellipse cx="-5.5" cy="-22" rx="3" ry="5.5" fill="#fff" opacity=".75"/>
-      <circle cx="6" cy="-17" r="2.6" fill="${c}"/><circle cx="-6" cy="-7" r="2.1" fill="${c}"/><circle cx="4" cy="-4" r="1.6" fill="${c}"/><circle cx="1" cy="-27" r="1.7" fill="${c}"/>`;
-    const gr = (pts, desde) => p > desde ? `<polyline points="${pts}" fill="none" stroke="${SL_O}" stroke-width="1.1" stroke-linejoin="round"/>` : '';
-    g += gr('-13,-14 -7,-17 -3,-12', .2) + gr('-3,-12 2,-17 6,-12', .42) + gr('6,-12 10,-16 13.5,-12', .62) + gr('2,-17 0,-24 4,-28', .78);
-    g += '</g>';
-    if (r.hv === 'dentro'){ const z = (r.t * .45) % 1;
-      g += `<text x="${(13 + z * 7).toFixed(1)}" y="${(-32 - z * 16).toFixed(1)}" font-size="${(9 + z * 5).toFixed(1)}" font-weight="900" font-family="system-ui,sans-serif" fill="#5d5468" opacity="${(1 - z).toFixed(2)}">z</text>`; }
-    return g;
-  }
-  // cáscara tirada: media base de pie y el casquete volcado a su lado
-  return `<ellipse cx="-2" cy="1.5" rx="21" ry="5" fill="rgba(46,37,56,.18)"/>
-    <path d="M-20,-10 L-16,-6 L-12,-11 L-8,-5 L-4,-10 L0,-6 L4,-11 C4,-2 0,2 -8,2 C-16,2 -20,-2 -20,-10Z" fill="${luz}" ${SL_ST}/>
-    <path d="M-20,-10 L-16,-6 L-12,-11 L-8,-5 L-4,-10 L0,-6 L4,-11 C0,-7 -15,-7 -20,-10Z" fill="${som}" opacity=".7"/>
-    <circle cx="-12" cy="-2.5" r="1.9" fill="${c}"/><circle cx="-2.5" cy="-2" r="1.5" fill="${c}"/>
-    <path d="M7,3 C5,-6 14,-10 19,-4 L16,-1 L14,-4 L12,0 L10,-2Z" fill="${luz}" ${SL_ST}/><circle cx="13.5" cy="-6" r="1.4" fill="${c}"/>
-    <path d="M3,6 l5,-1 l-2,4 Z" fill="${som}" ${SL_ST}/>`;
+const SL_CAMA_T = 3.2; // segundos que tarda en levantarse o en acostarse
+const slTumbado = r => r.hv === 'dentro' ? 1 : r.hv === 'acuesta' ? 1 - r.rt / SL_CAMA_T : r.hv === 'levanta' ? r.rt / SL_CAMA_T : 0;
+function slManta(b, B, u){ // la manta, por encima de quien duerme (relativa a sus pies)
+  if (u < .8) return '';
+  const c = slCama(b, B), col = b.color || '#2F80ED';
+  return `<g opacity="${((u - .8) * 5).toFixed(2)}">${slBox(c.bx + .72 - c.lx, c.by - .02 - c.ly, .5, 1.8, 1.04, .42, col)}${slBox(c.bx + .72 - c.lx, c.by - .02 - c.ly, .92, .28, 1.04, .03, '#ffffff')}</g>`;
 }
 /* ---- Movimiento: cada persona va de su estancia a otra por las puertas y el pasillo ---- */
 const salaRT = {}; let salaRAF = 0, salaLastT = 0;
 const SL_FIJA = ['mesa', 'sofa', 'sentadilla', 'correr', 'pesas', 'shaker', 'comer', 'cocinar', 'arbitro'];
-const slZona = p => p.x > 15 ? 'pista' : p.y < 4.7 ? (p.x < 5 ? 'cocina' : p.x < 10 ? 'comedor' : 'gym') : p.y > 5.9 ? (p.x < 7.5 ? 'sofa' : 'edit') : 'pasillo';
+const slZona = p => p.x < 0 ? 'dorm' : p.x > 15 ? 'pista' : p.y < 4.7 ? (p.x < 5 ? 'cocina' : p.x < 10 ? 'comedor' : 'gym') : p.y > 5.9 ? (p.x < 7.5 ? 'sofa' : 'edit') : 'pasillo';
 function slRuta(p, t){
   const zp = slZona(p), zt = slZona(t), H = SL_HALL, out = [];
   if (zp === zt){
     if (zp === 'pista' || zp === 'pasillo') return [t];
+    if (zp === 'dorm') return [{x:-.5, y:p.y}, {x:-.5, y:t.y}, t];
     const a = SL_ZONAS[zp].aisle; return [{x:p.x, y:a}, {x:t.x, y:a}, t];
   }
   let x = p.x;
-  if (zp === 'pista'){ out.push({x:15.6, y:p.y}, {x:15.6, y:H}); x = 14.5; }
+  if (zp === 'dorm'){ out.push({x:-.5, y:p.y}, {x:-.5, y:H}); x = .3; }
+  else if (zp === 'pista'){ out.push({x:15.6, y:p.y}, {x:15.6, y:H}); x = 14.5; }
   else if (zp !== 'pasillo'){ const Z = SL_ZONAS[zp]; out.push({x:p.x, y:Z.aisle}, {x:Z.door, y:Z.aisle}, {x:Z.door, y:H}); x = Z.door; }
   else out.push({x, y:H});
-  if (zt === 'pista') out.push({x:15.6, y:H}, {x:15.6, y:t.y}, t);
+  if (zt === 'dorm') out.push({x:-.5, y:H}, {x:-.5, y:t.y}, t);
+  else if (zt === 'pista') out.push({x:15.6, y:H}, {x:15.6, y:t.y}, t);
   else if (zt === 'pasillo') out.push({x:t.x, y:H}, t);
   else { const Z = SL_ZONAS[zt]; out.push({x:Z.door, y:H}, {x:Z.door, y:Z.aisle}, {x:t.x, y:Z.aisle}, t); }
   return out;
@@ -8404,8 +8468,8 @@ function slRuta(p, t){
 function slMeta(b, B){ // a dónde va y qué hace al llegar
   if (slComiendo(b)){ const Z = SL_ZONAS.comedor, j = B.filter(slComiendo).indexOf(b), c = Z.st[j % Z.st.length];
     return {k:'come' + j, x:c[0], y:c[1], pose:'comer', yaw:c[2] != null ? c[2] : Math.PI / 2}; }
-  if (slDuerme(b)){ const e = slEggSpot(b, B); return {k:'huevo', x:e.x, y:e.y, pose:'pie'}; }
-  if (b.est !== 'trabaja'){ const e = slEggSpot(b, B); return {k:'manana', x:e.x + (e.x > 20 ? -.55 : .55), y:e.y, pose:'pie'}; }
+  if (slDuerme(b)){ const e = slCama(b, B); return {k:'cama', x:e.x, y:e.y, pose:'pie'}; }
+  if (b.est !== 'trabaja'){ const e = slCama(b, B); return {k:'manana', x:e.x, y:e.y, pose:'pie'}; }
   const {z, Z, j} = slHuecoDe(b, B);
   if (z === 'gym'){ const n = (j + Math.floor(Date.now() / 40000)) % Z.st.length, s = Z.st[n]; return {k:'gym' + n, x:s[0], y:s[1], pose:s[3]}; }
   if (z === 'pista'){ const n = (j + Math.floor(Date.now() / 9000)) % Z.st.length, s = Z.st[n]; return {k:'pista' + n, x:s[0], y:s[1], pose:'arbitro'}; }
@@ -8413,48 +8477,56 @@ function slMeta(b, B){ // a dónde va y qué hace al llegar
   return {k:z + j, x:s[0], y:s[1], pose:Z.pose, yaw:s[2] != null ? s[2] : Z.yaw};
 }
 function slPaso(b, B, dt){
-  const g = slMeta(b, B), e = slEggSpot(b, B); let r = salaRT[b.id];
-  if (!r){ const d = g.k === 'huevo';
-    r = salaRT[b.id] = {x:e.x, y:e.y, path:[], k:d ? 'huevo' : '', t:Math.random() * 9, ph:0, yaw:Math.PI / 2, ty:Math.PI / 2, hv:d ? 'dentro' : 'rompe', rt:SL_ROMPE}; }
+  const g = slMeta(b, B), e = slCama(b, B); let r = salaRT[b.id];
+  if (!r){ const d = g.k === 'cama';
+    r = salaRT[b.id] = {x:e.x, y:e.y, path:[], k:d ? 'cama' : '', t:Math.random() * 9, ph:0, yaw:Math.PI / 2, ty:Math.PI / 2, hv:d ? 'dentro' : 'levanta', rt:SL_CAMA_T}; }
   r.t += dt;
+  const quieto = () => { r.x = e.x; r.y = e.y; r.path = []; return {r, g, anda:false}; };
   if (r.hv === 'dentro'){
-    if (g.k === 'huevo'){ r.x = e.x; r.y = e.y; return {r, g, anda:false}; }
-    r.hv = 'rompe'; r.rt = SL_ROMPE; r.k = ''; r.x = e.x; r.y = e.y; r.path = [];
+    if (g.k === 'cama') return quieto();
+    r.hv = 'levanta'; r.rt = SL_CAMA_T; r.k = '';
   }
-  if (r.hv === 'rompe'){
-    r.rt -= dt; if (r.rt > 0) return {r, g, anda:false};
-    r.hv = 'fuera';
+  if (r.hv === 'acuesta'){
+    if (g.k !== 'cama'){ r.hv = 'levanta'; r.rt = SL_CAMA_T - r.rt; r.k = ''; }
+    else { r.rt -= dt; if (r.rt <= 0) r.hv = 'dentro'; return quieto(); }
+  }
+  if (r.hv === 'levanta'){
+    r.rt -= dt; if (r.rt > 0) return quieto();
+    r.hv = 'fuera'; r.yaw = r.ty = Math.PI / 2;
   }
   if (r.k !== g.k){ r.k = g.k; r.path = slRuta(r, {x:g.x, y:g.y}); }
   let anda = false;
   if (r.path.length){ // solo se avanza por un eje cada vez (primero x, luego y), como en una cuadrícula
-    const p = r.path[0], dx = p.x - r.x, dy = p.y - r.y, st = (g.k === 'huevo' ? 2.6 : 1.7) * dt;
+    const p = r.path[0], dx = p.x - r.x, dy = p.y - r.y, st = (g.k === 'cama' ? 2.6 : 1.9) * dt;
     if (Math.abs(dx) > .001){ r.x += Math.sign(dx) * Math.min(st, Math.abs(dx)); r.ty = dx > 0 ? 0 : Math.PI; }
     else if (Math.abs(dy) > .001){ r.y += Math.sign(dy) * Math.min(st, Math.abs(dy)); r.ty = dy > 0 ? Math.PI / 2 : -Math.PI / 2; }
     if (Math.abs(p.x - r.x) <= .001 && Math.abs(p.y - r.y) <= .001){ r.x = p.x; r.y = p.y; r.path.shift(); }
     anda = true; }
   if (!r.path.length){
-    if (g.k === 'huevo') r.hv = 'dentro';
+    if (g.k === 'cama'){ r.hv = 'acuesta'; r.rt = SL_CAMA_T; }
     else if (g.yaw != null) r.ty = g.yaw; else if (SL_FIJA.includes(g.pose)) r.ty = Math.PI / 2; }
   let dv = r.ty - r.yaw; dv = Math.atan2(Math.sin(dv), Math.cos(dv)); r.yaw += Math.sign(dv) * Math.min(Math.abs(dv), dt * 12);
   r.ph += dt * 10;
   return {r, g, anda};
 }
 function slPose(svg, b, r, g, anda, ts, B){
-  let el = r.el; if (!el || el.ownerSVGElement !== svg || !el.isConnected){ el = r.el = svg.getElementById('hm-' + b.id); r.egg = svg.getElementById('he-' + b.id); r.mdl = null; r.dw = 0; r.de = null; } if (!el) return null;
+  let el = r.el; if (!el || el.ownerSVGElement !== svg || !el.isConnected){ el = r.el = svg.getElementById('hm-' + b.id); r.mdl = null; r.dw = 0; } if (!el) return null;
   if (!r.mdl) r.mdl = slVxModel(b, 'r' + b.id);
-  const e = slEggSpot(b, B), [ex, ey] = slP(e.x, e.y, 0), tapado = r.hv !== 'fuera';
-  if (r.egg){
-    r.egg.setAttribute('transform', `translate(${ex.toFixed(1)},${ey.toFixed(1)})`);
-    r.egg.dataset.dep = (e.x + e.y + (tapado ? .06 : -.3)).toFixed(3);
-    if (tapado || r.de !== 'fuera'){ r.egg.innerHTML = slHuevoSVG(b, r); r.de = r.hv; }
+  const u = slTumbado(r), pr = salaProg(b), fin = pr.fin && b.est !== 'libre', t = r.t;
+  const pose = u > 0 ? 'cama' : anda ? 'anda' : fin ? 'fiesta' : g.pose;
+  const q = {yaw:r.yaw, prop:''}, c = slCama(b, B);
+  let px = r.x, py = r.y, dep = r.x + r.y + (pose === 'correr' ? .35 : .05);
+  if (pose === 'cama'){ // de pie → sentado en el borde → tumbado (y al revés, con bostezo al levantarse)
+    const sm = v => v * v * (3 - 2 * v), mix = (a, z, k) => a + (z - a) * k;
+    if (u < .42){ const k = sm(u / .42), bos = r.hv === 'levanta' && u < .34 ? Math.sin(Math.min(1, (.34 - u) / .34) * Math.PI) : 0;
+      px = c.x; py = mix(c.y, c.sy, k);
+      Object.assign(q, {yaw:Math.PI / 2, lift:-4 * k, la:90 * k, ra:90 * k, kl:-90 * k, kr:-90 * k, al:12 * k + 165 * bos, ar:12 * k + 165 * bos, sl:-3 - 22 * bos, sr:3 + 22 * bos, hp:18 * bos}); }
+    else { const k = sm((u - .42) / .58);
+      px = mix(c.x, c.lx, k); py = mix(c.sy, c.ly, k);
+      Object.assign(q, {yaw:mix(Math.PI / 2, 0, k), tilt:90 * k, lift:mix(-4, 8.6, k) + (k > .98 ? Math.sin(t * 1.6) * .3 : 0), la:90 * (1 - k), ra:90 * (1 - k), kl:-90 * (1 - k), kr:-90 * (1 - k), al:12 * (1 - k), ar:12 * (1 - k)}); }
+    dep = c.bx + c.by + 3.2;
   }
-  el.style.display = tapado ? 'none' : '';
-  if (tapado) return {sx:ex, sy:ey + SL_ALTO - 40, el};
-  const pr = salaProg(b), fin = pr.fin && b.est !== 'libre', t = r.t;
-  const pose = anda ? 'anda' : fin ? 'fiesta' : g.pose;
-  const q = {yaw:r.yaw, prop:''};
-  if (pose === 'anda'){ const a = Math.sin(r.ph) * 34; Object.assign(q, {la:a, ra:-a, kl:Math.min(0, a) * .9, kr:Math.min(0, -a) * .9, al:-a * .85, ar:a * .85, lift:Math.abs(Math.cos(r.ph)) * .9}); }
+  else if (pose === 'anda'){ const a = Math.sin(r.ph) * 34; Object.assign(q, {la:a, ra:-a, kl:Math.min(0, a) * .9, kr:Math.min(0, -a) * .9, al:-a * .85, ar:a * .85, lift:Math.abs(Math.cos(r.ph)) * .9}); }
   else if (pose === 'mesa') Object.assign(q, {lift:-5.6, la:90, ra:90, kl:-90, kr:-90, al:68 + Math.sin(t * 15) * 7, ar:68 + Math.sin(t * 15 + 1.7) * 7, hp:-6 + Math.sin(t * .5) * 3, hy:Math.sin(t * .37) * 8});
   else if (pose === 'sofa'){ const mv = Math.sin(t * .4) > -.3; Object.assign(q, {lift:-5.2, la:90, ra:90, kl:-90, kr:-90, al:12, ar:mv ? 100 : 14, sr:mv ? -12 : 3, hp:mv ? -18 : 0, hy:mv ? 0 : Math.sin(t * .6) * 25, prop:mv ? 'movil' : ''}); }
   else if (pose === 'cocinar'){ const w = Math.sin(t * 5); Object.assign(q, {al:52, ar:66 + w * 10, sr:w * 12, hp:-14, hy:Math.sin(t * .4) * 10, lift:Math.sin(t * 2) * .15}); }
@@ -8462,15 +8534,21 @@ function slPose(svg, b, r, g, anda, ts, B){
   else if (pose === 'fiesta'){ const w = Math.sin(t * 9) * 14; Object.assign(q, {al:170, ar:170, sl:-18 - w, sr:18 + w, lift:Math.abs(Math.sin(t * 7)) * 3.5, hp:10}); }
   else if (pose === 'sentadilla'){ const k = (1 - Math.cos(t * 2.1)) / 2, a = 95 * k; Object.assign(q, {la:a, ra:a, kl:-a, kr:-a, lift:-5 * (1 - Math.cos(a * Math.PI / 180)), al:205, ar:205, sl:-48, sr:48, hp:4, prop:'barra'}); }
   else if (pose === 'correr'){ const a = Math.sin(r.ph * 1.7) * 46; Object.assign(q, {la:a, ra:-a, kl:Math.min(0, a) * 1.2, kr:Math.min(0, -a) * 1.2, al:-a * .9, ar:a * .9, lift:2.6 + Math.abs(Math.cos(r.ph * 1.7)) * 1.3, hp:4}); }
-  else if (pose === 'pesas'){ const c = Math.sin(t * 2.6); Object.assign(q, {al:Math.max(0, c) * 115, ar:Math.max(0, -c) * 115, sl:-6, sr:6, hp:-4, prop:'pesas', lift:Math.sin(t * 2) * .15}); }
-  else if (pose === 'comer'){ const bo = Math.sin(t * 1.3) > .55; Object.assign(q, {lift:-5.6, la:90, ra:90, kl:-90, kr:-90, al:70, ar:bo ? 128 : 72, sr:bo ? -16 : 0, hp:bo ? 8 : -8, hy:bo ? 0 : Math.sin(t * .4) * 12}); }
-  else { const hola = Math.sin(t * .23) > .93; Object.assign(q, {hy:Math.sin(t * .55) * 30, lift:Math.sin(t * 2) * .15, al:Math.sin(t * 1.1) * 3, ar:hola ? 0 : -Math.sin(t * 1.1) * 3, sr:hola ? 150 + Math.sin(t * 12) * 18 : 3}); }
-  const [sx, sy] = slP(r.x, r.y, 0), lift = (q.lift || 0) * SLV * 16;
+  else if (pose === 'pesas'){ const k = Math.sin(t * 2.6); Object.assign(q, {al:Math.max(0, k) * 115, ar:Math.max(0, -k) * 115, sl:-6, sr:6, hp:-4, prop:'pesas', lift:Math.sin(t * 2) * .15}); }
+  else if (pose === 'comer'){ const k = (1 - Math.cos(t * 2.3)) / 2, masca = k < .2 ? Math.sin(t * 11) * 3 : 0; // pincha, se lo lleva a la boca y mastica
+    Object.assign(q, {lift:-5.6, la:90, ra:90, kl:-90, kr:-90, al:70, ar:62 + k * 72, sr:-16 * k, hp:-12 + k * 20 + masca, hy:0, prop:'tenedor'}); }
+  else { const ciclo = t % 14;
+    if (ciclo < 2.2){ const k = Math.sin(ciclo / 2.2 * Math.PI); Object.assign(q, {al:172 * k, ar:172 * k, sl:-3 - 25 * k, sr:3 + 25 * k, hp:16 * k, lift:1.2 * k}); } // se despereza
+    else if (ciclo > 8 && ciclo < 10){ Object.assign(q, {sr:150 + Math.sin(t * 12) * 18}); } // saluda
+    else Object.assign(q, {hy:Math.sin(t * .55) * 30, lift:Math.sin(t * 2) * .15, al:Math.sin(t * 1.1) * 3, ar:-Math.sin(t * 1.1) * 3}); }
+  const [sx, sy] = slP(px, py, 0), lift = (q.lift || 0) * SLV * 16;
   el.setAttribute('transform', `translate(${sx.toFixed(1)},${sy.toFixed(1)})`);
-  if (!r.dw || ts - r.dw >= 40 || ts < r.dw){ r.dw = ts || 1; const vx = el.querySelector('.hm-vx'); if (vx) vx.innerHTML = slVxDraw(r.mdl, q); }
-  const sh = el.querySelector('.hm-sh'); if (sh) sh.setAttribute('rx', (['mesa', 'sofa', 'comer'].includes(pose) ? 8 : 9.5 - Math.max(0, lift) * .3).toFixed(1));
-  el.dataset.dep = (r.x + r.y + (pose === 'correr' ? .35 : .05)).toFixed(3);
-  return {sx, sy:sy - Math.max(0, lift), el};
+  if (!r.dw || ts - r.dw >= 40 || ts < r.dw){ r.dw = ts || 1;
+    const vx = el.querySelector('.hm-vx'); if (vx) vx.innerHTML = slVxDraw(r.mdl, q);
+    const m = el.querySelector('.hm-manta'); if (m) m.innerHTML = slManta(b, B, u); }
+  const sh = el.querySelector('.hm-sh'); if (sh) sh.setAttribute('rx', u > 0 ? 0 : (['mesa', 'sofa', 'comer'].includes(pose) ? 8 : 9.5 - Math.max(0, lift) * .3).toFixed(1));
+  el.dataset.dep = dep.toFixed(3);
+  return {sx:u > .6 ? sx - 22 * u : sx, sy:u > .6 ? sy + SL_ALTO - 30 : sy - Math.max(0, lift), el};
 }
 function salaAnim(ts){
   if (S.ui.view !== 'sala'){ salaRAF = 0; salaLastT = 0; return; }
@@ -8483,7 +8561,7 @@ function salaAnim(ts){
     for (let i = 1; i < kids.length; i++) if (+kids[i - 1].dataset.dep > +kids[i].dataset.dep){ ok = false; break; }
     if (!ok) kids.sort((a, b) => a.dataset.dep - b.dataset.dep).forEach(n => box.appendChild(n));
     const pu = []; bubs.sort((a, b) => b.dep - a.dep).forEach(q => { let y = q.y; const x0 = q.x - q.w / 2;
-      while (pu.some(o => x0 < o.x + o.w + 3 && o.x < x0 + q.w + 3 && y - 16 < o.y && o.y - 16 < y)) y -= 19;
+      while (pu.some(o => x0 < o.x + o.w + 3 && o.x < x0 + q.w + 3 && y - 24 < o.y && o.y - 24 < y)) y -= 28;
       pu.push({x:x0, y, w:q.w}); q.bu.setAttribute('transform', `translate(${q.x.toFixed(1)},${y.toFixed(1)})`); });
   }
   salaRAF = requestAnimationFrame(salaAnim);
@@ -8492,67 +8570,74 @@ function slBurbuja(b){ // lo que dice el bocadillo
   const pr = salaProg(b);
   if (b.est === 'trabaja') return pr.fin ? '✓ ¡Hecho!' : '⌨ ' + salaT(pr.resta);
   if (slComiendo(b)) return '🍽 ' + salaComidaYa().t.n;
-  return slDuerme(b) ? '🥚' : '☀️';
+  return slDuerme(b) ? '💤' : '☀️';
 }
 function salaEscena(B){
-  const W = SL_W, D = SL_D, H = 3.2, P = slP, it = [], add = (dep, svg) => it.push([dep, svg]);
-  const wood = '#b8834f', cream = '#efe7d8', met = '#2b2f38';
+  const W = SL_W, X0 = SL_X0, D = SL_D, H = 3.2, P = slP, it = [], add = (dep, svg) => it.push([dep, svg]);
+  const wood = '#b8834f', blanco = '#f6f1e7', met = '#3a4150';
+  const TEAL = '#2fa58e', ROJO = '#a8434e';
   let s = '';
-  s += slPoly([P(0, D, 0), P(W, D, 0), P(W, D, -.45), P(0, D, -.45)], '#cdbfa6') + slPoly([P(W, 0, 0), P(W, D, 0), P(W, D, -.45), P(W, 0, -.45)], '#b6a68b');
-  const SUELO = {cocina:['#e9eef0', '#cfdbe0'], comedor:['#e6cfa9', '#dcc39b'], gym:['#3d414a', '#363a42'], sofa:['#c99f72', '#bd9265'], edit:['#514a66', '#47415b'], pasillo:['#f3eee5', '#e4ddcf'], pista:['#5f9e4f', '#579347']};
-  for (let i = 0; i < W; i++) for (let j = 0; j < D; j++){
-    const corta = (y0, y1) => { if (y1 <= y0) return; const f = SUELO[slZona({x:i + .5, y:(y0 + y1) / 2})][(i + j) % 2]; s += slFlat(i, y0, i + 1, y1, 0, f, `stroke="${slSh(f, .93)}" stroke-width=".5"`); };
-    const xs = i < 15 && i + 1 > 7.5 && i < 7.5 && j + 1 > 5.9;
-    const cortes = [j, ...[4.7, 5.9].filter(v => v > j && v < j + 1), j + 1];
-    for (let k = 1; k < cortes.length; k++){
-      if (xs && cortes[k - 1] >= 5.9){ // la baldosa que parten el salón y la edición
-        const a = SUELO.sofa[(i + j) % 2], c = SUELO.edit[(i + j) % 2]; s += slFlat(i, cortes[k - 1], 7.5, cortes[k], 0, a, '') + slFlat(7.5, cortes[k - 1], i + 1, cortes[k], 0, c, ''); }
-      else corta(cortes[k - 1], cortes[k]);
-    }
-  }
-  // paredes del fondo (solo la casa), con rodapié y remate
-  s += slQX(0, 0, D, 0, H, '#f1e8d8') + slQY(0, 15, 0, 0, H, '#f4ecdd');
-  for (let j = 0; j < D - .01; j += .5) if ((j * 2) % 2 === 0) s += slQX(0, j, Math.min(D, j + .25), .15, H, '#e6d9c3', '');
-  for (let i = 0; i < 15 - .01; i += .5) if ((i * 2) % 2 === 0) s += slQY(i, Math.min(15, i + .25), 0, .15, H, '#e9dcc7', '');
-  s += slQX(0, 0, D, 0, .15, '#a98a66') + slQY(0, 15, 0, 0, .15, '#b4946f');
-  s += slPoly([P(-.3, -.3, H), P(15, -.3, H), P(15, 0, H), P(0, 0, H), P(0, D, H), P(-.3, D, H)], '#d8cbb3')
-     + slPoly([P(-.3, D, H), P(0, D, H), P(0, D, -.45), P(-.3, D, -.45)], '#c7b89c') + slPoly([P(15, -.3, H), P(15, 0, H), P(15, 0, 0), P(15, -.3, 0)], '#ad9d80');
-  const letrero = (x, t, col = '#8d6b4b') => { const [tx, ty] = P(x, .05, 2.82); s += `<text transform="matrix(1 .5 0 1 ${tx.toFixed(1)} ${ty.toFixed(1)})" font-size="8" font-weight="900" font-family="system-ui,sans-serif" letter-spacing="1.4" fill="${col}">${t}</text>`; };
-  letrero(1.2, 'COCINA'); letrero(6.4, 'COMEDOR');
-  { const [tx, ty] = P(11.2, .05, 2.88); s += `<text transform="matrix(1 .5 0 1 ${tx.toFixed(1)} ${ty.toFixed(1)})" font-size="8.5" font-weight="900" font-family="system-ui,sans-serif" letter-spacing="1.2" fill="#ff4f8b" class="sl-neon">TRAIN HARD</text>`; }
-  const planta = (x, y) => add(x + y + .45, slBox(x, y, 0, .42, .42, .36, '#c4703f') + [[.21, .21, .55, 7], [.05, .3, .75, 6], [.35, .1, .8, 6], [.2, .25, 1.0, 5]].map(([dx, dy, z, r], i) =>
-    `<circle cx="${P(x + dx, y + dy, z)[0]}" cy="${P(x + dx, y + dy, z)[1]}" r="${r}" fill="${i % 2 ? '#3f8a45' : '#56a957'}" ${SL_ST}/>`).join(''));
+  /* la calle: césped, acera y carretera */
+  const RY = D + 1.1, RZ = D + 3.6;
+  s += slPoly([P(X0 - .8, RZ, 0), P(W + .6, RZ, 0), P(W + .6, RZ, -.55), P(X0 - .8, RZ, -.55)], '#4c5060') + slPoly([P(W + .6, -.6, 0), P(W + .6, RZ, 0), P(W + .6, RZ, -.55), P(W + .6, -.6, -.55)], '#3f4351');
+  s += slFlat(X0 - .8, -.6, W + .6, RZ, 0, '#79b84f', '');
+  s += slFlat(X0 - .8, D + .15, W + .6, RY, .01, '#cdd0d8', '') + slFlat(X0 - .8, RY, W + .6, RZ, .01, '#5b6070', '');
+  for (let x = X0; x < W; x += 1.9) s += slFlat(x, (RY + RZ) / 2 - .07, x + 1, (RY + RZ) / 2 + .07, .02, '#f2f3f6', '');
+  /* suelos */
+  const SUELO = {dorm:['#1f8d9e', '#1b8292'], cocina:['#f1ece0', '#bfe0d8'], comedor:['#e9cfae', '#dfc29d'], gym:['#56657d', '#4d5b72'], sofa:['#efd9c9', '#e5cbb9'], edit:['#3f6f80', '#386675'], pasillo:['#a84b55', '#a84b55'], pista:['#6fae4a', '#66a343']};
+  const losa = (x0, y0, x1, y1, z) => { for (let i = x0; i < x1; i++) for (let j = y0; j < y1 - .01; j++){ const f = SUELO[z][(i + Math.floor(j) + 40) % 2]; s += slFlat(i, j, Math.min(x1, i + 1), Math.min(y1, j + 1), .02, f, ''); } };
+  losa(X0, 0, 0, D, 'dorm'); losa(0, 0, 5, 4.7, 'cocina'); losa(5, 0, 10, 4.7, 'comedor'); losa(10, 0, 15, 4.7, 'gym');
+  s += slFlat(0, 4.7, 15, 5.9, .02, ROJO, '') + slFlat(0, 4.82, 15, 4.9, .03, '#f3e3dc', '') + slFlat(0, 5.7, 15, 5.78, .03, '#f3e3dc', '');
+  losa(0, 5.9, 7, D, 'sofa'); s += slFlat(7, 5.9, 7.5, D, .02, SUELO.sofa[0], '') + slFlat(7.5, 5.9, 8, D, .02, SUELO.edit[0], ''); losa(8, 5.9, 15, D, 'edit');
+  losa(15, 0, W, D, 'pista');
+  /* paredes altas del fondo, cada estancia de su color y con zócalo */
+  s += slQX(X0, 0, D, 0, H, '#27707f') + slQX(X0, 0, D, 0, .7, '#1c5662', '');
+  [[X0, 0, '#2e8a9a'], [0, 5, TEAL], [5, 10, '#d9646a'], [10, 15, '#4f7fb5']].forEach(([a, b, c]) => { s += slQY(a, b, 0, 0, H, c) + slQY(a, b, 0, 0, .7, slSh(c, .72), '') + slQY(a, b, 0, .7, .8, blanco, ''); });
+  s += slPoly([P(X0 - .3, -.3, H), P(15, -.3, H), P(15, 0, H), P(X0, 0, H), P(X0, D, H), P(X0 - .3, D, H)], blanco)
+     + slPoly([P(X0 - .3, D, H), P(X0, D, H), P(X0, D, 0), P(X0 - .3, D, 0)], '#d9d2c4') + slPoly([P(15, -.3, H), P(15, 0, H), P(15, 0, 0), P(15, -.3, 0)], '#cfc7b8');
+  const letrero = (x, t, col = '#ffffff') => { const [tx, ty] = P(x, .05, 2.78); s += `<text transform="matrix(1 .5 0 1 ${tx.toFixed(1)} ${ty.toFixed(1)})" font-size="10" font-weight="900" font-family="system-ui,sans-serif" letter-spacing="1.3" fill="${col}">${t}</text>`; };
+  letrero(X0 + 1.4, 'DORMITORIO'); letrero(1.2, 'COCINA'); letrero(6.1, 'COMEDOR'); letrero(10.9, 'TRAIN HARD', '#ffd84d');
+  [X0 + .4, X0 + 5.7].forEach(x => { s += slQY(x, x + .9, .02, 1.3, 2.35, blanco) + slQY(x + .08, x + .82, .03, 1.38, 2.27, '#bfe6f2', ''); });
+  const planta = (x, y) => add(x + y + .45, slBox(x, y, 0, .42, .42, .42, '#f4f4f1') + slBox(x + .17, y + .17, .42, .08, .08, .4, '#6b4a2f') + slBox(x - .04, y - .04, .75, .5, .5, .34, '#3f9a4c') + slBox(x + .06, y + .06, 1.09, .3, .3, .3, '#57b85a'));
   const silla = (x, y, yaw, sea) => {
     if (yaw === 0) add(x + y - .1, slBox(x - .35, y - .27, .35, .1, .55, .6, wood) + slBox(x - .3, y - .27, 0, .5, .55, .35, sea));
     else if (yaw === Math.PI){ add(x + y - .1, slBox(x - .2, y - .27, 0, .5, .55, .35, sea)); add(x + y + .3, slBox(x + .25, y - .27, .35, .1, .55, .6, wood)); }
     else add(x + y - .1, slBox(x - .27, y - .35, .35, .55, .1, .6, wood) + slBox(x - .27, y - .3, 0, .55, .5, .35, sea)); };
-  // tabiques bajos entre estancias, con sus puertas
-  const tabX = (x, y0, y1) => { for (let y = y0; y < y1 - .01; y += 1){ const l = Math.min(1, y1 - y); add(x + y + l / 2, slBox(x - .07, y, 0, .14, l, .7, cream)); } };
+  /* tabiques bajos entre estancias, con sus puertas */
+  const muro = [blanco, TEAL, slSh(TEAL, .8)];
+  const tabX = (x, y0, y1) => { for (let y = y0; y < y1 - .01; y += 1){ const l = Math.min(1, y1 - y); add(x + y + l / 2, slBox(x - .09, y, 0, .18, l, .75, muro)); } };
   const tabY = (y, x0, x1, puertas) => { let x = x0; [...puertas.map(d => [d - .6, d + .6]), [x1, x1]].forEach(([a, b]) => {
-    for (let k = x; k < a - .01; k += 1){ const l = Math.min(1, a - k); add(k + l / 2 + y, slBox(k, y - .07, 0, l, .14, .7, cream)); } x = b; }); };
-  tabX(5, 0, 4.7); tabX(10, 0, 4.7); tabX(15, 0, 4.7); tabX(7.5, 5.9, D); tabX(15, 5.9, D);
-  tabY(4.7, 0, 15, [2.5, 7.5, 12.5]); tabY(5.9, 0, 15, [3.75, 11.25]);
+    for (let k = x; k < a - .01; k += 1){ const l = Math.min(1, a - k); add(k + l / 2 + y, slBox(k, y - .09, 0, l, .18, .75, muro)); } x = b; }); };
+  tabX(0, 0, 4.7); tabX(0, 5.9, D); tabX(5, 0, 4.7); tabX(10, 0, 4.7); tabX(15, 0, 4.7); tabX(7.5, 5.9, D); tabX(15, 5.9, D);
+  tabY(4.7, 0, 15, [2.5, 7.5, 12.5]); tabY(5.9, 0, 15, [3.75, 11.25]); tabY(D, X0, 15, [11.25]);
+  /* dormitorio: una cama por MINION */
+  const usadas = new Set();
+  const cama = (c, col) => { const k = c.bx.toFixed(2) + c.by.toFixed(2); if (usadas.has(k)) return; usadas.add(k);
+    add(c.bx + c.by + 1.2, slBox(c.bx, c.by - .05, 0, .16, 1.1, 1.05, '#7a3f35') + slBox(c.bx + .16, c.by, 0, 2.45, 1, .32, '#9b5a45') + slBox(c.bx + .16, c.by + .03, .32, 2.4, .94, .18, '#ffffff')
+      + slBox(c.bx + .24, c.by + .15, .5, .5, .7, .14, '#f3efe6') + (col ? slBox(c.bx + 2.05, c.by - .02, .5, .48, 1.04, .12, col) : slBox(c.bx + 1.1, c.by - .02, .5, 1.45, 1.04, .1, '#e8a3a3'))); };
+  B.forEach(b => cama(slCama(b, B), b.color || '#2F80ED'));
+  for (let i = 0; i < 4; i++) cama(slCama(i, Array.from({length:4}, (_, j) => j)), null);
+  [1.95, 4.07, 6.19, 8.31].forEach(y => add(-3.95 + y + .5, slBox(-4.15, y + .2, 0, .42, .42, .5, '#8a4b3d') + slBox(-4.03, y + .32, .5, .18, .18, .3, '#ffe08a')));
+  planta(-.75, .15);
   /* cocina */
-  const mueble = ['#e8e1d3', '#f4efe5', '#ddd5c4'];
-  for (let k = 0; k < 3; k++){ const x = .35 + k * 1.1; let g = slBox(x, .05, 0, 1.1, .6, .9, mueble) + slBox(x, .05, .9, 1.1, .62, .06, '#8d6b4b') + slBox(x, .05, 1.75, 1.1, .38, .65, mueble);
+  const mueble = ['#f4efe5', '#ffffff', '#e2dbcc'];
+  for (let k = 0; k < 3; k++){ const x = .35 + k * 1.1; let g = slBox(x, .05, 0, 1.1, .6, .9, mueble) + slBox(x, .05, .9, 1.1, .62, .06, '#2c6d63') + slBox(x, .05, 1.75, 1.1, .38, .65, mueble);
     if (k === 0) g += slFlat(x + .25, .18, x + .8, .55, .965, '#9aa6b8', '');
     if (k === 1) g += slFlat(x + .15, .12, x + .95, .6, .965, '#20242c', '') + slBox(x + .35, .2, .97, .38, .32, .26, '#c9ccd3') + slQY(x + .5, x + .58, .53, 1.3, 1.42, 'rgba(255,255,255,.8)', 'class="sl-led"');
     if (k === 2) g += slBox(x + .3, .15, .96, .25, .22, .28, '#e5484d') + slBox(x + .7, .2, .96, .16, .16, .2, '#F2C94C');
     add(x + .55 + .35, g); }
   add(4.25 + .4, slBox(3.85, .05, 0, .85, .72, 2.1, ['#dfe4ea', '#f2f5f8', '#cfd6de']) + slQY(3.85, 4.7, .78, 1.35, 1.38, '#b9c1ca', '') + slQY(3.95, 4.0, .78, .8, 1.25, '#9aa0ab', ''));
-  add(1.9 + 2.65, slBox(1.35, 2.3, 0, 1.1, .7, .8, mueble) + slBox(1.35, 2.3, .8, 1.1, .72, .06, '#8d6b4b'));
-  add(3.0 + 2.65, slBox(2.45, 2.3, 0, 1.1, .7, .8, mueble) + slBox(2.45, 2.3, .8, 1.1, .72, .06, '#8d6b4b') + slBox(2.8, 2.5, .86, .4, .3, .12, '#d9a33a'));
+  add(1.9 + 2.65, slBox(1.35, 2.3, 0, 1.1, .7, .8, mueble) + slBox(1.35, 2.3, .8, 1.1, .72, .06, '#2c6d63'));
+  add(3.0 + 2.65, slBox(2.45, 2.3, 0, 1.1, .7, .8, mueble) + slBox(2.45, 2.3, .8, 1.1, .72, .06, '#2c6d63') + slBox(2.8, 2.5, .86, .4, .3, .12, '#d9a33a'));
   /* comedor */
-  s += slFlat(5.9, 1.0, 9.1, 3.5, .01, '#b5523f') + slFlat(6.05, 1.15, 8.95, 3.35, .02, 'none', 'stroke="#e9b48a" stroke-width="1" stroke-dasharray="4 2"');
+  s += slFlat(5.7, .8, 9.3, 3.7, .03, '#8f2f3c', '') + slFlat(5.95, 1.05, 9.05, 3.45, .04, '#f2c6bd', '');
   for (let k = 0; k < 3; k++){ const x = 6.15 + k * .9;
-    let g = slBox(x, 1.75, .52, .9, 1.0, .06, wood) + slFlat(x + .3, 1.83, x + .6, 2.13, .585, '#fbf8f2', 'stroke="#d8d0c2" stroke-width=".5"');
+    let g = slBox(x, 1.75, .52, .9, 1.0, .08, '#ffffff') + slFlat(x + .28, 1.82, x + .62, 2.14, .61, '#ffffff', 'stroke="#c9c2b4" stroke-width=".6"') + slBox(x + .37, 1.9, .61, .16, .16, .07, ['#e5484d', '#F2C94C', '#56a957'][k]);
     if (k !== 1) g += slBox(k ? x + .75 : x + .07, 1.8, 0, .08, .08, .52, '#6b4a2f') + slBox(k ? x + .75 : x + .07, 2.6, 0, .08, .08, .52, '#6b4a2f');
-    else { const [fx, fy] = P(x + .45, 2.4, .62); g += `<ellipse cx="${fx.toFixed(1)}" cy="${fy.toFixed(1)}" rx="6" ry="3" fill="#d9a33a" ${SL_ST}/><circle cx="${(fx - 2).toFixed(1)}" cy="${(fy - 2).toFixed(1)}" r="2.2" fill="#e5484d" ${SL_ST}/><circle cx="${(fx + 2.2).toFixed(1)}" cy="${(fy - 2.4).toFixed(1)}" r="2.2" fill="#56a957" ${SL_ST}/>`; }
     add(x + .45 + 2.25, g); }
-  SL_ZONAS.comedor.st.forEach(c => silla(c[0], c[1], c[2] != null ? c[2] : Math.PI / 2, '#c0603a'));
+  SL_ZONAS.comedor.st.forEach(c => silla(c[0], c[1], c[2] != null ? c[2] : Math.PI / 2, '#c0392f'));
   /* gimnasio */
-  s += slQY(10.3, 14.7, .02, .5, 2.6, '#9aa6b8') + slQY(10.4, 14.6, .03, .6, 2.5, '#cfe3f2');
-  [[10.9, 11.6], [12.9, 13.5]].forEach(([a, b]) => { s += slQY(a, b, .04, 1.9, 2.4, 'rgba(255,255,255,.55)', ''); });
+  s += slQY(10.3, 14.7, .02, .9, 2.45, blanco) + slQY(10.4, 14.6, .03, 1.0, 2.37, '#cfe9f4', '');
   add(11.4 + 1.0, slBox(10.6, .85, 0, .14, .14, 2.3, met) + slBox(12.0, .85, 0, .14, .14, 2.3, met) + slBox(10.6, .85, 2.3, 1.54, .14, .12, met)
     + slBox(10.65, 1.02, 0, .45, .08, .5, '#e5484d') + slBox(11.6, 1.02, 0, .45, .08, .5, '#2F80ED'));
   add(14.05 + 1.5, slBox(13.65, 1.3, 0, .8, 1.75, .22, met) + slFlat(13.73, 1.35, 14.37, 2.95, .225, '#1a1c21', ''));
@@ -8561,52 +8646,58 @@ function salaEscena(B){
   let dr = slBox(12.3, .1, 0, 1.2, .5, .45, met);
   for (let k = 0; k < 5; k++){ const x = 12.4 + k * .22, c = ['#e5484d', '#2F80ED', '#F2C94C'][k % 3]; dr += slBox(x, .16, .45, .1, .14, .14, c) + slBox(x, .4, .45, .1, .14, .14, c); }
   add(12.9 + .35, dr);
-  s += slFlat(11.7, 3.1, 13.4, 3.95, .01, '#2F80ED', '');
+  s += slFlat(11.7, 3.1, 13.4, 3.95, .03, '#2F80ED', '');
   /* salón con el sofá */
-  s += slFlat(1.0, 7.9, 4.9, 10.5, .01, '#d9772f') + slFlat(1.2, 8.1, 4.7, 10.3, .02, '#2d4596', '') + slFlat(1.5, 8.4, 4.4, 10.0, .03, 'none', 'stroke="#5f78c9" stroke-width="1" stroke-dasharray="3 3"');
-  SL_ZONAS.sofa.st.forEach(([x]) => { add(x + 6.95, slBox(x - .45, 7.0, 0, .9, .28, 1, '#d9552f')); add(x + 7.45, slBox(x - .45, 7.25, 0, .9, .75, .42, '#e2643b')); });
-  add(1.45 + 7.45, slBox(1.3, 7.0, 0, .3, 1, .65, '#c44a26')); add(4.45 + 7.6, slBox(4.3, 7.0, 0, .3, 1, .65, '#c44a26'));
-  add(2.95 + 9.45, slBox(2.25, 9.1, 0, 1.4, .7, .34, '#a9784f') + slBox(2.6, 9.3, .34, .16, .16, .16, '#fbf8f2') + slBox(3.05, 9.35, .34, .35, .25, .04, '#2F80ED'));
+  s += slFlat(1.0, 7.9, 4.9, 10.5, .03, '#2d4596', '') + slFlat(1.25, 8.15, 4.65, 10.25, .04, '#e9b9b4', '');
+  SL_ZONAS.sofa.st.forEach(([x]) => { add(x + 6.95, slBox(x - .45, 7.0, 0, .9, .28, 1, '#e59a2f')); add(x + 7.45, slBox(x - .45, 7.25, 0, .9, .75, .42, '#f2ad3f')); });
+  add(1.45 + 7.45, slBox(1.3, 7.0, 0, .3, 1, .65, '#cf8620')); add(4.45 + 7.6, slBox(4.3, 7.0, 0, .3, 1, .65, '#cf8620'));
+  add(2.95 + 9.45, slBox(2.25, 9.1, 0, 1.4, .7, .34, '#8a4b3d') + slBox(2.6, 9.3, .34, .16, .16, .16, '#ffffff') + slBox(3.05, 9.35, .34, .35, .25, .04, '#2F80ED'));
   add(.75 + 7.1, slBox(.67, 7.02, 0, .08, .08, 1.5, '#3a3f4b') + slBox(.5, 6.85, 1.5, .42, .42, .38, ['#fff4d1', '#f1deae', '#e1c98f']));
-  add(.35 + 9.6, slBox(.05, 8.7, 0, .5, 1.8, .5, wood) + slBox(.1, 8.75, .5, .12, 1.7, 1.0, '#1d2029'));
-  s += slQX(.02, 6.6, 8.0, 1.5, 2.5, '#6b4a2f') + slQX(.03, 6.7, 7.9, 1.6, 2.4, '#f6d58b');
-  /* escritorio de edición: mesa larga con pantallas y su línea de tiempo */
+  add(.35 + 9.6, slBox(.12, 8.7, 0, .5, 1.8, .5, '#ffffff') + slBox(.17, 8.75, .5, .12, 1.7, 1.0, '#1d2029'));
+  /* escritorio de edición */
   const filas = B.filter(b => slZonaDe(b) === 'edit').length > 3 ? [7.6, 9.65] : [7.6];
   filas.forEach((fy, fi) => SL_ZONAS.edit.st.slice(fi * 3, fi * 3 + 3).forEach(([sx, sy], k) => {
-    add(sx + sy - .1, slBox(sx - .27, sy - .35, .35, .55, .1, .6, '#2f4aa0') + slBox(sx - .27, sy - .3, 0, .55, .5, .35, '#3a5bc0'));
-    let g = slBox(sx - 1.0, fy, 0, 2.0, .8, .55, wood) + slBox(sx - .55, fy + .38, .55, 1.1, .1, .68, '#2d3240');
+    add(sx + sy - .1, slBox(sx - .27, sy - .35, .35, .55, .1, .6, '#c0392f') + slBox(sx - .27, sy - .3, 0, .55, .5, .35, '#d9463b'));
+    let g = slBox(sx - 1.0, fy, 0, 2.0, .8, .55, '#ffffff') + slBox(sx - .55, fy + .38, .55, 1.1, .1, .68, '#2d3240');
     g += slQY(sx - .48, sx + .48, fy + .485, .68, 1.16, '#11141c', 'stroke="none"');
     ['#2F80ED', '#2BD47D', '#F2C94C'].forEach((c, l) => { const a = sx - .44 + slRnd(k * 7 + l + fi) * .25; g += slQY(a, a + .3 + slRnd(k + l * 3) * .32, fy + .49, .75 + l * .12, .82 + l * .12, c, 'stroke="none" class="sl-scr"'); });
     g += slQY(sx + .05, sx + .08, fy + .495, .7, 1.14, '#e5484d', 'stroke="none"') + slBox(sx + .65, fy + .15, .55, .22, .3, .04, '#cfd3df');
     add(sx + fy + .7, g); }));
-  s += slQY(10.3, 12.2, 5.9, .1, .1, 'none', 'stroke="none"');
-  /* la pista, fuera de la casa */
+  /* la pista */
   const lin = 'fill="none" stroke="#ffffff" stroke-width="1.3" stroke-linejoin="round"';
-  s += slFlat(16.0, .9, 21.2, 10.1, .01, '#e07a3c') + slFlat(16.0, .9, 21.2, 10.1, .02, 'none', lin) + slFlat(16.0, 5.48, 21.2, 5.52, .03, '#fff', '');
+  s += slFlat(16.0, .9, 21.2, 10.1, .03, '#e07a3c', '') + slFlat(16.0, .9, 21.2, 10.1, .04, 'none', lin) + slFlat(16.0, 5.48, 21.2, 5.52, .05, '#fff', '');
   [[.9, 1], [10.1, -1]].forEach(([y0, d]) => {
-    const pts = []; for (let k = 0; k <= 12; k++){ const a = Math.PI * k / 12; pts.push(P(18.6 - Math.cos(a) * 2.3, y0 + d * Math.sin(a) * 2.3, .03)); }
+    const pts = []; for (let k = 0; k <= 12; k++){ const a = Math.PI * k / 12; pts.push(P(18.6 - Math.cos(a) * 2.3, y0 + d * Math.sin(a) * 2.3, .05)); }
     s += slPoly(pts, '#3f79c9', 'stroke="#fff" stroke-width="1.2"'); });
   const porteria = y => add(18.6 + y + (y > 5 ? .3 : -.2), slBox(17.85, y, 0, .1, .1, 1.3, '#e5484d') + slBox(19.25, y, 0, .1, .1, 1.3, '#e5484d') + slBox(17.85, y, 1.3, 1.5, .1, .1, '#fbf8f2'));
   porteria(.8); porteria(10.1);
-  const arbol = (x, y) => add(x + y + .3, slBox(x + .12, y + .12, 0, .16, .16, .9, '#6b4a2f') + [[0, 1.5, 13], [-.2, 1.15, 10], [.3, 1.2, 10]].map(([dx, z, r]) => { const [cx, cy] = P(x + .2 + dx, y + .2, z); return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r}" fill="#3f8a45" ${SL_ST}/>`; }).join(''));
-  arbol(15.35, .15); arbol(21.45, 5.3); arbol(15.35, 7.6);
-  planta(.15, 4.1); planta(14.4, 5.0); planta(6.8, 10.45); planta(.15, 10.45);
-  /* personas, huevos y bocadillos */
+  /* árboles de bloques, farolas, un coche y el cartel */
+  const arbol = (x, y) => add(x + y + .3, slBox(x + .14, y + .14, 0, .18, .18, .8, '#7a4a30') + slBox(x - .2, y - .2, .7, .86, .86, .75, '#c8454c') + slBox(x - .05, y - .05, 1.45, .56, .56, .55, '#dd5a5c'));
+  const verde = (x, y) => add(x + y + .3, slBox(x + .14, y + .14, 0, .18, .18, .8, '#7a4a30') + slBox(x - .2, y - .2, .7, .86, .86, .75, '#3f9a4c') + slBox(x - .05, y - .05, 1.45, .56, .56, .55, '#57b85a'));
+  [-6, -2.6, .9, 4.4, 15.6, 19.2].forEach((x, i) => (i % 2 ? verde : arbol)(x, D + .35));
+  verde(15.35, .15); arbol(21.3, 5.3); verde(15.35, 7.6);
+  [7.6, 13.4].forEach(x => add(x + D + .8, slBox(x, D + .65, 0, .12, .12, 1.9, '#3a4150') + slBox(x - .14, D + .5, 1.9, .4, .4, .3, '#ffe08a')));
+  const coche = (x, y, col) => add(x + y + 1.4, slBox(x, y, .12, 1.9, .9, .5, col) + slBox(x + .45, y + .06, .62, 1.0, .78, .45, slSh(col, 1.25)) + slQY(x + .55, x + 1.35, y + .845, .7, 1.0, '#cfeaf5', '') + slBox(x + .25, y + .8, 0, .38, .14, .36, '#1d2029') + slBox(x + 1.3, y + .8, 0, .38, .14, .36, '#1d2029'));
+  coche(2, RY + .25, '#f2b632'); coche(16.5, RY + 1.35, '#e5484d');
+  add(9.4 + D + .9, slBox(9.3, D + .75, 0, .12, .12, 1.3, '#3a4150') + slBox(11.0, D + .75, 0, .12, .12, 1.3, '#3a4150') + slBox(9.1, D + .7, 1.3, 2.2, .2, .75, '#3d5c86')
+    + (() => { const [tx, ty] = P(9.42, D + .9, 1.52); return `<text transform="matrix(1 .5 0 1 ${tx.toFixed(1)} ${ty.toFixed(1)})" font-size="9.5" font-weight="900" font-family="system-ui,sans-serif" letter-spacing="2" fill="#fff">AXIS</text>`; })());
+  planta(.2, 4.05); planta(14.4, 5.0); planta(6.8, 10.3);
+  /* personas y bocadillos */
   const bub = [];
   B.forEach(b => {
-    const r = salaRT[b.id], g = slMeta(b, B), e = slEggSpot(b, B), hv = r ? r.hv : g.k === 'huevo' ? 'dentro' : 'rompe';
-    const p = r || e, [sx, sy] = slP(p.x, p.y, 0), [ex, ey] = slP(e.x, e.y, 0), dep = p.x + p.y + .05, tapado = hv !== 'fuera';
+    const r = salaRT[b.id], g = slMeta(b, B), c = slCama(b, B), u = r ? slTumbado(r) : g.k === 'cama' ? 1 : 0;
+    const x = u > .6 ? c.lx : r ? r.x : c.x, y = u > .6 ? c.ly : r ? r.y : c.y;
+    const [sx, sy] = slP(x, y, 0), dep = u > 0 ? c.bx + c.by + 3.2 : x + y + .05;
     const at = `data-act="salaVer" data-id="${b.id}" role="button"`;
-    it.push([e.x + e.y + (tapado ? .06 : -.3), `<g class="sl-ch" id="he-${b.id}" data-dep="${(e.x + e.y + (tapado ? .06 : -.3)).toFixed(3)}" ${at} aria-label="Huevo de ${esc(b.n)}" transform="translate(${ex.toFixed(1)},${ey.toFixed(1)})">${slHuevoSVG(b, r || {hv, t:0, rt:SL_ROMPE})}</g>`, 1]);
-    it.push([dep, `<g class="sl-ch" id="hm-${b.id}" data-dep="${dep.toFixed(3)}" ${at} aria-label="${esc(b.n)}" style="${tapado ? 'display:none' : ''}" transform="translate(${sx.toFixed(1)},${sy.toFixed(1)})"><ellipse class="hm-sh" cx="0" cy="0" rx="10" ry="3.6" fill="rgba(46,37,56,.28)"/><g class="hm-body">${salaHuman(b, 'r' + b.id)}</g></g>`, 1]);
+    it.push([dep, `<g class="sl-ch" id="hm-${b.id}" data-dep="${dep.toFixed(3)}" ${at} aria-label="${esc(b.n)}" transform="translate(${sx.toFixed(1)},${sy.toFixed(1)})"><ellipse class="hm-sh" cx="0" cy="0" rx="${u > 0 ? 0 : 10}" ry="3.6" fill="rgba(46,37,56,.28)"/><g class="hm-body">${salaHuman(b, 'r' + b.id, u >= 1 ? {yaw:0, tilt:90, lift:8.6} : {})}</g><g class="hm-manta">${slManta(b, B, u)}</g></g>`, 1]);
     const pr = salaProg(b), t = slBurbuja(b);
-    const len = (b.n.length + 3 + t.length) * 5.6 + 12, cls = pr.fin ? 'ok' : b.est, by = tapado ? ey - 46 : sy - SL_ALTO - 12;
-    bub.push(`<g class="sl-bub2 ${cls}" id="hb-${b.id}" data-w="${len.toFixed(0)}" ${at} transform="translate(${(tapado ? ex : sx).toFixed(1)},${by.toFixed(1)})"><rect x="${(-len / 2).toFixed(1)}" y="-16" width="${len.toFixed(1)}" height="16" rx="3"/>
-      <polygon points="-4,-.5 4,-.5 0,4"/><text x="0" y="-4.5" text-anchor="middle"><tspan class="sl-bn">${esc(b.n)}</tspan> <tspan data-slbub="${b.id}">${t}</tspan></text></g>`);
+    const len = (b.n.length + 3 + t.length) * 5.6 + 12, cls = pr.fin ? 'ok' : b.est, bx = u > .6 ? sx - 22 : sx, by = u > .6 ? sy - 30 : sy - SL_ALTO - 12;
+    bub.push(`<g class="sl-bub2 ${cls}" id="hb-${b.id}" data-w="${(len * 1.5).toFixed(0)}" ${at} transform="translate(${bx.toFixed(1)},${by.toFixed(1)})"><g transform="scale(1.5)"><rect x="${(-len / 2).toFixed(1)}" y="-16" width="${len.toFixed(1)}" height="16" rx="5"/>
+      <polygon points="-4,-.5 4,-.5 0,4"/><text x="0" y="-4.5" text-anchor="middle"><tspan class="sl-bn">${esc(b.n)}</tspan> <tspan data-slbub="${b.id}">${t}</tspan></text></g></g>`);
   });
   it.sort((a, b2) => a[0] - b2[0]);
-  const x0 = P(0, D)[0] - 14, x1 = P(W, 0)[0] + 14, y0 = P(0, 0, H)[1] - 62, y1 = P(W, D, -.45)[1] + 12;
-  return `<svg class="sl-svg" style="--slw:${(x1 - x0).toFixed(0)}" viewBox="${x0.toFixed(0)} ${y0.toFixed(0)} ${(x1 - x0).toFixed(0)} ${(y1 - y0).toFixed(0)}" xmlns="http://www.w3.org/2000/svg">${s}<g class="sl-items">${it.map(x => x[2] ? x[1] : `<g data-dep="${x[0].toFixed(3)}">${x[1]}</g>`).join('')}</g>${bub.join('')}</svg>`;
+  const x0 = P(X0 - .8, RZ)[0] - 6, x1 = P(W + .6, -.6)[0] + 6, y0 = P(X0, 0, H)[1] - 44, y1 = P(W + .6, RZ, -.55)[1] + 8;
+  return `<svg class="sl-svg" viewBox="${x0.toFixed(0)} ${y0.toFixed(0)} ${(x1 - x0).toFixed(0)} ${(y1 - y0).toFixed(0)}" xmlns="http://www.w3.org/2000/svg">${s}<g class="sl-items">${it.map(x => x[2] ? x[1] : `<g data-dep="${x[0].toFixed(3)}">${x[1]}</g>`).join('')}</g>${bub.join('')}</svg>`;
 }
 function viewSala(){
   if (salaSnap()) save();
@@ -8621,7 +8712,7 @@ function viewSala(){
     const pa = b.est === 'libre' && b.pausa, pt = pa && pa.tid && task(pa.tid);
     const est = b.est === 'trabaja' ? (pr.fin ? 'TERMINADO' : 'EJECUTANDO') : pa ? 'EN PAUSA' : b.est === 'espera' ? (pr.fin ? 'ESPERA CUMPLIDA' : 'EN ESPERA') : slComiendo(b) ? 'COMIENDO' : pj ? 'PREPARADO' : 'LIBRE';
     return `<div class="sl-con ${b.est} ${pa ? 'pausa' : ''} ${pr.fin ? 'fin' : ''}" style="--bc:${b.color}">
-      <div class="sl-con-h"><button class="sl-ava" data-act="salaVer" data-id="${b.id}" aria-label="Abrir ${esc(b.n)}"><svg viewBox="-14 -47 28 32">${salaHuman(b, 'av' + b.id)}</svg></button><b>${esc(b.n)}</b><span class="sl-est">${est}</span></div>
+      <div class="sl-con-h"><button class="sl-ava" data-act="salaVer" data-id="${b.id}" aria-label="Abrir ${esc(b.n)}"><svg viewBox="-12 -42 24 27">${salaHuman(b, 'av' + b.id)}</svg></button><b>${esc(b.n)}</b><span class="sl-est">${est}</span></div>
       <div class="sl-con-l">▸ ${pj ? esc(pj.name) : 'sin proyecto asignado'}${tk ? ` / ${esc(tk.title)}` : ''}${pa ? ` <span class="sl-mut">(quedaban ${slH(pa.resta / 60000)})</span>` : ''}${b.est === 'espera' && b.motivo ? ` <span class="sl-mut">(${esc(b.motivo)})</span>` : ''}</div>
       ${b.est !== 'libre' ? `<div class="sl-bar ${b.est}"><em style="width:${Math.min(100, pr.p * 100).toFixed(1)}%" data-slbar="${b.id}"></em><span data-sltxt="${b.id}">${pr.fin ? (b.est === 'trabaja' ? 'hecho · revísalo' : 'ya puedes seguir') : salaT(pr.resta) + ' · ' + Math.round(pr.p * 100) + ' %'}</span></div>` : ''}
       ${pj ? `<div class="sl-con-l sl-mut">${l.length} tarea${l.length === 1 ? '' : 's'} pendiente${l.length === 1 ? '' : 's'}${l.length ? ': ' + l.slice(0, 3).map(t => esc(t.title)).join(' · ') + (l.length > 3 ? '…' : '') : ''}</div>` : ''}
@@ -8636,7 +8727,7 @@ function viewSala(){
         <div class="sl-scroll" id="slScroll">${salaEscena(B)}</div>
         <div class="sl-hud"><span class="c-t"><b>${tr}</b> ejecutando</span><span class="c-e"><b>${es}</b> programad${es === 1 ? 'a' : 'as'} hoy</span><span><b>${pend}</b> pendientes</span></div>
       </div>
-      <button class="sl-sueno" data-act="salaSueno">🥚 Se duermen a las <b>${salaSueno().d}</b> y rompen el huevo a las <b>${salaSueno().w}</b></button>
+      <button class="sl-sueno" data-act="salaSueno">🛏 Se acuestan a las <b>${salaSueno().d}</b> y se levantan a las <b>${salaSueno().w}</b></button>
       <div class="sl-cons">${B.length ? B.map(cons).join('') : '<p class="muted">La Sala de mando está vacía: añade un MINION con el +.</p>'}</div>
       ${D.log.length ? `<div class="sl-log"><div class="sl-log-h">REGISTRO</div>${D.log.slice(0, 8).map(x => `<div><span>${new Date(x.t).toLocaleString('es-ES', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'})}</span>${esc(x.txt)}</div>`).join('')}</div>` : ''}
     </div>`;
@@ -9052,7 +9143,12 @@ const plT = (d, min) => { const x = parseISO(d); return new Date(x.getFullYear()
 const plMinDe = (d, t) => { const x = new Date(t); return iso(x) === d ? x.getHours() * 60 + x.getMinutes() : t < plA0(d) ? 0 : 1440; };
 const plHHMM = m => String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
 function viewSalaHorario(d){
-  const B = salaD().bichos, L = plDe(d), hoy = TODAY(), ahora = d === hoy ? plMinDe(d, Date.now()) : -1;
+  const BT = salaD().bichos, L = plDe(d), hoy = TODAY(), ahora = d === hoy ? plMinDe(d, Date.now()) : -1;
+  // Con muchos MINIONs: se mira uno a lo ancho, o «Todos» ajustados a la pantalla (nunca columnas que se salen)
+  let ver = S.ui.plB; if (ver !== 'todos' && !BT.some(b => b.id === ver)) ver = BT.length > 3 ? (BT.find(b => L.some(x => x.b.id === b.id)) || BT[0]).id : 'todos';
+  const B = ver === 'todos' ? BT : BT.filter(b => b.id === ver);
+  const quien = BT.length > 1 ? `<div class="ph-quien"><button type="button" class="${ver === 'todos' ? 'on' : ''}" data-act="plVerB" data-id="todos">Todos</button>${BT.map(b => { const n = L.filter(x => x.b.id === b.id).length;
+    return `<button type="button" class="${ver === b.id ? 'on' : ''}" data-act="plVerB" data-id="${b.id}" style="--bc:${esc(b.color)}"><i></i><span>${esc(b.n)}</span>${n ? `<b>${n}</b>` : ''}</button>`; }).join('')}</div>` : '';
   const cols = B.map(b => `<div class="ph-col" data-b="${b.id}">${L.filter(x => x.b.id === b.id).map(x => {
     const a = plMinDe(d, x.at), z = Math.max(a + 5, plMinDe(d, x.fin)), tk = x.tid && task(x.tid), t = tk ? tk.title : x.tt || (project(x.pid) || {}).name || 'Sin nombre';
     return `<div class="ph-card ${x.hecho ? 'hecho' : ''} ${x.ya ? 'ya' : ''} ${z - a < 30 ? 'corta' : ''}" style="--bc:${x.pid ? slPcol(x.pid) : '#56CCF2'};top:${a * PL_PX}px;height:${(z - a) * PL_PX}px" ${x.q ? `data-q="${x.q.id}" data-b="${b.id}"` : x.ya ? `data-ya="1" data-b="${b.id}"` : ''}>
@@ -9062,7 +9158,7 @@ function viewSalaHorario(d){
   const sueltas = plSinOrdenar().filter(t => !t.done && !salaD().bichos.some(b => (b.cola || []).some(q => q.tid === t.id) || (b.est === 'trabaja' && b.tid === t.id)));
   const G = plPendientes(), C = S.ui.plCerr || {};
   const chip = (t, p, sub) => `<div class="ph-tk" style="--bc:${p ? p.color || pColor(p.profileId) : '#56CCF2'}" data-tk="${t ? t.id : ''}" data-pid="${p ? p.id : ''}"><i class="ph-grip" aria-label="Arrastrar al horario">⠿</i><button data-act="${p ? 'plTk' : 'plSuelta'}" data-id="${t ? t.id : ''}" data-pid="${p ? p.id : ''}"><b>${t ? esc(t.title) : '+ Tiempo para el proyecto'}</b>${sub ? `<small>${sub}</small>` : ''}</button></div>`;
-  return `<div class="hor" style="--ph-n:${B.length}">
+  return `<div class="hor ${B.length > 3 ? 'junto' : ''}" style="--ph-n:${B.length}">${quien}
     <div class="ph-scroll" id="phScroll"><div class="ph-in">
       <div class="ph-head"><span></span>${B.map(b => `<div style="--bc:${esc(b.color)}"><i></i>${esc(b.n)}</div>`).join('')}</div>
       <div class="ph-grid" style="height:${1440 * PL_PX}px"><div class="ph-horas">${horas}</div>${cols}
