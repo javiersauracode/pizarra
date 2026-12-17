@@ -1538,6 +1538,33 @@ body.v-sala .sl-win .slw-tiles div:first-child{order:3;background:#55bf5a;border
 body.v-sala .sl-win .slw-pas{width:100%;margin-top:14px}
 body.v-sala .sl-win .slw-sec{color:#3b55c9;text-transform:none;letter-spacing:0;font-size:15px;font-weight:700}
 body.v-sala .sl-win .empty{color:var(--muted);border-color:var(--line)}
+.sl-hoyt{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.sl-hoyt > div{display:flex;flex-direction:column;min-width:0;max-width:100%;padding:6px 10px;border-radius:9px;background:color-mix(in srgb,var(--pc) 14%,#fff);border-left:4px solid var(--pc);line-height:1.2}
+.sl-hoyt > div.ya{background:color-mix(in srgb,var(--pc) 26%,#fff)}
+.sl-hoyt small{font-size:10px;font-weight:600;color:#62709f;font-variant-numeric:tabular-nums}
+.sl-hoyt b{font-size:12.5px;font-weight:700;overflow-wrap:anywhere}
+.sl-foco .sl-con-b .sl-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:40px}
+.sl-info{display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:#3b55c9;color:#fff;font:italic 700 13px/1 Georgia,serif}
+.sl-hnum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sl-hnum > div{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px 4px;border-radius:10px;background:#8ba0da;color:#fff;box-shadow:0 3px 0 #6d81bd}
+.sl-hnum > div.v{background:#55bf5a;box-shadow:0 3px 0 #3c9441}
+.sl-hnum b{font-size:15px;font-weight:700} .sl-hnum small{font-size:10px;opacity:.88}
+.sl-hsec{margin-top:14px;padding:6px 12px;border-radius:12px;background:#fff;box-shadow:0 4px 0 #c9d3ee;color:#1d2247}
+body.v-sala :is(#sheet,.sheet-ghost,.sl-win) .sl-hsec h3{display:flex;align-items:center;gap:8px;margin:6px 0 4px;font-size:15px;font-weight:700;color:#3b55c9}
+.sl-hsec h3 em{font-style:normal;font-size:11px;padding:2px 8px;border-radius:999px;background:#e7ecfa}
+.sl-hsec p{margin:4px 0 10px;font-size:13px;color:#62709f}
+.sl-hrow{display:flex;align-items:center;gap:10px;width:100%;padding:9px 0;text-align:left;color:#1d2247}
+.sl-hrow + .sl-hrow{border-top:2px dashed #dfe3f0}
+.sl-hrow .sl-ava{width:40px;height:40px;flex-basis:40px;cursor:default}
+.sl-hrow .sl-btn{flex:none;width:38px;height:38px;padding:0;border-radius:50%}
+.sl-hrow.linea time{flex:none;width:62px;display:flex;flex-direction:column;padding:5px 0;border-radius:9px;text-align:center;font-size:12px;font-weight:700;color:#1d2247;background:color-mix(in srgb,var(--pc) 16%,#fff);border-left:4px solid var(--pc);font-variant-numeric:tabular-nums}
+.sl-hrow.linea time i{font-style:normal;font-size:10px;font-weight:500;color:#62709f}
+.sl-hrow.linea time.tarde{color:#c4262a;font-size:10px}
+.sl-htx{flex:1;min-width:0;display:flex;flex-direction:column}
+.sl-htx b{font-size:13.5px;font-weight:600;overflow-wrap:anywhere} .sl-htx small{font-size:11.5px;color:#62709f;overflow-wrap:anywhere}
+.sl-htx .sl-bar{margin-top:5px;height:18px} .sl-htx .sl-bar span{line-height:18px;font-size:10px}
+.sl-hmas{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#4a63e7;color:#fff;box-shadow:0 3px 0 #2b3d9f} .sl-hmas .i{width:18px;height:18px}
+.sl-win .sl-hsec + .sl-sueno{margin-top:16px}
 .sl-ch{cursor:pointer} .sl-spr{transform-box:fill-box;transform-origin:bottom center}
 .sl-ch.trabaja .sl-spr{animation:slTecla .36s steps(2) infinite}
 .sl-ch.espera .sl-spr{animation:slRespira 2.4s steps(3) infinite}
@@ -5164,12 +5191,16 @@ const COMIDA_ACTS = {
     b.n = val('slN').trim() || b.n; b.color = val('slC') || b.color; const sk0 = salaSkin(b); b.skin = val('slS') || b.skin; const z = val('slZ'); if ((z === 'gym' || z === 'pista') && b.zona !== z && b.skin === sk0) b.skin = z === 'gym' ? 'gym' : 'arbitro'; if (z) b.zona = z;
     if ($('#slCo')){ if ($('#slCo').checked) b.come = true; else delete b.come; }
     save(); closeSheet(); render(); toast(`${b.n} guardado`); },
+  salaGo(el){ const val = id => ($('#' + id) || {}).value || '', d = val('slId') || TODAY();
+    if (new Date(d + 'T' + (val('slIh') || '00:00')).getTime() > Date.now() + 60000) return actions.salaProgramar(el);
+    if (d !== TODAY()){ toast('Ese día ya ha pasado'); return; }
+    actions.salaEjecutar(el); },
   salaEjecutar(el){ const b = salaBicho(el.dataset.id); if (!b) return; const val = id => ($('#' + id) || {}).value || '', ahora = Date.now(), pid = val('slP');
     if (!pid){ toast('Elige el proyecto'); return; }
     const ini = /^\d\d:\d\d$/.test(val('slIh')) ? new Date(TODAY() + 'T' + val('slIh')).getTime() : ahora;
     if (ini > ahora + 60000){ toast('Esa hora aún no ha llegado: usa «🗓 Programar»'); return; }
     const fin = slFinDe(ini, val('slFt')); if (!fin){ toast('Pon a qué hora acabará'); return; }
-    if (fin <= ahora){ toast('Esa hora de fin ya ha pasado: si ya lo hizo, usa «Apuntar algo que ya hizo» en ✎ MINION'); return; }
+    if (fin <= ahora){ toast('Esa hora de fin ya ha pasado: si ya lo hizo, usa «Apuntar algo que ya hizo» en Aspecto'); return; }
     const tk = val('slT') && task(val('slT')), pn = (project(pid) || {}).name || '';
     if (b.est !== 'libre' && b.ini){ const prev = {...b}, f0 = Math.max(prev.ini, Math.min(ini, ahora)), m = Math.round((f0 - prev.ini) / 60000); // lo que estaba haciendo queda apuntado
       if (m > 0){ salaSesion(prev, m, {fin:f0}); const pt = prev.tid && task(prev.tid); if (pt && pt !== tk) salaFechar(pt, prev.ini, f0); } }
@@ -8983,19 +9014,45 @@ function salaEscena(B){
 let slFoco = null, slSigue = false, slLista = false, slWinSc = 0;
 const slEstado = b => { const pr = salaProg(b), pa = b.est === 'libre' && b.pausa;
   return b.est === 'trabaja' ? (pr.fin ? 'TERMINADO' : 'EJECUTANDO') : pa ? 'EN PAUSA' : slComiendo(b) ? 'COMIENDO' : slDuerme(b) ? 'DURMIENDO' : b.pid ? 'PREPARADO' : 'LIBRE'; };
-function slTarjeta(b){ // qué hace un MINION: en ejecución, programado y sus botones
-  const pj = project(b.pid), pr = salaProg(b), tk = b.tid && task(b.tid), l = pj ? salaPend(pj.id) : [], hoyQ = q => iso(new Date(q.at)) === TODAY();
-  const pa = b.est === 'libre' && b.pausa;
+function slTarjeta(b){ // la ficha al tocar un MINION: quién es, su proyecto, lo de hoy y dos botones
+  const pj = project(b.pid) || (b.pausa && project(b.pausa.pid)), pa = b.est === 'libre' && b.pausa, pr = salaProg(b);
+  const nombre = x => { const t = x.tid && task(x.tid); return t ? t.title : x.tt || (project(x.pid) || {}).name || 'Sin tarea'; };
+  const hoy = [];
+  if (b.est !== 'libre' && b.ini) hoy.push({cuando:`Ahora · hasta las ${slHM(b.ini + b.dur * 60000)}`, txt:nombre(b), pid:b.pid, ya:1});
+  if (pa) hoy.push({cuando:`En pausa · quedaban ${slH(pa.resta / 60000)}`, txt:nombre(pa), pid:pa.pid});
+  (b.cola || []).filter(q => iso(new Date(q.at)) === TODAY()).sort((x, y) => x.at - y.at).forEach(q => hoy.push({cuando:`${slHM(q.at)}–${slHM(q.fin)}`, txt:nombre(q), pid:q.pid}));
+  const pri = pa ? `<button class="sl-btn pri" data-act="salaSeguir" data-id="${b.id}">▶ Seguir</button>`
+    : b.est !== 'libre' ? `<button class="sl-btn pri" data-act="salaTerminar" data-id="${b.id}">✓ Terminar</button>`
+    : `<button class="sl-btn pri" data-act="salaVer" data-id="${b.id}" data-v="eje">▶ Ejecutar</button>`;
   return `<div class="sl-con ${b.est} ${pa ? 'pausa' : ''} ${pr.fin ? 'fin' : ''}" style="--bc:${b.color}">
-      <div class="sl-con-h"><button class="sl-ava" data-act="salaVer" data-id="${b.id}" aria-label="Abrir ${esc(b.n)}"><svg viewBox="-12 -42 24 27">${salaHuman(b, 'av' + b.id)}</svg></button><b>${esc(b.n)}</b><span class="sl-est">${slEstado(b)}</span></div>
-      <div class="sl-con-l">▸ ${pj ? esc(pj.name) : 'sin proyecto asignado'}${tk ? ` / ${esc(tk.title)}` : ''}${pa ? ` <span class="sl-mut">(quedaban ${slH(pa.resta / 60000)})</span>` : ''}</div>
-      ${b.est !== 'libre' ? `<div class="sl-bar ${b.est}"><em style="width:${Math.min(100, pr.p * 100).toFixed(1)}%" data-slbar="${b.id}"></em><span data-sltxt="${b.id}">${pr.fin ? 'hecho · revísalo' : salaT(pr.resta) + ' · ' + Math.round(pr.p * 100) + ' %'}</span></div>` : ''}
-      ${pj ? `<div class="sl-con-l sl-mut">${l.length} tarea${l.length === 1 ? '' : 's'} pendiente${l.length === 1 ? '' : 's'}${l.length ? ': ' + l.slice(0, 3).map(t => esc(t.title)).join(' · ') + (l.length > 3 ? '…' : '') : ''}</div>` : ''}
-      ${(b.cola || []).filter(hoyQ).length ? `<div class="sl-cola">${b.cola.filter(hoyQ).map(q => { const qt = q.tid && task(q.tid); return `<span>🗓 ${slCuando(q.at)}–${slHM(q.fin)} · ${esc(qt ? qt.title : q.tt || (project(q.pid) || {}).name || '')}<button data-act="salaColaQuitar" data-id="${b.id}" data-q="${q.id}" aria-label="Quitar lo programado">×</button></span>`; }).join('')}</div>` : '<div class="sl-con-l sl-mut">🗓 Nada más programado para hoy</div>'}
-      ${(n => n ? `<div class="sl-con-l sl-mut">🗓 ${n} programada${n === 1 ? '' : 's'} para otros días</div>` : '')((b.cola || []).filter(q => !hoyQ(q)).length)}
-      ${b.come ? `<div class="sl-con-l sl-mut">${(c => c ? `🍽 Comiendo (${esc(c.t.n)}) hasta las ${slHM(c.fin)}` : (n => n ? `🍽 Próxima comida: ${esc(n.t.n)} a las ${n.h}` : '🍽 Hoy no quedan comidas con hora')(salaComida(1)))(salaComidaYa())}</div>` : ''}
-      <div class="sl-con-b">${pa ? `<button class="sl-btn pri" data-act="salaSeguir" data-id="${b.id}">▶ Seguir</button><button class="sl-btn" data-act="salaReprog" data-id="${b.id}">🗓 Reprogramar</button>` : b.est === 'libre' ? `<button class="sl-btn pri" data-act="salaVer" data-id="${b.id}" data-v="eje">▶ Ejecutar</button><button class="sl-btn" data-act="salaVer" data-id="${b.id}" data-v="prog">🗓 Programar</button>`
-        : `<button class="sl-btn pri" data-act="salaTerminar" data-id="${b.id}">✓ Terminar</button><button class="sl-btn" data-act="salaPausar" data-id="${b.id}">⏸ Pausar</button><button class="sl-btn" data-act="salaReprog" data-id="${b.id}" aria-label="Reprogramar">🗓</button>`}<button class="sl-btn" data-act="salaVer" data-id="${b.id}" data-v="ed" aria-label="Editar a ${esc(b.n)}">✎</button></div></div>`;
+      <div class="sl-con-h"><span class="sl-ava"><svg viewBox="-12 -42 24 27">${salaHuman(b, 'av' + b.id)}</svg></span><b>${esc(b.n)}</b><span class="sl-est">${slEstado(b)}</span></div>
+      <div class="sl-con-l">▸ ${pj ? esc(pj.name) : 'Sin proyecto asignado'}</div>
+      ${hoy.length ? `<div class="sl-hoyt">${hoy.map(x => `<div class="${x.ya ? 'ya' : ''}" style="--pc:${x.pid ? slPcol(x.pid) : '#8ba0da'}"><small>${x.cuando}</small><b>${esc(x.txt)}</b></div>`).join('')}</div>` : '<div class="sl-con-l sl-mut">Nada programado para hoy</div>'}
+      <div class="sl-con-b">${pri}<button class="sl-btn" data-act="salaVer" data-id="${b.id}" data-v="ed"><span class="sl-info">i</span> Detalles</button></div></div>`;
+}
+function viewSalaHoy(){ // el botón de las tres barritas: cómo va el día, de un vistazo
+  const D = salaD(), B = D.bichos, hoy = TODAY(), ahora = Date.now(), L = plDe(hoy);
+  const tit = x => { const t = x.tid && task(x.tid); return t ? t.title : x.tt || (project(x.pid) || {}).name || 'Sin tarea'; };
+  const pn = x => (project(x.pid) || {}).name || '';
+  const hechas = L.filter(x => x.hecho), queda = L.filter(x => x.q && x.fin > ahora), marcha = B.filter(b => b.est !== 'libre' && b.ini), pausas = B.filter(b => b.est === 'libre' && b.pausa);
+  const minHecho = hechas.reduce((t, x) => t + (x.fin - x.at) / 60000, 0) + marcha.filter(b => b.est === 'trabaja').reduce((t, b) => t + Math.max(0, (ahora - b.ini) / 60000), 0);
+  const minQueda = queda.reduce((t, x) => t + (x.fin - x.at) / 60000, 0);
+  const urg = plPendientes().flatMap(g => g.l.filter(t => t.due && t.due <= hoy).map(t => ({t, p:g.p}))).sort((x, y) => x.t.due < y.t.due ? -1 : 1);
+  const ava = (b, k) => `<span class="sl-ava"><svg viewBox="-12 -42 24 27">${salaHuman(b, k + b.id)}</svg></span>`;
+  const sec = (t, n, html, vacio) => `<div class="sl-hsec"><h3>${t}${n ? ` <em>${n}</em>` : ''}</h3>${html || `<p>${vacio}</p>`}</div>`;
+  const ahoraL = marcha.map(b => { const pr = salaProg(b); return `<div class="sl-hrow" style="--bc:${b.color}">${ava(b, 'ho')}<div class="sl-htx"><b>${esc(tit(b))}</b><small>${esc(b.n)} · ${slHM(b.ini)}–${slHM(b.ini + b.dur * 60000)}</small>
+      <div class="sl-bar"><em style="width:${Math.min(100, pr.p * 100).toFixed(1)}%" data-slbar="${b.id}"></em><span data-sltxt="${b.id}">${pr.fin ? 'hecho · revísalo' : salaT(pr.resta) + ' · ' + Math.round(pr.p * 100) + ' %'}</span></div></div>
+      <button class="sl-btn pri" data-act="salaTerminar" data-id="${b.id}" aria-label="Terminar">✓</button></div>`; }).join('')
+    + pausas.map(b => `<div class="sl-hrow">${ava(b, 'hp')}<div class="sl-htx"><b>${esc(tit(b.pausa))}</b><small>${esc(b.n)} · en pausa, quedaban ${slH(b.pausa.resta / 60000)}</small></div><button class="sl-btn pri" data-act="salaSeguir" data-id="${b.id}" aria-label="Seguir">▶</button></div>`).join('');
+  const quedaL = queda.map(x => `<div class="sl-hrow linea" style="--pc:${x.pid ? slPcol(x.pid) : '#8ba0da'}"><time>${slHM(x.at)}<i>${slHM(x.fin)}</i></time><div class="sl-htx"><b>${esc(tit(x))}</b><small>${esc(x.b.n)}${pn(x) ? ' · ' + esc(pn(x)) : ''}</small></div></div>`).join('');
+  const urgL = urg.map(({t, p}) => `<button class="sl-hrow linea" style="--pc:${p.color || pColor(p.profileId)}" data-act="plTk" data-id="${t.id}" data-pid="${p.id}"><time class="${t.due < hoy ? 'tarde' : ''}">${t.due < hoy ? 'Atrasada' : 'Hoy'}</time><div class="sl-htx"><b>${esc(t.title)}</b><small>${esc(p.name)}</small></div><span class="sl-hmas">${ic('plus')}</span></button>`).join('');
+  const hechoL = hechas.slice().reverse().map(x => `<div class="sl-hrow linea" style="--pc:#55bf5a"><time>${slHM(x.at)}<i>${slHM(x.fin)}</i></time><div class="sl-htx"><b>${esc(tit(x))}</b><small>${esc(x.b.n || '')}${pn(x) ? ' · ' + esc(pn(x)) : ''}</small></div></div>`).join('');
+  return `<div class="sl-hnum"><div class="v"><b>${slH(minHecho)}</b><small>trabajado</small></div><div><b>${slH(minQueda)}</b><small>por delante</small></div><div><b>${hechas.length}</b><small>${hechas.length === 1 ? 'sesión hecha' : 'sesiones hechas'}</small></div></div>
+    ${sec('Ahora mismo', 0, ahoraL, 'Nadie está con nada ahora mismo.')}
+    ${sec('Lo que queda de hoy', queda.length, quedaL, 'No queda nada programado para hoy.')}
+    ${urg.length ? sec('Tocan hoy y no tienen MINION', urg.length, urgL) : ''}
+    ${hechas.length ? sec('Hecho hoy', hechas.length, hechoL) : ''}
+    <button class="sl-sueno" data-act="salaSueno">🛏 Se acuestan a las <b>${salaSueno().d}</b> y se levantan a las <b>${salaSueno().w}</b></button>`;
 }
 function viewSala(){
   if (salaSnap()) save();
@@ -9010,12 +9067,9 @@ function viewSala(){
   let win = '';
   if (tab !== 'sala'){
     queueMicrotask(() => { const w = $('#slWinB'); if (w) w.scrollTop = slWinSc; });
-    const cuerpo = tab === 'plan' ? viewSalaPlan() : tab === 'semana' ? viewSalaSemana()
-      : `<div class="sl-cons">${B.length ? B.map(slTarjeta).join('') : '<p class="muted">La Sala de mando está vacía: añade un MINION con el botón del muñeco.</p>'}</div>
-        <button class="sl-sueno" data-act="salaSueno">🛏 Se acuestan a las <b>${salaSueno().d}</b> y se levantan a las <b>${salaSueno().w}</b></button>
-        ${D.log.length ? `<div class="sl-log"><div class="sl-log-h">REGISTRO</div>${D.log.slice(0, 8).map(x => `<div><span>${new Date(x.t).toLocaleString('es-ES', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'})}</span>${esc(x.txt)}</div>`).join('')}</div>` : ''}`;
+    const cuerpo = tab === 'plan' ? viewSalaPlan() : tab === 'semana' ? viewSalaSemana() : viewSalaHoy();
     win = `<div class="sl-win t-${tab}"><div class="sl-win-b" id="slWinB" onscroll="slWinSc=this.scrollTop">
-      <div class="sl-win-h"><h2>${{plan:'Planificación', semana:'Informe horario', panel:'MINIONS'}[tab]}</h2><button type="button" class="icon-btn" data-act="salaTab" data-v="sala" aria-label="Cerrar">${ic('x')}</button></div>
+      <div class="sl-win-h"><h2>${{plan:'Planificación', semana:'Informe horario', panel:'Hoy'}[tab]}</h2><button type="button" class="icon-btn" data-act="salaTab" data-v="sala" aria-label="Cerrar">${ic('x')}</button></div>
       <div class="sala">${cuerpo}</div></div></div>`;
   }
   return `<div class="sala">
@@ -9025,7 +9079,7 @@ function viewSala(){
             <span title="Ejecutando"><i class="c-t">${SL_IC.play}</i><b>${tr}</b></span><span title="Programadas hoy"><i class="c-e">${SL_IC.plan}</i><b>${es}</b></span><span title="Tareas pendientes"><i class="c-p">${SL_IC.lista}</i><b>${pend}</b></span></div>
           ${slLista ? `<div class="sl-lista">${B.map(b => `<button type="button" data-act="salaFoco" data-id="${b.id}" style="--bc:${b.color}"><span class="sl-ava"><svg viewBox="-12 -42 24 27">${salaHuman(b, 'ls' + b.id)}</svg></span><span><b>${esc(b.n)}</b><small>${slEstado(b)}</small></span></button>`).join('') || '<p>Aún no hay MINIONS.</p>'}</div>`
           : `<div class="sl-chip"><i>${ic('clock')}</i><span id="slHoraYa">${slHM(Date.now())}</span></div><div class="sl-chip"><i class="${tr ? 'on' : ''}"></i>${tr ? 'Activo' : 'En calma'}</div>`}</div>
-        <div class="sl-tools">${tool('salaTab', 'plan', SL_IC.plan, 'Planificación', 'azul')}${tool('salaTab', 'semana', SL_IC.horas, 'Informe horario')}${tool('salaTab', 'panel', SL_IC.lista, 'Todos los MINIONS')}</div>
+        <div class="sl-tools">${tool('salaTab', 'plan', SL_IC.plan, 'Planificación', 'azul')}${tool('salaTab', 'semana', SL_IC.horas, 'Informe horario')}${tool('salaTab', 'panel', SL_IC.lista, 'Cómo va el día')}</div>
         ${foco ? `<div class="sl-foco-w">${B.length > 1 ? `<div class="sl-fles">${flecha(-1, 'MINION anterior')}${flecha(1, 'MINION siguiente')}</div>` : ''}<div class="sl-foco"><button type="button" class="sl-foco-x" data-act="salaAjustar" aria-label="Cerrar">${ic('x')}</button>${slTarjeta(foco)}</div></div>`
         : `${tool('salaNuevo', '', SL_IC.nuevo, 'Nuevo MINION', 'azul grande sl-abi')}${tool('salaAjustar', '', SL_IC.ajustar, 'Ajustar al ancho', 'grande sl-abd sl-fit')}`}
       </div>
@@ -9265,10 +9319,9 @@ const salaComidaYa = () => { const n = Date.now(); if (n - slComC.t > 1000) slCo
 const slComiendo = b => !!(b.come && b.est !== 'trabaja' && salaComidaYa());
 function slGoLbl(){ const g = $('#slGo'), d = $('#slId'), h = $('#slIh'); if (!g || !d || !h) return;
   const t = new Date((d.value || TODAY()) + 'T' + (h.value || '00:00')).getTime(); g.textContent = t > Date.now() + 60000 ? '🗓 Programar' : '▶ Ejecutar'; }
-/* ---- Ficha del MINION (17-12-2026): tres apartados ----
-   ▶ Ejecutar: se pone ya (o desde la hora a la que empezaste hoy) hasta la hora que pongas.
-   🗓 Programar: día y horas; cuando llega el momento se pone solo.
-   ✎ MINION: nombre, color, aspecto, dónde trabaja, si come a las horas de HEALTH.
+/* ---- Detalles del MINION (17-12-2026): dos apartados ----
+   Aspecto: nombre, color, aspecto, dónde trabaja, si come a las horas de HEALTH.
+   Programar: proyecto, tarea, día y horas. Un solo botón: si la hora ya ha llegado dice «Ejecutar»; si es futura, «Programar».
    Si la tarea ya tiene día y horas (en PROYECTOS), se proponen las suyas; lo que hace el MINION se guarda en la tarea (salaFechar). */
 function slDefHoras(b, modo, tid, durR){ // durR: lo que le queda a la tarea que se pausa o reprograma // horas por defecto: las de la tarea si las tiene; si no, ahora (ejecutar) o el primer hueco libre (programar)
   const ahora = Date.now(), tk = tid && task(tid), hoy = TODAY();
@@ -9288,7 +9341,7 @@ function salaHoja(id, v, modo){
   const pid0 = v && 'slP' in v ? v.slP : b.pid, tid0 = v && 'slT' in v ? v.slT : (ocup ? '' : b.tid || '');
   const finA = ocup ? b.ini + b.dur * 60000 : 0, tkA = ocup && b.tid && task(b.tid), pa = !ocup && b.pausa, ptk = pa && pa.tid && task(pa.tid);
   const durR = tid0 && (ocup && b.tid === tid0 ? Math.max(5 * 60000, finA - Date.now()) : pa && pa.tid === tid0 ? pa.resta : 0), h = slDefHoras(b, modo, tid0, durR);
-  const tabs = `<div class="seg sl-modos" role="tablist">${[['eje', '▶ Ejecutar'], ['prog', '🗓 Programar'], ['ed', '✎ MINION']].map(([k, l]) => `<button type="button" class="${modo === k ? 'on' : ''}" data-act="slModo" data-id="${b.id}" data-v="${k}" role="tab">${l}</button>`).join('')}</div>`;
+  const tabs = `<div class="seg sl-modos" role="tablist">${[['ed', 'Aspecto'], [ocup ? 'prog' : 'eje', 'Programar']].map(([k, l]) => `<button type="button" class="${(modo === 'ed') === (k === 'ed') ? 'on' : ''}" data-act="slModo" data-id="${b.id}" data-v="${k}" role="tab">${l}</button>`).join('')}</div>`;
   const ahoraB = ocup ? `<div class="sl-ahora" style="--bc:${slPcol(b.pid)}"><div><small>Ejecutando ahora</small><b>${esc((project(b.pid) || {}).name || '')}${tkA ? ' / ' + esc(tkA.title) : ''}</b></div>
       <div class="sl-ahora-g"><div class="field sl-ahora-f"><label for="slFi">Empezó</label><input type="time" id="slFi" value="${slHM(b.ini)}"></div><div class="field sl-ahora-f"><label for="slFa">Acaba</label><input type="time" id="slFa" value="${slHM(finA)}"></div></div>
       <div class="row-btns sl-ahora-b"><button class="btn ghost sm" data-act="salaHoras" data-id="${b.id}">Guardar horas</button><button class="btn ghost sm" data-act="salaPausar" data-id="${b.id}">⏸ Pausar</button><button class="btn ghost sm" data-act="salaReprog" data-id="${b.id}">🗓 Reprogramar</button><button class="btn sm" data-act="salaTerminar" data-id="${b.id}">✓ Terminar</button></div></div>`
@@ -9304,25 +9357,19 @@ function salaHoja(id, v, modo){
       <label class="field sl-chk"><input type="checkbox" id="slCo" ${b.come ? 'checked' : ''}><span>Va a comer al comedor a las horas de HEALTH</span></label></div>
       <button class="btn ghost sm sl-pas" data-act="salaPasado" data-id="${b.id}">${ic('clock')} Apuntar algo que ya hizo</button>`;
     pie = `<button class="btn ghost danger" data-act="salaBorrar" data-id="${b.id}">Quitar de la sala</button><button class="btn" data-act="salaEditar" data-id="${b.id}">Guardar</button>`;
-  } else if (modo === 'eje'){
-    body = `<div class="fields">${proy}
-      <div class="field half"><label for="slIh">Empieza (hoy)</label><input type="time" id="slIh" value="${slHM(h.i)}"></div>
-      <div class="field half"><label for="slFt">Acabará a las</label><input type="time" id="slFt" value="${slHM(h.f)}"></div></div>
-      <p class="muted small" style="margin:4px 2px 0">Si la tarea ya tiene hora, se ponen las suyas. Si empezaste antes, pon a qué hora. La tarea queda con estas horas en PROYECTOS y en el calendario.${ocup ? ' Lo que está haciendo ahora queda apuntado hasta que empiece esto.' : ''}</p>`;
-    pie = `<span></span><button class="btn" data-act="salaEjecutar" data-id="${b.id}">▶ Ejecutar</button>`;
   } else {
     const cola = (b.cola || []).slice().sort((x, y) => x.at - y.at);
     body = `<div class="fields">${proy}
-      <div class="field"><label for="slId">Día</label><input type="date" id="slId" value="${iso(new Date(h.i))}" min="${TODAY()}"></div>
+      <div class="field"><label for="slId">Día</label><input type="date" id="slId" value="${modo === 'eje' ? TODAY() : iso(new Date(h.i))}" min="${TODAY()}"></div>
       <div class="field half"><label for="slIh">Empieza</label><input type="time" id="slIh" value="${slHM(h.i)}"></div>
       <div class="field half"><label for="slFt">Acabará a las</label><input type="time" id="slFt" value="${slHM(h.f)}"></div></div>
-      <p class="muted small" style="margin:4px 2px 0">Cuando llegue la hora, ${esc(b.n)} se pondrá con ello solo (si está ocupado, en cuanto acabe). Si la tarea ya tiene día y hora, se ponen los suyos; si luego los cambias en PROYECTOS, lo programado se mueve con ella.${tid0 && ((ocup && b.tid === tid0) || (pa && pa.tid === tid0)) ? ' Es la tarea que tenía entre manos: lo hecho hasta ahora queda apuntado y el resto pasa a esta hora.' : ''}</p>
       ${cola.length ? `<div class="sl-sub">Ya programado</div><div class="sl-cola">${cola.map(q => { const qt = q.tid && task(q.tid); return `<span>🗓 ${slCuando(q.at)}–${slHM(q.fin)} · ${esc(qt ? qt.title : (project(q.pid) || {}).name || '')}<button data-act="salaColaQuitar" data-id="${b.id}" data-q="${q.id}" aria-label="Quitar lo programado">×</button></span>`; }).join('')}</div>` : ''}`;
-    pie = `<span></span><button class="btn" data-act="salaProgramar" data-id="${b.id}">🗓 Programar</button>`;
+    pie = `<span></span><button class="btn" id="slGo" data-act="salaGo" data-id="${b.id}">▶ Ejecutar</button>`;
   }
   coHoja(`${coCab(esc(b.n))}${ahoraB}${tabs}<input type="hidden" id="slBid" value="${b.id}"><input type="hidden" id="slMo" value="${modo}">${body}<div class="sheet-f">${pie}</div>`, 'co-ed sl-sheet');
-  slPonVals(v); const mo = $('#slMo'); if (mo) mo.value = modo;
+  slPonVals(v); const mo = $('#slMo'); if (mo) mo.value = modo; slGoLbl();
 }
+['input', 'change'].forEach(t => document.addEventListener(t, e => { if (e.target.id === 'slId' || e.target.id === 'slIh') slGoLbl(); }));
 /* ---- Planificar (16-12-2026): programar el día (o la semana) entero desde todas las tareas pendientes ----
    Sala de mando → «Planificar». Día: lo programado ese día (y lo ya hecho), y debajo todas las tareas pendientes de los proyectos que aún
    no tiene ningún MINION, agrupadas por proyecto. Semana: los 7 días con lo programado y la misma lista. Toca una tarea → eliges MINION,
