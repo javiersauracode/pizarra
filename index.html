@@ -1677,7 +1677,7 @@ body.kb-on .co-pk-ay{display:none}
 .ph-pasado{position:absolute;left:0;right:0;top:0;background:rgba(0,0,0,.28);pointer-events:none;z-index:4}
 .ph-ahora{position:absolute;left:40px;right:0;height:2px;background:#F2C94C;pointer-events:none;z-index:5}
 .ph-card{position:absolute;left:3px;right:7px;z-index:2;box-sizing:border-box;min-height:7px;padding:9px 6px 8px 7px;border-radius:10px;border:1px solid var(--bc);border-left-width:4px;background:color-mix(in srgb,var(--bc) 24%,var(--surface));touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;display:flex;flex-direction:column;gap:1px}
-.ph-card[data-q]{cursor:grab}
+.ph-card[data-q],.ph-card[data-ya]{cursor:grab}
 .ph-card small{font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.1;white-space:nowrap;overflow:hidden}
 .ph-card b{font-size:12px;line-height:1.2;overflow:hidden;min-height:0;overflow-wrap:anywhere}
 .ph-card.corta{padding-top:3px;padding-bottom:2px} .ph-card.corta b{display:none}
@@ -4887,11 +4887,11 @@ const COMIDA_ACTS = {
     const tk = val('slT') && task(val('slT')), r = salaProgramarEn(b, pid, tk, ini, fin); if (r.err){ toast(r.err); return; }
     save(); closeSheet(); render(); toast(`${r.deja ? 'Reprogramada' : 'Programado'}: ${slCuando(ini)} hasta las ${slHM(fin)}`); },
   salaHoras(el){ const b = salaBicho(el.dataset.id); if (!b || b.est === 'libre') return; const val = id => ($('#' + id) || {}).value || '', ahora = Date.now();
-    let ini = b.ini; if (/^\d\d:\d\d$/.test(val('slFi'))){ const t = new Date(iso(new Date(b.ini)) + 'T' + val('slFi')).getTime(); if (t > ahora + 60000){ toast('La hora de empezar no puede ser futura'); return; } ini = t; }
-    const fin = slFinDe(ini, val('slFa')); if (!fin){ toast('Pon a qué hora acaba'); return; }
-    b.ini = ini; b.dur = Math.max(1, (fin - ini) / 60000); b.avisado = fin <= ahora;
-    const tk = b.tid && task(b.tid); if (tk) salaFechar(tk, ini, fin);
-    salaLog(`${b.n}: ${slHM(ini)}–${slHM(fin)}`); save(); closeSheet(); render(); toast(`${b.n}: de ${slHM(ini)} a ${slHM(fin)}${tk ? ' · tarea actualizada en PROYECTOS' : ''}`); },
+    const fin0 = b.ini + b.dur * 60000; let ini = b.ini;
+    if (/^\d\d:\d\d$/.test(val('slFi')) && val('slFi') !== slHM(b.ini)) ini = new Date(iso(new Date(b.ini)) + 'T' + val('slFi')).getTime();
+    let fin = slFinDe(ini, val('slFa')); if (!fin){ toast('Pon a qué hora acaba'); return; }
+    if (val('slFa') === slHM(fin0) && fin0 <= ini) fin = ini + (fin0 - b.ini); // solo has movido el inicio, y más allá del final: dura lo mismo
+    const m = slHorasYa(b, ini, fin); save(); closeSheet(); render(); toast(m); },
   salaPausar(el){ const b = salaBicho(el.dataset.id); if (!b || b.est !== 'trabaja') return; const p = salaParar(b), tk = p.tid && task(p.tid);
     b.pausa = p; salaLog(`${b.n} pausa${tk ? ' «' + tk.title + '»' : ''} · quedaban ${slH(p.resta / 60000)}`); save(); closeSheet(); render();
     toast(`${b.n} en pausa: «▶ Seguir» o «🗓 Reprogramar» cuando quieras`); },
@@ -8864,6 +8864,21 @@ function salaProgramarEn(b, pid, tk, ini, fin){ // programa en la cola del MINIO
   salaLog(`${b.n} tiene programado ${slCuando(ini)}–${slHM(fin)} · ${(project(pid) || {}).name || ''}${tk ? ' / ' + tk.title : ''}`);
   return {deja};
 }
+function slHorasYa(b, ini, fin){ // nuevas horas de lo que está en marcha, sean cuales sean: si empieza más tarde, vuelve a quedar programado; devuelve el aviso
+  const ahora = Date.now(), tk = b.tid && task(b.tid);
+  if (ini > ahora + 60000){
+    const cola = b.cola = Array.isArray(b.cola) ? b.cola : [];
+    cola.push({id:'q' + uid(), at:ini, fin, pid:b.pid, tid:b.tid || ''}); cola.sort((x, y) => x.at - y.at);
+    Object.assign(b, {est:'libre', ini:0, dur:0, avisado:false});
+    if (tk) salaFechar(tk, ini, fin);
+    salaLog(`${b.n}: queda programado ${slCuando(ini)}–${slHM(fin)}`);
+    return `${b.n} empezará ${slCuando(ini)}, hasta las ${slHM(fin)}`;
+  }
+  Object.assign(b, {ini, dur:Math.max(1, (fin - ini) / 60000), avisado:fin <= ahora});
+  if (tk) salaFechar(tk, ini, fin);
+  salaLog(`${b.n}: ${slHM(ini)}–${slHM(fin)}`);
+  return `${b.n}: de ${slHM(ini)} a ${slHM(fin)}${tk ? ' · tarea actualizada en PROYECTOS' : ''}`;
+}
 /* ---- Horario del día (17-12-2026): las tareas se colocan arrastrando ----
    Sala de mando → Planificar → Día. Una columna por MINION y la línea de horas. Se arrastra una tarea desde la bandeja de abajo
    (o una nueva, apuntando solo el nombre) a la columna de quien la va a hacer; la tarjeta se mueve con el dedo (hora y MINION) y
@@ -8880,9 +8895,9 @@ function viewSalaHorario(d){
   const B = salaD().bichos, L = plDe(d), hoy = TODAY(), ahora = d === hoy ? plMinDe(d, Date.now()) : -1;
   const cols = B.map(b => `<div class="ph-col" data-b="${b.id}">${L.filter(x => x.b.id === b.id).map(x => {
     const a = plMinDe(d, x.at), z = Math.max(a + 5, plMinDe(d, x.fin)), tk = x.tid && task(x.tid), t = tk ? tk.title : x.tt || (project(x.pid) || {}).name || 'Sin nombre';
-    return `<div class="ph-card ${x.hecho ? 'hecho' : ''} ${x.ya ? 'ya' : ''} ${z - a < 30 ? 'corta' : ''}" style="--bc:${x.pid ? slPcol(x.pid) : '#56CCF2'};top:${a * PL_PX}px;height:${(z - a) * PL_PX}px" ${x.q ? `data-q="${x.q.id}" data-b="${b.id}"` : ''}>
-      ${x.q ? '<i class="ph-asa ini" data-asa="ini"></i>' : ''}<small>${plHHMM(a)}–${plHHMM(z)}${x.hecho ? ' ✓' : x.ya ? ' ▶' : ''}</small><b>${esc(t)}</b>
-      ${x.q ? `<button class="ph-x" data-act="plQuitar" data-id="${b.id}" data-q="${x.q.id}" aria-label="Quitar del horario">×</button><i class="ph-asa fin" data-asa="fin"></i>` : ''}</div>`; }).join('')}</div>`).join('');
+    return `<div class="ph-card ${x.hecho ? 'hecho' : ''} ${x.ya ? 'ya' : ''} ${z - a < 30 ? 'corta' : ''}" style="--bc:${x.pid ? slPcol(x.pid) : '#56CCF2'};top:${a * PL_PX}px;height:${(z - a) * PL_PX}px" ${x.q ? `data-q="${x.q.id}" data-b="${b.id}"` : x.ya ? `data-ya="1" data-b="${b.id}"` : ''}>
+      ${x.q || x.ya ? '<i class="ph-asa ini" data-asa="ini"></i>' : ''}<small>${plHHMM(a)}–${plHHMM(z)}${x.hecho ? ' ✓' : x.ya ? ' ▶' : ''}</small><b>${esc(t)}</b>
+      ${x.q ? `<button class="ph-x" data-act="plQuitar" data-id="${b.id}" data-q="${x.q.id}" aria-label="Quitar del horario">×</button>` : ''}${x.q || x.ya ? '<i class="ph-asa fin" data-asa="fin"></i>' : ''}</div>`; }).join('')}</div>`).join('');
   const horas = [...Array(24)].map((_, h) => `<span style="top:${h * 60 * PL_PX}px">${String(h).padStart(2, '0')}:00</span>`).join('');
   const sueltas = plSinOrdenar().filter(t => !t.done && !salaD().bichos.some(b => (b.cola || []).some(q => q.tid === t.id) || (b.est === 'trabaja' && b.tid === t.id)));
   const G = plPendientes(), C = S.ui.plCerr || {};
@@ -8933,12 +8948,13 @@ document.addEventListener('pointerdown', e => {
     const dur = tk && tk.time && tk.end && tk.end > tk.time ? Math.max(5, toMin(tk.end) - toMin(tk.time)) : 30;
     x = {tipo:'nueva', tid:tk ? tk.id : '', pid:c.dataset.pid || '', dur, off:Math.min(15, dur / 2), t:tk ? tk.title : (project(c.dataset.pid) || {}).name || '', src:c};
   } else {
-    const card = e.target.closest('.ph-card[data-q]');
+    const card = e.target.closest('.ph-card[data-q], .ph-card[data-ya]');
     if (!card || e.target.closest('.ph-x')) return;
-    const b = salaBicho(card.dataset.b), q = b && (b.cola || []).find(k => k.id === card.dataset.q); if (!q) return;
+    const b = salaBicho(card.dataset.b), ya = !!card.dataset.ya;
+    const q = !b ? null : ya ? (b.est === 'trabaja' && b.ini ? {at:b.ini, fin:b.ini + b.dur * 60000, pid:b.pid, tid:b.tid} : null) : (b.cola || []).find(k => k.id === card.dataset.q); if (!q) return;
     const a = plMinDe(d, q.at), z = plMinDe(d, q.fin), col = card.parentElement, y = (e.clientY - col.getBoundingClientRect().top) / PL_PX;
     const asa = e.target.closest('.ph-asa');
-    x = {tipo:asa ? asa.dataset.asa : 'mover', q:q.id, b0:b.id, tid:q.tid, pid:q.pid, a0:a, z0:z, dur:z - a, off:y - a, t:(card.querySelector('b') || {}).textContent || '', src:card};
+    x = {tipo:asa ? asa.dataset.asa : 'mover', q:q.id, ya, at0:q.at, fin0:q.fin, b0:b.id, tid:q.tid, pid:q.pid, a0:a, z0:z, dur:z - a, off:y - a, t:(card.querySelector('b') || {}).textContent || '', src:card};
   }
   e.preventDefault();
   Object.assign(x, {id:e.pointerId, x:e.clientX, y:e.clientY, x0:e.clientX, y0:e.clientY, movido:false, dest:null});
@@ -8971,10 +8987,11 @@ function plCalcula(){ // dónde caería si se soltara ahora
   let tag = $('#phTag'); if (!tag){ tag = document.createElement('div'); tag.id = 'phTag'; tag.className = 'ph-tag'; document.body.appendChild(tag); }
   const r = sc.getBoundingClientRect(), cols = [...sc.querySelectorAll('.ph-col')];
   const asa = g.tipo === 'ini' || g.tipo === 'fin';
-  let col = asa ? cols.find(c => c.dataset.b === g.b0) : null;
-  if (!asa && g.y > r.top && g.y < r.bottom && g.x > r.left && g.x < r.right)
+  let col = asa || g.ya ? cols.find(c => c.dataset.b === g.b0) : null; // lo que está en marcha no cambia de MINION
+  if (!asa && !g.ya && g.y > r.top && g.y < r.bottom && g.x > r.left && g.x < r.right)
     col = cols.find(c => { const k = c.getBoundingClientRect(); return g.x >= k.left && g.x < k.right; }) || (g.x < r.left + 60 ? cols[0] : null);
   g.dest = null;
+  if (g.ya && !asa && !(g.y > r.top && g.y < r.bottom)) col = null;
   if (!col){ tag.textContent = g.tipo === 'nueva' ? g.t : 'Suelta dentro del horario'; }
   else {
     const y = (g.y - col.getBoundingClientRect().top) / PL_PX, s5 = v => Math.round(v / 5) * 5;
@@ -8982,9 +8999,11 @@ function plCalcula(){ // dónde caería si se soltara ahora
     if (g.tipo === 'ini'){ z = g.z0; a = Math.max(0, Math.min(z - 5, s5(y))); }
     else if (g.tipo === 'fin'){ a = g.a0; z = Math.max(a + 5, Math.min(1440, s5(y))); }
     else { a = Math.max(0, Math.min(1440 - g.dur, s5(y - g.off))); z = a + g.dur; }
-    const b = salaBicho(col.dataset.b), at = plT(d, a), fin = plT(d, z);
+    const b = salaBicho(col.dataset.b); let at = plT(d, a), fin = plT(d, z);
+    if (g.ya){ if (g.tipo === 'ini') fin = g.fin0; else if (g.tipo === 'fin') at = g.at0; else fin = at + (g.fin0 - g.at0); }
     let mal = '';
-    if (at <= Date.now() + 60000) mal = 'Esa hora ya ha pasado';
+    if (g.ya){} // en marcha: la hora que quieras
+    else if (at <= Date.now() + 60000) mal = 'Esa hora ya ha pasado';
     else { const ch = plDe(d).find(x => x.b.id === b.id && !x.hecho && (!x.q || (x.q.id !== g.q && (!g.tid || x.tid !== g.tid))) && !(x.ya && g.tid && x.tid === g.tid) && at < x.fin && x.at < fin);
       if (ch) mal = `Se pisa con ${plHHMM(plMinDe(d, ch.at))}–${plHHMM(plMinDe(d, ch.fin))}`; }
     g.dest = {bid:b.id, a, z, at, fin, mal};
@@ -9007,7 +9026,10 @@ function plSuelta_(e, cancelado){
   if (cancelado || !g.movido || !x){ if (pend) render(); return; }
   if (x.mal){ toast(x.mal); if (pend) render(); return; }
   const b = salaBicho(x.bid); if (!b) return;
-  if (g.tipo === 'nueva'){
+  if (g.ya){
+    if (b.est !== 'trabaja' || b.ini !== g.at0){ render(); return; }
+    toast(slHorasYa(b, x.at, x.fin));
+  } else if (g.tipo === 'nueva'){
     const tk = g.tid && task(g.tid), r = salaProgramarEn(b, tk ? tk.projectId : g.pid, tk, x.at, x.fin);
     if (r.err){ toast(r.err); return; }
   } else {
