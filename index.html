@@ -1444,21 +1444,24 @@ b.ok,.hl-d.ok{color:var(--ok)} b.off,.hl-d.off{color:var(--off)}
 .co-x{width:30px;height:30px;display:grid;place-items:center;border:0;background:none;color:var(--muted);border-radius:8px}
 .co-x .i{width:15px;height:15px}
 /* ---------- Sala de mando (pixel art isométrico) ---------- */
-.sala{--sl-ink:#2e2538;--sl-paper:#fbf7ef;font-variant-numeric:tabular-nums}
-.sl-room{position:relative;margin-top:4px;border-radius:24px;overflow:hidden;padding:48px 0 12px;
-  background:radial-gradient(circle at 12% 18%,rgba(150,170,220,.55),transparent 42%),radial-gradient(circle at 88% 8%,rgba(242,214,160,.6),transparent 38%),radial-gradient(circle at 90% 92%,rgba(244,184,160,.55),transparent 40%),#f3eee4}
-.sl-room::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(46,37,56,.05) 1px,transparent 1px);background-size:5px 5px}
-.sl-scroll{position:relative;z-index:1;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch} .sl-scroll::-webkit-scrollbar{display:none}
-.sl-svg{display:block;width:100%;height:auto}
-.sl-top{position:absolute;top:10px;left:12px;right:12px;display:flex;align-items:center;gap:10px;z-index:2}
-.sl-live{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border-radius:999px;background:#e3f1f4;border:2px solid #b9dbe2;color:var(--sl-ink);font:700 13px/1 "Courier New",ui-monospace,monospace;letter-spacing:.18em}
-.sl-live i{width:10px;height:10px;border-radius:50%;background:#1d8fa6;box-shadow:0 0 0 3px rgba(29,143,166,.25);animation:slPulse 1.6s ease-in-out infinite}
-.sl-cnt{margin-left:auto;font:700 13px "Courier New",ui-monospace,monospace;color:#5d5468;letter-spacing:.06em}
-.sl-add{width:38px;height:38px;border-radius:50%;border:2px solid var(--sl-ink);background:var(--sl-paper);color:var(--sl-ink);display:grid;place-items:center;box-shadow:0 3px 0 var(--sl-ink);cursor:pointer}
-.sl-add svg{width:18px;height:18px}
-.sl-add:active{transform:translateY(2px);box-shadow:0 1px 0 var(--sl-ink)}
-.sl-hud{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:2px;font:700 11.5px "Courier New",ui-monospace,monospace;color:var(--sl-ink)}
-.sl-hud span{padding:4px 10px;border-radius:8px;background:var(--sl-paper);border:2px solid var(--sl-ink)} .sl-hud .c-t b{color:#1f6fd1} .sl-hud .c-e b{color:#b8860b}
+:root{--sl-font:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold","Nunito","Varela Round",system-ui,sans-serif}
+body.v-sala main,body.v-sala main :is(button,input,select,textarea,b,small,span,p,div,label),body.v-sala header{font-family:var(--sl-font)}
+.sala{--sl-ink:#27304a;--sl-paper:#ffffff;--sl-blue:#3f6fe0;--sl-blue-d:#2849a8;font-variant-numeric:tabular-nums}
+.sl-room{position:relative;margin-top:4px;border-radius:24px;overflow:hidden;background:linear-gradient(#9fb4cf,#7f91ad);padding-bottom:10px}
+.sl-scroll{position:relative;z-index:1;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.sl-scroll.zoom{touch-action:none;cursor:grab}
+.sl-svg{display:block;width:100%;height:clamp(290px,44vh,520px)}
+.sl-top{position:absolute;top:10px;left:10px;z-index:2}
+.sl-cnt{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 7px;border-radius:999px;background:rgba(28,32,46,.78);color:#fff;font-size:13px;font-weight:800;letter-spacing:.03em;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.sl-cnt i{display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:#f2b632;color:#fff}
+.sl-cnt i svg{width:17px;height:17px}
+.sl-tools{position:absolute;top:10px;right:10px;z-index:3;display:flex;flex-direction:column;gap:10px}
+.sl-tool{width:46px;height:46px;padding:0;border-radius:50%;border:3px solid #fff;background:linear-gradient(#5a89f2,var(--sl-blue));color:#fff;display:grid;place-items:center;box-shadow:0 4px 0 var(--sl-blue-d),0 6px 12px rgba(0,0,0,.25);cursor:pointer;transition:opacity .2s}
+.sl-tool svg{width:24px;height:24px}
+.sl-tool:active{transform:translateY(3px);box-shadow:0 1px 0 var(--sl-blue-d)}
+.sl-room:not(.zoom) .sl-fit{opacity:.55}
+.sl-hud{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:0 8px;font-size:12px;font-weight:700;color:#fff}
+.sl-hud span{padding:6px 12px;border-radius:999px;background:rgba(28,32,46,.78)} .sl-hud b{font-weight:900} .sl-hud .c-t b{color:#6fe08a} .sl-hud .c-e b{color:#ffd24a}
 .sl-ch{cursor:pointer} .sl-spr{transform-box:fill-box;transform-origin:bottom center}
 .sl-ch.trabaja .sl-spr{animation:slTecla .36s steps(2) infinite}
 .sl-ch.espera .sl-spr{animation:slRespira 2.4s steps(3) infinite}
@@ -1467,29 +1470,30 @@ b.ok,.hl-d.ok{color:var(--ok)} b.off,.hl-d.off{color:var(--off)}
 .sl-eye{animation:slParpadeo 3.6s steps(1) infinite}
 .sl-led{animation:slLuz 1.4s steps(2) infinite}
 .sl-scr{animation:slScr 2.2s steps(3) infinite}
-.sl-bub2{cursor:pointer;font:700 9.5px "Courier New",ui-monospace,monospace}
-.sl-bub2 rect,.sl-bub2 polygon{fill:#fffdf8;stroke:var(--sl-ink);stroke-width:1.2}
+.sl-bub2{cursor:pointer;font:700 9.5px var(--sl-font)}
+.sl-bub2 rect,.sl-bub2 polygon{fill:#fff}
+.sl-bub2 rect{stroke:rgba(39,48,74,.18);stroke-width:.8}
 .sl-bub2 text{fill:var(--sl-ink)} .sl-bub2 .sl-bn{font-weight:900}
 .sl-bub2.espera rect,.sl-bub2.espera polygon{fill:#fdeeb4} .sl-bub2.ok rect,.sl-bub2.ok polygon{fill:#c9f2d8;stroke:#2c8a55} .sl-bub2.ok text{fill:#1e6b40}
 .sl-bub2.libre{opacity:.85}
 .sl-cons{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:14px}
-.sl-con{padding:10px 12px 12px;border-radius:14px;background:var(--sl-paper);border:2px solid var(--sl-ink);box-shadow:0 4px 0 var(--sl-ink);color:var(--sl-ink);font:12.5px/1.45 "Courier New",ui-monospace,monospace}
+.sl-con{padding:10px 12px 12px;border-radius:20px;background:var(--sl-paper);box-shadow:0 4px 0 #b9c3d8;color:var(--sl-ink);font:12.5px/1.45 var(--sl-font)}
 .sl-con-h{display:flex;align-items:center;gap:10px} .sl-con-h b{font-size:15px}
-.sl-ava{width:42px;height:42px;flex:0 0 42px;overflow:hidden;border-radius:10px;border:2px solid var(--sl-ink);background:color-mix(in srgb,var(--bc) 22%,#fff);display:grid;place-items:center;padding:3px;cursor:pointer}
+.sl-ava{width:42px;height:42px;flex:0 0 42px;overflow:hidden;border-radius:14px;border:3px solid var(--sl-blue);background:color-mix(in srgb,var(--bc) 22%,#fff);display:grid;place-items:center;padding:3px;cursor:pointer}
 .sl-ava svg{width:36px;height:46px;margin-top:6px}
 .sl-est{margin-left:auto;font-size:10.5px;font-weight:700;letter-spacing:.06em;padding:2px 8px;border-radius:6px;background:#ebe5d9}
 .sl-con.trabaja .sl-est{background:#d6e6fb;color:#1f5fb4} .sl-con.pausa .sl-est{background:#fde2c4;color:#9a4f0c} .sl-con.espera .sl-est{background:#fdeeb4;color:#8a6408} .sl-con.fin .sl-est{background:#c9f2d8;color:#1e6b40}
 .sl-con-l{margin-top:6px;overflow-wrap:anywhere;font-weight:700} .sl-mut{color:#7a7186;font-weight:400}
-.sl-bar{position:relative;height:18px;margin-top:8px;border-radius:5px;background:#e6dfd1;border:2px solid var(--sl-ink);overflow:hidden}
+.sl-bar{position:relative;height:18px;margin-top:8px;border-radius:999px;background:#e4e9f3;overflow:hidden}
 .sl-bar em{position:absolute;inset:0 auto 0 0;background:repeating-linear-gradient(90deg,#2F80ED 0 8px,#4d97f0 8px 10px);transition:width 1s steps(4)}
 .sl-bar.espera em{background:repeating-linear-gradient(90deg,#f0b92b 0 8px,#f6cf5b 8px 10px)}
 .sl-con.fin .sl-bar em{background:#2BD47D}
-.sl-bar span{position:relative;display:block;text-align:center;font-size:10.5px;font-weight:700;line-height:14px;color:var(--sl-ink)}
+.sl-bar span{position:relative;display:block;text-align:center;font-size:10.5px;font-weight:800;line-height:18px;color:var(--sl-ink)}
 .sl-con-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.sl-btn{font:700 12px "Courier New",ui-monospace,monospace;padding:7px 12px;border-radius:9px;border:2px solid var(--sl-ink);background:#fff;color:var(--sl-ink);box-shadow:0 3px 0 var(--sl-ink);cursor:pointer}
-.sl-btn.pri{background:#2F80ED;color:#fff}
-.sl-btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--sl-ink)}
-.sl-log{margin-top:14px;padding:10px 12px;border-radius:14px;background:#1d1828;border:2px solid var(--sl-ink);font:11.5px/1.6 "Courier New",ui-monospace,monospace;color:#9fe0b4}
+.sl-btn{font:800 12.5px var(--sl-font);padding:8px 14px;border-radius:999px;border:0;background:#edf1f9;color:var(--sl-ink);box-shadow:0 3px 0 #c3cde1;cursor:pointer}
+.sl-btn.pri{background:linear-gradient(#5a89f2,var(--sl-blue));color:#fff;box-shadow:0 3px 0 var(--sl-blue-d)}
+.sl-btn:active{transform:translateY(2px);box-shadow:none}
+.sl-log{margin-top:14px;padding:10px 12px;border-radius:20px;background:rgba(28,32,46,.88);font:11.5px/1.6 var(--sl-font);color:#cfe0ff}
 .sl-log-h{color:#8d84a0;letter-spacing:.12em;margin-bottom:4px;font-weight:700} .sl-log span{color:#6e6684;margin-right:8px}
 @keyframes slPulse{50%{box-shadow:0 0 0 6px rgba(29,143,166,0)}}
 @keyframes slTecla{50%{transform:translateY(-1.5px)}}
@@ -1786,7 +1790,7 @@ body.kb-on .co-pk-ay{display:none}
 .slw-nav{display:flex;align-items:center;gap:10px} .slw-nav div{flex:1;text-align:center;display:flex;flex-direction:column} .slw-nav b{font-size:16px} .slw-nav small{color:var(--muted)}
 .slw-nav button[disabled]{opacity:.3}
 .slw-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
-.slw-tiles div{padding:10px;border-radius:14px;background:var(--sl-paper,#fbf7ef);border:2px solid #2e2538;box-shadow:0 3px 0 #2e2538;color:#2e2538;display:flex;flex-direction:column;font-family:"Courier New",ui-monospace,monospace}
+.slw-tiles div{padding:10px;border-radius:14px;background:#fff;box-shadow:0 3px 0 #b9c3d8;color:#27304a;display:flex;flex-direction:column;font-family:var(--sl-font)}
 .slw-tiles small{font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;font-weight:700} .slw-tiles b{font-size:16px;line-height:1.25;margin:2px 0} .slw-tiles em{font-style:normal;font-size:11px;color:#7a7186}
 .slw-sec{margin:18px 2px 8px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .slw-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;height:150px;padding:10px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
@@ -5064,6 +5068,7 @@ const COMIDA_ACTS = {
     dd[to] = p.id; dd[t] = ''; coTocar(); closeSheet(); render(); toast(`Plan movido a ${coToma(to).n}`); },
   salaVer(el){ salaHoja(el.dataset.id, null, el.dataset.v || ''); },
   slModo(el){ const v = slVals(); ['slMo', 'slIh', 'slFt', 'slId'].forEach(k => delete v[k]); salaHoja(el.dataset.id, v, el.dataset.v); },
+  salaAjustar(){ slZ.s = 1; slVista(); },
   salaNuevo(){ const D = salaD(), n = ['Nano', 'Giga', 'Kilo', 'Mega', 'Tera', 'Zip', 'Lux', 'Rex'].find(x => !D.bichos.some(b => b.n === x)) || 'Minion ' + (D.bichos.length + 1);
     const b = {id:'b' + uid(), n, color:SALA_COL[D.bichos.length % SALA_COL.length], skin:SL_SKINS[D.bichos.length % SL_SKINS.length], pid:'', tid:'', est:'libre'}; D.bichos.push(b); salaLog(n + ' entra en la sala'); save(); render(); salaHoja(b.id); },
   salaEditar(el){ const b = salaBicho(el.dataset.id); if (!b) return; const val = id => ($('#' + id) || {}).value || '';
@@ -8550,6 +8555,70 @@ function slPose(svg, b, r, g, anda, ts, B){
   el.dataset.dep = dep.toFixed(3);
   return {sx:u > .6 ? sx - 22 * u : sx, sy:u > .6 ? sy + SL_ALTO - 30 : sy - Math.max(0, lift), el};
 }
+const SL_IC = {
+  persona:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7.5" r="4.5"/><path d="M3.5 21c0-4.700 3.800-7.500 8.500-7.500s8.500 2.800 8.500 7.500z"/></svg>',
+  nuevo:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9.500" cy="7.500" r="4.300"/><path d="M1.500 21c0-4.500 3.500-7.300 8-7.300s8 2.800 8 7.300z"/><path d="M19 4.500v8M15 8.500h8" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/></svg>',
+  ajustar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V5a2 2 0 0 1 2-2h4M15 3h4a2 2 0 0 1 2 2v4M21 15v4a2 2 0 0 1-2 2h-4M9 21H5a2 2 0 0 1-2-2v-4"/><rect x="8" y="9" width="8" height="6" rx="1.500"/></svg>'};
+const slZ = {s:1, cx:0, cy:0};
+let slG = null, slNoClick = 0;
+function slVista(){
+  const sv = document.querySelector('.sl-svg'); if (!sv || !sv.clientWidth) return;
+  const [bx, by, bw, bh] = sv.dataset.vb.split(' ').map(Number), vw = bw / slZ.s, vh = vw * sv.clientHeight / sv.clientWidth;
+  const lim = (c, o, b, v) => v >= b ? o + b / 2 : Math.max(o + v / 2, Math.min(o + b - v / 2, c));
+  slZ.cx = lim(slZ.cx, bx, bw, vw); slZ.cy = lim(slZ.cy, by, bh, vh);
+  sv.setAttribute('viewBox', [slZ.cx - vw / 2, slZ.cy - vh / 2, vw, vh].map(x => x.toFixed(2)).join(' '));
+  const k = 'scale(' + (1.5 / Math.pow(slZ.s, .75)).toFixed(3) + ')';
+  sv.querySelectorAll('.sl-bub2 > g').forEach(g => g.setAttribute('transform', k));
+  const z = slZ.s > 1.01; sv.parentElement.classList.toggle('zoom', z); sv.closest('.sl-room').classList.toggle('zoom', z);
+}
+function slZoomEn(s, x, y, ux, uy){ // deja el punto (ux, uy) del dibujo bajo el punto (x, y) de la pantalla, a escala s
+  const sv = document.querySelector('.sl-svg'); if (!sv) return;
+  const r = sv.getBoundingClientRect(), bw = +sv.dataset.vb.split(' ')[2];
+  slZ.s = Math.max(1, Math.min(7, s)); const u = bw / slZ.s / r.width;
+  slZ.cx = ux - (x - r.left - r.width / 2) * u; slZ.cy = uy - (y - r.top - r.height / 2) * u; slVista();
+}
+function slPunto(x, y){
+  const sv = document.querySelector('.sl-svg'), r = sv.getBoundingClientRect(), v = sv.viewBox.baseVal, u = v.width / r.width;
+  return [v.x + (x - r.left) * u, v.y + (y - r.top) * u];
+}
+function slGIni(pts){
+  const x = pts.reduce((a, p) => a + p.clientX, 0) / pts.length, y = pts.reduce((a, p) => a + p.clientY, 0) / pts.length;
+  const [ux, uy] = slPunto(x, y);
+  return {n:pts.length, x, y, ux, uy, s:slZ.s, d:pts.length > 1 ? Math.hypot(pts[0].clientX - pts[1].clientX, pts[0].clientY - pts[1].clientY) || 1 : 0, mov:slG ? slG.mov : 0};
+}
+function slGMueve(pts){
+  const x = pts.reduce((a, p) => a + p.clientX, 0) / pts.length, y = pts.reduce((a, p) => a + p.clientY, 0) / pts.length;
+  slG.mov = Math.max(slG.mov, Math.hypot(x - slG.x, y - slG.y), slG.n > 1 ? 99 : 0);
+  slZoomEn(slG.n > 1 ? slG.s * Math.hypot(pts[0].clientX - pts[1].clientX, pts[0].clientY - pts[1].clientY) / slG.d : slZ.s, x, y, slG.ux, slG.uy);
+}
+document.addEventListener('touchstart', e => {
+  if (!e.target.closest || !e.target.closest('.sl-scroll')){ slG = null; return; }
+  if (e.touches.length === 1) slG = null;
+  slG = slGIni([...e.touches].slice(0, 2));
+}, {passive:true});
+document.addEventListener('touchmove', e => {
+  if (!slG || slG.raton) return;
+  if (slG.n < 2 && slZ.s <= 1.01) return; // sin ampliar, un dedo sigue moviendo la página
+  if (e.cancelable) e.preventDefault();
+  slGMueve([...e.touches].slice(0, slG.n));
+}, {passive:false});
+const slGFin = e => {
+  if (!slG || slG.raton) return;
+  if (slG.mov > 6) slNoClick = Date.now();
+  slG = e.touches.length ? slGIni([...e.touches].slice(0, 2)) : null;
+};
+document.addEventListener('touchend', slGFin); document.addEventListener('touchcancel', slGFin);
+['gesturestart', 'gesturechange'].forEach(t => document.addEventListener(t, e => { if (e.target.closest && e.target.closest('.sl-scroll')) e.preventDefault(); }, {passive:false}));
+document.addEventListener('wheel', e => {
+  if (!e.target.closest || !e.target.closest('.sl-scroll') || !(e.ctrlKey || slZ.s > 1.01)) return;
+  e.preventDefault(); const [ux, uy] = slPunto(e.clientX, e.clientY);
+  slZoomEn(slZ.s * Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0015)), e.clientX, e.clientY, ux, uy);
+}, {passive:false});
+document.addEventListener('mousedown', e => { if (slZ.s > 1.01 && e.target.closest && e.target.closest('.sl-scroll')) slG = {...slGIni([e]), raton:1, mov:0}; });
+document.addEventListener('mousemove', e => { if (slG && slG.raton) slGMueve([e]); });
+document.addEventListener('mouseup', () => { if (slG && slG.raton){ if (slG.mov > 6) slNoClick = Date.now(); slG = null; } });
+document.addEventListener('click', e => { if (Date.now() - slNoClick < 450 && e.target.closest && e.target.closest('.sl-scroll')){ e.stopPropagation(); e.preventDefault(); } }, true);
+addEventListener('resize', () => { if (S.ui.view === 'sala') slVista(); });
 function salaAnim(ts){
   if (S.ui.view !== 'sala'){ salaRAF = 0; salaLastT = 0; return; }
   const dt = salaLastT ? Math.max(0, Math.min(.25, (ts - salaLastT) / 1000)) : 0; salaLastT = ts;
@@ -8595,7 +8664,7 @@ function salaEscena(B){
   [[X0, 0, '#2e8a9a'], [0, 5, TEAL], [5, 10, '#d9646a'], [10, 15, '#4f7fb5']].forEach(([a, b, c]) => { s += slQY(a, b, 0, 0, H, c) + slQY(a, b, 0, 0, .7, slSh(c, .72), '') + slQY(a, b, 0, .7, .8, blanco, ''); });
   s += slPoly([P(X0 - .3, -.3, H), P(15, -.3, H), P(15, 0, H), P(X0, 0, H), P(X0, D, H), P(X0 - .3, D, H)], blanco)
      + slPoly([P(X0 - .3, D, H), P(X0, D, H), P(X0, D, 0), P(X0 - .3, D, 0)], '#d9d2c4') + slPoly([P(15, -.3, H), P(15, 0, H), P(15, 0, 0), P(15, -.3, 0)], '#cfc7b8');
-  const letrero = (x, t, col = '#ffffff') => { const [tx, ty] = P(x, .05, 2.78); s += `<text transform="matrix(1 .5 0 1 ${tx.toFixed(1)} ${ty.toFixed(1)})" font-size="10" font-weight="900" font-family="system-ui,sans-serif" letter-spacing="1.3" fill="${col}">${t}</text>`; };
+  const letrero = (x, t, col = '#ffffff') => { const [tx, ty] = P(x, .05, 2.78); s += `<text transform="matrix(1 .5 0 1 ${tx.toFixed(1)} ${ty.toFixed(1)})" font-size="10" font-weight="900" font-family="ui-rounded,'SF Pro Rounded','Arial Rounded MT Bold',system-ui,sans-serif" letter-spacing="1.3" fill="${col}">${t}</text>`; };
   letrero(X0 + 1.4, 'DORMITORIO'); letrero(1.2, 'COCINA'); letrero(6.1, 'COMEDOR'); letrero(10.9, 'TRAIN HARD', '#ffd84d');
   [X0 + .4, X0 + 5.7].forEach(x => { s += slQY(x, x + .9, .02, 1.3, 2.35, blanco) + slQY(x + .08, x + .82, .03, 1.38, 2.27, '#bfe6f2', ''); });
   const planta = (x, y) => add(x + y + .45, slBox(x, y, 0, .42, .42, .42, '#f4f4f1') + slBox(x + .17, y + .17, .42, .08, .08, .4, '#6b4a2f') + slBox(x - .04, y - .04, .75, .5, .5, .34, '#3f9a4c') + slBox(x + .06, y + .06, 1.09, .3, .3, .3, '#57b85a'));
@@ -8680,8 +8749,50 @@ function salaEscena(B){
   const coche = (x, y, col) => add(x + y + 1.4, slBox(x, y, .12, 1.9, .9, .5, col) + slBox(x + .45, y + .06, .62, 1.0, .78, .45, slSh(col, 1.25)) + slQY(x + .55, x + 1.35, y + .845, .7, 1.0, '#cfeaf5', '') + slBox(x + .25, y + .8, 0, .38, .14, .36, '#1d2029') + slBox(x + 1.3, y + .8, 0, .38, .14, .36, '#1d2029'));
   coche(2, RY + .25, '#f2b632'); coche(16.5, RY + 1.35, '#e5484d');
   add(9.4 + D + .9, slBox(9.3, D + .75, 0, .12, .12, 1.3, '#3a4150') + slBox(11.0, D + .75, 0, .12, .12, 1.3, '#3a4150') + slBox(9.1, D + .7, 1.3, 2.2, .2, .75, '#3d5c86')
-    + (() => { const [tx, ty] = P(9.42, D + .9, 1.52); return `<text transform="matrix(1 .5 0 1 ${tx.toFixed(1)} ${ty.toFixed(1)})" font-size="9.5" font-weight="900" font-family="system-ui,sans-serif" letter-spacing="2" fill="#fff">AXIS</text>`; })());
+    + (() => { const [tx, ty] = P(9.42, D + .9, 1.52); return `<text transform="matrix(1 .5 0 1 ${tx.toFixed(1)} ${ty.toFixed(1)})" font-size="9.5" font-weight="900" font-family="ui-rounded,'SF Pro Rounded','Arial Rounded MT Bold',system-ui,sans-serif" letter-spacing="2" fill="#fff">AXIS</text>`; })());
   planta(.2, 4.05); planta(14.4, 5.0); planta(6.8, 10.3);
+  /* accesorios y decoración, como en las referencias */
+  const texto = (x, y, z, t, tam, col) => { const [tx, ty] = P(x, y, z); return `<text transform="matrix(1 .5 0 1 ${tx.toFixed(1)} ${ty.toFixed(1)})" font-size="${tam}" font-weight="900" font-family="ui-rounded,'Arial Rounded MT Bold',system-ui,sans-serif" letter-spacing="1" fill="${col}">${t}</text>`; };
+  const cuadro = (x, z, c1, c2) => { s += slQY(x, x + .75, .025, z, z + .75, '#27304a', '') + slQY(x + .07, x + .68, .03, z + .07, z + .68, c1, '') + slQY(x + .2, x + .55, .035, z + .18, z + .5, c2, ''); };
+  [[X0 + 2.0, '#f7d9c4', '#d9646a'], [X0 + 3.2, '#cfe9f4', '#2f7fb5'], [5.5, '#fff1b8', '#3f9a4c'], [8.9, '#e8dcf7', '#7a5ac9']].forEach(([x, a, b]) => cuadro(x, 1.35, a, b));
+  { const [cx, cy] = P(7.6, .03, 2.05); s += `<g transform="matrix(1 .5 0 1 ${cx.toFixed(1)} ${cy.toFixed(1)})"><circle r="8" fill="#27304a"/><circle r="6.6" fill="#fff"/><path d="M0 0V-4.800M0 0H3.600" stroke="#27304a" stroke-width="1.200" stroke-linecap="round"/></g>`; }
+  s += slQX(X0 + .02, 4.6, 6.4, 1.2, 2.5, '#27304a', '') + slQX(X0 + .03, 4.7, 6.3, 1.3, 2.4, '#bfe6f2', '');
+  [X0 + .15, 14.55].forEach(x => add(x + 1, slBox(x, .04, 2.55, .22, .5, .2, '#e9edf3') + slBox(x + .06, .5, 2.58, .11, .14, .13, '#1d2029')));
+  /* recepción en el salón, con ordenador, teléfono, timbre y postes con cordón */
+  add(6.2 + 9.7, slBox(5.3, 9.25, 0, 1.95, .75, .78, ['#f3e3dc', '#b23a48', '#8f2b37']) + slBox(5.55, 9.35, .78, .5, .45, .42, ['#efe7d2', '#d9cfb5', '#c2b797']) + slQY(5.61, 5.99, 9.805, .88, 1.13, '#2d5b63', 'class="sl-scr"')
+    + slBox(6.35, 9.5, .78, .34, .26, .14, '#2fa58e') + slBox(6.85, 9.55, .78, .2, .2, .16, '#f2b632'));
+  const poste = (x, y) => add(x + y, slBox(x - .14, y - .14, 0, .28, .28, .07, '#c9ced9') + slBox(x - .05, y - .05, .07, .1, .1, .78, '#dfe4ee') + slBox(x - .09, y - .09, .85, .18, .18, .14, '#aab3c5'));
+  [[5.1, 10.55], [6.25, 10.55], [7.2, 10.55]].forEach(([x, y]) => poste(x, y));
+  { const a = P(5.1, 10.55, .78), m = P(5.67, 10.55, .5), b = P(6.25, 10.55, .78), n = P(6.72, 10.55, .5), c = P(7.2, 10.55, .78);
+    add(6.2 + 10.6, `<path d="M${a} Q${m} ${b} Q${n} ${c}" fill="none" stroke="#2fa58e" stroke-width="2" stroke-linecap="round"/>`); }
+  /* lámpara de araña en el comedor */
+  { let g = slBox(7.52, 2.2, 2.35, .06, .06, .85, '#27304a') + slBox(6.95, 2.14, 2.28, 1.2, .16, .12, '#27304a') + slBox(7.47, 1.62, 2.28, .16, 1.2, .12, '#27304a');
+    [[6.95, 2.14], [8.0, 2.14], [7.47, 1.62], [7.47, 2.68]].forEach(([x, y]) => { const [bx, by] = P(x + .08, y + .08, 2.55); g += `<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="7" fill="#fff3b0" opacity=".35"/><circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="3.200" fill="#fff"/>`; });
+    add(7.6 + 4.2, `<g pointer-events="none">${g}</g>`); }
+  /* oficina: máquina de refrescos, fuente de agua y estantería */
+  add(14.5 + 10.55, slBox(14.15, 10.1, 0, .72, .72, 1.75, ['#f06a6f', '#e5484d', '#b8343a']) + slQY(14.25, 14.77, 10.825, .75, 1.55, '#cfeaf5', '') + slQY(14.3, 14.7, 10.83, .2, .45, '#27304a', ''));
+  add(7.95 + 10.4, slBox(7.7, 10.15, 0, .48, .48, 1.0, '#f4f6fa') + slBox(7.75, 10.2, 1.0, .38, .38, .5, '#7fc4ee'));
+  { let g = slBox(7.65, 6.2, 0, .45, 1.15, 1.45, '#8a4b3d'); ['#e5484d', '#f2b632', '#3f79c9', '#3f9a4c', '#d9646a'].forEach((c, i) => { g += slBox(8.1, 6.3 + i * .19, .85, .04, .15, .42, c) + slBox(8.1, 6.3 + i * .19, .25, .04, .15, .42, slSh(c, 1.3)); }); add(7.9 + 6.8, g); }
+  /* dormitorio: alfombra, armario y baúl */
+  s += slFlat(-3.9, 10.55, -.9, 10.95, .03, '#e8a3a3', '');
+  add(-.55 + 10.4, slBox(-.95, 9.75, 0, .78, 1.15, 2.0, ['#9b5a45', '#7a3f35', '#63332b']) + slQX(-.165, 10.3, 10.36, .8, 1.2, '#f2b632', ''));
+  /* entrada: toldo naranja con cartel OPEN */
+  add(11.25 + D + 1.5, slBox(10.45, D + .7, 0, .1, .1, 1.75, '#f6f1e7') + slBox(12.0, D + .7, 0, .1, .1, 1.75, '#f6f1e7') + slBox(10.3, D - .1, 1.75, 1.95, 1.05, .28, ['#f59a3f', '#e07a2c', '#bf6421'])
+    + slBox(10.75, D + .93, 1.3, 1.05, .08, .42, '#1f4d3f') + texto(10.84, D + 1.02, 1.4, 'OPEN', 8.5, '#6fe08a'));
+  s += slFlat(10.6, D + .05, 11.95, D + 1.05, .03, '#a8434e', '');
+  /* la acera: setos, banco, boca de riego, papelera y el taxi */
+  [-4.6, -.7, 2.6, 6.0, 17.3].forEach(x => add(x + D + .8, slBox(x, D + .25, 0, 1.15, .42, .42, '#3f9a4c') + slBox(x + .3, D + .3, .42, .5, .3, .18, '#57b85a')));
+  add(13.6 + D + 1.1, slBox(12.75, D + .55, .28, 1.3, .38, .1, '#b8834f') + slBox(12.75, D + .5, .38, 1.3, .1, .42, '#b8834f') + slBox(12.85, D + .6, 0, .12, .28, .28, '#3a4150') + slBox(13.82, D + .6, 0, .12, .28, .28, '#3a4150'));
+  add(5.3 + D + 1.1, slBox(5.25, D + .75, 0, .26, .26, .55, '#e5484d') + slBox(5.19, D + .69, .55, .38, .38, .16, '#ff7a7f'));
+  add(14.5 + D + 1.1, slBox(14.45, D + .65, 0, .38, .38, .6, '#2fa58e') + slBox(14.4, D + .6, .6, .48, .48, .1, '#1f6f60'));
+  add(2.9 + RY + 1.6, slBox(2.75, RY + .55, 1.07, .45, .3, .2, '#27304a') + [0, 1, 2, 3, 4, 5].map(i => slQY(2.05 + i * .3, 2.2 + i * .3, RY + 1.155, .36, .5, '#27304a', '')).join(''));
+  /* la ciudad, detrás de la casa */
+  const edificio = (x0, x1, y0, h, col, i) => { let g = slBox(x0, y0, 0, x1 - x0, -.75 - y0, h, col) + slBox(x0 - .08, y0 - .08, h, x1 - x0 + .16, -.59 - y0, .22, '#e9e2d6');
+    for (let z = H + .5; z < h - .6; z += 1.15) for (let x = x0 + .4; x < x1 - .7; x += 1.25) g += slQY(x, x + .7, -.745, z, z + .7, slRnd(x * 3 + z + i) > .6 ? '#ffe08a' : '#bfe0ee', '');
+    if (i % 2) g += slBox(x0 + .8, y0 + .6, h + .22, 1.1, .9, .6, '#c9ced9'); else g += slBox(x1 - 1.6, y0 + .7, h + .22, .8, .8, 1.0, '#7a4a30');
+    return g; };
+  const ciudad = [[X0 - .8, -2.2, 6.0, '#c96a4a'], [-2.0, 4.2, 7.3, '#8fa9a0'], [4.4, 9.6, 6.3, '#b9524c'], [9.8, 15.2, 7.6, '#d99a5b'], [15.4, W + .6, 5.4, '#7f93b5']].map(([a, b, h, c], i) => edificio(a, b, -3.7, h, c, i)).join('');
+  s = slFlat(X0 - .8, -3.9, W + .6, -.6, 0, '#cdd0d8', '') + ciudad + s;
   /* personas y bocadillos */
   const bub = [];
   B.forEach(b => {
@@ -8696,8 +8807,8 @@ function salaEscena(B){
       <polygon points="-4,-.5 4,-.5 0,4"/><text x="0" y="-4.5" text-anchor="middle"><tspan class="sl-bn">${esc(b.n)}</tspan> <tspan data-slbub="${b.id}">${t}</tspan></text></g></g>`);
   });
   it.sort((a, b2) => a[0] - b2[0]);
-  const x0 = P(X0 - .8, RZ)[0] - 6, x1 = P(W + .6, -.6)[0] + 6, y0 = P(X0, 0, H)[1] - 44, y1 = P(W + .6, RZ, -.55)[1] + 8;
-  return `<svg class="sl-svg" viewBox="${x0.toFixed(0)} ${y0.toFixed(0)} ${(x1 - x0).toFixed(0)} ${(y1 - y0).toFixed(0)}" xmlns="http://www.w3.org/2000/svg">${s}<g class="sl-items">${it.map(x => x[2] ? x[1] : `<g data-dep="${x[0].toFixed(3)}">${x[1]}</g>`).join('')}</g>${bub.join('')}</svg>`;
+  const x0 = P(X0 - .8, RZ)[0] - 6, x1 = P(W + .6, -.6)[0] + 6, y0 = Math.min(P(X0 - .8, -3.7, 7.3)[1], P(9.8, -3.7, 8.9)[1]) - 6, y1 = P(W + .6, RZ, -.55)[1] + 8;
+  return `<svg class="sl-svg" data-vb="${[x0, y0, x1 - x0, y1 - y0].map(v => v.toFixed(0)).join(' ')}" viewBox="${x0.toFixed(0)} ${y0.toFixed(0)} ${(x1 - x0).toFixed(0)} ${(y1 - y0).toFixed(0)}" xmlns="http://www.w3.org/2000/svg">${s}<g class="sl-items">${it.map(x => x[2] ? x[1] : `<g data-dep="${x[0].toFixed(3)}">${x[1]}</g>`).join('')}</g>${bub.join('')}</svg>`;
 }
 function viewSala(){
   if (salaSnap()) save();
@@ -8723,12 +8834,14 @@ function viewSala(){
         : `<button class="sl-btn pri" data-act="salaTerminar" data-id="${b.id}">✓ Terminar</button><button class="sl-btn" data-act="salaPausar" data-id="${b.id}">⏸ Pausar</button><button class="sl-btn" data-act="salaReprog" data-id="${b.id}" aria-label="Reprogramar">🗓</button>`}<button class="sl-btn" data-act="salaVer" data-id="${b.id}" data-v="ed" aria-label="Editar a ${esc(b.n)}">✎</button></div></div>`; };
   return tabs + `<div class="sala">
       <div class="sl-room">
-        <div class="sl-top"><span class="sl-live"><i></i>LIVE</span><span class="sl-cnt">${B.length} MINION${B.length === 1 ? '' : 'S'}</span><button class="sl-add" data-act="salaNuevo" aria-label="Nuevo MINION">${ic('plus')}</button></div>
+        <div class="sl-top"><span class="sl-cnt"><i>${SL_IC.persona}</i>${B.length} MINION${B.length === 1 ? '' : 'S'}</span></div>
+        <div class="sl-tools"><button type="button" class="sl-tool sl-fit" data-act="salaAjustar" aria-label="Ajustar al ancho de la pantalla" title="Ajustar al ancho">${SL_IC.ajustar}</button>
+          <button type="button" class="sl-tool" data-act="salaNuevo" aria-label="Nuevo MINION" title="Nuevo MINION">${SL_IC.nuevo}</button></div>
         <div class="sl-scroll" id="slScroll">${salaEscena(B)}</div>
         <div class="sl-hud"><span class="c-t"><b>${tr}</b> ejecutando</span><span class="c-e"><b>${es}</b> programad${es === 1 ? 'a' : 'as'} hoy</span><span><b>${pend}</b> pendientes</span></div>
       </div>
       <button class="sl-sueno" data-act="salaSueno">🛏 Se acuestan a las <b>${salaSueno().d}</b> y se levantan a las <b>${salaSueno().w}</b></button>
-      <div class="sl-cons">${B.length ? B.map(cons).join('') : '<p class="muted">La Sala de mando está vacía: añade un MINION con el +.</p>'}</div>
+      <div class="sl-cons">${B.length ? B.map(cons).join('') : '<p class="muted">La Sala de mando está vacía: añade un MINION con el botón del muñeco, arriba a la derecha de la sala.</p>'}</div>
       ${D.log.length ? `<div class="sl-log"><div class="sl-log-h">REGISTRO</div>${D.log.slice(0, 8).map(x => `<div><span>${new Date(x.t).toLocaleString('es-ES', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'})}</span>${esc(x.txt)}</div>`).join('')}</div>` : ''}
     </div>`;
 }
@@ -9402,7 +9515,7 @@ function render(){
   else if (v === 'habitos'){ title = 'HÁBITOS'; html = viewHabitos(); }
   else if (v === 'health'){ title = 'HEALTH'; html = viewHealth(); }
   else if (v === 'dinero'){ title = 'FINANZAS'; html = viewDinero(); }
-  else if (v === 'sala'){ title = 'SALA DE MANDO'; html = viewSala(); if (!salaTick) salaTick = setInterval(salaReloj, 1000); if (!salaRAF) salaRAF = requestAnimationFrame(salaAnim);
+  else if (v === 'sala'){ title = 'SALA DE MANDO'; html = viewSala(); queueMicrotask(slVista); if (!salaTick) salaTick = setInterval(salaReloj, 1000); if (!salaRAF) salaRAF = requestAnimationFrame(salaAnim);
     requestAnimationFrame(() => { const e = $('#slScroll'); if (!e) return; e.scrollLeft = salaScrollX != null ? salaScrollX : (e.scrollWidth - e.clientWidth) / 2; e.onscroll = () => { salaScrollX = e.scrollLeft; }; }); }
   else if (v === 'ajustes' || v === 'perfiles' || v === 'avisos'){ S.ui.view = 'ajustes'; title = 'Configuración'; html = viewAjustes(); }
   else if (v === 'proyecto'){
@@ -9417,6 +9530,7 @@ function render(){
   $('#tbActs').innerHTML = v === 'health' ? `<button class="icon-btn tb-help ${healthHelpPendiente() ? 'pend' : ''}" data-act="healthHelp" aria-label="Ayuda e información de esta pestaña">${ic('help')}</button>` : '';
   paintHealthHelp();
   $('#view').dataset.v = S.ui.view; // permite anchos distintos por vista
+  document.body.classList.toggle('v-sala', S.ui.view === 'sala');
   $('#fab').style.display = VIS || S.ui.view === 'health' || S.ui.view === 'sala' && S.ui.slTab === 'plan' || S.ui.view === 'ajustes' &&!['perfiles', 'hojas'].includes(S.ui.setTab) ? 'none' : ''; // el + solo donde crea algo
   $('#view').innerHTML = avisosBanner() + html;
   plTrasRender();
@@ -10850,7 +10964,11 @@ const actions = {
     if (v === 'proyecto'){ const p = project(S.ui.projectId); if (p && p.roadmap) createMenu(p); else taskForm(null, S.ui.projectId, ''); }
     else if (v === 'ajustes'){ if (S.ui.setTab === 'hojas') actions.libNew(); else profileForm(); }
     else if (v === 'dinero') dnMovEditar(null);
-    else if (v === 'sala') actions.salaNuevo();
+    else if (v === 'sala'){ // nueva tarea, en el proyecto que elijas o sin proyecto («Por ordenar»)
+      if (!S.projects.length){ taskForm(null, ''); return; }
+      openForm({title:'Nueva tarea', values:{pid:''}, fields:[{key:'pid', label:'¿En qué proyecto?', type:'select', options:[{v:'', l:'Sin proyecto todavía (Por ordenar)'}, ...S.projects.map(p => ({v:p.id, l:p.name}))]}],
+        onSave: x => setTimeout(() => taskForm(null, x.pid), 340)});
+    }
     else if (v === 'health'){ if (S.health.tab === 'nutricion'){ if (AND && (andJSON('sparkyStatus') || {}).conectado) actions.sparkySync(); else if (AND) actions.sparkyForm(); else actions.nutriImport(); } else if (S.health.tab === 'macros') actions.macroEdit(); else if (S.health.tab === 'pasos') actions.stepsEdit(); else actions.healthEdit(); }
     else if (v === 'habitos'){ // nuevo hábito: en la hoja de ruta del proyecto que elijas
       const ps = S.projects.filter(p => p.roadmap);
