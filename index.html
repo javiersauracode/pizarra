@@ -1725,9 +1725,9 @@ body.kb-on .co-pk-ay{display:none}
 .ph-quien b{min-width:18px;padding:1px 5px;border-radius:9px;background:var(--surface2);font-size:11px;text-align:center}
 .ph-quien button.on{color:var(--text);border-color:var(--bc,var(--text));background:color-mix(in srgb,var(--bc,#888) 18%,var(--surface))}
 .hor.junto .ph-head div{flex-direction:column;gap:3px;font-size:10px;padding:6px 1px;text-overflow:ellipsis}
-.hor.junto .ph-card{left:1px;right:2px;padding:8px 2px 7px 3px;border-left-width:3px;border-radius:8px}
-.hor.junto .ph-card small{font-size:8.5px;letter-spacing:-.03em}
-.hor.junto .ph-card b{font-size:9.5px}
+.hor.junto .ph-cita{left:1px;right:2px;padding:8px 2px 7px 3px;border-left-width:3px;border-radius:8px}
+.hor.junto .ph-cita small{font-size:8.5px;letter-spacing:-.03em}
+.hor.junto .ph-cita b{font-size:9.5px}
 .hor.junto .ph-x{display:none}
 .hor.junto .ph-asa{right:0} .hor.junto .ph-asa::after{left:50%;width:18px}
 .ph-head{position:sticky;top:0;z-index:6;display:grid;grid-template-columns:46px repeat(var(--ph-n),minmax(0,1fr));background:var(--surface2);border-bottom:1px solid var(--line)}
@@ -1737,19 +1737,19 @@ body.kb-on .co-pk-ay{display:none}
 .ph-col{position:relative;border-left:1px solid var(--line);min-width:0}
 .ph-pasado{position:absolute;left:0;right:0;top:0;background:rgba(0,0,0,.28);pointer-events:none;z-index:4}
 .ph-ahora{position:absolute;left:40px;right:0;height:2px;background:#F2C94C;pointer-events:none;z-index:5}
-.ph-card{position:absolute;left:3px;right:7px;z-index:2;box-sizing:border-box;min-height:7px;padding:9px 6px 8px 7px;border-radius:10px;border:1px solid var(--bc);border-left-width:4px;background:color-mix(in srgb,var(--bc) 24%,var(--surface));touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;display:flex;flex-direction:column;gap:1px}
-.ph-card[data-q],.ph-card[data-ya]{cursor:grab}
-.ph-card small{font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.1;white-space:nowrap;overflow:hidden}
-.ph-card b{font-size:12px;line-height:1.2;overflow:hidden;min-height:0;overflow-wrap:anywhere}
-.ph-card.corta{padding-top:3px;padding-bottom:2px} .ph-card.corta b{display:none}
-.ph-card.hecho{opacity:.45} .ph-card.ya{box-shadow:0 0 0 2px var(--bc)}
+.ph-cita{position:absolute;left:3px;right:7px;z-index:2;box-sizing:border-box;min-height:7px;padding:9px 6px 8px 7px;border-radius:10px;border:1px solid var(--bc);border-left-width:4px;background:color-mix(in srgb,var(--bc) 24%,var(--surface));touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;display:flex;flex-direction:column;gap:1px}
+.ph-cita[data-q],.ph-cita[data-ya]{cursor:grab}
+.ph-cita small{font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.1;white-space:nowrap;overflow:hidden}
+.ph-cita b{font-size:12px;line-height:1.2;overflow:hidden;min-height:0;overflow-wrap:anywhere}
+.ph-cita.corta{padding-top:3px;padding-bottom:2px} .ph-cita.corta b{display:none}
+.ph-cita.hecho{opacity:.45} .ph-cita.ya{box-shadow:0 0 0 2px var(--bc)}
 .ph-asa{position:absolute;left:0;right:30px;height:16px;z-index:3;cursor:ns-resize;touch-action:none}
 .ph-asa::after{content:"";position:absolute;left:calc(50% + 15px);width:28px;height:4px;margin-left:-14px;border-radius:3px;background:var(--text);opacity:.55}
 .ph-asa.ini{top:-7px} .ph-asa.ini::after{top:9px}
 .ph-asa.fin{bottom:-9px} .ph-asa.fin::after{bottom:11px}
-.ph-card.corta .ph-asa{height:12px} .ph-card.corta .ph-asa.ini{top:-10px} .ph-card.corta .ph-asa.fin{bottom:-11px}
+.ph-cita.corta .ph-asa{height:12px} .ph-cita.corta .ph-asa.ini{top:-10px} .ph-cita.corta .ph-asa.fin{bottom:-11px}
 .ph-x{position:absolute;top:0;right:0;width:28px;height:28px;z-index:4;display:grid;place-items:center;font-size:17px;line-height:1;color:var(--muted)}
-.ph-card.corta .ph-x{height:100%;min-height:18px}
+.ph-cita.corta .ph-x{height:100%;min-height:18px}
 .ph-origen{opacity:.4}
 .ph-fantasma{position:absolute;left:2px;right:3px;z-index:5;border-radius:10px;border:2px dashed #2BD47D;background:rgba(43,212,125,.2);pointer-events:none;box-sizing:border-box}
 .ph-fantasma.mal{border-color:#F2C94C;background:rgba(242,201,76,.2)}
@@ -9415,7 +9415,7 @@ function viewSalaHorario(d){
     return `<button type="button" class="${ver === b.id ? 'on' : ''}" data-act="plVerB" data-id="${b.id}" style="--bc:${esc(b.color)}"><i></i><span>${esc(b.n)}</span>${n ? `<b>${n}</b>` : ''}</button>`; }).join('')}</div>` : '';
   const cols = B.map(b => `<div class="ph-col" data-b="${b.id}">${L.filter(x => x.b.id === b.id).map(x => {
     const a = plMinDe(d, x.at), z = Math.max(a + 5, plMinDe(d, x.fin)), tk = x.tid && task(x.tid), t = tk ? tk.title : x.tt || (project(x.pid) || {}).name || 'Sin nombre';
-    return `<div class="ph-card ${x.hecho ? 'hecho' : ''} ${x.ya ? 'ya' : ''} ${z - a < 30 ? 'corta' : ''}" style="--bc:${x.pid ? slPcol(x.pid) : '#56CCF2'};top:${a * PL_PX}px;height:${(z - a) * PL_PX}px" ${x.q ? `data-q="${x.q.id}" data-b="${b.id}"` : x.ya ? `data-ya="1" data-b="${b.id}"` : ''}>
+    return `<div class="ph-cita ${x.hecho ? 'hecho' : ''} ${x.ya ? 'ya' : ''} ${z - a < 30 ? 'corta' : ''}" style="--bc:${x.pid ? slPcol(x.pid) : '#56CCF2'};top:${a * PL_PX}px;height:${(z - a) * PL_PX}px" ${x.q ? `data-q="${x.q.id}" data-b="${b.id}"` : x.ya ? `data-ya="1" data-b="${b.id}"` : ''}>
       ${x.q || x.ya ? '<i class="ph-asa ini" data-asa="ini"></i>' : ''}<small>${plHHMM(a)}–${plHHMM(z)}${x.hecho ? ' ✓' : x.ya ? ' ▶' : ''}</small><b>${esc(t)}</b>
       ${x.q ? `<button class="ph-x" data-act="plQuitar" data-id="${b.id}" data-q="${x.q.id}" aria-label="Quitar del horario">×</button>` : ''}${x.q || x.ya ? '<i class="ph-asa fin" data-asa="fin"></i>' : ''}</div>`; }).join('')}</div>`).join('');
   const horas = [...Array(24)].map((_, h) => `<span style="top:${h * 60 * PL_PX}px">${String(h).padStart(2, '0')}:00</span>`).join('');
@@ -9468,7 +9468,7 @@ document.addEventListener('pointerdown', e => {
     const dur = tk && tk.time && tk.end && tk.end > tk.time ? Math.max(5, toMin(tk.end) - toMin(tk.time)) : 30;
     x = {tipo:'nueva', tid:tk ? tk.id : '', pid:c.dataset.pid || '', dur, off:Math.min(15, dur / 2), t:tk ? tk.title : (project(c.dataset.pid) || {}).name || '', src:c};
   } else {
-    const card = e.target.closest('.ph-card[data-q], .ph-card[data-ya]');
+    const card = e.target.closest('.ph-cita[data-q], .ph-cita[data-ya]');
     if (!card || e.target.closest('.ph-x')) return;
     const b = salaBicho(card.dataset.b), ya = !!card.dataset.ya;
     const q = !b ? null : ya ? (b.est === 'trabaja' && b.ini ? {at:b.ini, fin:b.ini + b.dur * 60000, pid:b.pid, tid:b.tid} : null) : (b.cola || []).find(k => k.id === card.dataset.q); if (!q) return;
