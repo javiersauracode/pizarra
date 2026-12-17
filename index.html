@@ -1447,21 +1447,39 @@ b.ok,.hl-d.ok{color:var(--ok)} b.off,.hl-d.off{color:var(--off)}
 :root{--sl-font:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold","Nunito","Varela Round",system-ui,sans-serif}
 body.v-sala main,body.v-sala main :is(button,input,select,textarea,b,small,span,p,div,label),body.v-sala header{font-family:var(--sl-font)}
 .sala{--sl-ink:#27304a;--sl-paper:#ffffff;--sl-blue:#3f6fe0;--sl-blue-d:#2849a8;font-variant-numeric:tabular-nums}
-.sl-room{position:relative;margin-top:4px;border-radius:24px;overflow:hidden;background:linear-gradient(#9fb4cf,#7f91ad);padding-bottom:10px}
-.sl-scroll{position:relative;z-index:1;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.sl-scroll.zoom{touch-action:none;cursor:grab}
-.sl-svg{display:block;width:100%;height:clamp(290px,44vh,520px)}
-.sl-top{position:absolute;top:10px;left:10px;z-index:2}
-.sl-cnt{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 7px;border-radius:999px;background:rgba(28,32,46,.78);color:#fff;font-size:13px;font-weight:800;letter-spacing:.03em;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+body.v-sala main{padding-bottom:0}
+.sl-room{position:relative;border-radius:24px;overflow:hidden;background:#79b84f;height:70vh}
+.sl-scroll{position:absolute;inset:0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.sl-room.zoom .sl-scroll{cursor:grab}
+.sl-svg{display:block;width:100%;height:100%}
+.sl-top{position:absolute;top:10px;left:10px;z-index:4;display:flex;flex-direction:column;align-items:flex-start;gap:8px;max-width:calc(100% - 76px)}
+.sl-cnt{display:inline-flex;align-items:center;gap:7px;padding:6px 9px 6px 7px;border-radius:999px;border:0;background:rgba(28,32,46,.82);color:#fff;font:800 13px var(--sl-font);letter-spacing:.03em;box-shadow:0 2px 6px rgba(0,0,0,.25);cursor:pointer}
 .sl-cnt i{display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:#f2b632;color:#fff}
 .sl-cnt i svg{width:17px;height:17px}
+.sl-cnt em{display:grid;transform:rotate(90deg);transition:transform .2s} .sl-cnt em.ab{transform:rotate(-90deg)} .sl-cnt em svg{width:16px;height:16px}
+.sl-lista{display:flex;flex-direction:column;gap:6px;width:215px;max-width:100%;max-height:46vh;overflow-y:auto;overscroll-behavior:contain;padding:8px;border-radius:20px;background:rgba(28,32,46,.88);box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.sl-lista button{display:flex;align-items:center;gap:10px;padding:5px;border-radius:14px;border:0;background:rgba(255,255,255,.08);color:#fff;text-align:left;font-family:var(--sl-font);cursor:pointer}
+.sl-lista button>span:last-child{display:flex;flex-direction:column;min-width:0}
+.sl-lista b{font-size:14px} .sl-lista small{font-size:10.5px;letter-spacing:.06em;color:#aebbe0;font-weight:700}
+.sl-lista p{margin:4px;color:#fff;font-size:13px}
 .sl-tools{position:absolute;top:10px;right:10px;z-index:3;display:flex;flex-direction:column;gap:10px}
 .sl-tool{width:46px;height:46px;padding:0;border-radius:50%;border:3px solid #fff;background:linear-gradient(#5a89f2,var(--sl-blue));color:#fff;display:grid;place-items:center;box-shadow:0 4px 0 var(--sl-blue-d),0 6px 12px rgba(0,0,0,.25);cursor:pointer;transition:opacity .2s}
 .sl-tool svg{width:24px;height:24px}
 .sl-tool:active{transform:translateY(3px);box-shadow:0 1px 0 var(--sl-blue-d)}
 .sl-room:not(.zoom) .sl-fit{opacity:.55}
-.sl-hud{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:0 8px;font-size:12px;font-weight:700;color:#fff}
+.sl-hud{position:absolute;left:10px;right:84px;bottom:12px;z-index:2;display:flex;flex-wrap:wrap;gap:6px;font-size:12px;font-weight:700;color:#fff;pointer-events:none}
 .sl-hud span{padding:6px 12px;border-radius:999px;background:rgba(28,32,46,.78)} .sl-hud b{font-weight:900} .sl-hud .c-t b{color:#6fe08a} .sl-hud .c-e b{color:#ffd24a}
+.sl-foco{position:absolute;left:10px;right:10px;bottom:10px;z-index:5;max-height:46%;overflow-y:auto;overscroll-behavior:contain;border-radius:20px;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.3);animation:slFocoIn .25s ease}
+.sl-foco .sl-con{box-shadow:none} .sl-foco .sl-con-h{padding-right:34px}
+.sl-foco-x{position:absolute;top:9px;right:9px;z-index:2;width:32px;height:32px;border-radius:50%;border:0;background:#edf1f9;color:#27304a;display:grid;place-items:center;cursor:pointer} .sl-foco-x svg{width:18px;height:18px}
+@keyframes slFocoIn{from{opacity:0;transform:translateY(16px)}}
+.sl-win{position:fixed;inset:0;z-index:45;background:var(--bg);animation:slWinIn .22s ease}
+@keyframes slWinIn{from{opacity:0;transform:translateY(20px)}}
+.sl-win-b{height:100%;box-sizing:border-box;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;max-width:900px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 14px calc(40px + env(safe-area-inset-bottom))}
+.sl-win-h{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.sl-win-h h2{flex:1;margin:0;font-size:21px;font-weight:800}
+.sl-win .sl-cons{margin-top:0;margin-bottom:12px}
+.sl-win .sl-sueno{width:100%}
 .sl-ch{cursor:pointer} .sl-spr{transform-box:fill-box;transform-origin:bottom center}
 .sl-ch.trabaja .sl-spr{animation:slTecla .36s steps(2) infinite}
 .sl-ch.espera .sl-spr{animation:slRespira 2.4s steps(3) infinite}
@@ -1877,17 +1895,13 @@ body.kb-on .co-pk-ay{display:none}
 .co-edtot b{color:var(--text)}
 .co-edtot-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
 .co-et{max-width:100%;padding:6px 8px;border-radius:9px;border:1px solid var(--line);background:var(--surface2);color:var(--text);font-weight:600;font-size:12.5px;font-family:inherit}
-.hl-top{display:flex;align-items:stretch;gap:8px;margin-top:8px}
-.hl-top .seg{flex:1;min-width:0;margin:0}
-.hl-wbtn{flex:none;width:46px;min-height:42px;display:grid;place-items:center;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--muted);padding:0;cursor:pointer}
-.hl-wbtn svg{width:22px;height:22px}
-.hl-wbtn.on{color:var(--text);background:var(--surface2)}
-.hl-win{position:fixed;inset:0;z-index:45;background:var(--bg);animation:hlWinIn .22s ease}
-@keyframes hlWinIn{from{opacity:0;transform:scale(.96);transform-origin:top right}to{opacity:1}}
-.hl-win-b{height:100%;box-sizing:border-box;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;max-width:760px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom))}
-.hl-win-h{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.hl-win-h h2{flex:1;margin:0;font-size:20px}
-.hl-win-acts{margin-bottom:10px;flex-wrap:wrap}
+.hl-seg button.ico.on{padding:0 12px}
+.hl-seg button.ico{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:6px;min-width:42px}
+.hl-seg button.ico svg{width:21px;height:21px;flex:none}
+.hl-seg button.ico span{display:none} .hl-seg button.ico.on span{display:inline}
+.pill.co-bib{display:inline-flex;align-items:center;gap:7px} .pill.co-bib svg{width:19px;height:19px}
+.co-selbar.flota{position:fixed;top:auto;height:fit-content;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;max-width:520px;margin:0 auto;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.co-it.sel-ok,.co-selit{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .co-pleg{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .co-cuad{display:flex;flex-direction:column;align-items:center;gap:5px;width:72px;padding:0;border:0;background:none;color:var(--muted);font-family:inherit;cursor:pointer;min-width:0}
 .co-cuad>span{position:relative;display:grid;place-items:center;width:58px;height:58px;border-radius:16px;border:1px solid var(--line);background:var(--surface2)}
@@ -3567,29 +3581,16 @@ function etapaCard(m, ctx){
 }
 const HEALTH_TABS = [['metricas', 'Métricas'], ['nutricion', 'Nutrición'], ['fuerza', 'Fuerza'], ['pasos', 'Pasos']];
 const healthTabs = () => { const off = new Set(S.health.tabsOff || []), l = HEALTH_TABS.filter(([k]) => !off.has(k)); return l.length ? l : [HEALTH_TABS[0]]; };
-/* Pasos y Planes no son pestañas: viven en un botón de arriba que abre una ventana y al cerrarla se vuelve a plegar en él */
-let hlWinSc = 0;
-const HL_WIN_IC = {
+/* Pasos y Biblioteca van dentro del propio menú: una pestaña con icono que, al entrar, se abre con su nombre */
+const HL_TAB_IC = {
   pasos:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="7.3" cy="7.4" rx="3" ry="5" transform="rotate(-8 7.3 7.4)"/><ellipse cx="8" cy="15.6" rx="2.2" ry="2.4"/><ellipse cx="16.7" cy="11.2" rx="3" ry="5" transform="rotate(8 16.7 11.2)"/><ellipse cx="16" cy="19.4" rx="2.2" ry="2.4"/></svg>',
-  planes:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4.5" width="14" height="17" rx="2.5"/><path d="M9 4.5V3h6v1.5M9 10h6M9 14h6M9 18h3.5"/></svg>'};
-const hlWinBtn = k => `<button type="button" class="hl-wbtn" data-act="hlWin" data-v="${k}" aria-label="${k === 'pasos' ? 'Pasos' : 'Planes de comida'}" title="${k === 'pasos' ? 'Pasos' : 'Planes de comida'}">${HL_WIN_IC[k]}</button>`;
-function hlVentana(k){
-  queueMicrotask(() => { const b = $('#hlWinB'); if (b) b.scrollTop = hlWinSc; });
-  const acts = k === 'pasos' && !VIS ? `<div class="hl-acts hl-win-acts"><button class="btn ghost sm" data-act="stepsGoal">${ic('flag')} Objetivo</button><button class="btn ghost sm" data-act="hlWinAyuda">¿De dónde salen?</button>
-    <button class="icon-btn hl-hbtn" data-act="stepsImport" aria-label="Añadir o importar pasos">${ic('upload')}</button><button class="btn sm hl-paste" data-act="stepsPaste">${ic('paste')} Pegar</button></div>` : '';
-  return `<div class="hl-win"><div class="hl-win-b" id="hlWinB" onscroll="hlWinSc=this.scrollTop">
-    <div class="hl-win-h"><span class="hl-wbtn on">${HL_WIN_IC[k]}</span><h2>${k === 'pasos' ? 'Pasos' : 'Planes de comida'}</h2><button type="button" class="icon-btn" data-act="hlWinX" aria-label="Cerrar">${ic('x')}</button></div>
-    ${acts}${k === 'pasos' ? viewPasos() : viewPlanes()}</div></div>`;
-}
+  planes:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.500V5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0 0 4h14v-4"/><path d="M9 8h7M9 12h5"/></svg>'};
 function viewHealth(){
   if (S.health.tab === 'macros') S.health.tab = 'nutricion';
   if (S.health.tab === 'fotos'){ S.health.tab = 'metricas'; S.ui.mtVista = 'fotos'; }   // las fotos viven ahora dentro de Métricas
-  if (S.health.tab === 'pasos') S.health.tab = 'metricas';
-  let tabs = healthTabs().filter(([k]) => k !== 'pasos'); if (!tabs.length) tabs = [HEALTH_TABS[0]];
+  const tabs = healthTabs();
   if (!tabs.some(([k]) => k === S.health.tab)) S.health.tab = tabs[0][0];
-  const t = S.health.tab, conPasos = !(S.health.tabsOff || []).includes('pasos');
-  let win = S.ui.hlWin;
-  if ((win === 'planes' && (VIS || t !== 'nutricion')) || (win === 'pasos' && !conPasos)) win = S.ui.hlWin = null;
+  const t = S.health.tab;
   const vl = NC ? [] : visList();
   const who = NC ? '' : `<div class="pills vis-pills" style="padding-top:4px;padding-bottom:0">
       <button class="pill ${VIS ? '' : 'on'}" data-act="visorVer" data-id="">Yo</button>
@@ -3601,19 +3602,18 @@ function viewHealth(){
         <div class="row-btns" style="margin-top:10px"><button class="btn ghost sm" data-act="visorImportar" data-id="${esc(p.id)}">Actualizar copia</button><button class="btn ghost sm danger" data-act="visorQuitar" data-id="${esc(p.id)}">Quitar</button></div></div>`; })() : ''}`;
   // Arriba a la derecha, en cada pestaña con datos que llegan de fuera: «Pegar» (lee el portapapeles y lo importa
   // directamente) y el botón de importar (despliega la hoja para elegir un archivo o pegar el texto a mano)
-  const imp = VIS || (t === 'metricas' && S.ui.mtVista === 'fotos') ? null : {metricas:['healthPaste', 'healthImport', 'pesadas'], nutricion:['nutriPaste', 'nutriImport', 'nutrición'], fuerza:['fuerzaPaste', 'fuerzaImport', 'entrenos']}[t];
+  const imp = VIS || (t === 'metricas' && S.ui.mtVista === 'fotos') ? null : {metricas:['healthPaste', 'healthImport', 'pesadas'], pasos:['stepsPaste', 'stepsImport', 'pasos'], nutricion:['nutriPaste', 'nutriImport', 'nutrición'], fuerza:['fuerzaPaste', 'fuerzaImport', 'entrenos']}[t];
   const fotos = t === 'metricas' && S.ui.mtVista === 'fotos';
   const acts = fotos ? (VIS ? '' : `<label class="btn ghost sm">${ic('upload')} Importar<input type="file" class="ft-bulk" accept="image/*" multiple hidden></label><button class="btn sm hl-paste" data-act="ftNuevoDia">${ic('camera')} Nuevo día</button>`)
-    : (t === 'metricas' && !VIS ? `<button class="btn ghost sm" data-act="healthGoal">${ic('flag')} Objetivo</button>` : '')
+    : ((t === 'metricas' || t === 'pasos') && !VIS ? `<button class="btn ghost sm" data-act="${t === 'pasos' ? 'stepsGoal' : 'healthGoal'}">${ic('flag')} Objetivo</button>` : '')
     + (imp ? `<button class="icon-btn hl-hbtn" data-act="${imp[1]}" aria-label="Añadir o importar ${imp[2]}" title="Añadir a mano o importar">${ic('upload')}</button>
       <button class="btn sm hl-paste" data-act="${imp[0]}" aria-label="Pegar ${imp[2]} del portapapeles">${ic('paste')} Pegar</button>` : '');
-  const bot = (t === 'nutricion' && !VIS ? hlWinBtn('planes') : '') + (conPasos ? hlWinBtn('pasos') : '');
   const head = `<div class="sec-h"><h1>HEALTH</h1>${acts ? `<div class="hl-acts">${acts}</div>` : ''}</div>${who}
-    <div class="hl-top"><div class="seg" role="tablist">${tabs.map(([k, l]) => `<button class="${t === k ? 'on' : ''}" data-act="healthTab" data-t="${k}" role="tab">${l}</button>`).join('')}</div>${bot}</div>`;
-  const tail = win ? hlVentana(win) : '';
-  if (t === 'nutricion') return head + viewNutricion() + tail;
-  if (t === 'fuerza') return head + viewFuerza() + tail;
-  return head + viewMetricas() + tail;
+    <div class="seg hl-seg" role="tablist" style="margin-top:8px">${tabs.map(([k, l]) => `<button class="${t === k ? 'on' : ''} ${HL_TAB_IC[k] ? 'ico' : ''}" data-act="healthTab" data-t="${k}" role="tab" aria-label="${l}">${HL_TAB_IC[k] ? HL_TAB_IC[k] + `<span>${l}</span>` : l}</button>`).join('')}</div>`;
+  if (t === 'nutricion') return head + viewNutricion();
+  if (t === 'pasos') return head + viewPasos();
+  if (t === 'fuerza') return head + viewFuerza();
+  return head + viewMetricas();
 }
 /* ---------- Fotos de progreso (16-12-2026): Health → Métricas → conmutador «peso | fotos» ----------
    Las fotos van por días: cada día tiene un hueco por pose (frente, perfil, espalda y abdomen con los brazos tras la cabeza).
@@ -4188,10 +4188,10 @@ function paintNutriTools(open){
 }
 function viewNutricion(){
   // Subpestañas: Resumen (gráfica y etapas), Diario (lo comido y lo planificado de cada día) y Planes. En el visor, solo Resumen
-  if (S.ui.nuSub === 'planes') S.ui.nuSub = 'diario';
   const sub = VIS ? 'resumen' : S.ui.nuSub || 'resumen';
-  const seg = VIS ? '' : `<div class="pills co-seg" style="padding-top:12px;padding-bottom:0">${[['resumen', 'Resumen'], ['diario', 'Diario']].map(([k, l]) => `<button class="pill ${sub === k ? 'on' : ''}" data-act="nuSub" data-v="${k}">${l}</button>`).join('')}</div>`;
+  const seg = VIS ? '' : `<div class="pills co-seg" style="padding-top:12px;padding-bottom:0">${[['resumen', 'Resumen'], ['diario', 'Diario'], ['planes', 'Biblioteca']].map(([k, l]) => `<button class="pill ${sub === k ? 'on' : ''} ${k === 'planes' ? 'co-bib' : ''}" data-act="nuSub" data-v="${k}" aria-label="${l}">${k === 'planes' ? HL_TAB_IC.planes + `<span>${l}</span>` : l}</button>`).join('')}</div>`;
   if (sub === 'diario') return seg + viewDiario();
+  if (sub === 'planes') return seg + viewPlanes();
   return seg + viewResumenNu();
 }
 function viewResumenNu(){
@@ -4492,7 +4492,20 @@ function coLinea(t, o){ // resumen de un día en una línea, en verde lo que cae
 
 /* ---- Pestaña Diario ---- */
 // Selección en el diario: lo apuntado de varias tomas (claves «toma|índice») para moverlo en bloque a otra toma
-let coSelOn = false; const coSelSet = new Set();
+let coSelOn = false, coSelDest = false; const coSelSet = new Set();
+/* Dejar pulsado un alimento, comida o plan de una toma entra en modo selección con eso marcado. Lo planificado se marca entero (clave «toma|plan»). */
+let coLP = null, coLPfin = 0;
+const coLPno = () => { if (coLP){ clearTimeout(coLP.t); coLP = null; } };
+document.addEventListener('pointerdown', e => {
+  coLPno(); if (coSelOn || !e.target.closest) return;
+  const it = e.target.closest('.co-it[data-sk]'); if (!it || e.target.closest('input,.co-x')) return;
+  coLP = {x:e.clientX, y:e.clientY, t:setTimeout(() => { coLP = null; coLPfin = Date.now(); coSelOn = true; coSelDest = false; coSelSet.clear(); coSelSet.add(it.dataset.sk);
+    if (navigator.vibrate) navigator.vibrate(15); render(); }, 450)};
+});
+document.addEventListener('pointermove', e => { if (coLP && Math.hypot(e.clientX - coLP.x, e.clientY - coLP.y) > 9) coLPno(); });
+['pointerup', 'pointercancel'].forEach(t => document.addEventListener(t, () => { coLPno(); if (coLPfin) coLPfin = Date.now(); }));
+document.addEventListener('click', e => { if (coLPfin && Date.now() - coLPfin < 400){ coLPfin = 0; e.stopPropagation(); e.preventDefault(); } }, true);
+document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('.co-it[data-sk],.co-selit')) e.preventDefault(); });
 /* Media de los últimos 7 días (sin hoy, que aún no ha acabado) frente a la media de sus objetivos: lo que importa es la semana */
 function coMediaSemana(fin){
   const b = iso(addDays(parseISO(fin || TODAY()), -1)), a = iso(addDays(parseISO(b), -6)), l = nutriIn(a, b);
@@ -4545,9 +4558,9 @@ function viewDiario(){
       <div class="co-leg"><span><i class="bco"></i>Comido</span><span><i class="bpv"></i>Con lo planificado</span>${obj ? '<span><i class="bob"></i>Tu etapa de macros</span>' : ''}</div>
       ${spl}</div>
 
-    ${Object.values(D).some(l => l && l.length) ? (coSelOn ? `<div class="co-selbar"><div class="co-selbar-h"><b>${coSelSet.size} seleccionado${coSelSet.size === 1 ? '' : 's'}</b><button class="btn sm" data-act="coSel">Listo</button></div>
-      <small>${coSelSet.size ? 'Mover a:' : 'Toca lo que quieras mover de toma'}</small>${coSelSet.size ? `<div class="co-selt">${C.tomas.map(t => `<button class="btn ghost sm" data-act="coMover" data-d="${d}" data-t="${t.id}">${esc(t.n)}</button>`).join('')}</div>` : ''}</div>`
-      : `<div class="row-btns" style="margin:10px 0 0"><button class="btn ghost sm" data-act="coSel">☑︎ Seleccionar para cambiar de toma</button></div>`) : ''}
+    ${coSelOn ? `<div class="co-selbar flota"><div class="co-selbar-h"><b>${coSelSet.size} seleccionado${coSelSet.size === 1 ? '' : 's'}</b><button class="btn ghost sm" data-act="coSel">Cancelar</button></div>
+      ${coSelDest ? `<small>¿A qué toma?</small><div class="co-selt">${C.tomas.map(t => `<button class="btn ghost sm" data-act="coMover" data-d="${d}" data-t="${t.id}">${esc(t.n)}</button>`).join('')}</div>`
+      : `<button class="btn" style="width:100%;justify-content:center;margin-top:8px" data-act="coSelDestino" ${coSelSet.size ? '' : 'disabled'}>⇄ Cambiar de toma</button>`}</div>` : ''}
     ${coTomasHTML(d, D, obj)}
     <div class="row-btns co-pie"><button class="btn ghost sm" data-act="coTomas">${ic('edit')} Tomas y reparto de macros</button>${coSemana(d) ? `<button class="btn ghost sm" data-act="coSemEditar" data-id="${coSemana(d).id}">${ic('cal')} Semana «${esc(coSemana(d).n || 'sin nombre')}»</button>` : ''}</div>`;
 }
@@ -4581,11 +4594,11 @@ function coTomaCard(d, t, D, obj){
   const ops = reg ? [] : S.comida.planes.filter(p => p.toma === t.id && coCarpOk(p, (etapaDe(d) || {}).id));
   const opts = ops.length > 1 || (ops.length && !plan) ? coSec(plan ? 'Otras opciones' : 'Elige una opción', `<small>${ops.length} plan${ops.length === 1 ? '' : 'es'}</small>`) + `<div class="co-ops">${ops.map(p => { const pt = coTotal(p.items), fit = to && coEncaja(pt, to);
       return `<button class="co-op ${plan === p ? 'on' : ''} ${fit ? 'fit' : ''}" data-act="coOpcion" ${a} data-id="${p.id}">${coK('p', 'sm')}<span><b>${esc(p.n || 'Plan')}</b><small>${fit ? '✓ encaja · ' : ''}${fmtNum(pt.kcal)} kcal · P ${fmtNum(pt.p)}</small></span></button>`; }).join('')}</div>` : '';
-  const rows = items.map((it, i) => reg && coSelOn
-    ? `<button class="co-it co-selit ${coSelSet.has(t.id + '|' + i) ? 'on' : ''}" data-act="coSelTog" data-t="${t.id}" data-i="${i}"><span class="dn-chk">${ic('check')}</span>${coK(it.k, 'sm')}<span class="co-n">${esc(coNombre(it))}<small>${fmtQ(it.q)} ${coUnidad(it)} · ${fmtNum(coMacrosItem(it).kcal)} kcal</small></span></button>`
+  const rows = items.map((it, i) => { const sk = t.id + '|' + (reg ? i : 'plan'); return coSelOn
+    ? `<button class="co-it co-selit ${coSelSet.has(sk) ? 'on' : ''}" data-act="coSelTog" data-k="${sk}"><span class="dn-chk">${ic('check')}</span>${coK(it.k, 'sm')}<span class="co-n">${esc(coNombre(it))}<small>${fmtQ(it.q)} ${coUnidad(it)} · ${fmtNum(coMacrosItem(it).kcal)} kcal</small></span></button>`
     : reg
-    ? `<div class="co-it">${coK(it.k, 'sm')}<span class="co-n">${esc(coNombre(it))}<small>${fmtNum(coMacrosItem(it).kcal)} kcal</small></span><input class="co-q" inputmode="decimal" value="${fmtQ(it.q)}" data-coq="dia" ${a} data-i="${i}" aria-label="Cantidad de ${esc(coNombre(it))}"><span class="co-u">${coUnidad(it)}</span><button class="co-x" data-act="coQuitar" ${a} data-i="${i}" aria-label="Quitar">${ic('x')}</button></div>`
-    : `<div class="co-it pl">${coK(it.k, 'sm')}<span class="co-n">${esc(coNombre(it))}</span><span class="co-qv">${fmtQ(it.q)} ${coUnidad(it)}</span><b>${fmtNum(coMacrosItem(it).kcal)}</b></div>`).join('');
+    ? `<div class="co-it sel-ok" data-sk="${sk}">${coK(it.k, 'sm')}<span class="co-n">${esc(coNombre(it))}<small>${fmtNum(coMacrosItem(it).kcal)} kcal</small></span><input class="co-q" inputmode="decimal" value="${fmtQ(it.q)}" data-coq="dia" ${a} data-i="${i}" aria-label="Cantidad de ${esc(coNombre(it))}"><span class="co-u">${coUnidad(it)}</span><button class="co-x" data-act="coQuitar" ${a} data-i="${i}" aria-label="Quitar">${ic('x')}</button></div>`
+    : `<div class="co-it pl sel-ok" data-sk="${sk}">${coK(it.k, 'sm')}<span class="co-n">${esc(coNombre(it))}</span><span class="co-qv">${fmtQ(it.q)} ${coUnidad(it)}</span><b>${fmtNum(coMacrosItem(it).kcal)}</b></div>`; }).join('');
   const deTxt = de === 'semana' ? 'de tu semana' : de === 'dia' ? 'elegido para hoy' : '';
   const itsSec = reg ? coSec('Lo que has comido', `<small>${items.length} ${items.length === 1 ? 'cosa' : 'cosas'}</small>`) : plan ? coSec(`Plan «${esc(plan.n || 'sin nombre')}»`, deTxt ? `<small>${deTxt}</small>` : '') : '';
   const otro = `<button class="btn ghost sm" data-act="coElegirPlan" ${a}>${coK('p', 'xs')} ${plan ? 'Otro plan' : 'Elegir plan'}</button>`;
@@ -4788,7 +4801,7 @@ function coPicker(dest){
     ${tabs.length > 1 ? `<div class="co-zonas co-pk-tabs">${tabs.map(([k, n]) => `<button class="co-zona ${tab === k ? 'on' : ''}" data-act="coPickTab" data-v="${k}">${coK(k, 'sm')}<b>${n}</b><small>${cnt[k]}</small></button>`).join('')}</div>` : ''}
     <p class="muted small co-pk-ay">${ayuda}</p>
     <input class="co-busca" id="coBusca" placeholder="Buscar ${{a:'alimento', r:'comida', p:'plan'}[tab]}…" autocomplete="off">
-    <div class="hl-list co-pk-l">${l.map(x => `<button class="hl-row co-pk" data-act="coPickIt" data-k="${tab}" data-id="${x.id}" data-n="${esc((x.n || '').toLowerCase())}">${coK(tab)}<div><b>${esc(x.n || 'Sin nombre')}</b><small>${x.s}</small></div><span class="co-pk-add">${ic('plus')}</span></button>`).join('') || `<p class="hint">${tab === 'a' ? 'Aún no hay alimentos: crea el primero.' : tab === 'r' ? 'Aún no hay comidas: créalas en Planes → Comidas.' : 'Aún no hay planes: créalos en Planes.'}</p>`}</div>
+    <div class="hl-list co-pk-l">${l.map(x => `<button class="hl-row co-pk" data-act="coPickIt" data-k="${tab}" data-id="${x.id}" data-n="${esc((x.n || '').toLowerCase())}">${coK(tab)}<div><b>${esc(x.n || 'Sin nombre')}</b><small>${x.s}</small></div><span class="co-pk-add">${ic('plus')}</span></button>`).join('') || `<p class="hint">${tab === 'a' ? 'Aún no hay alimentos: crea el primero.' : tab === 'r' ? 'Aún no hay comidas: créalas en Biblioteca → Comidas.' : 'Aún no hay planes: créalos en la Biblioteca.'}</p>`}</div>
     <div class="row-btns" style="margin-top:12px">${nuevo}</div>`, 'co-pick');
 }
 function coEdLeer(){ // del formulario abierto al borrador
@@ -4842,7 +4855,7 @@ function coEdTot(){
     <p class="muted small" style="margin:6px 0 0">Calcula los gramos de lo que está en «Se ajusta». Lo que no quieras que toque, ponlo en «Fijo». Después puedes retocar cualquier cantidad a mano.</p>` : ''}
     <p class="muted small" style="margin:6px 0 0">Encaja si las kcal y la proteína están a ±10 % del reparto de la toma; hidratos y grasas pueden moverse algo más.</p></div>`;
   return `<div class="co-edtot"><div class="co-sec"><span>Total del plan</span></div><div class="co-edtot-h"><b>${coMacTxt(t)}</b>${coEtapas(coEd.et)}</div>${coBarras({prev:t, obj:coEtObj(), modo:'plan'})}
-    ${tm ? `<p class="muted small" style="margin:6px 0 0">Pon el reparto de ${esc(tm.n)} (Planes → Tomas y reparto) para ver si este plan encaja.</p>` : ''}</div>`;
+    ${tm ? `<p class="muted small" style="margin:6px 0 0">Pon el reparto de ${esc(tm.n)} (Biblioteca → Planes → Tomas y reparto) para ver si este plan encaja.</p>` : ''}</div>`;
 }
 /* Fila de cantidad del editor: nombre y quitar arriba; abajo − cantidad + y sus macros. La cantidad se selecciona entera al tocarla. */
 const coPaso = it => it.k === 'r' ? .5 : (x => x && x.u === 'ud' ? 1 : (numES(it.q) || 0) < 30 ? 5 : 10)(coAli(it.id));
@@ -4903,7 +4916,7 @@ function paintCoSem(){
       <div class="field half"><label for="coEdDesde">Activo desde</label><input type="date" id="coEdDesde" value="${esc(o.desde || '')}"></div>
       <div class="field half"><label for="coEdHasta">Hasta (opcional)</label><input type="date" id="coEdHasta" value="${esc(o.hasta || '')}"></div></div>
     <div class="co-sem-et"><span class="muted small">Comparar con</span>${coEtapas(E.et)}</div>
-    ${C.planes.length ? '' : '<p class="hint">Primero crea planes de comida (Planes → Planes de comida) para repartirlos aquí.</p>'}
+    ${C.planes.length ? '' : '<p class="hint">Primero crea planes de comida (Biblioteca → Planes) para repartirlos aquí.</p>'}
     ${[1, 2, 3, 4, 5, 6, 7].map(n => `<div class="co-sem-d"><div class="co-sem-h"><b>${DSEM[n]}</b><span id="coSemT${n}">${coSemDia(n)}</span><button class="co-copy" data-act="coSemCopiar" data-v="${n}" title="Copiar este día al resto">Copiar a todos</button></div>
       <div class="co-sem-g">${C.tomas.map(t => coSemHueco(n, t)).join('')}</div></div>`).join('')}
     <div class="sheet-f">${E.id ? '<button type="button" class="btn ghost danger" data-act="coEdBorrar">Eliminar</button>' : '<span></span>'}<div class="row-btns" style="margin:0">${E.id ? '<button class="btn ghost" data-act="coEdDup">Duplicar</button>' : ''}<button class="btn" data-act="coEdGuardar">Guardar</button></div></div>`, 'co-ed');
@@ -5042,11 +5055,8 @@ document.addEventListener('change', e => {
 });
 const COMIDA_ACTS = {
   nuSub(el){ S.ui.nuSub = el.dataset.v; render(); },
-  coDia(el){ coSelOn = false; coSelSet.clear(); const v = +el.dataset.v; S.ui.coDia = v ? iso(addDays(parseISO(S.ui.coDia || TODAY()), v)) : TODAY(); render(); },
-  hlWin(el){ S.ui.hlWin = el.dataset.v; hlWinSc = 0; render(); },
-  hlWinX(){ S.ui.hlWin = null; render(); },
-  hlWinAyuda(){ paintHealthHelp(true); },
-  coIrDia(el){ S.ui.coDia = el.dataset.d; S.ui.hlWin = null; S.ui.nuSub = 'diario'; render(); scrollTo(0, 0); },
+  coDia(el){ coSelDest = false; coSelOn = false; coSelSet.clear(); const v = +el.dataset.v; S.ui.coDia = v ? iso(addDays(parseISO(S.ui.coDia || TODAY()), v)) : TODAY(); render(); },
+  coIrDia(el){ S.ui.coDia = el.dataset.d; S.ui.nuSub = 'diario'; render(); scrollTo(0, 0); },
   plVerB(el){ S.ui.plB = el.dataset.id; render(); },
   coAbrir(el){ coPleg.set(el.dataset.d + '|' + el.dataset.t, false); render(); },
   coPlegar(el){ coPleg.set(el.dataset.d + '|' + el.dataset.t, true); render(); },
@@ -5054,16 +5064,23 @@ const COMIDA_ACTS = {
   coPickTab(el){ coPicker({...coPick, tab:el.dataset.v}); },
   coPl(el){ S.ui.coPl = el.dataset.v; render(); },
   coPickIt(el){ coAddItem(el.dataset.k, el.dataset.id); },
-  coSel(){ coSelOn = !coSelOn; coSelSet.clear(); render(); },
-  coSelTog(el){ const k = el.dataset.t + '|' + el.dataset.i; if (coSelSet.has(k)) coSelSet.delete(k); else coSelSet.add(k); render(); },
-  coMover(el){ // lo seleccionado pasa a la toma elegida (al final de lo que ya tenga); una toma que se queda vacía vuelve a su plan
-    const d = el.dataset.d, to = el.dataset.t, D = S.comida.diario[d]; if (!D || !coSelSet.size) return;
+  coSel(){ coSelOn = false; coSelDest = false; coSelSet.clear(); render(); },
+  coSelDestino(){ coSelDest = true; render(); },
+  coSelTog(el){ const k = el.dataset.k; if (coSelSet.has(k)) coSelSet.delete(k); else coSelSet.add(k); if (!coSelSet.size) coSelDest = false; render(); },
+  coMover(el){ // lo seleccionado pasa a la toma elegida; un plan sin comer se mueve entero, y lo apuntado se añade al final
+    const d = el.dataset.d, to = el.dataset.t, C = S.comida, D = C.diario[d] || {}; if (!coSelSet.size) return;
     const mov = []; let n = 0;
-    S.comida.tomas.forEach(t => { const l = D[t.id]; if (!l || t.id === to) return;
-      const idx = [...coSelSet].filter(k => k.startsWith(t.id + '|')).map(k => +k.split('|')[1]).sort((a, b) => b - a);
+    const planes = C.tomas.filter(t => t.id !== to && coSelSet.has(t.id + '|plan')).map(t => [t.id, coPlanDe(d, t.id).plan]).filter(x => x[1]);
+    C.tomas.forEach(t => { const l = D[t.id]; if (!l || t.id === to) return;
+      const idx = [...coSelSet].filter(k => k.startsWith(t.id + '|') && /\|\d+$/.test(k)).map(k => +k.split('|')[1]).sort((a, b) => b - a);
       idx.forEach(i => { if (l[i]){ mov.unshift(l.splice(i, 1)[0]); n++; } }); if (!l.length) delete D[t.id]; });
-    if (n) (D[to] = D[to] || []).push(...mov);
-    coSelOn = false; coSelSet.clear(); coTocar(); render(); toast(n ? `${n} movido${n === 1 ? '' : 's'} a ${coToma(to).n}` : 'Ya estaban en esa toma');
+    if (planes.length){ const dd = C.dias[d] = C.dias[d] || {};
+      if (planes.length === 1 && !mov.length && !(D[to] || []).length) dd[to] = planes[0][1].id; // uno solo: sigue siendo un plan
+      else { if (!(D[to] || []).length && coPlanDe(d, to).plan) mov.unshift(...JSON.parse(JSON.stringify(coPlanDe(d, to).plan.items)));
+        planes.forEach(([, p]) => mov.push(...JSON.parse(JSON.stringify(p.items)))); }
+      planes.forEach(([tid]) => { dd[tid] = ''; }); n += planes.length; }
+    if (mov.length){ C.diario[d] = D; (D[to] = D[to] || []).push(...mov); coPleg.set(d + '|' + to, false); }
+    coSelOn = false; coSelDest = false; coSelSet.clear(); coTocar(); render(); toast(n ? `Movido a ${coToma(to).n}` : 'Ya estaba en esa toma');
   },
   coMoverPlanHoja(el){ const {d, t} = el.dataset, p = coPlanDe(d, t).plan; if (!p) return;
     coHoja(`${coCab('Mover el plan a otra toma')}<p class="muted small" style="margin:-4px 0 10px">«${esc(p.n || 'Plan')}» pasa de ${esc(coToma(t).n)} a la toma que elijas, solo este día.</p>
@@ -5072,7 +5089,7 @@ const COMIDA_ACTS = {
     dd[to] = p.id; dd[t] = ''; coTocar(); closeSheet(); render(); toast(`Plan movido a ${coToma(to).n}`); },
   salaVer(el){ salaHoja(el.dataset.id, null, el.dataset.v || ''); },
   slModo(el){ const v = slVals(); ['slMo', 'slIh', 'slFt', 'slId'].forEach(k => delete v[k]); salaHoja(el.dataset.id, v, el.dataset.v); },
-  salaAjustar(){ slZ.s = 1; slVista(); },
+  salaAjustar(){ slZ.s = 1; slSigue = false; slLista = false; const h = slFoco; slFoco = null; if (h) render(); else slVista(); },
   salaNuevo(){ const D = salaD(), n = ['Nano', 'Giga', 'Kilo', 'Mega', 'Tera', 'Zip', 'Lux', 'Rex'].find(x => !D.bichos.some(b => b.n === x)) || 'Minion ' + (D.bichos.length + 1);
     const b = {id:'b' + uid(), n, color:SALA_COL[D.bichos.length % SALA_COL.length], skin:SL_SKINS[D.bichos.length % SL_SKINS.length], pid:'', tid:'', est:'libre'}; D.bichos.push(b); salaLog(n + ' entra en la sala'); save(); render(); salaHoja(b.id); },
   salaEditar(el){ const b = salaBicho(el.dataset.id); if (!b) return; const val = id => ($('#' + id) || {}).value || '';
@@ -5136,7 +5153,9 @@ const COMIDA_ACTS = {
   poSel(el){ S.ui.poSel = S.ui.poSel === el.dataset.id ? '' : el.dataset.id; render(); },
   poA(el){ if (!S.ui.poSel){ toast('Elige antes la tarea (o arrástrala hasta aquí)'); return; } poUbicar(S.ui.poSel, el.dataset.pid, el.dataset.fase); },
   poEditar(el){ const t = task(el.dataset.id); if (t) taskForm(t); },
-  salaTab(el){ S.ui.slTab = el.dataset.v; if (el.dataset.v === 'plan') plPonDef(); render(); scrollTo(0, 0); },
+  salaTab(el){ S.ui.slTab = el.dataset.v; slLista = false; slWinSc = 0; if (el.dataset.v === 'plan') plPonDef(); render(); scrollTo(0, 0); },
+  salaLista(){ slLista = !slLista; render(); },
+  salaFoco(el){ slLista = false; slFoco = el.dataset.id; slSigue = true; slZ.s = 4; render(); },
   plModo(el){ S.ui.plModo = el.dataset.v; render(); },
   plIr(el){ const n = +el.dataset.v || 0, hoy = TODAY();
     if (S.ui.plModo === 'semana'){ const x = iso(addDays(parseISO(S.ui.plSem || plSemDef()), n)); S.ui.plSem = x < isoWeekStart(hoy) ? isoWeekStart(hoy) : x; }
@@ -6673,7 +6692,7 @@ function healthHelpBody(){
     + sec('El resumen', '<p class="hint">Último peso y cuánto ha cambiado en los últimos 30 días (desde el día con pesada más cercano a hace 30 días). Al fondo, tu peso de esos 30 días.</p>')
     + colores;
 }
-const hlTabAyuda = () => S.ui.hlWin === 'pasos' ? 'pasos' : S.health.tab;
+const hlTabAyuda = () => S.health.tab;
 function paintHealthHelp(open){
   const sh = $('#sheet');
   if (!open && !(sh.classList.contains('open') && sh.querySelector('.hp-body'))) return;
@@ -8415,18 +8434,18 @@ function salaHuman(b, k, Q){
    Por estancia: puerta (door, en x), pasillo interior (aisle, en y), puestos (st) y sitios para su huevo (egg). */
 const SL_W = 22, SL_X0 = -7, SL_D = 11, SL_HALL = 5.3;
 const SL_ZONAS = {
-  edit:   {n:'Escritorio de edición', door:11.25, aisle:6.4, pose:'mesa',
-    st:[[9.3, 7.15], [11.3, 7.15], [13.3, 7.15], [9.3, 9.2], [11.3, 9.2], [13.3, 9.2]], egg:[[8.0, 6.95], [14.35, 6.9], [8.0, 9.1], [14.4, 9.1], [8.0, 10.3], [14.4, 10.4]]},
+  edit:   {n:'Oficina de edición', door:12.5, aisle:4.2, pose:'mesa',
+    st:[[10.85, 1.15], [12.5, 1.15], [14.15, 1.15], [10.85, 2.8], [12.5, 2.8], [14.15, 2.8]]},
   cocina: {n:'Cocina', door:2.5, aisle:4.2, pose:'cocinar', yaw:-Math.PI / 2,
-    st:[[1.0, 1.15], [2.0, 1.15], [3.0, 1.15]], egg:[[.6, 3.75], [4.3, 3.7], [.6, 2.6]]},
+    st:[[1.0, 1.15], [2.0, 1.15], [3.0, 1.15]]},
   comedor:{n:'Mesa del comedor', door:7.5, aisle:4.2, pose:'mesa',
-    st:[[6.6, 1.35], [7.5, 1.35], [8.4, 1.35], [5.75, 2.25, 0], [9.25, 2.25, Math.PI]], egg:[[5.55, 3.75], [9.45, 3.75], [5.55, .75], [9.45, .75]]},
-  gym:    {n:'Gimnasio', door:12.5, aisle:4.2,
-    st:[[11.35, 1.75, null, 'sentadilla'], [14.05, 2.2, null, 'correr'], [12.55, 2.9, null, 'pesas']], egg:[[10.6, 3.75], [14.4, 3.95], [10.6, 2.6]]},
+    st:[[6.6, 1.35], [7.5, 1.35], [8.4, 1.35], [5.75, 2.25, 0], [9.25, 2.25, Math.PI]]},
+  gym:    {n:'Gimnasio', door:11.25, aisle:6.4,
+    st:[[9.35, 7.5, null, 'sentadilla'], [14.05, 7.9, null, 'correr'], [11.6, 9.2, null, 'pesas']]},
   sofa:   {n:'Sofá', door:3.75, aisle:6.4, pose:'sofa',
-    st:[[2.05, 7.65], [2.95, 7.65], [3.85, 7.65]], egg:[[.75, 8.6], [5.3, 8.5], [6.4, 7.3]]},
+    st:[[2.05, 7.65], [2.95, 7.65], [3.85, 7.65]]},
   pista:  {n:'Pista (árbitro)', pose:'arbitro',
-    st:[[16.6, 2.6], [18.6, 5.3], [20.5, 8.2], [16.6, 8.2], [20.5, 2.6]], egg:[[15.7, 10.45], [21.4, 10.45], [21.4, .6]]},
+    st:[[16.6, 2.6], [18.6, 5.3], [20.5, 8.2], [16.6, 8.2], [20.5, 2.6]]},
 };
 const slZonaDe = b => SL_ZONAS[b.zona] ? b.zona : /[aá]rbitr|referee/i.test(b.n || '') ? 'pista' : 'edit';
 const slEsGym = b => b.zona === 'gym';
@@ -8455,7 +8474,7 @@ function slManta(b, B, u){ // la manta, por encima de quien duerme (relativa a s
 /* ---- Movimiento: cada persona va de su estancia a otra por las puertas y el pasillo ---- */
 const salaRT = {}; let salaRAF = 0, salaLastT = 0;
 const SL_FIJA = ['mesa', 'sofa', 'sentadilla', 'correr', 'pesas', 'shaker', 'comer', 'cocinar', 'arbitro'];
-const slZona = p => p.x < 0 ? 'dorm' : p.x > 15 ? 'pista' : p.y < 4.7 ? (p.x < 5 ? 'cocina' : p.x < 10 ? 'comedor' : 'gym') : p.y > 5.9 ? (p.x < 7.5 ? 'sofa' : 'edit') : 'pasillo';
+const slZona = p => p.x < 0 ? 'dorm' : p.x > 15 ? 'pista' : p.y < 4.7 ? (p.x < 5 ? 'cocina' : p.x < 10 ? 'comedor' : 'edit') : p.y > 5.9 ? (p.x < 7.5 ? 'sofa' : 'gym') : 'pasillo';
 function slRuta(p, t){
   const zp = slZona(p), zt = slZona(t), H = SL_HALL, out = [];
   if (zp === zt){
@@ -8560,20 +8579,34 @@ function slPose(svg, b, r, g, anda, ts, B){
   return {sx:u > .6 ? sx - 22 * u : sx, sy:u > .6 ? sy + SL_ALTO - 30 : sy - Math.max(0, lift), el};
 }
 const SL_IC = {
+  plan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 15.500l2 2 4-4"/></svg>',
+  horas:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20V9"/></svg>',
+  lista:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>',
   persona:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7.5" r="4.5"/><path d="M3.5 21c0-4.700 3.800-7.500 8.500-7.500s8.500 2.800 8.500 7.500z"/></svg>',
   nuevo:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9.500" cy="7.500" r="4.300"/><path d="M1.500 21c0-4.500 3.500-7.300 8-7.300s8 2.800 8 7.300z"/><path d="M19 4.500v8M15 8.500h8" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/></svg>',
   ajustar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V5a2 2 0 0 1 2-2h4M15 3h4a2 2 0 0 1 2 2v4M21 15v4a2 2 0 0 1-2 2h-4M9 21H5a2 2 0 0 1-2-2v-4"/><rect x="8" y="9" width="8" height="6" rx="1.500"/></svg>'};
 const slZ = {s:1, cx:0, cy:0};
 let slG = null, slNoClick = 0;
 function slVista(){
-  const sv = document.querySelector('.sl-svg'); if (!sv || !sv.clientWidth) return;
+  const sv = document.querySelector('.sl-svg'); if (!sv) return;
+  const room = sv.closest('.sl-room'), alto = Math.max(340, Math.round(innerHeight - room.getBoundingClientRect().top - scrollY - 10));
+  if (room.style.height !== alto + 'px') room.style.height = alto + 'px';
+  if (!sv.clientWidth) return;
   const [bx, by, bw, bh] = sv.dataset.vb.split(' ').map(Number), vw = bw / slZ.s, vh = vw * sv.clientHeight / sv.clientWidth;
   const lim = (c, o, b, v) => v >= b ? o + b / 2 : Math.max(o + v / 2, Math.min(o + b - v / 2, c));
-  slZ.cx = lim(slZ.cx, bx, bw, vw); slZ.cy = lim(slZ.cy, by, bh, vh);
+  if (!(slFoco && slSigue)){ slZ.cx = lim(slZ.cx, bx, bw, vw); slZ.cy = lim(slZ.cy, by, bh, vh); }
   sv.setAttribute('viewBox', [slZ.cx - vw / 2, slZ.cy - vh / 2, vw, vh].map(x => x.toFixed(2)).join(' '));
   const k = 'scale(' + (1.5 / Math.pow(slZ.s, .75)).toFixed(3) + ')';
   sv.querySelectorAll('.sl-bub2 > g').forEach(g => g.setAttribute('transform', k));
-  const z = slZ.s > 1.01; sv.parentElement.classList.toggle('zoom', z); sv.closest('.sl-room').classList.toggle('zoom', z);
+  room.classList.toggle('zoom', slZ.s > 1.01);
+}
+function slSeguir(B){ // la cámara va con el MINION elegido; queda en la mitad de arriba, sobre su ficha
+  if (!slFoco || !slSigue) return;
+  const b = B.find(x => x.id === slFoco), r = b && salaRT[b.id], sv = document.querySelector('.sl-svg'); if (!r || !sv || !sv.clientWidth) return;
+  const c = slCama(b, B), u = slTumbado(r), [px, py] = slP(u > .6 ? c.lx - 1.2 : r.x, u > .6 ? c.ly : r.y, .9);
+  const vh = +sv.dataset.vb.split(' ')[2] / slZ.s * sv.clientHeight / sv.clientWidth, ty = py + vh * .2;
+  if (!slZ.cx){ slZ.cx = px; slZ.cy = ty; }
+  slZ.cx += (px - slZ.cx) * .12; slZ.cy += (ty - slZ.cy) * .12; slVista();
 }
 function slZoomEn(s, x, y, ux, uy){ // deja el punto (ux, uy) del dibujo bajo el punto (x, y) de la pantalla, a escala s
   const sv = document.querySelector('.sl-svg'); if (!sv) return;
@@ -8602,8 +8635,9 @@ document.addEventListener('touchstart', e => {
 }, {passive:true});
 document.addEventListener('touchmove', e => {
   if (!slG || slG.raton) return;
-  if (slG.n < 2 && slZ.s <= 1.01) return; // sin ampliar, un dedo sigue moviendo la página
   if (e.cancelable) e.preventDefault();
+  if (slG.n < 2 && slZ.s <= 1.01) return;
+  slSigue = false;
   slGMueve([...e.touches].slice(0, slG.n));
 }, {passive:false});
 const slGFin = e => {
@@ -8615,11 +8649,11 @@ document.addEventListener('touchend', slGFin); document.addEventListener('touchc
 ['gesturestart', 'gesturechange'].forEach(t => document.addEventListener(t, e => { if (e.target.closest && e.target.closest('.sl-scroll')) e.preventDefault(); }, {passive:false}));
 document.addEventListener('wheel', e => {
   if (!e.target.closest || !e.target.closest('.sl-scroll') || !(e.ctrlKey || slZ.s > 1.01)) return;
-  e.preventDefault(); const [ux, uy] = slPunto(e.clientX, e.clientY);
+  e.preventDefault(); slSigue = false; const [ux, uy] = slPunto(e.clientX, e.clientY);
   slZoomEn(slZ.s * Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0015)), e.clientX, e.clientY, ux, uy);
 }, {passive:false});
 document.addEventListener('mousedown', e => { if (slZ.s > 1.01 && e.target.closest && e.target.closest('.sl-scroll')) slG = {...slGIni([e]), raton:1, mov:0}; });
-document.addEventListener('mousemove', e => { if (slG && slG.raton) slGMueve([e]); });
+document.addEventListener('mousemove', e => { if (slG && slG.raton){ slSigue = false; slGMueve([e]); } });
 document.addEventListener('mouseup', () => { if (slG && slG.raton){ if (slG.mov > 6) slNoClick = Date.now(); slG = null; } });
 document.addEventListener('click', e => { if (Date.now() - slNoClick < 450 && e.target.closest && e.target.closest('.sl-scroll')){ e.stopPropagation(); e.preventDefault(); } }, true);
 addEventListener('resize', () => { if (S.ui.view === 'sala') slVista(); });
@@ -8637,6 +8671,7 @@ function salaAnim(ts){
       while (pu.some(o => x0 < o.x + o.w + 3 && o.x < x0 + q.w + 3 && y - 24 < o.y && o.y - 24 < y)) y -= 28;
       pu.push({x:x0, y, w:q.w}); q.bu.setAttribute('transform', `translate(${q.x.toFixed(1)},${y.toFixed(1)})`); });
   }
+  if (svg) slSeguir(B);
   salaRAF = requestAnimationFrame(salaAnim);
 }
 function slBurbuja(b){ // lo que dice el bocadillo
@@ -8659,9 +8694,9 @@ function salaEscena(B){
   /* suelos */
   const SUELO = {dorm:['#1f8d9e', '#1b8292'], cocina:['#f1ece0', '#bfe0d8'], comedor:['#e9cfae', '#dfc29d'], gym:['#56657d', '#4d5b72'], sofa:['#efd9c9', '#e5cbb9'], edit:['#3f6f80', '#386675'], pasillo:['#a84b55', '#a84b55'], pista:['#6fae4a', '#66a343']};
   const losa = (x0, y0, x1, y1, z) => { for (let i = x0; i < x1; i++) for (let j = y0; j < y1 - .01; j++){ const f = SUELO[z][(i + Math.floor(j) + 40) % 2]; s += slFlat(i, j, Math.min(x1, i + 1), Math.min(y1, j + 1), .02, f, ''); } };
-  losa(X0, 0, 0, D, 'dorm'); losa(0, 0, 5, 4.7, 'cocina'); losa(5, 0, 10, 4.7, 'comedor'); losa(10, 0, 15, 4.7, 'gym');
+  losa(X0, 0, 0, D, 'dorm'); losa(0, 0, 5, 4.7, 'cocina'); losa(5, 0, 10, 4.7, 'comedor'); losa(10, 0, 15, 4.7, 'edit');
   s += slFlat(0, 4.7, 15, 5.9, .02, ROJO, '') + slFlat(0, 4.82, 15, 4.9, .03, '#f3e3dc', '') + slFlat(0, 5.7, 15, 5.78, .03, '#f3e3dc', '');
-  losa(0, 5.9, 7, D, 'sofa'); s += slFlat(7, 5.9, 7.5, D, .02, SUELO.sofa[0], '') + slFlat(7.5, 5.9, 8, D, .02, SUELO.edit[0], ''); losa(8, 5.9, 15, D, 'edit');
+  losa(0, 5.9, 7, D, 'sofa'); s += slFlat(7, 5.9, 7.5, D, .02, SUELO.sofa[0], '') + slFlat(7.5, 5.9, 8, D, .02, SUELO.gym[0], ''); losa(8, 5.9, 15, D, 'gym');
   losa(15, 0, W, D, 'pista');
   /* paredes altas del fondo, cada estancia de su color y con zócalo */
   s += slQX(X0, 0, D, 0, H, '#27707f') + slQX(X0, 0, D, 0, .7, '#1c5662', '');
@@ -8669,7 +8704,7 @@ function salaEscena(B){
   s += slPoly([P(X0 - .3, -.3, H), P(15, -.3, H), P(15, 0, H), P(X0, 0, H), P(X0, D, H), P(X0 - .3, D, H)], blanco)
      + slPoly([P(X0 - .3, D, H), P(X0, D, H), P(X0, D, 0), P(X0 - .3, D, 0)], '#d9d2c4') + slPoly([P(15, -.3, H), P(15, 0, H), P(15, 0, 0), P(15, -.3, 0)], '#cfc7b8');
   const letrero = (x, t, col = '#ffffff') => { const [tx, ty] = P(x, .05, 2.78); s += `<text transform="matrix(1 .5 0 1 ${tx.toFixed(1)} ${ty.toFixed(1)})" font-size="10" font-weight="900" font-family="ui-rounded,'SF Pro Rounded','Arial Rounded MT Bold',system-ui,sans-serif" letter-spacing="1.3" fill="${col}">${t}</text>`; };
-  letrero(X0 + 1.4, 'DORMITORIO'); letrero(1.2, 'COCINA'); letrero(6.1, 'COMEDOR'); letrero(10.9, 'TRAIN HARD', '#ffd84d');
+  letrero(X0 + 1.4, 'DORMITORIO'); letrero(1.2, 'COCINA'); letrero(6.1, 'COMEDOR'); letrero(10.9, 'OFICINA');
   [X0 + .4, X0 + 5.7].forEach(x => { s += slQY(x, x + .9, .02, 1.3, 2.35, blanco) + slQY(x + .08, x + .82, .03, 1.38, 2.27, '#bfe6f2', ''); });
   const planta = (x, y) => add(x + y + .45, slBox(x, y, 0, .42, .42, .42, '#f4f4f1') + slBox(x + .17, y + .17, .42, .08, .08, .4, '#6b4a2f') + slBox(x - .04, y - .04, .75, .5, .5, .34, '#3f9a4c') + slBox(x + .06, y + .06, 1.09, .3, .3, .3, '#57b85a'));
   const silla = (x, y, yaw, sea) => {
@@ -8681,8 +8716,8 @@ function salaEscena(B){
   const tabX = (x, y0, y1) => { for (let y = y0; y < y1 - .01; y += 1){ const l = Math.min(1, y1 - y); add(x + y + l / 2, slBox(x - .09, y, 0, .18, l, .75, muro)); } };
   const tabY = (y, x0, x1, puertas) => { let x = x0; [...puertas.map(d => [d - .6, d + .6]), [x1, x1]].forEach(([a, b]) => {
     for (let k = x; k < a - .01; k += 1){ const l = Math.min(1, a - k); add(k + l / 2 + y, slBox(k, y - .09, 0, l, .18, .75, muro)); } x = b; }); };
-  tabX(0, 0, 4.7); tabX(0, 5.9, D); tabX(5, 0, 4.7); tabX(10, 0, 4.7); tabX(15, 0, 4.7); tabX(7.5, 5.9, D); tabX(15, 5.9, D);
-  tabY(4.7, 0, 15, [2.5, 7.5, 12.5]); tabY(5.9, 0, 15, [3.75, 11.25]); tabY(D, X0, 15, [11.25]);
+  tabX(0, 0, 4.7); tabX(0, 5.9, D); tabX(10, 0, 4.7); tabX(15, 0, 4.7); tabX(7.5, 5.9, D); tabX(15, 5.9, 7.3); tabX(15, 9.3, D);
+  tabY(4.7, 0, 15, [2.5, 7.5, 12.5]); tabY(5.9, 0, 15, [3.75, 11.25]); tabY(D, X0, 15, [3.75]);
   /* dormitorio: una cama por MINION */
   const usadas = new Set();
   const cama = (c, col) => { const k = c.bx.toFixed(2) + c.by.toFixed(2); if (usadas.has(k)) return; usadas.add(k);
@@ -8709,17 +8744,27 @@ function salaEscena(B){
     if (k !== 1) g += slBox(k ? x + .75 : x + .07, 1.8, 0, .08, .08, .52, '#6b4a2f') + slBox(k ? x + .75 : x + .07, 2.6, 0, .08, .08, .52, '#6b4a2f');
     add(x + .45 + 2.25, g); }
   SL_ZONAS.comedor.st.forEach(c => silla(c[0], c[1], c[2] != null ? c[2] : Math.PI / 2, '#c0392f'));
-  /* gimnasio */
-  s += slQY(10.3, 14.7, .02, .9, 2.45, blanco) + slQY(10.4, 14.6, .03, 1.0, 2.37, '#cfe9f4', '');
-  add(11.4 + 1.0, slBox(10.6, .85, 0, .14, .14, 2.3, met) + slBox(12.0, .85, 0, .14, .14, 2.3, met) + slBox(10.6, .85, 2.3, 1.54, .14, .12, met)
-    + slBox(10.65, 1.02, 0, .45, .08, .5, '#e5484d') + slBox(11.6, 1.02, 0, .45, .08, .5, '#2F80ED'));
-  add(14.05 + 1.5, slBox(13.65, 1.3, 0, .8, 1.75, .22, met) + slFlat(13.73, 1.35, 14.37, 2.95, .225, '#1a1c21', ''));
-  add(14.05 + 3.0, slBox(13.68, 2.9, .22, .08, .08, 1.15, met) + slBox(14.34, 2.9, .22, .08, .08, 1.15, met) + slBox(13.63, 2.8, 1.3, .9, .22, .2, '#3a3f4b')
-    + slQY(13.75, 14.4, 3.03, 1.34, 1.47, '#2BD47D', 'stroke="none" class="sl-led"'));
-  let dr = slBox(12.3, .1, 0, 1.2, .5, .45, met);
-  for (let k = 0; k < 5; k++){ const x = 12.4 + k * .22, c = ['#e5484d', '#2F80ED', '#F2C94C'][k % 3]; dr += slBox(x, .16, .45, .1, .14, .14, c) + slBox(x, .4, .45, .1, .14, .14, c); }
-  add(12.9 + .35, dr);
-  s += slFlat(11.7, 3.1, 13.4, 3.95, .03, '#2F80ED', '');
+  /* barra entre la cocina y el comedor: se ven como una sola zona */
+  add(5 + 1.2, slBox(4.78, .9, 0, .5, 1.75, .95, ['#2c6d63', '#f4efe5', '#e2dbcc']));
+  [1.25, 2.15].forEach(y => add(5.6 + y, slBox(5.48, y, 0, .08, .08, .6, '#3a4150') + slBox(5.34, y - .14, .6, .36, .36, .12, '#f2b632')));
+  /* gimnasio: goma en el suelo, jaula, banca, mancuernas, cinta, bici, saco y su cartel */
+  s += slFlat(7.75, 6.75, 14.8, 6.83, .03, '#ffd84d', '') + slFlat(7.75, 10.72, 14.8, 10.8, .03, '#ffd84d', '') + slFlat(10.75, 8.35, 12.5, 10.1, .03, '#2F80ED', '') + slFlat(8.45, 6.95, 10.3, 8.25, .03, '#2b3140', '');
+  add(9.35 + 6.7, slBox(8.6, 6.5, 0, .14, .14, 2.3, met) + slBox(10.0, 6.5, 0, .14, .14, 2.3, met) + slBox(8.6, 6.5, 2.3, 1.54, .14, .12, met)
+    + slBox(8.65, 6.67, 0, .45, .08, .5, '#e5484d') + slBox(9.6, 6.67, 0, .45, .08, .5, '#2F80ED'));
+  add(8.6 + 10.2, slBox(8.2, 8.95, 0, .55, 1.45, .42, ['#e5484d', '#b8343a', '#9b2b31']) + slBox(7.9, 9.05, 0, .1, .1, 1.05, met) + slBox(8.95, 9.05, 0, .1, .1, 1.05, met) + slBox(7.65, 9.06, 1.05, 1.65, .08, .08, '#aab3c5')
+    + slBox(7.65, 8.88, .78, .14, .44, .6, '#1d2029') + slBox(9.16, 8.88, .78, .14, .44, .6, '#1d2029'));
+  let dr = slBox(12.0, 6.1, 0, 1.5, .48, .5, met);
+  for (let k = 0; k < 6; k++){ const x = 12.1 + k * .23, c = ['#e5484d', '#2F80ED', '#F2C94C'][k % 3]; dr += slBox(x, 6.14, .5, .11, .14, .16, c) + slBox(x, 6.38, .5, .11, .14, .16, c); }
+  add(12.75 + 6.4, dr);
+  add(14.05 + 7.2, slBox(13.65, 7.0, 0, .8, 1.75, .22, met) + slFlat(13.73, 7.05, 14.37, 8.65, .225, '#1a1c21', ''));
+  add(14.05 + 8.7, slBox(13.68, 8.6, .22, .08, .08, 1.15, met) + slBox(14.34, 8.6, .22, .08, .08, 1.15, met) + slBox(13.63, 8.5, 1.3, .9, .22, .2, '#3a3f4b')
+    + slQY(13.75, 14.4, 8.73, 1.34, 1.47, '#2BD47D', 'stroke="none" class="sl-led"'));
+  add(13.2 + 10.2, slBox(12.95, 9.75, 0, .6, .95, .14, met) + slBox(13.15, 9.95, .14, .2, .5, .6, '#f2b632') + slBox(13.08, 9.85, .74, .34, .3, .12, '#1d2029') + slBox(13.2, 10.45, .6, .1, .1, .65, met) + slBox(12.98, 10.42, 1.25, .55, .14, .1, '#1d2029'));
+  add(14.0 + 10.1, slBox(14.1, 9.5, 0, .12, .12, 2.3, met) + slBox(13.55, 9.5, 2.3, .67, .12, .12, met) + slBox(13.66, 9.54, 1.9, .05, .05, .4, '#aab3c5') + slBox(13.5, 9.38, .8, .38, .38, 1.1, ['#ff7a7f', '#e5484d', '#b8343a']));
+  [[10.2, '#e5484d'], [10.65, '#2F80ED'], [11.1, '#3f9a4c']].forEach(([x, c]) => add(x + 10.6, slBox(x, 10.3, 0, .3, .3, .28, c) + slBox(x + .08, 10.38, .28, .14, .14, .16, '#1d2029')));
+  { const [tx, ty] = P(15.12, 6.95, 3.02);
+    add(15.2 + 7.4, slBox(14.98, 5.95, 0, .16, .16, 2.3, met) + slBox(14.98, 7.05, 0, .16, .16, 2.3, met) + slBox(14.92, 5.75, 2.3, .28, 1.65, 1.05, ['#3a4150', '#27304a', '#e5484d'])
+      + `<g transform="matrix(1 -.5 0 1 ${tx.toFixed(1)} ${ty.toFixed(1)})" fill="#fff"><text font-size="13" font-weight="900" font-family="ui-rounded,system-ui,sans-serif" letter-spacing="1" text-anchor="middle" x="1" y="3">GYM</text><rect x="-12" y="8" width="26" height="2.5"/><rect x="-15" y="5" width="4" height="8.5" rx="1"/><rect x="13" y="5" width="4" height="8.5" rx="1"/></g>`); }
   /* salón con el sofá */
   s += slFlat(1.0, 7.9, 4.9, 10.5, .03, '#2d4596', '') + slFlat(1.25, 8.15, 4.65, 10.25, .04, '#e9b9b4', '');
   SL_ZONAS.sofa.st.forEach(([x]) => { add(x + 6.95, slBox(x - .45, 7.0, 0, .9, .28, 1, '#e59a2f')); add(x + 7.45, slBox(x - .45, 7.25, 0, .9, .75, .42, '#f2ad3f')); });
@@ -8727,15 +8772,15 @@ function salaEscena(B){
   add(2.95 + 9.45, slBox(2.25, 9.1, 0, 1.4, .7, .34, '#8a4b3d') + slBox(2.6, 9.3, .34, .16, .16, .16, '#ffffff') + slBox(3.05, 9.35, .34, .35, .25, .04, '#2F80ED'));
   add(.75 + 7.1, slBox(.67, 7.02, 0, .08, .08, 1.5, '#3a3f4b') + slBox(.5, 6.85, 1.5, .42, .42, .38, ['#fff4d1', '#f1deae', '#e1c98f']));
   add(.35 + 9.6, slBox(.12, 8.7, 0, .5, 1.8, .5, '#ffffff') + slBox(.17, 8.75, .5, .12, 1.7, 1.0, '#1d2029'));
-  /* escritorio de edición */
-  const filas = B.filter(b => slZonaDe(b) === 'edit').length > 3 ? [7.6, 9.65] : [7.6];
+  /* oficina de edición */
+  s += slQY(10.3, 14.7, .02, 1.3, 2.45, blanco) + slQY(10.4, 14.6, .03, 1.4, 2.37, '#cfe9f4', '');
+  const filas = B.filter(b => slZonaDe(b) === 'edit').length > 3 ? [1.6, 3.25] : [1.6];
   filas.forEach((fy, fi) => SL_ZONAS.edit.st.slice(fi * 3, fi * 3 + 3).forEach(([sx, sy], k) => {
     add(sx + sy - .1, slBox(sx - .27, sy - .35, .35, .55, .1, .6, '#c0392f') + slBox(sx - .27, sy - .3, 0, .55, .5, .35, '#d9463b'));
-    let g = slBox(sx - 1.0, fy, 0, 2.0, .8, .55, '#ffffff') + slBox(sx - .55, fy + .38, .55, 1.1, .1, .68, '#2d3240');
-    g += slQY(sx - .48, sx + .48, fy + .485, .68, 1.16, '#11141c', 'stroke="none"');
-    ['#2F80ED', '#2BD47D', '#F2C94C'].forEach((c, l) => { const a = sx - .44 + slRnd(k * 7 + l + fi) * .25; g += slQY(a, a + .3 + slRnd(k + l * 3) * .32, fy + .49, .75 + l * .12, .82 + l * .12, c, 'stroke="none" class="sl-scr"'); });
-    g += slQY(sx + .05, sx + .08, fy + .495, .7, 1.14, '#e5484d', 'stroke="none"') + slBox(sx + .65, fy + .15, .55, .22, .3, .04, '#cfd3df');
-    add(sx + fy + .7, g); }));
+    let g = slBox(sx - .76, fy, 0, 1.52, .68, .55, '#ffffff') + slBox(sx - .5, fy + .32, .55, 1.0, .1, .62, '#2d3240');
+    g += slQY(sx - .43, sx + .43, fy + .425, .66, 1.1, '#11141c', 'stroke="none"');
+    ['#2F80ED', '#2BD47D', '#F2C94C'].forEach((c, l) => { const a = sx - .4 + slRnd(k * 7 + l + fi) * .22; g += slQY(a, a + .28 + slRnd(k + l * 3) * .28, fy + .43, .73 + l * .11, .8 + l * .11, c, 'stroke="none" class="sl-scr"'); });
+    add(sx + fy + .6, g); }));
   /* la pista */
   const lin = 'fill="none" stroke="#ffffff" stroke-width="1.3" stroke-linejoin="round"';
   s += slFlat(16.0, .9, 21.2, 10.1, .03, '#e07a3c', '') + slFlat(16.0, .9, 21.2, 10.1, .04, 'none', lin) + slFlat(16.0, 5.48, 21.2, 5.52, .05, '#fff', '');
@@ -8776,27 +8821,54 @@ function salaEscena(B){
   /* oficina: máquina de refrescos, fuente de agua y estantería */
   add(14.5 + 10.55, slBox(14.15, 10.1, 0, .72, .72, 1.75, ['#f06a6f', '#e5484d', '#b8343a']) + slQY(14.25, 14.77, 10.825, .75, 1.55, '#cfeaf5', '') + slQY(14.3, 14.7, 10.83, .2, .45, '#27304a', ''));
   add(7.95 + 10.4, slBox(7.7, 10.15, 0, .48, .48, 1.0, '#f4f6fa') + slBox(7.75, 10.2, 1.0, .38, .38, .5, '#7fc4ee'));
-  { let g = slBox(7.65, 6.2, 0, .45, 1.15, 1.45, '#8a4b3d'); ['#e5484d', '#f2b632', '#3f79c9', '#3f9a4c', '#d9646a'].forEach((c, i) => { g += slBox(8.1, 6.3 + i * .19, .85, .04, .15, .42, c) + slBox(8.1, 6.3 + i * .19, .25, .04, .15, .42, slSh(c, 1.3)); }); add(7.9 + 6.8, g); }
+  { let g = slBox(6.9, 6.2, 0, .45, 1.15, 1.45, '#8a4b3d'); ['#e5484d', '#f2b632', '#3f79c9', '#3f9a4c', '#d9646a'].forEach((c, i) => { g += slBox(7.35, 6.3 + i * .19, .85, .04, .15, .42, c) + slBox(7.35, 6.3 + i * .19, .25, .04, .15, .42, slSh(c, 1.3)); }); add(7.1 + 6.8, g); }
   /* dormitorio: alfombra, armario y baúl */
   s += slFlat(-3.9, 10.55, -.9, 10.95, .03, '#e8a3a3', '');
   add(-.55 + 10.4, slBox(-.95, 9.75, 0, .78, 1.15, 2.0, ['#9b5a45', '#7a3f35', '#63332b']) + slQX(-.165, 10.3, 10.36, .8, 1.2, '#f2b632', ''));
   /* entrada: toldo naranja con cartel OPEN */
-  add(11.25 + D + 1.5, slBox(10.45, D + .7, 0, .1, .1, 1.75, '#f6f1e7') + slBox(12.0, D + .7, 0, .1, .1, 1.75, '#f6f1e7') + slBox(10.3, D - .1, 1.75, 1.95, 1.05, .28, ['#f59a3f', '#e07a2c', '#bf6421'])
-    + slBox(10.75, D + .93, 1.3, 1.05, .08, .42, '#1f4d3f') + texto(10.84, D + 1.02, 1.4, 'OPEN', 8.5, '#6fe08a'));
-  s += slFlat(10.6, D + .05, 11.95, D + 1.05, .03, '#a8434e', '');
+  add(3.75 + D + 1.5, slBox(2.95, D + .7, 0, .1, .1, 1.75, '#f6f1e7') + slBox(4.5, D + .7, 0, .1, .1, 1.75, '#f6f1e7') + slBox(2.8, D - .1, 1.75, 1.95, 1.05, .28, ['#f59a3f', '#e07a2c', '#bf6421'])
+    + slBox(3.25, D + .93, 1.3, 1.05, .08, .42, '#1f4d3f') + texto(3.34, D + 1.02, 1.4, 'OPEN', 8.5, '#6fe08a'));
+  s += slFlat(3.1, D + .05, 4.45, D + 1.05, .03, '#a8434e', '');
   /* la acera: setos, banco, boca de riego, papelera y el taxi */
   [-4.6, -.7, 2.6, 6.0, 17.3].forEach(x => add(x + D + .8, slBox(x, D + .25, 0, 1.15, .42, .42, '#3f9a4c') + slBox(x + .3, D + .3, .42, .5, .3, .18, '#57b85a')));
   add(13.6 + D + 1.1, slBox(12.75, D + .55, .28, 1.3, .38, .1, '#b8834f') + slBox(12.75, D + .5, .38, 1.3, .1, .42, '#b8834f') + slBox(12.85, D + .6, 0, .12, .28, .28, '#3a4150') + slBox(13.82, D + .6, 0, .12, .28, .28, '#3a4150'));
   add(5.3 + D + 1.1, slBox(5.25, D + .75, 0, .26, .26, .55, '#e5484d') + slBox(5.19, D + .69, .55, .38, .38, .16, '#ff7a7f'));
   add(14.5 + D + 1.1, slBox(14.45, D + .65, 0, .38, .38, .6, '#2fa58e') + slBox(14.4, D + .6, .6, .48, .48, .1, '#1f6f60'));
   add(2.9 + RY + 1.6, slBox(2.75, RY + .55, 1.07, .45, .3, .2, '#27304a') + [0, 1, 2, 3, 4, 5].map(i => slQY(2.05 + i * .3, 2.2 + i * .3, RY + 1.155, .36, .5, '#27304a', '')).join(''));
-  /* la ciudad, detrás de la casa */
-  const edificio = (x0, x1, y0, h, col, i) => { let g = slBox(x0, y0, 0, x1 - x0, -.75 - y0, h, col) + slBox(x0 - .08, y0 - .08, h, x1 - x0 + .16, -.59 - y0, .22, '#e9e2d6');
-    for (let z = H + .5; z < h - .6; z += 1.15) for (let x = x0 + .4; x < x1 - .7; x += 1.25) g += slQY(x, x + .7, -.745, z, z + .7, slRnd(x * 3 + z + i) > .6 ? '#ffe08a' : '#bfe0ee', '');
+  /* la ciudad: nuestra manzana, los edificios de detrás y barrios, parques y calles alrededor */
+  const edificio = (x0, x1, y0, y1, h, col, i) => { let g = slBox(x0, y0, 0, x1 - x0, y1 - y0, h, col) + slBox(x0 - .08, y0 - .08, h, x1 - x0 + .16, y1 - y0 + .16, .22, '#e9e2d6');
+    for (let z = .7; z < h - .6; z += 1.3){
+      for (let x = x0 + .4; x < x1 - .7; x += 1.4) g += slQY(x, x + .75, y1 + .005, z, z + .75, slRnd(x * 3 + z + i) > .6 ? '#ffe08a' : '#bfe0ee', '');
+      for (let y = y0 + .4; y < y1 - .7; y += 1.4) g += slQX(x1 + .005, y, y + .75, z, z + .75, slRnd(y * 5 + z + i) > .7 ? '#ffe08a' : '#9ccadd', ''); }
     if (i % 2) g += slBox(x0 + .8, y0 + .6, h + .22, 1.1, .9, .6, '#c9ced9'); else g += slBox(x1 - 1.6, y0 + .7, h + .22, .8, .8, 1.0, '#7a4a30');
     return g; };
-  const ciudad = [[X0 - .8, -2.2, 6.0, '#c96a4a'], [-2.0, 4.2, 7.3, '#8fa9a0'], [4.4, 9.6, 6.3, '#b9524c'], [9.8, 15.2, 7.6, '#d99a5b'], [15.4, W + .6, 5.4, '#7f93b5']].map(([a, b, h, c], i) => edificio(a, b, -3.7, h, c, i)).join('');
-  s = slFlat(X0 - .8, -3.9, W + .6, -.6, 0, '#cdd0d8', '') + ciudad + s;
+  const atras = [], delante = [], COL = ['#c96a4a', '#8fa9a0', '#b9524c', '#d99a5b', '#7f93b5', '#c98fa0', '#6f9c8c', '#e0b36b'];
+  const pon = (x, y, svg) => (x > W + .6 || y > RZ ? delante : atras).push([x + y, svg]);
+  let suelo = slFlat(-70, -70, 85, 85, -.02, '#79b84f', '');
+  const calleX = (y0, y1) => { suelo += slFlat(-70, y0 - .7, 85, y1 + .7, -.01, '#cdd0d8', '') + slFlat(-70, y0, 85, y1, 0, '#5b6070', ''); for (let x = -68; x < 84; x += 2.6) suelo += slFlat(x, (y0 + y1) / 2 - .07, x + 1.2, (y0 + y1) / 2 + .07, .01, '#f2f3f6', ''); };
+  const calleY = (x0, x1) => { suelo += slFlat(x0 - .7, -70, x1 + .7, 85, -.01, '#cdd0d8', '') + slFlat(x0, -70, x1, 85, 0, '#5b6070', ''); for (let y = -68; y < 84; y += 2.6) suelo += slFlat((x0 + x1) / 2 - .07, y, (x0 + x1) / 2 + .07, y + 1.2, .01, '#f2f3f6', ''); };
+  calleX(RY, RZ); calleX(-12, -9.5); calleX(31, 33.5); calleY(-13, -10.5); calleY(25.5, 28);
+  suelo += slFlat(X0 - .8, -3.9, W + .6, -.6, 0, '#cdd0d8', '');
+  [[X0 - .8, -2.2, 6.0], [-2.0, 4.2, 7.3], [4.4, 9.6, 6.3], [9.8, 15.2, 7.6], [15.4, W + .6, 5.4]].forEach(([a, b, h], i) => atras.push([a - 4, edificio(a, b, -3.7, -.75, h, COL[i], i)]));
+  let n = 0;
+  const manzana = (x0, x1, y0, y1, hMin, hMax) => { // rellena una manzana con edificios
+    for (let x = x0; x < x1 - 3.5; x += 6.4) for (let y = y0; y < y1 - 3.5; y += 6.2){ n++;
+      const h = hMin + slRnd(n * 1.7) * (hMax - hMin), w = 4.4 + slRnd(n) * 1.3, d = 4.2 + slRnd(n + 9) * 1.2;
+      pon(x, y, edificio(x, Math.min(x1, x + w), y, Math.min(y1, y + d), h, COL[n % COL.length], n)); } };
+  manzana(-9, 24, -26, -13, 6, 13); manzana(-45, -14, -45, -13, 6, 14); manzana(29, 55, -40, -13, 5, 10); manzana(-9, 24, -45, -28, 9, 16);
+  manzana(-42, -14.2, -8.6, RY - .9, 3, 7); manzana(-42, -14.2, RZ + 1.2, 30, 2, 4);
+  manzana(29.2, 50, -8.6, 30, 1.6, 2.8); manzana(-9, 50, 34.5, 60, 2, 3.5);
+  /* parque enfrente, con su estanque */
+  suelo += slFlat(-8.5, RZ + 1.2, 24, 30, -.005, '#86c65a', '') + slFlat(2.5, 19.5, 12.5, 26, .01, '#7fc4ee', 'stroke="#e9e2d6" stroke-width="3"') + slFlat(14.2, RZ + 1.2, 15.6, 30, .01, '#e8dcc0', '');
+  const copa = (x, y, i) => pon(x, y, slBox(x + .14, y + .14, 0, .18, .18, .8, '#7a4a30') + slBox(x - .25, y - .25, .7, .96, .96, .85, i % 3 ? '#3f9a4c' : '#c8454c') + slBox(x - .07, y - .07, 1.55, .6, .6, .6, i % 3 ? '#57b85a' : '#dd5a5c'));
+  for (let i = 0; i < 26; i++){ const x = -8 + slRnd(i * 3.1) * 31, y = RZ + 1.6 + slRnd(i * 5.7) * 13; if (x > 1.8 && x < 13 && y > 18.8 && y < 26.6) continue; if (x > 13.6 && x < 16) continue; copa(x, y, i); }
+  for (let i = 0; i < 9; i++) copa(-9.7, -8 + i * 2.6, i + 1);
+  for (let i = 0; i < 9; i++) copa(23.6, -8 + i * 2.6, i + 2);
+  const otroCoche = (x, y, col) => pon(x, y, slBox(x, y, .12, 1.9, .9, .5, col) + slBox(x + .45, y + .06, .62, 1.0, .78, .45, slSh(col, 1.25)) + slBox(x + .25, y + .8, 0, .38, .14, .36, '#1d2029') + slBox(x + 1.3, y + .8, 0, .38, .14, .36, '#1d2029'));
+  [[-7, -11.4, '#3f79c9'], [6, -10.6, '#e5484d'], [17, -11.4, '#2fa58e'], [-24, RY + .3, '#e5484d'], [34, RY + 1.3, '#3f79c9'], [8, 31.4, '#f2b632']].forEach(a => otroCoche(...a));
+  const orden = l => l.sort((a, b) => a[0] - b[0]).map(x => x[1]).join('');
+  s = suelo + orden(atras) + s;
+  const frente = `<g pointer-events="none">${orden(delante)}</g>`;
   /* personas y bocadillos */
   const bub = [];
   B.forEach(b => {
@@ -8812,42 +8884,54 @@ function salaEscena(B){
   });
   it.sort((a, b2) => a[0] - b2[0]);
   const x0 = P(X0 - .8, RZ)[0] - 6, x1 = P(W + .6, -.6)[0] + 6, y0 = Math.min(P(X0 - .8, -3.7, 7.3)[1], P(9.8, -3.7, 8.9)[1]) - 6, y1 = P(W + .6, RZ, -.55)[1] + 8;
-  return `<svg class="sl-svg" data-vb="${[x0, y0, x1 - x0, y1 - y0].map(v => v.toFixed(0)).join(' ')}" viewBox="${x0.toFixed(0)} ${y0.toFixed(0)} ${(x1 - x0).toFixed(0)} ${(y1 - y0).toFixed(0)}" xmlns="http://www.w3.org/2000/svg">${s}<g class="sl-items">${it.map(x => x[2] ? x[1] : `<g data-dep="${x[0].toFixed(3)}">${x[1]}</g>`).join('')}</g>${bub.join('')}</svg>`;
+  return `<svg class="sl-svg" data-vb="${[x0, y0, x1 - x0, y1 - y0].map(v => v.toFixed(0)).join(' ')}" viewBox="${x0.toFixed(0)} ${y0.toFixed(0)} ${(x1 - x0).toFixed(0)} ${(y1 - y0).toFixed(0)}" xmlns="http://www.w3.org/2000/svg">${s}<g class="sl-items">${it.map(x => x[2] ? x[1] : `<g data-dep="${x[0].toFixed(3)}">${x[1]}</g>`).join('')}</g>${frente}${bub.join('')}</svg>`;
+}
+let slFoco = null, slSigue = false, slLista = false, slWinSc = 0;
+const slEstado = b => { const pr = salaProg(b), pa = b.est === 'libre' && b.pausa;
+  return b.est === 'trabaja' ? (pr.fin ? 'TERMINADO' : 'EJECUTANDO') : pa ? 'EN PAUSA' : slComiendo(b) ? 'COMIENDO' : slDuerme(b) ? 'DURMIENDO' : b.pid ? 'PREPARADO' : 'LIBRE'; };
+function slTarjeta(b){ // qué hace un MINION: en ejecución, programado y sus botones
+  const pj = project(b.pid), pr = salaProg(b), tk = b.tid && task(b.tid), l = pj ? salaPend(pj.id) : [], hoyQ = q => iso(new Date(q.at)) === TODAY();
+  const pa = b.est === 'libre' && b.pausa;
+  return `<div class="sl-con ${b.est} ${pa ? 'pausa' : ''} ${pr.fin ? 'fin' : ''}" style="--bc:${b.color}">
+      <div class="sl-con-h"><button class="sl-ava" data-act="salaVer" data-id="${b.id}" aria-label="Abrir ${esc(b.n)}"><svg viewBox="-12 -42 24 27">${salaHuman(b, 'av' + b.id)}</svg></button><b>${esc(b.n)}</b><span class="sl-est">${slEstado(b)}</span></div>
+      <div class="sl-con-l">▸ ${pj ? esc(pj.name) : 'sin proyecto asignado'}${tk ? ` / ${esc(tk.title)}` : ''}${pa ? ` <span class="sl-mut">(quedaban ${slH(pa.resta / 60000)})</span>` : ''}</div>
+      ${b.est !== 'libre' ? `<div class="sl-bar ${b.est}"><em style="width:${Math.min(100, pr.p * 100).toFixed(1)}%" data-slbar="${b.id}"></em><span data-sltxt="${b.id}">${pr.fin ? 'hecho · revísalo' : salaT(pr.resta) + ' · ' + Math.round(pr.p * 100) + ' %'}</span></div>` : ''}
+      ${pj ? `<div class="sl-con-l sl-mut">${l.length} tarea${l.length === 1 ? '' : 's'} pendiente${l.length === 1 ? '' : 's'}${l.length ? ': ' + l.slice(0, 3).map(t => esc(t.title)).join(' · ') + (l.length > 3 ? '…' : '') : ''}</div>` : ''}
+      ${(b.cola || []).filter(hoyQ).length ? `<div class="sl-cola">${b.cola.filter(hoyQ).map(q => { const qt = q.tid && task(q.tid); return `<span>🗓 ${slCuando(q.at)}–${slHM(q.fin)} · ${esc(qt ? qt.title : q.tt || (project(q.pid) || {}).name || '')}<button data-act="salaColaQuitar" data-id="${b.id}" data-q="${q.id}" aria-label="Quitar lo programado">×</button></span>`; }).join('')}</div>` : '<div class="sl-con-l sl-mut">🗓 Nada más programado para hoy</div>'}
+      ${(n => n ? `<div class="sl-con-l sl-mut">🗓 ${n} programada${n === 1 ? '' : 's'} para otros días</div>` : '')((b.cola || []).filter(q => !hoyQ(q)).length)}
+      ${b.come ? `<div class="sl-con-l sl-mut">${(c => c ? `🍽 Comiendo (${esc(c.t.n)}) hasta las ${slHM(c.fin)}` : (n => n ? `🍽 Próxima comida: ${esc(n.t.n)} a las ${n.h}` : '🍽 Hoy no quedan comidas con hora')(salaComida(1)))(salaComidaYa())}</div>` : ''}
+      <div class="sl-con-b">${pa ? `<button class="sl-btn pri" data-act="salaSeguir" data-id="${b.id}">▶ Seguir</button><button class="sl-btn" data-act="salaReprog" data-id="${b.id}">🗓 Reprogramar</button>` : b.est === 'libre' ? `<button class="sl-btn pri" data-act="salaVer" data-id="${b.id}" data-v="eje">▶ Ejecutar</button><button class="sl-btn" data-act="salaVer" data-id="${b.id}" data-v="prog">🗓 Programar</button>`
+        : `<button class="sl-btn pri" data-act="salaTerminar" data-id="${b.id}">✓ Terminar</button><button class="sl-btn" data-act="salaPausar" data-id="${b.id}">⏸ Pausar</button><button class="sl-btn" data-act="salaReprog" data-id="${b.id}" aria-label="Reprogramar">🗓</button>`}<button class="sl-btn" data-act="salaVer" data-id="${b.id}" data-v="ed" aria-label="Editar a ${esc(b.n)}">✎</button></div></div>`;
 }
 function viewSala(){
   if (salaSnap()) save();
-  const tab = ['semana', 'plan'].includes(S.ui.slTab) ? S.ui.slTab : 'sala';
-  const tabs = `<div class="seg sl-tabs" role="tablist">${[['sala', 'Sala'], ['plan', 'Planificar'], ['semana', 'Horas']].map(([k, l]) => `<button class="${tab === k ? 'on' : ''}" data-act="salaTab" data-v="${k}" role="tab">${l}</button>`).join('')}</div>`;
+  const tab = ['semana', 'plan', 'panel'].includes(S.ui.slTab) ? S.ui.slTab : 'sala';
   salaCola();
-  if (tab === 'semana') return tabs + viewSalaSemana();
-  if (tab === 'plan') return tabs + viewSalaPlan();
   const D = salaD(), B = D.bichos, tr = B.filter(b => b.est === 'trabaja').length, hoyQ = q => iso(new Date(q.at)) === TODAY(), es = B.reduce((s, b) => s + (b.cola || []).filter(hoyQ).length, 0);
   const pids = [...new Set(B.map(b => b.pid).filter(Boolean))], pend = pids.reduce((s, p) => s + salaPend(p).length, 0);
-  const cons = b => { const pj = project(b.pid), pr = salaProg(b), tk = b.tid && task(b.tid), l = pj ? salaPend(pj.id) : [];
-    const pa = b.est === 'libre' && b.pausa, pt = pa && pa.tid && task(pa.tid);
-    const est = b.est === 'trabaja' ? (pr.fin ? 'TERMINADO' : 'EJECUTANDO') : pa ? 'EN PAUSA' : b.est === 'espera' ? (pr.fin ? 'ESPERA CUMPLIDA' : 'EN ESPERA') : slComiendo(b) ? 'COMIENDO' : pj ? 'PREPARADO' : 'LIBRE';
-    return `<div class="sl-con ${b.est} ${pa ? 'pausa' : ''} ${pr.fin ? 'fin' : ''}" style="--bc:${b.color}">
-      <div class="sl-con-h"><button class="sl-ava" data-act="salaVer" data-id="${b.id}" aria-label="Abrir ${esc(b.n)}"><svg viewBox="-12 -42 24 27">${salaHuman(b, 'av' + b.id)}</svg></button><b>${esc(b.n)}</b><span class="sl-est">${est}</span></div>
-      <div class="sl-con-l">▸ ${pj ? esc(pj.name) : 'sin proyecto asignado'}${tk ? ` / ${esc(tk.title)}` : ''}${pa ? ` <span class="sl-mut">(quedaban ${slH(pa.resta / 60000)})</span>` : ''}${b.est === 'espera' && b.motivo ? ` <span class="sl-mut">(${esc(b.motivo)})</span>` : ''}</div>
-      ${b.est !== 'libre' ? `<div class="sl-bar ${b.est}"><em style="width:${Math.min(100, pr.p * 100).toFixed(1)}%" data-slbar="${b.id}"></em><span data-sltxt="${b.id}">${pr.fin ? (b.est === 'trabaja' ? 'hecho · revísalo' : 'ya puedes seguir') : salaT(pr.resta) + ' · ' + Math.round(pr.p * 100) + ' %'}</span></div>` : ''}
-      ${pj ? `<div class="sl-con-l sl-mut">${l.length} tarea${l.length === 1 ? '' : 's'} pendiente${l.length === 1 ? '' : 's'}${l.length ? ': ' + l.slice(0, 3).map(t => esc(t.title)).join(' · ') + (l.length > 3 ? '…' : '') : ''}</div>` : ''}
-      ${(b.cola || []).filter(hoyQ).length ? `<div class="sl-cola">${b.cola.filter(hoyQ).map(q => { const qt = q.tid && task(q.tid); return `<span>🗓 ${slCuando(q.at)}–${slHM(q.fin)} · ${esc(qt ? qt.title : (project(q.pid) || {}).name || '')}<button data-act="salaColaQuitar" data-id="${b.id}" data-q="${q.id}" aria-label="Quitar lo programado">×</button></span>`; }).join('')}</div>` : ''}
-      ${(n => n ? `<div class="sl-con-l sl-mut">🗓 ${n} programada${n === 1 ? '' : 's'} para otros días (Planificar)</div>` : '')((b.cola || []).filter(q => !hoyQ(q)).length)}
-      ${b.come ? `<div class="sl-con-l sl-mut">${(c => c ? `🍽 Comiendo (${esc(c.t.n)}) hasta las ${slHM(c.fin)}` : (n => n ? `🍽 Próxima comida: ${esc(n.t.n)} a las ${n.h}` : '🍽 Hoy no quedan comidas con hora')(salaComida(1)))(salaComidaYa())}</div>` : ''}
-      <div class="sl-con-b">${pa ? `<button class="sl-btn pri" data-act="salaSeguir" data-id="${b.id}">▶ Seguir</button><button class="sl-btn" data-act="salaReprog" data-id="${b.id}">🗓 Reprogramar</button>` : b.est === 'libre' ? `<button class="sl-btn pri" data-act="salaVer" data-id="${b.id}" data-v="eje">▶ Ejecutar</button><button class="sl-btn" data-act="salaVer" data-id="${b.id}" data-v="prog">🗓 Programar</button>`
-        : `<button class="sl-btn pri" data-act="salaTerminar" data-id="${b.id}">✓ Terminar</button><button class="sl-btn" data-act="salaPausar" data-id="${b.id}">⏸ Pausar</button><button class="sl-btn" data-act="salaReprog" data-id="${b.id}" aria-label="Reprogramar">🗓</button>`}<button class="sl-btn" data-act="salaVer" data-id="${b.id}" data-v="ed" aria-label="Editar a ${esc(b.n)}">✎</button></div></div>`; };
-  return tabs + `<div class="sala">
-      <div class="sl-room">
-        <div class="sl-top"><span class="sl-cnt"><i>${SL_IC.persona}</i>${B.length} MINION${B.length === 1 ? '' : 'S'}</span></div>
-        <div class="sl-tools"><button type="button" class="sl-tool sl-fit" data-act="salaAjustar" aria-label="Ajustar al ancho de la pantalla" title="Ajustar al ancho">${SL_IC.ajustar}</button>
-          <button type="button" class="sl-tool" data-act="salaNuevo" aria-label="Nuevo MINION" title="Nuevo MINION">${SL_IC.nuevo}</button></div>
+  const foco = slFoco && B.find(b => b.id === slFoco); if (!foco) slFoco = null;
+  const tool = (act, v, icono, txt, cls = '') => `<button type="button" class="sl-tool ${cls}" data-act="${act}" ${v ? `data-v="${v}"` : ''} aria-label="${txt}" title="${txt}">${icono}</button>`;
+  let win = '';
+  if (tab !== 'sala'){
+    queueMicrotask(() => { const w = $('#slWinB'); if (w) w.scrollTop = slWinSc; });
+    const cuerpo = tab === 'plan' ? viewSalaPlan() : tab === 'semana' ? viewSalaSemana()
+      : `<div class="sl-cons">${B.length ? B.map(slTarjeta).join('') : '<p class="muted">La Sala de mando está vacía: añade un MINION con el botón del muñeco.</p>'}</div>
+        <button class="sl-sueno" data-act="salaSueno">🛏 Se acuestan a las <b>${salaSueno().d}</b> y se levantan a las <b>${salaSueno().w}</b></button>
+        ${D.log.length ? `<div class="sl-log"><div class="sl-log-h">REGISTRO</div>${D.log.slice(0, 8).map(x => `<div><span>${new Date(x.t).toLocaleString('es-ES', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'})}</span>${esc(x.txt)}</div>`).join('')}</div>` : ''}`;
+    win = `<div class="sl-win"><div class="sl-win-b" id="slWinB" onscroll="slWinSc=this.scrollTop">
+      <div class="sl-win-h"><h2>${{plan:'Planificación', semana:'Informe horario', panel:'MINIONS'}[tab]}</h2><button type="button" class="icon-btn" data-act="salaTab" data-v="sala" aria-label="Cerrar">${ic('x')}</button></div>
+      <div class="sala">${cuerpo}</div></div></div>`;
+  }
+  return `<div class="sala">
+      <div class="sl-room" id="slRoom">
         <div class="sl-scroll" id="slScroll">${salaEscena(B)}</div>
-        <div class="sl-hud"><span class="c-t"><b>${tr}</b> ejecutando</span><span class="c-e"><b>${es}</b> programad${es === 1 ? 'a' : 'as'} hoy</span><span><b>${pend}</b> pendientes</span></div>
+        <div class="sl-top"><button type="button" class="sl-cnt" data-act="salaLista" aria-expanded="${slLista}"><i>${SL_IC.persona}</i>${B.length} MINION${B.length === 1 ? '' : 'S'}<em class="${slLista ? 'ab' : ''}">${ic('chev')}</em></button>
+          ${slLista ? `<div class="sl-lista">${B.map(b => `<button type="button" data-act="salaFoco" data-id="${b.id}" style="--bc:${b.color}"><span class="sl-ava"><svg viewBox="-12 -42 24 27">${salaHuman(b, 'ls' + b.id)}</svg></span><span><b>${esc(b.n)}</b><small>${slEstado(b)}</small></span></button>`).join('') || '<p>Aún no hay MINIONS.</p>'}</div>` : ''}</div>
+        <div class="sl-tools">${tool('salaAjustar', '', SL_IC.ajustar, 'Ajustar al ancho', 'sl-fit')}${tool('salaNuevo', '', SL_IC.nuevo, 'Nuevo MINION')}${tool('salaTab', 'plan', SL_IC.plan, 'Planificación')}${tool('salaTab', 'semana', SL_IC.horas, 'Informe horario')}${tool('salaTab', 'panel', SL_IC.lista, 'Todos los MINIONS')}</div>
+        ${foco ? `<div class="sl-foco"><button type="button" class="sl-foco-x" data-act="salaAjustar" aria-label="Cerrar">${ic('x')}</button>${slTarjeta(foco)}</div>`
+        : `<div class="sl-hud"><span class="c-t"><b>${tr}</b> ejecutando</span><span class="c-e"><b>${es}</b> programad${es === 1 ? 'a' : 'as'} hoy</span><span><b>${pend}</b> pendientes</span></div>`}
       </div>
-      <button class="sl-sueno" data-act="salaSueno">🛏 Se acuestan a las <b>${salaSueno().d}</b> y se levantan a las <b>${salaSueno().w}</b></button>
-      <div class="sl-cons">${B.length ? B.map(cons).join('') : '<p class="muted">La Sala de mando está vacía: añade un MINION con el botón del muñeco, arriba a la derecha de la sala.</p>'}</div>
-      ${D.log.length ? `<div class="sl-log"><div class="sl-log-h">REGISTRO</div>${D.log.slice(0, 8).map(x => `<div><span>${new Date(x.t).toLocaleString('es-ES', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'})}</span>${esc(x.txt)}</div>`).join('')}</div>` : ''}
-    </div>`;
+    </div>${win}`;
 }
 /* Reloj de la sala: cada segundo mueve las barras sin repintar; al acabar un tiempo, avisa una vez y repinta */
 let salaTick = null, salaScrollX = null;
@@ -9184,7 +9268,7 @@ function viewSalaPlan(){
   if (!S.ui.plSem || S.ui.plSem < isoWeekStart(hoy)) S.ui.plSem = plSemDef();
   const seg = `<div class="seg pl-modo" role="tablist">${[['dia', 'Día'], ['semana', 'Semana'], ['ordenar', 'Por ordenar' + (nOrd ? ` <em class="po-n">${nOrd}</em>` : '')]].map(([k, l]) => `<button class="${modo === k ? 'on' : ''}" data-act="plModo" data-v="${k}" role="tab">${l}</button>`).join('')}</div>`;
   if (modo === 'ordenar') return seg + viewSalaOrdenar();
-  if (!salaD().bichos.length) return seg + '<p class="muted">Añade antes un MINION en la pestaña Sala.</p>';
+  if (!salaD().bichos.length) return seg + '<p class="muted">Añade antes un MINION con el botón del muñeco, en la sala.</p>';
   if (modo === 'dia'){
     const d = S.ui.plDia, l = plDe(d), dt = parseISO(d), nom = d === hoy ? 'Hoy' : d === iso(addDays(parseISO(hoy), 1)) ? 'Mañana' : '';
     const tit = (nom ? nom + ', ' : '') + dt.toLocaleDateString('es-ES', {weekday:'long', day:'numeric', month:'long'});
@@ -9535,7 +9619,7 @@ function render(){
   paintHealthHelp();
   $('#view').dataset.v = S.ui.view; // permite anchos distintos por vista
   document.body.classList.toggle('v-sala', S.ui.view === 'sala');
-  $('#fab').style.display = VIS || S.ui.view === 'health' || S.ui.view === 'sala' && S.ui.slTab === 'plan' || S.ui.view === 'ajustes' &&!['perfiles', 'hojas'].includes(S.ui.setTab) ? 'none' : ''; // el + solo donde crea algo
+  $('#fab').style.display = VIS || S.ui.view === 'health' || S.ui.view === 'sala' && (slFoco || ['plan', 'semana', 'panel'].includes(S.ui.slTab)) || S.ui.view === 'ajustes' &&!['perfiles', 'hojas'].includes(S.ui.setTab) ? 'none' : ''; // el + solo donde crea algo
   $('#view').innerHTML = avisosBanner() + html;
   plTrasRender();
   document.querySelectorAll('.fz-map').forEach(m => { m.scrollLeft = m.scrollWidth; });
