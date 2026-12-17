@@ -1528,7 +1528,7 @@ body.v-sala :is(#sheet,.sheet-ghost) .sheet-f{background:var(--bg)}
 /* Planificación e Informe: panel blanco */
 body.v-sala .sl-win.t-plan .sala{background:linear-gradient(transparent 0 42px,#fff 42px);border-radius:0 0 12px 12px;padding:0 10px 14px}
 body.v-sala .sl-win.t-plan .sala > .pl-modo{height:42px;margin:0 -10px 14px}
-body.v-sala .sl-win.t-semana .sala{background:#fff;border-radius:12px;padding:12px 10px 16px;box-shadow:0 4px 0 #c9d3ee}
+
 body.v-sala .sl-win .slw-tiles{grid-template-columns:minmax(0,1fr);gap:6px}
 body.v-sala .sl-win .slw-tiles div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px;padding:8px 14px;border-radius:999px;background:#8ba0da;color:#fff;box-shadow:none}
 body.v-sala .sl-win .slw-tiles small{font-size:13px;text-transform:none;letter-spacing:0;font-weight:600}
@@ -1587,6 +1587,41 @@ body.v-sala :is(#sheet,.sheet-ghost,.sl-win) .sl-hsec h3{display:flex;align-item
 .sl-fc-0{margin:0 0 2px;font-size:12.5px;color:#62709f}
 .sl-fc > .sl-con-b{flex:none;margin:0;padding:10px 12px 14px}
 .sl-foco:has(.sl-fc) .sl-foco-x{top:19px;right:12px;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.sl-ava.sl-ava:has(.sl-cara){padding:0}
+.sl-ava.sl-ava svg.sl-cara{width:100%;height:100%;margin:0;display:block}
+.sl-inav{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sl-inav > div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;color:#fff;text-align:center}
+.sl-inav b{font-size:17px;font-weight:600} .sl-inav small{font-size:12px;color:#a9bdf0}
+.sl-inav button{flex:none;width:42px;height:42px;padding:0;border:0;border-radius:50%;background:#fff;color:#4a63e7;display:grid;place-items:center;box-shadow:0 3px 0 #3f55c4}
+.sl-inav button[disabled]{opacity:.35} .sl-inav button .i{width:22px;height:22px}
+.sl-ig{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;height:150px;padding:6px 0 4px}
+.sl-ig > div{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;min-height:0}
+.sl-ig small{height:14px;font-size:10px;font-weight:600;color:#62709f;white-space:nowrap}
+.sl-ig span{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;font-size:11px;font-weight:700;color:#62709f}
+.sl-ig .hoy span{background:#4a63e7;color:#fff}
+.sl-igc{flex:1;width:100%;max-width:30px;display:flex;flex-direction:column-reverse;border-radius:9px;overflow:hidden;background:#eef2fc} .sl-igc i{display:block;width:100%}
+body.v-sala .sl-win .sl-hsec p.sl-ifr{margin:8px 0 8px;padding-top:10px;border-top:2px dashed #dfe3f0;color:#62709f} .sl-ifr b{color:#1d2247}
+.sl-ip{padding:10px 0} .sl-ip + .sl-ip{border-top:2px dashed #dfe3f0}
+.sl-ip summary{list-style:none;display:flex;flex-direction:column;gap:6px;cursor:pointer} .sl-ip summary::-webkit-details-marker{display:none}
+.sl-ipn{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.sl-ipn b{min-width:0;font-size:14px;font-weight:600;overflow-wrap:anywhere} .sl-ipn em{flex:none;font-style:normal;font-size:14px;font-weight:700}
+.sl-ipb{display:block;height:12px;border-radius:999px;background:#eef2fc;overflow:hidden} .sl-ipb i{display:block;height:100%;min-width:4px;border-radius:999px;background:var(--pc)}
+.sl-ip summary small{font-size:11.5px;color:#62709f}
+.sl-ipd{display:flex;flex-direction:column;gap:6px;margin-top:9px;padding:9px 11px;border-radius:10px;background:color-mix(in srgb,var(--pc) 10%,#fff);font-size:12.5px}
+.sl-ipd div{display:flex;justify-content:space-between;gap:10px} .sl-ipd span{min-width:0;overflow-wrap:anywhere} .sl-ipd b{flex:none;white-space:nowrap}
+body.v-sala .sl-win .sl-hsec .sl-ipd p{margin:0;color:#1d2247;font-size:12.5px}
+.sl-ises summary{list-style:none;display:flex;align-items:center;justify-content:space-between;cursor:pointer} .sl-ises summary::-webkit-details-marker{display:none}
+.sl-ises summary .i{width:20px;height:20px;color:#3b55c9;transition:transform .2s} .sl-ises[open] summary .i{transform:rotate(90deg)}
+.sl-idia{margin-top:8px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#7d8fc9}
+.sl-inf .sl-sueno{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px} .sl-inf .sl-sueno .i{width:19px;height:19px}
+/* que todo quepa en el iPhone */
+body.v-sala :is(#sheet,.sheet-ghost) .sheet-f{flex-wrap:wrap}
+body.v-sala :is(#sheet,.sheet-ghost) .sheet-f .btn{min-width:0;max-width:100%;flex:0 1 auto}
+body.v-sala :is(#sheet,.sheet-ghost) .sheet-f > :last-child{margin-left:auto}
+body.v-sala :is(#sheet,.sheet-ghost,.sl-win) input:is([type=date],[type=time]){min-width:0;max-width:100%}
+body.v-sala :is(#sheet,.sheet-ghost,.sl-win) input::-webkit-date-and-time-value{text-align:left;min-height:1.2em}
+.sl-win .ph-in{min-width:calc(46px + var(--ph-n) * 84px)}
+.sl-win :is(.ph-head,.ph-grid){grid-template-columns:46px repeat(var(--ph-n),minmax(84px,1fr))}
 .sl-ch{cursor:pointer} .sl-spr{transform-box:fill-box;transform-origin:bottom center}
 .sl-ch.trabaja .sl-spr{animation:slTecla .36s steps(2) infinite}
 .sl-ch.espera .sl-spr{animation:slRespira 2.4s steps(3) infinite}
@@ -5196,7 +5231,7 @@ const COMIDA_ACTS = {
     dd[to] = p.id; dd[t] = ''; coTocar(); closeSheet(); render(); toast(`Plan movido a ${coToma(to).n}`); },
   salaVer(el){ salaHoja(el.dataset.id, null, el.dataset.v || ''); },
   slModo(el){ const v = slVals(); ['slMo', 'slIh', 'slFt', 'slId'].forEach(k => delete v[k]); salaHoja(el.dataset.id, v, el.dataset.v); },
-  salaAjustar(){ slZ.s = 1; slSigue = false; slLista = false; const h = slFoco; slFoco = null; if (h) render(); else slVista(); },
+  salaAjustar(){ slSigue = false; slLista = false; const h = slFoco; slFoco = null; slVuela(1); if (h) render(); },
   salaNuevo(){ const D = salaD(), n = ['Nano', 'Giga', 'Kilo', 'Mega', 'Tera', 'Zip', 'Lux', 'Rex'].find(x => !D.bichos.some(b => b.n === x)) || 'Minion ' + (D.bichos.length + 1);
     const col = SALA_COL[D.bichos.length % SALA_COL.length], sk = SL_SKINS[D.bichos.length % SL_SKINS.length];
     coHoja(`${coCab('Nuevo MINION')}<div class="fields"><div class="field half"><label for="slN">Nombre</label><input id="slN" value="" placeholder="${esc(n)}" data-def="${esc(n)}" autocomplete="off"></div>
@@ -5276,7 +5311,7 @@ const COMIDA_ACTS = {
   poEditar(el){ const t = task(el.dataset.id); if (t) taskForm(t); },
   salaTab(el){ S.ui.slTab = el.dataset.v; slLista = false; slWinSc = 0; if (el.dataset.v === 'plan') plPonDef(); render(); scrollTo(0, 0); },
   salaLista(){ slLista = !slLista; render(); },
-  salaFoco(el){ slLista = false; slFoco = el.dataset.id; slSigue = true; slZ.s = 4; render(); },
+  salaFoco(el){ slLista = false; slVuela(4); slFoco = el.dataset.id; slSigue = true; render(); },
   plModo(el){ S.ui.plModo = el.dataset.v; render(); },
   plIr(el){ const n = +el.dataset.v || 0, hoy = TODAY();
     if (S.ui.plModo === 'semana'){ const x = iso(addDays(parseISO(S.ui.plSem || plSemDef()), n)); S.ui.plSem = x < isoWeekStart(hoy) ? isoWeekStart(hoy) : x; }
@@ -8545,6 +8580,21 @@ function slVxDraw(m, Q){
   });
   return out.sort((a, b) => a[0] - b[0]).map(x => x[1]).join('');
 }
+function slCara(b){ // foto de perfil: la cara de frente en píxeles, con su pelo y su camiseta
+  const L = SL_LOOK[salaSkin(b)], st = L.st, c = b.color || '#2F80ED';
+  const pal = {H:L.hair, h:slSh(L.hair, L.hair === '#c9c9cf' ? .82 : .72), S:L.skin, s:slSh(L.skin, .86), E:'#2a1f1a', W:'#ffffff', M:'#9c4a3a', C:slSh(c, .62), c:slSh(c, .42)};
+  const R = (x, y, w, h, f) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
+  let g = '';
+  if (st === 'melena') g += R(-1, 0, 10, 10, pal.H);
+  if (st === 'coleta') g += R(7.6, 1, 2, 6, pal.h);
+  if (st === 'mono') g += R(2.5, -1.8, 3, 2, pal.H);
+  if (st === 'rizos') g += R(-.8, -.9, 9.6, 3.6, pal.H);
+  g += R(-2.2, 8.6, 12.4, 3, c) + R(2.6, 8, 2.8, 1.5, pal.s);
+  if (st !== 'melena') g += R(-.8, 3.8, .9, 2, pal.s) + R(7.9, 3.8, .9, 2, pal.s);
+  slCabeza(st).F.forEach((row, v) => { let u = 0; while (u < row.length){ let e = u; while (e < row.length && row[e] === row[u]) e++; g += R(u, v, e - u + .04, 1.04, pal[row[u]]); u = e; } });
+  if (st === 'gorra') g += R(-.6, 1.7, 9.2, .8, pal.c);
+  return `<svg class="sl-cara" viewBox="-2 -2.2 12 12" shape-rendering="crispEdges" aria-hidden="true">${g}</svg>`;
+}
 function salaHuman(b, k, Q){
   const m = slVxModel(b, k);
   return `<defs>${m.defs}</defs><g class="hm-vx">${slVxDraw(m, Q || {})}</g>`;
@@ -8708,27 +8758,52 @@ const SL_IC = {
   nuevo:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9.500" cy="7.500" r="4.300"/><path d="M1.500 21c0-4.500 3.500-7.300 8-7.300s8 2.800 8 7.300z"/><path d="M19 4.500v8M15 8.500h8" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/></svg>',
   ajustar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V5a2 2 0 0 1 2-2h4M15 3h4a2 2 0 0 1 2 2v4M21 15v4a2 2 0 0 1-2 2h-4M9 21H5a2 2 0 0 1-2-2v-4"/><rect x="8" y="9" width="8" height="6" rx="1.500"/></svg>'};
 const slZ = {s:1, cx:0, cy:0};
-let slG = null, slNoClick = 0;
+let slG = null, slNoClick = 0, slT = null, slIn = null, slPts = null, slRafG = 0;
 function slVista(){
   const sv = document.querySelector('.sl-svg'); if (!sv) return;
-  const room = sv.closest('.sl-room'), alto = Math.max(340, Math.round(innerHeight - room.getBoundingClientRect().top - scrollY - 10));
-  if (room.style.height !== alto + 'px') room.style.height = alto + 'px';
+  const room = sv.closest('.sl-room');
+  if (!room.style.height || (!slG && !slT && !slIn)){ const alto = Math.max(340, Math.round(innerHeight - room.getBoundingClientRect().top - scrollY - 10));
+    if (room.style.height !== alto + 'px') room.style.height = alto + 'px'; }
   if (!sv.clientWidth) return;
   const [bx, by, bw, bh] = sv.dataset.vb.split(' ').map(Number), vw = bw / slZ.s, vh = vw * sv.clientHeight / sv.clientWidth;
   const lim = (c, o, b, v) => v >= b ? o + b / 2 : Math.max(o + v / 2, Math.min(o + b - v / 2, c));
-  if (!(slFoco && slSigue)){ slZ.cx = lim(slZ.cx, bx, bw, vw); slZ.cy = lim(slZ.cy, by, bh, vh); }
+  if (!(slFoco && slSigue) && !slT){ slZ.cx = lim(slZ.cx, bx, bw, vw); slZ.cy = lim(slZ.cy, by, bh, vh); }
   sv.setAttribute('viewBox', [slZ.cx - vw / 2, slZ.cy - vh / 2, vw, vh].map(x => x.toFixed(2)).join(' '));
   const k = 'scale(' + (1.5 / Math.pow(slZ.s, .75)).toFixed(3) + ')';
-  sv.querySelectorAll('.sl-bub2 > g').forEach(g => g.setAttribute('transform', k));
+  if (sv._k !== k){ sv._k = k; sv.querySelectorAll('.sl-bub2 > g').forEach(g => g.setAttribute('transform', k)); }
   room.classList.toggle('zoom', slZ.s > 1.01);
 }
-function slSeguir(B){ // la cámara va con el MINION elegido; queda en la mitad de arriba, sobre su ficha
-  if (!slFoco || !slSigue) return;
-  const b = B.find(x => x.id === slFoco), r = b && salaRT[b.id], sv = document.querySelector('.sl-svg'); if (!r || !sv || !sv.clientWidth) return;
+function slObjetivo(B, s){ // hacia dónde mira la cámara a escala s: el MINION elegido (en la mitad de arriba, sobre su ficha) o el mapa entero
+  const sv = document.querySelector('.sl-svg'), [bx, by, bw, bh] = sv.dataset.vb.split(' ').map(Number);
+  const b = slFoco && slSigue && B.find(x => x.id === slFoco), r = b && salaRT[b.id];
+  if (!r) return [bx + bw / 2, by + bh / 2];
   const c = slCama(b, B), u = slTumbado(r), [px, py] = slP(u > .6 ? c.lx - 1.2 : r.x, u > .6 ? c.ly : r.y, .9);
-  const vh = +sv.dataset.vb.split(' ')[2] / slZ.s * sv.clientHeight / sv.clientWidth, ty = py + vh * .2;
-  if (!slZ.cx){ slZ.cx = px; slZ.cy = ty; }
-  slZ.cx += (px - slZ.cx) * .12; slZ.cy += (ty - slZ.cy) * .12; slVista();
+  return [px, py + bw / s * sv.clientHeight / sv.clientWidth * .2];
+}
+function slVuela(s1){ // viaje suave de la cámara hasta esa escala
+  const sv = document.querySelector('.sl-svg'); slIn = null;
+  if (sv && slZ.s <= 1.01){ const v = sv.viewBox.baseVal; slZ.cx = v.x + v.width / 2; slZ.cy = v.y + v.height / 2; }
+  slT = {t0:0, s0:slZ.s, s1, cx0:slZ.cx, cy0:slZ.cy, dur:matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 620};
+}
+function slSeguir(B, ts, dt){
+  const sv = document.querySelector('.sl-svg'); if (!sv || !sv.clientWidth) return;
+  if (slT){
+    if (!slT.t0) slT.t0 = ts;
+    const p = Math.min(1, (ts - slT.t0) / slT.dur), e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2, {s0, s1} = slT;
+    slZ.s = s0 * Math.pow(s1 / s0, e);
+    const w = Math.abs(s1 - s0) < .05 ? e : (1 / slZ.s - 1 / s0) / (1 / s1 - 1 / s0), [tx, ty] = slObjetivo(B, s1);
+    slZ.cx = slT.cx0 + (tx - slT.cx0) * w; slZ.cy = slT.cy0 + (ty - slT.cy0) * w;
+    if (p >= 1) slT = null;
+    slVista(); return;
+  }
+  if (slIn){
+    slZ.cx += slIn.x * dt; slZ.cy += slIn.y * dt; const f = Math.exp(-dt * 5); slIn.x *= f; slIn.y *= f;
+    if (Math.hypot(slIn.x, slIn.y) * slZ.s < 12) slIn = null;
+    slVista(); return;
+  }
+  if (!slFoco || !slSigue || !salaRT[slFoco]) return;
+  const [tx, ty] = slObjetivo(B, slZ.s), k = 1 - Math.exp(-dt * 7);
+  slZ.cx += (tx - slZ.cx) * k; slZ.cy += (ty - slZ.cy) * k; slVista();
 }
 function slZoomEn(s, x, y, ux, uy){ // deja el punto (ux, uy) del dibujo bajo el punto (x, y) de la pantalla, a escala s
   const sv = document.querySelector('.sl-svg'); if (!sv) return;
@@ -8743,39 +8818,51 @@ function slPunto(x, y){
 function slGIni(pts){
   const x = pts.reduce((a, p) => a + p.clientX, 0) / pts.length, y = pts.reduce((a, p) => a + p.clientY, 0) / pts.length;
   const [ux, uy] = slPunto(x, y);
-  return {n:pts.length, x, y, ux, uy, s:slZ.s, d:pts.length > 1 ? Math.hypot(pts[0].clientX - pts[1].clientX, pts[0].clientY - pts[1].clientY) || 1 : 0, mov:slG ? slG.mov : 0};
+  return {n:pts.length, x, y, ux, uy, s:slZ.s, d:pts.length > 1 ? Math.hypot(pts[0].clientX - pts[1].clientX, pts[0].clientY - pts[1].clientY) || 1 : 0, mov:slG ? slG.mov : 0, vx:0, vy:0, t:0};
+}
+function slGAplica(){ // como mucho un redibujado por fotograma, por muchos avisos de dedo que lleguen
+  slRafG = 0; const pts = slPts; slPts = null; if (!slG || !pts) return;
+  const x = pts.reduce((a, p) => a + p.clientX, 0) / pts.length, y = pts.reduce((a, p) => a + p.clientY, 0) / pts.length;
+  const cx = slZ.cx, cy = slZ.cy, t = performance.now();
+  slZoomEn(slG.n > 1 ? slG.s * Math.hypot(pts[0].clientX - pts[1].clientX, pts[0].clientY - pts[1].clientY) / slG.d : slZ.s, x, y, slG.ux, slG.uy);
+  if (slG.t && t > slG.t){ const dt = (t - slG.t) / 1000; slG.vx = .5 * slG.vx + .5 * (slZ.cx - cx) / dt; slG.vy = .5 * slG.vy + .5 * (slZ.cy - cy) / dt; }
+  slG.t = t;
 }
 function slGMueve(pts){
   const x = pts.reduce((a, p) => a + p.clientX, 0) / pts.length, y = pts.reduce((a, p) => a + p.clientY, 0) / pts.length;
   slG.mov = Math.max(slG.mov, Math.hypot(x - slG.x, y - slG.y), slG.n > 1 ? 99 : 0);
-  slZoomEn(slG.n > 1 ? slG.s * Math.hypot(pts[0].clientX - pts[1].clientX, pts[0].clientY - pts[1].clientY) / slG.d : slZ.s, x, y, slG.ux, slG.uy);
+  slPts = pts.map(p => ({clientX:p.clientX, clientY:p.clientY}));
+  if (!slRafG) slRafG = requestAnimationFrame(slGAplica);
 }
 document.addEventListener('touchstart', e => {
   if (!e.target.closest || !e.target.closest('.sl-scroll')){ slG = null; return; }
   if (e.touches.length === 1) slG = null;
+  slIn = null; slPts = null;
   slG = slGIni([...e.touches].slice(0, 2));
 }, {passive:true});
 document.addEventListener('touchmove', e => {
   if (!slG || slG.raton) return;
   if (e.cancelable) e.preventDefault();
   if (slG.n < 2 && slZ.s <= 1.01) return;
-  slSigue = false;
+  slSigue = false; slT = null;
   slGMueve([...e.touches].slice(0, slG.n));
 }, {passive:false});
 const slGFin = e => {
   if (!slG || slG.raton) return;
   if (slG.mov > 6) slNoClick = Date.now();
-  slG = e.touches.length ? slGIni([...e.touches].slice(0, 2)) : null;
+  if (slPts){ cancelAnimationFrame(slRafG); slGAplica(); }
+  const g = slG; slG = e.touches.length ? slGIni([...e.touches].slice(0, 2)) : null;
+  if (!slG && g.n === 1 && g.t && performance.now() - g.t < 70 && Math.hypot(g.vx, g.vy) * slZ.s > 60) slIn = {x:g.vx, y:g.vy};
 };
 document.addEventListener('touchend', slGFin); document.addEventListener('touchcancel', slGFin);
 ['gesturestart', 'gesturechange'].forEach(t => document.addEventListener(t, e => { if (e.target.closest && e.target.closest('.sl-scroll')) e.preventDefault(); }, {passive:false}));
 document.addEventListener('wheel', e => {
   if (!e.target.closest || !e.target.closest('.sl-scroll') || !(e.ctrlKey || slZ.s > 1.01)) return;
-  e.preventDefault(); slSigue = false; const [ux, uy] = slPunto(e.clientX, e.clientY);
+  e.preventDefault(); slSigue = false; slT = null; slIn = null; const [ux, uy] = slPunto(e.clientX, e.clientY);
   slZoomEn(slZ.s * Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0015)), e.clientX, e.clientY, ux, uy);
 }, {passive:false});
-document.addEventListener('mousedown', e => { if (slZ.s > 1.01 && e.target.closest && e.target.closest('.sl-scroll')) slG = {...slGIni([e]), raton:1, mov:0}; });
-document.addEventListener('mousemove', e => { if (slG && slG.raton){ slSigue = false; slGMueve([e]); } });
+document.addEventListener('mousedown', e => { if (slZ.s > 1.01 && e.target.closest && e.target.closest('.sl-scroll')){ slIn = null; slG = {...slGIni([e]), raton:1, mov:0}; } });
+document.addEventListener('mousemove', e => { if (slG && slG.raton){ slSigue = false; slT = null; slGMueve([e]); } });
 document.addEventListener('mouseup', () => { if (slG && slG.raton){ if (slG.mov > 6) slNoClick = Date.now(); slG = null; } });
 document.addEventListener('click', e => { if (Date.now() - slNoClick < 450 && e.target.closest && e.target.closest('.sl-scroll')){ e.stopPropagation(); e.preventDefault(); } }, true);
 addEventListener('resize', () => { if (S.ui.view === 'sala') slVista(); });
@@ -8783,9 +8870,10 @@ function salaAnim(ts){
   if (S.ui.view !== 'sala'){ salaRAF = 0; salaLastT = 0; return; }
   const dt = salaLastT ? Math.max(0, Math.min(.25, (ts - salaLastT) / 1000)) : 0; salaLastT = ts;
   const svg = document.querySelector('.sl-svg'), B = salaD().bichos, bubs = [];
-  if (svg) B.forEach(b => { const {r, g, anda} = slPaso(b, B, dt); const p = slPose(svg, b, r, g, anda, ts, B);
+  const quieto = (slG && slG.mov > 6) || slT; // mientras se mueve la cámara, los muñecos esperan: todo el fotograma es para ella
+  if (svg && !quieto) B.forEach(b => { const {r, g, anda} = slPaso(b, B, dt); const p = slPose(svg, b, r, g, anda, ts, B);
     const bu = svg.getElementById('hb-' + b.id); if (p && bu) bubs.push({bu, x:p.sx, y:p.sy - SL_ALTO - 12, w:+bu.dataset.w || 60, dep:r.x + r.y}); });
-  if (svg){
+  if (svg && !quieto){
     const box = svg.querySelector('.sl-items'), kids = [...box.children]; let ok = true;
     for (let i = 1; i < kids.length; i++) if (+kids[i - 1].dataset.dep > +kids[i].dataset.dep){ ok = false; break; }
     if (!ok) kids.sort((a, b) => a.dataset.dep - b.dataset.dep).forEach(n => box.appendChild(n));
@@ -8793,7 +8881,7 @@ function salaAnim(ts){
       while (pu.some(o => x0 < o.x + o.w + 3 && o.x < x0 + q.w + 3 && y - 24 < o.y && o.y - 24 < y)) y -= 28;
       pu.push({x:x0, y, w:q.w}); q.bu.setAttribute('transform', `translate(${q.x.toFixed(1)},${y.toFixed(1)})`); });
   }
-  if (svg) slSeguir(B);
+  if (svg) slSeguir(B, ts, dt);
   salaRAF = requestAnimationFrame(salaAnim);
 }
 function slBurbuja(b){ // lo que dice el bocadillo
@@ -9050,7 +9138,7 @@ function slTarjeta(b){ // la ficha al tocar un MINION: cabecera azul, lo que hac
     : act ? `<button class="sl-btn pri" data-act="salaTerminar" data-id="${b.id}">✓ Terminar</button>`
     : `<button class="sl-btn pri" data-act="salaVer" data-id="${b.id}" data-v="eje">▶ Ejecutar</button>`;
   return `<div class="sl-con sl-fc ${b.est} ${pa ? 'pausa' : ''} ${pr.fin ? 'fin' : ''}" style="--bc:${b.color}">
-      <div class="sl-fc-h"><span class="sl-ava"><svg viewBox="-12 -42 24 27">${salaHuman(b, 'av' + b.id)}</svg></span>
+      <div class="sl-fc-h"><span class="sl-ava">${slCara(b)}</span>
         <div class="sl-fc-id"><b>${esc(b.n)}</b><span class="sl-fc-p" style="--pc:${col(pid)}"><i></i><u>${pj ? esc(pj.name) : 'Sin proyecto'}</u></span></div></div>
       <div class="sl-fc-b"><span class="sl-est">${slEstado(b)}</span>
         ${ya}
@@ -9066,7 +9154,7 @@ function viewSalaHoy(){ // el botón de las tres barritas: cómo va el día, de 
   const minHecho = hechas.reduce((t, x) => t + (x.fin - x.at) / 60000, 0) + marcha.filter(b => b.est === 'trabaja').reduce((t, b) => t + Math.max(0, (ahora - b.ini) / 60000), 0);
   const minQueda = queda.reduce((t, x) => t + (x.fin - x.at) / 60000, 0);
   const urg = plPendientes().flatMap(g => g.l.filter(t => t.due && t.due <= hoy).map(t => ({t, p:g.p}))).sort((x, y) => x.t.due < y.t.due ? -1 : 1);
-  const ava = (b, k) => `<span class="sl-ava"><svg viewBox="-12 -42 24 27">${salaHuman(b, k + b.id)}</svg></span>`;
+  const ava = (b, k) => `<span class="sl-ava">${slCara(b)}</span>`;
   const sec = (t, n, html, vacio) => `<div class="sl-hsec"><h3>${t}${n ? ` <em>${n}</em>` : ''}</h3>${html || `<p>${vacio}</p>`}</div>`;
   const ahoraL = marcha.map(b => { const pr = salaProg(b); return `<div class="sl-hrow" style="--bc:${b.color}">${ava(b, 'ho')}<div class="sl-htx"><b>${esc(tit(b))}</b><small>${esc(b.n)} · ${slHM(b.ini)}–${slHM(b.ini + b.dur * 60000)}</small>
       <div class="sl-bar"><em style="width:${Math.min(100, pr.p * 100).toFixed(1)}%" data-slbar="${b.id}"></em><span data-sltxt="${b.id}">${pr.fin ? 'hecho · revísalo' : salaT(pr.resta) + ' · ' + Math.round(pr.p * 100) + ' %'}</span></div></div>
@@ -9105,7 +9193,7 @@ function viewSala(){
         <div class="sl-scroll" id="slScroll">${salaEscena(B)}</div>
         <div class="sl-top"><div class="sl-barra"><button type="button" class="sl-cnt" data-act="salaLista" aria-expanded="${slLista}" aria-label="Ver los MINIONS"><i class="c-m">${SL_IC.persona}</i><b>${B.length}</b><em class="${slLista ? 'ab' : ''}">${ic('chev')}</em></button>
             <span title="Ejecutando"><i class="c-t">${SL_IC.play}</i><b>${tr}</b></span><span title="Programadas hoy"><i class="c-e">${SL_IC.plan}</i><b>${es}</b></span><span title="Tareas pendientes"><i class="c-p">${SL_IC.lista}</i><b>${pend}</b></span></div>
-          ${slLista ? `<div class="sl-lista">${B.map(b => `<button type="button" data-act="salaFoco" data-id="${b.id}" style="--bc:${b.color}"><span class="sl-ava"><svg viewBox="-12 -42 24 27">${salaHuman(b, 'ls' + b.id)}</svg></span><span><b>${esc(b.n)}</b><small>${slEstado(b)}</small></span></button>`).join('') || '<p>Aún no hay MINIONS.</p>'}</div>`
+          ${slLista ? `<div class="sl-lista">${B.map(b => `<button type="button" data-act="salaFoco" data-id="${b.id}" style="--bc:${b.color}"><span class="sl-ava">${slCara(b)}</span><span><b>${esc(b.n)}</b><small>${slEstado(b)}</small></span></button>`).join('') || '<p>Aún no hay MINIONS.</p>'}</div>`
           : `<div class="sl-chip"><i>${ic('clock')}</i><span id="slHoraYa">${slHM(Date.now())}</span></div><div class="sl-chip"><i class="${tr ? 'on' : ''}"></i>${tr ? 'Activo' : 'En calma'}</div>`}</div>
         <div class="sl-tools">${tool('salaTab', 'plan', SL_IC.plan, 'Planificación', 'azul')}${tool('salaTab', 'semana', SL_IC.horas, 'Informe horario')}${tool('salaTab', 'panel', SL_IC.lista, 'Cómo va el día')}</div>
         ${foco ? `<div class="sl-foco-w">${B.length > 1 ? `<div class="sl-fles">${flecha(-1, 'MINION anterior')}${flecha(1, 'MINION siguiente')}</div>` : ''}<div class="sl-foco"><button type="button" class="sl-foco-x" data-act="salaAjustar" aria-label="Cerrar">${ic('x')}</button>${slTarjeta(foco)}</div></div>`
@@ -9177,47 +9265,44 @@ function salaSesHoja(id){
 }
 function viewSalaSemana(){
   const D = salaD(), hoy = isoWeekStart(TODAY()), lun = S.ui.slSem && S.ui.slSem <= hoy ? S.ui.slSem : hoy, sig = iso(addDays(parseISO(lun), 7));
-  const a = parseISO(lun).getTime(), z = parseISO(sig).getTime(), ses = (D.ses || []).filter(s => s.ini >= a && s.ini < z).sort((x, y) => x.ini - y.ini);
-  const tr = ses.filter(s => s.tipo !== 'espera'), esM = ses.filter(s => s.tipo === 'espera').reduce((t, s) => t + s.min, 0), totM = tr.reduce((t, s) => t + s.min, 0);
+  const a = parseISO(lun).getTime(), z = parseISO(sig).getTime(), a0 = addDays(parseISO(lun), -7).getTime(), todas = D.ses || [];
+  const ses = todas.filter(s => s.ini >= a && s.ini < z).sort((x, y) => x.ini - y.ini);
+  const tr = ses.filter(s => s.tipo !== 'espera'), suma = l => l.reduce((t, s) => t + s.min, 0), esM = suma(ses.filter(s => s.tipo === 'espera')), totM = suma(tr);
+  const antes = suma(todas.filter(s => s.tipo !== 'espera' && s.ini >= a0 && s.ini < a));
   const P0 = (D.prog || {})[lun] || {}, P1 = (D.prog || {})[sig] || (lun === hoy ? Object.fromEntries(S.projects.map(p => { const g = progress(p.id); return [p.id, [g.done, g.total]]; })) : null);
-  const pct = v => v && v[1] ? v[0] / v[1] * 100 : 0;
+  const pct = v => v && v[1] ? v[0] / v[1] * 100 : 0, pn = pid => (project(pid) || {}).name || (pid ? '(proyecto borrado)' : 'Sin proyecto');
   const pids = [...new Set([...tr.map(s => s.pid), ...S.projects.filter(p => P0[p.id] && P1 && P1[p.id] && P1[p.id][0] > P0[p.id][0]).map(p => p.id)])];
-  const filas = pids.map(pid => { const l = tr.filter(s => s.pid === pid), m = l.reduce((t, s) => t + s.min, 0), h = l.filter(s => s.hecho).length;
-    const i0 = P0[pid], i1 = P1 && P1[pid], dHechas = i0 && i1 ? i1[0] - i0[0] : null;
-    return {pid, m, h, l, i0, i1, dHechas, dp:i0 && i1 ? pct(i1) - pct(i0) : null}; }).sort((x, y) => y.m - x.m);
-  const maxM = Math.max(1, ...filas.map(f => f.m));
-  const proy = filas.map(f => { const pj = project(f.pid), col = slPcol(f.pid);
-    const tareas = {}; f.l.forEach(s => { const k = s.tid || s.tt || '·'; const t = tareas[k] = tareas[k] || {n:s.tt || 'Sin tarea concreta', m:0, h:false}; t.m += s.min; if (s.hecho) t.h = true; });
-    const tl = Object.values(tareas).sort((x, y) => y.m - x.m);
-    const hechas = f.dHechas != null ? f.dHechas : f.h, ef = hechas > 0 && f.m ? ` · ${slH(f.m / hechas)} por tarea` : '';
-    return `<div class="slw-p" style="--bc:${col}">
-      <div class="slw-ph"><i></i><b>${pj ? esc(pj.name) : '(proyecto borrado)'}</b><span>${f.m ? slH(f.m) : '—'}</span></div>
-      <div class="slw-bar"><em style="width:${(f.m / maxM * 100).toFixed(1)}%"></em><small>${totM ? Math.round(f.m / totM * 100) : 0} % de tu tiempo</small></div>
-      <div class="slw-av">${f.i0 && f.i1 ? `<span class="slw-pc">${Math.round(pct(f.i0))} % → <b>${Math.round(pct(f.i1))} %</b></span><span class="slw-d ${f.dp > 0 ? 'up' : ''}">${f.dp > 0 ? '+' : ''}${Math.round(f.dp)} pts</span>` : '<span class="slw-pc">avance sin medir esta semana</span>'}
-        <small>${hechas} tarea${hechas === 1 ? '' : 's'} hecha${hechas === 1 ? '' : 's'}${ef}</small></div>
-      ${tl.length ? `<div class="slw-ts">${tl.slice(0, 5).map(t => `<div><span>${t.h ? '✓ ' : ''}${esc(t.n)}</span><b>${slH(t.m)}</b></div>`).join('')}${tl.length > 5 ? `<small>y ${tl.length - 5} más</small>` : ''}</div>` : ''}
-    </div>`; }).join('');
-  // horas por día, apiladas por proyecto
+  const filas = pids.map(pid => { const l = tr.filter(s => s.pid === pid), i0 = P0[pid], i1 = P1 && P1[pid];
+    return {pid, l, m:suma(l), i0, i1, hechas:i0 && i1 ? Math.max(0, i1[0] - i0[0]) : l.filter(s => s.hecho).length}; }).sort((x, y) => y.m - x.m);
+  const sec = (t, n, html) => `<div class="sl-hsec"><h3>${t}${n ? ` <em>${n}</em>` : ''}</h3>${html}</div>`;
   const dias = Array.from({length:7}, (_, i) => { const d0 = addDays(parseISO(lun), i).getTime(), d1 = addDays(parseISO(lun), i + 1).getTime(), l = tr.filter(s => s.ini >= d0 && s.ini < d1);
-    const por = {}; l.forEach(s => { por[s.pid] = (por[s.pid] || 0) + s.min; }); return {i, m:l.reduce((t, s) => t + s.min, 0), por}; });
-  const maxD = Math.max(60, ...dias.map(d => d.m)), hoyI = lun === hoy ? diaSem(TODAY()) - 1 : 9;
-  const graf = `<div class="slw-g">${dias.map(d => `<div class="slw-gd ${d.i === hoyI ? 'hoy' : ''}"><small>${d.m ? (d.m >= 60 ? (d.m / 60).toFixed(1).replace('.', ',') + ' h' : d.m + "'") : ''}</small>
-      <div class="slw-gc">${Object.entries(d.por).sort((x, y) => y[1] - x[1]).map(([pid, m]) => `<i style="height:${(m / maxD * 100).toFixed(1)}%;background:${slPcol(pid)}" title="${esc((project(pid) || {}).name || '')}: ${slH(m)}"></i>`).join('')}</div><span>${'LMXJVSD'[d.i]}</span></div>`).join('')}</div>`;
+    const por = {}; l.forEach(s => { por[s.pid] = (por[s.pid] || 0) + s.min; }); return {i, m:suma(l), por, d:new Date(d0)}; });
+  const maxD = Math.max(60, ...dias.map(d => d.m)), hoyI = lun === hoy ? diaSem(TODAY()) - 1 : 9, activos = dias.filter(d => d.m).length;
+  const mejor = dias.reduce((x, d) => d.m > x.m ? d : x, dias[0]), dif = totM - antes;
+  const frase = !totM ? '' : `<p class="sl-ifr">${mejor.m ? `Tu mejor día: <b>${mejor.d.toLocaleDateString('es-ES', {weekday:'long'})}</b>, ${slH(mejor.m)}.` : ''}${antes ? (Math.abs(dif) < 5 ? ' Vas igual que la semana anterior.' : ` <b>${slH(Math.abs(dif))} ${dif > 0 ? 'más' : 'menos'}</b> que la semana anterior.`) : ''}</p>`;
+  const graf = `<div class="sl-ig">${dias.map(d => `<div class="${d.i === hoyI ? 'hoy' : ''}"><small>${d.m ? (d.m >= 60 ? (d.m / 60).toFixed(1).replace('.', ',').replace(',0', '') + 'h' : d.m + 'm') : ''}</small>
+      <div class="sl-igc">${Object.entries(d.por).sort((x, y) => y[1] - x[1]).map(([pid, m]) => `<i style="height:${(m / maxD * 100).toFixed(1)}%;background:${slPcol(pid)}"></i>`).join('')}</div><span>${'LMXJVSD'[d.i]}</span></div>`).join('')}</div>${frase}`;
+  const proy = filas.map(f => { const tareas = {}; f.l.forEach(s => { const k = s.tid || s.tt || '·'; const t = tareas[k] = tareas[k] || {n:s.tt || 'Sin tarea concreta', m:0, h:false}; t.m += s.min; if (s.hecho) t.h = true; });
+    const tl = Object.values(tareas).sort((x, y) => y.m - x.m), p = totM ? Math.round(f.m / totM * 100) : 0, av = f.i0 && f.i1;
+    return `<details class="sl-ip" style="--pc:${slPcol(f.pid)}"><summary><span class="sl-ipn"><b>${esc(pn(f.pid))}</b><em>${f.m ? slH(f.m) : '—'}</em></span>
+        <span class="sl-ipb"><i style="width:${p}%"></i></span><small>${p} % de tu tiempo · ${f.hechas} tarea${f.hechas === 1 ? '' : 's'} hecha${f.hechas === 1 ? '' : 's'}</small></summary>
+      <div class="sl-ipd">${av ? `<p>El proyecto ha pasado del <b>${Math.round(pct(f.i0))} %</b> al <b>${Math.round(pct(f.i1))} %</b></p>` : ''}${tl.map(t => `<div><span>${t.h ? '✓ ' : ''}${esc(t.n)}</span><b>${slH(t.m)}</b></div>`).join('') || '<p>Sin sesiones apuntadas.</p>'}</div></details>`; }).join('');
+  const dia = s => new Date(s.ini).toLocaleDateString('es-ES', {weekday:'short', day:'numeric'});
   const avances = tr.filter(s => s.nota || s.hecho).slice().reverse();
-  const tiles = `<div class="slw-tiles"><div><small>Trabajado</small><b>${slH(totM)}</b><em>${tr.length} sesi${tr.length === 1 ? 'ón' : 'ones'}</em></div>
-    <div><small>Tareas hechas</small><b>${filas.reduce((t, f) => t + (f.dHechas != null ? Math.max(0, f.dHechas) : f.h), 0)}</b><em>${tr.filter(s => s.hecho).length} desde la sala</em></div>
-    <div><small>En espera</small><b>${slH(esM)}</b><em>no cuenta como trabajo</em></div></div>`;
-  return `<div class="slw">
-    <div class="slw-nav"><button class="icon-btn" data-act="salaSem" data-v="-1" aria-label="Semana anterior">${ic('left')}</button>
+  const avL = avances.map(s => `<button class="sl-hrow linea" data-act="salaSes" data-id="${s.id}" style="--pc:${slPcol(s.pid)}"><time>${new Date(s.ini).getDate()}<i>${new Date(s.ini).toLocaleDateString('es-ES', {weekday:'short'})}</i></time><div class="sl-htx"><b>${s.hecho ? '✓ ' : ''}${esc(s.nota || s.tt || 'Tarea completada')}</b><small>${esc(pn(s.pid))}${s.nota && s.tt ? ' · ' + esc(s.tt) : ''}</small></div></button>`).join('');
+  const porDia = {}; ses.slice().reverse().forEach(s => { (porDia[dia(s)] = porDia[dia(s)] || []).push(s); });
+  const sesL = Object.entries(porDia).map(([d, l]) => `<div class="sl-idia">${d}</div>` + l.map(s => `<button class="sl-hrow linea" data-act="salaSes" data-id="${s.id}" style="--pc:${slPcol(s.pid)}"><time>${slHM(s.ini)}<i>${slHM(s.fin || s.ini + s.min * 60000)}</i></time><div class="sl-htx"><b>${esc(s.tt || pn(s.pid))}</b><small>${esc(s.bn || '')} · ${slH(s.min)}${s.tipo === 'espera' ? ' · espera' : ''}</small></div></button>`).join('')).join('');
+  const hechasT = filas.reduce((t, f) => t + f.hechas, 0);
+  return `<div class="sl-inf">
+    <div class="sl-inav"><button type="button" data-act="salaSem" data-v="-1" aria-label="Semana anterior">${ic('left')}</button>
       <div><b>${lun === hoy ? 'Esta semana' : 'Semana del ' + parseISO(lun).toLocaleDateString('es-ES', {day:'numeric', month:'short'})}</b><small>${fmtShort(lun)} – ${fmtShort(iso(addDays(parseISO(lun), 6)))}</small></div>
-      <button class="icon-btn" data-act="salaSem" data-v="1" aria-label="Semana siguiente" ${lun >= hoy ? 'disabled' : ''}>${ic('chev')}</button></div>
-    ${tiles}
-    <button class="btn ghost sm slw-pas" data-act="salaPasado">${ic('clock')} Apuntar sesión pasada</button>
-    ${tr.length ? `<div class="slw-sec">Horas por día</div>${graf}` : ''}
-    <div class="slw-sec">Proyectos · tiempo y avance</div>
-    ${proy || `<div class="empty" style="margin-top:4px"><b>Sin tiempo registrado esta semana</b>Pon a un MINION a ejecutar una tarea y, al terminar, apunta los minutos y lo que avanzaste.</div>`}
-    ${avances.length ? `<div class="slw-sec">Lo que avanzaste</div><div class="slw-avs">${avances.map(s => `<button data-act="salaSes" data-id="${s.id}" style="--bc:${slPcol(s.pid)}"><i></i><span><b>${s.hecho ? '✓ ' : ''}${esc(s.nota || s.tt || 'Tarea completada')}</b><small>${esc((project(s.pid) || {}).name || '')}${s.nota && s.tt ? ' · ' + esc(s.tt) : ''} · ${parseISO(iso(new Date(s.ini))).toLocaleDateString('es-ES', {weekday:'short', day:'numeric'})}</small></span><em>${slH(s.min)}</em></button>`).join('')}</div>` : ''}
-    ${ses.length ? `<details class="slw-ses"><summary>Todas las sesiones (${ses.length})</summary>${ses.slice().reverse().map(s => `<button data-act="salaSes" data-id="${s.id}" style="--bc:${slPcol(s.pid)}"><i></i><span>${new Date(s.ini).toLocaleString('es-ES', {weekday:'short', hour:'2-digit', minute:'2-digit'})} · ${esc(s.bn || '')}<small>${esc((project(s.pid) || {}).name || '')}${s.tt ? ' / ' + esc(s.tt) : ''}${s.tipo === 'espera' ? ' · espera' : ''}</small></span><em>${slH(s.min)}</em></button>`).join('')}</details>` : ''}
+      <button type="button" data-act="salaSem" data-v="1" aria-label="Semana siguiente" ${lun >= hoy ? 'disabled' : ''}>${ic('chev')}</button></div>
+    <div class="sl-hnum"><div class="v"><b>${slH(totM)}</b><small>trabajado</small></div><div><b>${activos ? slH(totM / activos) : '—'}</b><small>media por día</small></div><div><b>${hechasT}</b><small>${hechasT === 1 ? 'tarea hecha' : 'tareas hechas'}</small></div></div>
+    ${tr.length ? sec('Cómo ha ido la semana', 0, graf) : ''}
+    ${sec('En qué se te ha ido', filas.length, proy || '<p>Aún no hay tiempo apuntado esta semana. Pon a un MINION con una tarea y, al terminar, aparecerá aquí.</p>')}
+    ${avances.length ? sec('Lo que has avanzado', avances.length, avL) : ''}
+    ${ses.length ? `<details class="sl-hsec sl-ises"><summary><h3>Todas las sesiones <em>${ses.length}</em></h3>${ic('chev')}</summary>${sesL}${esM ? `<p>En espera: ${slH(esM)} (no cuenta como trabajo).</p>` : ''}</details>` : ''}
+    <button class="sl-sueno" data-act="salaPasado">${ic('clock')} Apuntar una sesión pasada</button>
   </div>`;
 }
 /* ---- Selector visual de tareas y sesiones pasadas (16-12-2026) ----
