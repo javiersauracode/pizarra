@@ -937,7 +937,9 @@ body.nav-open #scrim{animation:fade .25s}
   @keyframes popOut{to{opacity:0;transform:translate(-50%,-50%) scale(.96)}}
   @keyframes popOutB{to{opacity:0;transform:translateX(-50%) translateY(14px)}}
 }
-.sheet.dragging{transition:none!important;animation:none}
+.sheet.dragging,.sl-win.dragging{transition:none!important;animation:none!important;will-change:transform}
+.sl-win.dragging{border-radius:18px 18px 0 0;overflow:hidden;box-shadow:0 -10px 34px rgba(0,0,0,.5)}
+.sheet,.sl-win{overscroll-behavior:contain}
 .sheet.snap{transition:transform .3s cubic-bezier(.2,1.2,.4,1)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
@@ -10064,9 +10066,9 @@ const calmMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
     else sh.style.top = sh.style.height = sh.style.bottom = ''; };
   vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit);
 })();
-function closeSheet(){
+function closeSheet(rapido){
   const sh = $('#sheet');
-  if (sh.classList.contains('open') && sh.firstChild && !calmMotion()){ // la hoja se va con animación: se mueve a una copia que se desvanece
+  if (!rapido && sh.classList.contains('open') && sh.firstChild && !calmMotion()){ // la hoja se va con animación: se mueve a una copia que se desvanece
     const g = document.createElement('div'); g.className = 'sheet-ghost' + (sh.classList.contains('has-pv') ? ' has-pv' : '');
     while (sh.firstChild) g.appendChild(sh.firstChild);
     g.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
@@ -10077,24 +10079,61 @@ function closeSheet(){
   if (ncPending) setTimeout(ncAdopt, 320); // datos que llegaron con la ficha abierta
   if (NUBE && PizarraNube.conectado()) PizarraNube.programar(400); // web en Nextcloud: lo que esperaba a que se cerrara
 }
-/* Deslizar la hoja hacia abajo desde su cabecera para cerrarla (móvil) */
-let sheetDrag = null;
-document.addEventListener('touchstart', e => {
-  const s = e.target.closest('#sheet .sheet');
-  if (!s || innerWidth >= 700 || !e.target.closest('.grab,.sheet-h') || e.target.closest('button')) return;
-  sheetDrag = {s, y:e.touches[0].clientY, dy:0};
-}, {passive:true});
-document.addEventListener('touchmove', e => {
-  if (!sheetDrag) return;
-  sheetDrag.dy = Math.max(0, e.touches[0].clientY - sheetDrag.y);
-  sheetDrag.s.classList.add('dragging'); sheetDrag.s.style.transform = `translateY(${sheetDrag.dy}px)`;
-}, {passive:true});
-document.addEventListener('touchend', () => {
-  if (!sheetDrag) return;
-  const {s, dy} = sheetDrag; sheetDrag = null; s.classList.remove('dragging');
-  if (dy > 110) closeSheet();
-  else { s.classList.add('snap'); s.style.transform = ''; setTimeout(() => s.classList.remove('snap'), 320); }
-});
+/* Deslizar hacia abajo para cerrar una hoja o una ventana de la Sala, como en iOS (17-12-2026):
+   sigue al dedo desde cualquier punto si el contenido está arriba del todo; al soltar, termina el gesto con la velocidad
+   que llevaba (inercia) y una curva de frenado, o vuelve a su sitio con suavidad. El fondo se aclara a la vez. */
+(function(){
+  let g = null;
+  const raiz = t => t.closest('#sheet .sheet') || t.closest('.sl-win');
+  const subido = (t, r) => { for (let n = t; n && n.nodeType === 1; n = n.parentNode){ if (n.scrollTop > 0) return true; if (n === r) break; } return false; };
+  const fondo = r => r.classList.contains('sheet') ? [r.parentNode.querySelector('.sheet-bg'), r.parentNode.querySelector('.pv')] : [];
+  const pon = (r, dy) => {
+    r.style.transform = 'translateY(' + dy + 'px)';
+    const p = Math.min(1, dy / (innerHeight * .75));
+    fondo(r).forEach(x => { if (x) x.style.opacity = 1 - p; });
+  };
+  const fin = (r, ir, ms, curva) => {
+    r.classList.remove('dragging'); void r.offsetHeight;
+    const tr = 'transform ' + ms + 'ms ' + curva;
+    r.style.transition = tr;
+    fondo(r).forEach(x => { if (x){ x.style.transition = 'opacity ' + ms + 'ms linear'; x.style.opacity = ir ? 0 : 1; } });
+    r.style.transform = ir ? 'translateY(' + innerHeight + 'px)' : 'translateY(0)';
+    let hecho = false;
+    const ya = () => { if (hecho) return; hecho = true;
+      if (ir){ if (r.classList.contains('sheet')) closeSheet(true); else { const b = r.querySelector('[data-act="salaTab"][data-v="sala"]'); if (b) b.click(); } }
+      else { r.style.transition = r.style.transform = ''; fondo(r).forEach(x => { if (x) x.style.transition = x.style.opacity = ''; }); } };
+    r.addEventListener('transitionend', ya, {once:true}); setTimeout(ya, ms + 80);
+  };
+  document.addEventListener('touchstart', e => {
+    g = null; if (e.touches.length !== 1) return;
+    const r = raiz(e.target); if (!r || e.target.closest('input[type=range],canvas')) return;
+    if (r.classList.contains('sheet') && innerWidth >= 700) return;
+    if (r.style.transition) return; // ya se está cerrando
+    const p = e.touches[0]; g = {r, tg:e.target, sx:p.clientX, sy:p.clientY, on:false, no:false, m:[]};
+  }, {passive:true});
+  document.addEventListener('touchmove', e => {
+    if (!g || g.no) return; const p = e.touches[0];
+    if (!g.on){
+      const dx = p.clientX - g.sx, dy = p.clientY - g.sy;
+      if (subido(g.tg, g.r)){ g.sy = p.clientY; g.sx = p.clientX; return; } // aún está desplazando el contenido
+      if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) || dy < -8){ g.no = true; return; }
+      if (dy < 8) return;
+      g.on = true; g.sy = p.clientY; g.r.classList.add('dragging'); document.activeElement && document.activeElement.blur && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && document.activeElement.blur();
+    }
+    if (e.cancelable) e.preventDefault();
+    g.dy = Math.max(0, p.clientY - g.sy); pon(g.r, g.dy);
+    g.m.push({t:e.timeStamp, y:p.clientY}); while (g.m.length > 2 && e.timeStamp - g.m[0].t > 110) g.m.shift();
+  }, {passive:false});
+  const suelta = e => {
+    if (!g || !g.on){ g = null; return; }
+    const {r, dy, m} = g; g = null;
+    const a = m[0], b = m[m.length - 1], v = a && b && b.t > a.t ? (b.y - a.y) / (b.t - a.t) : 0; // px/ms hacia abajo
+    const cierra = e.type !== 'touchcancel' && (dy > innerHeight * .28 || (v > .4 && dy > 16)) && v > -.3;
+    if (cierra){ const ms = Math.round(Math.max(190, Math.min(360, (innerHeight - dy) / Math.max(v, .9)))); fin(r, true, ms, 'cubic-bezier(.3,.6,.35,1)'); }
+    else fin(r, false, Math.round(Math.max(260, Math.min(420, 200 + dy * .8))), 'cubic-bezier(.2,.85,.25,1)');
+  };
+  document.addEventListener('touchend', suelta); document.addEventListener('touchcancel', suelta);
+})();
 
 /* ---------- Edición de la hoja de ruta desde la app ---------- */
 const touched = R => {
