@@ -1895,6 +1895,9 @@ body.kb-on .co-pk-ay{display:none}
 .co-eit:first-child{border-top:0}
 .co-eit-h{display:flex;align-items:center;gap:6px;font-weight:600;font-size:14.5px}
 .co-eit-h .co-n{flex:1}
+.co-fj{flex:none;font:600 12px/1 inherit;padding:7px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted)}
+.co-fj.on{border-color:var(--accent,#2F80ED);color:var(--accent,#2F80ED)}
+.co-cua{display:flex;gap:8px;margin-top:10px} .co-cua .btn:first-child{flex:1;justify-content:center}
 .co-eit-q{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:4px}
 .co-eit-q .co-q{width:84px;flex:0 0 84px;padding:8px 9px;text-align:center}
 .co-st{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:20px;font-weight:600;line-height:1;font-family:inherit;padding:0}
@@ -4654,20 +4657,52 @@ function coEdLeer(){ // del formulario abierto al borrador
 }
 const coEtapas = sel => `<select id="coEdEt" class="co-et">${macroPeriods().slice().reverse().map(m => `<option value="${m.id}" ${m.id === sel ? 'selected' : ''}>Etapa desde ${fmtShort(m.from)} · ${fmtKcal(Number(m.kcal) || macroKcal(m))} kcal</option>`).join('') || '<option value="">Sin etapas de macros</option>'}</select>`;
 const coEtObj = () => etapaObj(macroPeriods().find(m => m.id === coEd.et));
+/* Cuadrar (17-12-2026): calcula los gramos de los alimentos no fijados de un plan para acercarse a las macros de su toma.
+   Mínimos cuadrados con cotas, con un tirón leve hacia las cantidades que ya había. Fijos por defecto (it.fijo lo cambia):
+   comidas, lo que va por unidades y lo de pocas kcal (verdura, agua, leche). Luego se retoca a mano como siempre. */
+function coFijo(it){
+  if (it.fijo != null) return !!it.fijo;
+  if (it.k !== 'a') return true;
+  const a = coAli(it.id); return !a || a.u === 'ud' || coKcalAli(a) / (numES(a.base) || 100) < .6;
+}
+function coCuadrar(items, obj){ // cambia los q de items; devuelve cuántos alimentos podía mover
+  const V = items.filter(it => it.k === 'a' && !coFijo(it) && coAli(it.id)).map(it => {
+    const a = coAli(it.id), b = numES(a.base) || (a.u === 'ud' ? 1 : 100), q0 = numES(it.q) || 0;
+    return {it, q0, q:q0, m:['p', 'c', 'g'].map(k => (numES(a[k]) || 0) / b), ref:Math.max(q0, b),
+      paso:a.u === 'ud' ? 1 : (numES(a.g) || 0) / b >= .5 ? 1 : 5, max:a.u === 'ud' ? 30 : 2000};
+  }).filter(v => v.m.some(x => x > 0));
+  if (!V.length) return 0;
+  const fijo = coTotal(items.filter(it => !V.some(v => v.it === it)));
+  const T = [obj.p, obj.c, obj.g], W = [1, 1, .6].map((w, k) => w / Math.pow(Math.max(T[k], 10), 2)), L = 2e-4;
+  const resolver = libres => { for (let n = 0; n < 600; n++) libres.forEach(v => {
+    const tot = [fijo.p, fijo.c, fijo.g]; V.forEach(x => { for (let k = 0; k < 3; k++) tot[k] += x.m[k] * x.q; });
+    let num = -L * (v.q - v.q0) / (v.ref * v.ref), den = L / (v.ref * v.ref);
+    for (let k = 0; k < 3; k++){ num += W[k] * v.m[k] * (T[k] - tot[k]); den += W[k] * v.m[k] * v.m[k]; }
+    v.q = Math.min(v.max, Math.max(v.paso, v.q + num / den)); }); };
+  resolver(V);
+  const libres = V.slice(); // se redondea de uno en uno y se recalcula el resto, para que el redondeo no descuadre
+  while (libres.length){ libres.sort((x, y) => y.paso * (y.m[0] + y.m[1] + y.m[2]) - x.paso * (x.m[0] + x.m[1] + x.m[2]));
+    const v = libres.shift(); v.q = Math.max(v.paso, Math.round(v.q / v.paso) * v.paso); if (libres.length) resolver(libres); }
+  V.forEach(v => { v.it.q = v.q; });
+  return V.length;
+}
 function coEdTot(){
   const o = coEd.obj, t = coTotal(o.items);
   if (coEd.tipo === 'receta'){ const r = numES(o.rac) || 1; return `<div class="co-edtot"><div class="co-sec"><span>Total de la comida</span></div><b>Total</b> ${coMacTxt(t)}<br><b>Por ración</b> ${coMacTxt(coSum(CZ(), t, 1 / r))}</div>`; }
   const tm = coToma(o.toma), to = coTomaObj(tm, coEtObj());
   if (to) return `<div class="co-edtot"><div class="co-sec"><span>Total del plan</span></div><div class="co-edtot-h"><b>${coEncaja(t, to) ? `<em class="co-fit">✓ Encaja en ${esc(tm.n)}</em>` : `<em class="co-nofit">Aún no encaja en ${esc(tm.n)}</em>`}</b>${coEtapas(coEd.et)}</div>
-    ${coBarras({prev:t, obj:to, modo:'toma'})}<p class="muted small" style="margin:6px 0 0">Encaja si las kcal y la proteína están a ±10 % del reparto de la toma; hidratos y grasas pueden moverse algo más.</p></div>`;
+    ${coBarras({prev:t, obj:to, modo:'toma'})}
+    ${o.items.length ? `<div class="co-cua"><button type="button" class="btn" data-act="coEdCuadrar">⚖︎ Cuadrar macros</button>${coEd.antes ? '<button type="button" class="btn ghost" data-act="coEdDeshacer">Deshacer</button>' : ''}</div>
+    <p class="muted small" style="margin:6px 0 0">Calcula los gramos de lo que está en «Se ajusta». Lo que no quieras que toque, ponlo en «Fijo». Después puedes retocar cualquier cantidad a mano.</p>` : ''}
+    <p class="muted small" style="margin:6px 0 0">Encaja si las kcal y la proteína están a ±10 % del reparto de la toma; hidratos y grasas pueden moverse algo más.</p></div>`;
   return `<div class="co-edtot"><div class="co-sec"><span>Total del plan</span></div><div class="co-edtot-h"><b>${coMacTxt(t)}</b>${coEtapas(coEd.et)}</div>${coBarras({prev:t, obj:coEtObj(), modo:'plan'})}
     ${tm ? `<p class="muted small" style="margin:6px 0 0">Pon el reparto de ${esc(tm.n)} (Planes → Tomas y reparto) para ver si este plan encaja.</p>` : ''}</div>`;
 }
 /* Fila de cantidad del editor: nombre y quitar arriba; abajo − cantidad + y sus macros. La cantidad se selecciona entera al tocarla. */
 const coPaso = it => it.k === 'r' ? .5 : (x => x && x.u === 'ud' ? 1 : (numES(it.q) || 0) < 30 ? 5 : 10)(coAli(it.id));
 function coEdFila(it, i){
-  const m = coMacrosItem(it);
-  return `<div class="co-eit" data-i="${i}"><div class="co-eit-h">${coK(it.k, 'sm')}<span class="co-n">${esc(coNombre(it))}</span><button class="co-x" data-act="coEdQuitar" data-i="${i}" aria-label="Quitar">${ic('x')}</button></div>
+  const m = coMacrosItem(it), fx = coFijo(it);
+  return `<div class="co-eit" data-i="${i}"><div class="co-eit-h">${coK(it.k, 'sm')}<span class="co-n">${esc(coNombre(it))}</span>${coEd.tipo === 'plan' && it.k === 'a' ? `<button type="button" class="co-fj ${fx ? '' : 'on'}" data-act="coEdFijo" data-i="${i}" aria-pressed="${fx}">${fx ? 'Fijo' : 'Se ajusta'}</button>` : ''}<button class="co-x" data-act="coEdQuitar" data-i="${i}" aria-label="Quitar">${ic('x')}</button></div>
     <div class="co-eit-q"><button class="co-st" data-act="coEdPaso" data-i="${i}" data-v="-1" aria-label="Menos">−</button><input class="co-q" inputmode="decimal" enterkeyhint="done" value="${fmtQ(it.q)}" data-coq="ed" data-i="${i}" aria-label="Cantidad de ${esc(coNombre(it))}"><span class="co-u">${coUnidad(it)}</span><button class="co-st" data-act="coEdPaso" data-i="${i}" data-v="1" aria-label="Más">+</button>
       <small class="co-eit-m">${fmtNum(m.kcal)} kcal · P ${fmtNum(m.p)} · CH ${fmtNum(m.c)} · G ${fmtNum(m.g)}</small></div></div>`;
 }
@@ -4675,6 +4710,10 @@ function coEdFilaRepintar(i){ // solo esa fila y los totales (sin repintar la ho
   const it = coEd && coEd.obj.items[i]; if (!it) return;
   const row = document.querySelector(`.co-eit[data-i="${i}"]`); if (row){ const m = coMacrosItem(it); row.querySelector('.co-eit-m').textContent = `${fmtNum(m.kcal)} kcal · P ${fmtNum(m.p)} · CH ${fmtNum(m.c)} · G ${fmtNum(m.g)}`; }
   const t = $('#coEdTot'); if (t){ coEdLeer(); t.innerHTML = coEdTot(); }
+}
+function coEdRepintar(){ // la hoja entera, sin perder por dónde ibas
+  const sc = (document.querySelector('#sheet .sheet') || {}).scrollTop; paintCoEd();
+  const s2 = document.querySelector('#sheet .sheet'); if (s2 && sc) s2.scrollTop = sc;
 }
 function paintCoEd(){
   const E = coEd, o = E.obj, pl = E.tipo === 'plan';
@@ -5028,7 +5067,16 @@ const COMIDA_ACTS = {
   coAliEditar(el, id){ if (el.dataset.v === 'pick'){ coAliEditar(null, true); return; } coAliEditar(id); },
   coSemEditar(el, id){ coSemEditar(id); },
   coEdAnadir(){ coEdLeer(); coPicker({dest:'ed', tab:'a'}); },
-  coEdQuitar(el){ coEdLeer(); coEd.obj.items.splice(+el.dataset.i, 1); const sc = (document.querySelector('#sheet .sheet') || {}).scrollTop; paintCoEd(); const s2 = document.querySelector('#sheet .sheet'); if (s2 && sc) s2.scrollTop = sc; },
+  coEdQuitar(el){ coEdLeer(); delete coEd.antes; coEd.obj.items.splice(+el.dataset.i, 1); const sc = (document.querySelector('#sheet .sheet') || {}).scrollTop; paintCoEd(); const s2 = document.querySelector('#sheet .sheet'); if (s2 && sc) s2.scrollTop = sc; },
+  coEdFijo(el){ const it = coEd && coEd.obj.items[+el.dataset.i]; if (!it) return; it.fijo = !coFijo(it);
+    el.classList.toggle('on', !it.fijo); el.setAttribute('aria-pressed', String(it.fijo)); el.textContent = it.fijo ? 'Fijo' : 'Se ajusta'; },
+  coEdCuadrar(){ coEdLeer(); const o = coEd.obj, to = coTomaObj(coToma(o.toma), coEtObj()); if (!to) return;
+    const antes = o.items.map(it => it.q);
+    if (!coCuadrar(o.items, to)){ toast('No hay nada que ajustar: pon algún alimento en «Se ajusta»'); return; }
+    coEd.antes = antes; coEdRepintar();
+    const t = coTotal(o.items), mal = [['p', 'proteína'], ['c', 'hidratos'], ['g', 'grasa']].filter(([k]) => !coCerca(t[k], to[k], k)).map(([k, n]) => `${t[k] < to[k] ? 'faltan' : 'sobran'} ${fmtNum(Math.abs(to[k] - t[k]))} g de ${n}`);
+    toast(mal.length ? 'Lo más cerca posible con estos alimentos: ' + mal.join(', ') : 'Cuadrado'); },
+  coEdDeshacer(){ coEdLeer(); const a = coEd.antes; if (!a) return; coEd.obj.items.forEach((it, i) => { if (i < a.length) it.q = a[i]; }); delete coEd.antes; coEdRepintar(); },
   coEdPaso(el){ const i = +el.dataset.i, it = coEd && coEd.obj.items[i]; if (!it) return;
     const p = coPaso(it), q = numES(it.q) || 0, n = +el.dataset.v > 0 ? Math.floor(q / p + 1e-9) * p + p : Math.ceil(q / p - 1e-9) * p - p;
     it.q = Math.max(0, Math.round(n * 100) / 100); const inp = document.querySelector(`.co-eit[data-i="${i}"] .co-q`); if (inp) inp.value = fmtQ(it.q); coEdFilaRepintar(i); },
