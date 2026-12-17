@@ -1481,22 +1481,16 @@ body.v-sala #view{padding-bottom:0;width:100%;box-sizing:border-box;flex:1;min-h
 .sl-lista button>span:last-child{display:flex;flex-direction:column;min-width:0;line-height:1.15}
 .sl-lista b{font-size:12.5px;font-weight:700} .sl-lista small{font-size:9px;letter-spacing:.04em;color:#7d8fc9;font-weight:700}
 .sl-lista p{margin:6px;color:#1d2247;font-size:12px}
-.sl-lista.cards{width:min(300px,100%);gap:6px;padding:8px;background:rgba(24,26,34,.92);box-shadow:0 4px 0 rgba(0,0,0,.25),0 10px 22px rgba(0,0,0,.28)}
-.sl-lista.cards .sl-mc{position:relative;display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:4px 10px;padding:8px 10px 11px 8px;border-radius:10px;background:#fff;border-left:5px solid var(--bc);box-shadow:0 3px 0 #c9d3ee;overflow:hidden}
+.sl-lista.cards{width:176px;max-width:100%;gap:1px;padding:4px;background:rgba(24,26,34,.9);box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.sl-lista.cards .sl-mc{flex:none;display:flex;align-items:center;gap:8px;min-height:0;height:34px;padding:0 8px 0 4px;border-radius:8px;color:#fff;border:0;background:none}
 .sl-lista.cards .sl-mc + .sl-mc{border-top:0}
-.sl-lista.cards .sl-mc{flex:none}
-.sl-lista.cards .sl-mc > span.sl-mc-x{display:block;position:absolute}
-.sl-lista.cards .sl-mc > span.sl-mc-i{display:flex}
-.sl-lista.cards .sl-mc.on{background:color-mix(in srgb,var(--bc) 14%,#fff)}
-.sl-lista.cards .sl-ava{width:40px;height:40px;border-radius:8px}
-.sl-lista.cards .sl-mc-i{display:flex;flex-direction:column;min-width:0;line-height:1.15;gap:1px}
-.sl-lista.cards .sl-mc-i b{font-size:14px} .sl-lista.cards .sl-mc-i small{font-size:9px}
-.sl-lista.cards .sl-mc-i em{font-style:normal;font-size:11px;color:#5d6b9a;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sl-lista.cards .sl-mc-n{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
-.sl-lista.cards .sl-mc-n b{font-size:11.5px;padding:2px 8px;border-radius:999px;background:#4a63e7;color:#fff;box-shadow:0 2px 0 #2b3d9f}
-.sl-lista.cards .sl-mc-n small{font-size:10px;letter-spacing:0;color:#5d6b9a;white-space:nowrap}
-.sl-lista.cards .sl-mc-x{position:absolute;left:0;right:0;bottom:0;height:4px;background:#e4e9f7}
-.sl-lista.cards .sl-mc-x u{display:block;height:100%;background:#f5b82e}
+.sl-lista.cards .sl-mc:active,.sl-lista.cards .sl-mc.on{background:rgba(255,255,255,.1)}
+.sl-lista.cards .sl-ava{width:26px;height:26px;border-radius:6px;border:2px solid var(--bc);background:color-mix(in srgb,var(--bc) 35%,#222)}
+.sl-lista.cards .sl-mc > span.sl-mc-i{display:flex;flex:1;min-width:0;flex-direction:row;align-items:center;gap:6px}
+.sl-lista.cards .sl-mc-i b{font-size:13px;font-weight:700;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sl-lista.cards .sl-mc-i i{flex:none;width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.28)} .sl-lista.cards .sl-mc.on .sl-mc-i i{background:#3fae4f}
+.sl-lista.cards .sl-mc > span.sl-mc-n{flex:none;display:flex;flex-direction:row;align-items:center;gap:3px;font:700 12.5px var(--sl-font);color:#fff;font-variant-numeric:tabular-nums}
+.sl-lista.cards .sl-mc-n svg{width:13px;height:13px;fill:#aab8ff}
 .sl-nv{position:absolute;top:10px;right:10px;z-index:4;display:flex;flex-direction:column;gap:5px;width:132px;padding:6px 9px 7px;border-radius:10px;background:rgba(24,26,34,.84);box-shadow:0 2px 6px rgba(0,0,0,.25);color:#fff;cursor:pointer;text-align:left}
 .sl-nv-s{display:flex;align-items:center;gap:1px}
 .sl-nv-s i{display:grid;width:15px;height:15px} .sl-nv-s i svg{width:100%;height:100%;fill:rgba(255,255,255,.22)} .sl-nv-s i.on svg{fill:#aab8ff}
@@ -9238,8 +9232,8 @@ function viewSala(){
         <div class="sl-scroll" id="slScroll">${salaEscena(B)}</div>
         <div class="sl-top"><div class="sl-barra"><button type="button" class="sl-cnt" data-act="salaLista" aria-expanded="${slLista}" aria-label="Ver los MINIONS"><i class="c-m">${SL_IC.persona}</i><b>${B.length}</b><em class="${slLista ? 'ab' : ''}">${ic('chev')}</em></button>
           </div>
-          ${slLista ? `<div class="sl-lista cards">${B.map(b => { const v = nvBicho(b), pj = project(b.pid);
-            return `<button type="button" class="sl-mc ${b.est === 'trabaja' ? 'on' : ''}" data-act="salaFoco" data-id="${b.id}" style="--bc:${b.color}"><span class="sl-ava">${slCara(b)}</span><span class="sl-mc-i"><b>${esc(b.n)}</b><small>${slEstado(b)}</small><em>${pj ? esc(pj.name) : 'Sin proyecto'}</em></span><span class="sl-mc-n"><b>Nv ${v.L}</b><small>${v.hoyM >= 1 ? slH(v.hoyM) + ' hoy' : 'Hoy: 0'}</small></span><span class="sl-mc-x"><u style="width:${Math.max(3, Math.round(v.p * 100))}%"></u></span></button>`; }).join('') || '<p>Aún no hay MINIONS.</p>'}</div>`
+          ${slLista ? `<div class="sl-lista cards">${B.map(b => { const v = nvBicho(b);
+            return `<button type="button" class="sl-mc ${b.est === 'trabaja' ? 'on' : ''}" data-act="salaFoco" data-id="${b.id}" style="--bc:${b.color}" title="${slEstado(b)}"><span class="sl-ava">${slCara(b)}</span><span class="sl-mc-i"><b>${esc(b.n)}</b><i></i></span><span class="sl-mc-n">${SL_STAR}${v.L}</span></button>`; }).join('') || '<p>Aún no hay MINIONS.</p>'}</div>`
           : `<div class="sl-chip"><i>${ic('clock')}</i><span id="slHoraYa">${slHM(Date.now())}</span></div><div class="sl-chip"><i class="${tr ? 'on' : ''}"></i>${tr ? 'Activo' : 'En calma'}</div>`}</div>
         ${nvPill()}
         <div class="sl-tools">${tool('salaTab', 'plan', SL_IC.plan, 'Planificación', 'azul')}${tool('salaTab', 'semana', SL_IC.horas, 'Informe horario')}${tool('salaTab', 'panel', SL_IC.lista, 'Cómo va el día')}</div>
