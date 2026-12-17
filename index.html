@@ -1524,7 +1524,21 @@ body.v-sala #view{padding-bottom:0;width:100%;box-sizing:border-box;flex:1;min-h
 .sl-tool.azul{background:#4a63e7;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.18),0 3px 0 #2b3d9f,0 6px 12px rgba(0,0,0,.25)}
 .sl-tool svg{width:24px;height:24px}
 .sl-tool.grande{position:absolute;bottom:16px;z-index:3;width:56px;height:56px} .sl-tool.grande svg{width:29px;height:29px}
-.sl-abi{left:14px} .sl-abd{right:14px}
+.sl-abi{left:14px} .sl-abd{right:14px} .sl-tool.sl-abi2{bottom:84px}
+body.v-sala .sl-win:is(.t-hucha,.t-carro) .sala{background:#fff;border-radius:12px;padding:12px 12px 16px}
+.cr-h{display:flex;flex-wrap:wrap;gap:6px 22px;padding:14px 16px;border-radius:12px;color:#fff;background:linear-gradient(115deg,#1b78e0 60%,#2f95f5 60%);box-shadow:0 4px 0 #1459ad;margin-bottom:10px}
+.cr-h small{display:block;font-size:11.5px;opacity:.85;font-weight:600} .cr-h b{display:block;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums} .cr-h b.neg{color:#ffd0d0}
+.cr-i{display:flex;align-items:center;gap:8px;margin:8px 0;padding:8px;border-radius:12px;background:#fff;border:2px solid #e4e9f7;box-shadow:0 3px 0 #c9d3ee} .cr-i.ok{border-color:#22b45a}
+.cr-m{flex:1;min-width:0;display:flex;align-items:center;gap:10px;text-align:left;color:var(--text)}
+.cr-ic,.hu-ic{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:10px;background:#eef2fc;font-size:22px}
+.cr-t,.hu-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px} .cr-t b,.hu-t b{font-size:14.5px;font-weight:700;overflow-wrap:anywhere} .cr-t small,.hu-t small{font-size:12px;color:var(--muted);font-weight:600}
+.cr-i.ok .cr-t small{color:#168240} .cr-t .nv-pb,.hu-t .nv-pb{margin-top:3px}
+.hu-t em{font-style:normal;font-size:11.5px;color:var(--muted)}
+.cr-ok{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#e4e9f7;color:#8a98c9} .cr-i.ok .cr-ok{background:#22b45a;color:#fff;box-shadow:0 3px 0 #168240} .cr-ok svg{width:20px;height:20px;stroke-width:3.2}
+.cr-add{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:10px}
+.cr-d{display:flex;align-items:center;gap:8px;width:100%;padding:8px 4px;border-top:2px dashed #dfe3f0;text-align:left;color:var(--muted)} .cr-d b{flex:1;font-weight:600;text-decoration:line-through} .cr-d em{font-style:normal;font-variant-numeric:tabular-nums}
+.cr-mv{display:flex;gap:8px;margin-top:8px}
+.hu-f{display:flex;align-items:center;gap:10px;width:100%;margin:8px 0;padding:8px;border-radius:12px;background:#fff;border:2px solid #e4e9f7;border-left:6px solid var(--c);box-shadow:0 3px 0 #c9d3ee;text-align:left;color:var(--text)} .hu-ic{background:color-mix(in srgb,var(--c) 22%,#fff)}
 .sl-tool:active{transform:translateY(2px);box-shadow:0 1px 0 #2b3d9f}
 .sl-room:not(.zoom) .sl-fit{opacity:.7}
 .sl-foco-w{position:absolute;left:10px;right:10px;bottom:10px;z-index:5;max-height:56%;display:flex;flex-direction:column;gap:8px;pointer-events:none}
@@ -1571,18 +1585,8 @@ body.v-sala :is(#sheet,.sheet-ghost) .sl-tkb{border-color:transparent}
 body.v-sala :is(#sheet,.sheet-ghost) .sl-ahora .btn.ghost{background:var(--surface2);box-shadow:0 3px 0 #c9d3ee}
 body.v-sala :is(#sheet,.sheet-ghost) .sheet-f{background:var(--bg)}
 /* Planificación e Informe: panel blanco */
-body.v-sala .sl-win:is(.t-plan,.t-dinero) .sala{background:linear-gradient(transparent 0 42px,#fff 42px);border-radius:0 0 12px 12px;padding:0 10px 14px}
-body.v-sala .sl-win:is(.t-plan,.t-dinero) .sala > :is(.pl-modo,.dn-seg){height:42px;margin:0 -10px 14px}
-/* Finanzas con el estilo de la Sala */
-body.v-sala .sl-win.t-dinero .dn-hero{margin-top:2px;border:0;border-radius:12px;color:#fff;background:linear-gradient(115deg,#1b78e0 60%,#2f95f5 60%);box-shadow:0 4px 0 #1459ad}
-body.v-sala .sl-win.t-dinero .dn-hero :is(small,b,span){color:#fff} body.v-sala .sl-win.t-dinero .dn-hero :is(.ok,.off,.neg){color:#fff}
-body.v-sala .sl-win.t-dinero :is(.dn-cta,.dn-card,.dn-mov,.dc-card,.dn-hu,.card){border-radius:12px;box-shadow:0 3px 0 #c9d3ee}
-body.v-sala .sl-win.t-dinero .rm-sub{font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#3b55c9}
-body.v-sala .sl-win.t-dinero .seg:not(.dn-seg) button{border-radius:999px}
-body.v-sala .sl-win.t-dinero .dn-seg button{font-size:12px;padding:0 3px;flex:1 1 auto;letter-spacing:-.02em}
-body.v-sala .sl-win.t-dinero :is(.pills,.pchips){margin-left:0;margin-right:0;padding-left:0;padding-right:0}
-body.v-sala .sl-win.t-dinero .dn-fctas button.on{color:var(--text)}
-body.v-sala .sl-win.t-dinero .et-add{background:#4a63e7!important;color:#fff!important;box-shadow:0 3px 0 #2b3d9f}
+body.v-sala .sl-win.t-plan .sala{background:linear-gradient(transparent 0 42px,#fff 42px);border-radius:0 0 12px 12px;padding:0 10px 14px}
+body.v-sala .sl-win.t-plan .sala > .pl-modo{height:42px;margin:0 -10px 14px}
 
 body.v-sala .sl-win .slw-tiles{grid-template-columns:minmax(0,1fr);gap:6px}
 body.v-sala .sl-win .slw-tiles div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px;padding:8px 14px;border-radius:999px;background:#8ba0da;color:#fff;box-shadow:none}
@@ -5368,8 +5372,13 @@ const COMIDA_ACTS = {
   salaLista(){ slLista = !slLista; render(); },
   salaFoco(el){ slLista = false; slVuela(4); slFoco = el.dataset.id; slSigue = true; render(); },
   plModo(el){ S.ui.plModo = el.dataset.v; render(); },
-  finAbrir(el){ S.ui.slTab = 'dinero'; if (el && el.dataset.v) S.ui.dnTab = el.dataset.v; slLista = false; slWinSc = 0; render(); scrollTo(0, 0); },
-  finNuevo(){ dnMovEditar(null); },
+  finAbrir(){ S.ui.slTab = 'hucha'; slLista = false; slWinSc = 0; render(); scrollTo(0, 0); },
+  crIrCarro(){ S.ui.slTab = 'carro'; slWinSc = 0; render(); },
+  crNuevo(){ crHoja(null); }, crEditar(el){ crHoja(el.dataset.id); }, crGuardar(el){ crGuarda(el.dataset.id); },
+  crBorrar(el){ const C = dnCarro(); C.items = C.items.filter(x => x.id !== el.dataset.id); dnTocar(); save(); closeSheet(); render(); },
+  crHecho(el){ const x = dnCarro().items.find(y => y.id === el.dataset.id); if (!x) return; x.done = x.done ? 0 : Date.now(); dnTocar(); save(); closeSheet(); toast(x.done ? 'Hecho. Mueve el dinero en Finanzas si aún no lo has hecho' : 'Vuelve al carrito'); render(); },
+  crMover(el){ const C = dnCarro(), l = C.items.filter(x => !x.done), i = l.findIndex(x => x.id === el.dataset.id), j = i + +el.dataset.v; if (i < 0 || j < 0 || j >= l.length) return;
+    const a = C.items.indexOf(l[i]), b = C.items.indexOf(l[j]); [C.items[a], C.items[b]] = [C.items[b], C.items[a]]; dnTocar(); save(); crHoja(el.dataset.id); render(); },
   nvAbrir(){ S.ui.slTab = 'plan'; slLista = false; slWinSc = 0; plPonDef('misiones'); render(); scrollTo(0, 0); },
   plIr(el){ const n = +el.dataset.v || 0, hoy = TODAY();
     if (S.ui.plModo === 'semana'){ const x = iso(addDays(parseISO(S.ui.plSem || plSemDef()), n)); S.ui.plSem = x < isoWeekStart(hoy) ? isoWeekStart(hoy) : x; }
@@ -6151,13 +6160,13 @@ function dnPintarAdj(){ // miniaturas de las fotos de la hoja abierta
 }
 
 /* ---- Vista ---- */
-function viewDinero(sala){
+function viewDinero(){
   const t = S.ui.dnTab || 'cuentas';
   if (dnRecAplicar()){ dnTocar(); save(); }
   const seg = `<div class="seg dn-seg" role="tablist">${[['cuentas', 'Cuentas'], ['movs', 'Movimientos'], ['presu', 'Presupuesto'], ['ahorro', 'Ahorro']].map(([k, l]) => `<button class="${t === k ? 'on' : ''}" data-act="dnTab" data-v="${k}" role="tab">${l}</button>`).join('')}</div>`;
   const ban = dnCiBanner() + dnNotaCard();
   const cuerpo = t === 'movs' ? viewDnMovs() : t === 'presu' ? viewDnPresu() : t === 'ahorro' ? viewDnAhorro() : viewDnCuentas();
-  return sala ? seg + ban + cuerpo : ban + seg + cuerpo;
+  return ban + seg + cuerpo;
 }
 /* Periodo de Cuentas y Movimientos: el mes o el año (S.ui.dnPer) */
 const dnPer = () => S.ui.dnPer === 'anio' ? 'anio' : 'mes';
@@ -9229,7 +9238,7 @@ function viewSalaHoy(){ // el botón de las tres barritas: cómo va el día, de 
 }
 function viewSala(){
   if (salaSnap()) save();
-  const tab = ['semana', 'plan', 'panel', 'dinero'].includes(S.ui.slTab) ? S.ui.slTab : 'sala';
+  const tab = ['semana', 'plan', 'panel', 'hucha', 'carro'].includes(S.ui.slTab) ? S.ui.slTab : 'sala';
   salaCola();
   const D = salaD(), B = D.bichos, tr = B.filter(b => b.est === 'trabaja').length, hoyQ = q => iso(new Date(q.at)) === TODAY(), es = B.reduce((s, b) => s + (b.cola || []).filter(hoyQ).length, 0);
   const pids = [...new Set(B.map(b => b.pid).filter(Boolean))], pend = pids.reduce((s, p) => s + salaPend(p).length, 0);
@@ -9240,9 +9249,9 @@ function viewSala(){
   let win = '';
   if (tab !== 'sala'){
     queueMicrotask(() => { const w = $('#slWinB'); if (w) w.scrollTop = slWinSc; });
-    const cuerpo = tab === 'plan' ? viewSalaPlan() : tab === 'semana' ? viewSalaSemana() : tab === 'dinero' ? viewDinero(true) : viewSalaHoy();
+    const cuerpo = tab === 'plan' ? viewSalaPlan() : tab === 'semana' ? viewSalaSemana() : tab === 'hucha' ? viewSalaHucha() : tab === 'carro' ? viewSalaCarro() : viewSalaHoy();
     win = `<div class="sl-win t-${tab}"><div class="sl-win-b" id="slWinB" onscroll="slWinSc=this.scrollTop">
-      <div class="sl-win-h"><h2>${{plan:'Planificación', semana:'Informe horario', panel:'Hoy', dinero:'Finanzas'}[tab]}</h2>${tab === 'dinero' ? `<button type="button" class="icon-btn" data-act="finNuevo" aria-label="Apuntar un movimiento">${ic('plus')}</button>` : ''}<button type="button" class="icon-btn" data-act="salaTab" data-v="sala" aria-label="Cerrar">${ic('x')}</button></div>
+      <div class="sl-win-h"><h2>${{plan:'Planificación', semana:'Informe horario', panel:'Hoy', hucha:'Ahorro', carro:'Carrito'}[tab]}</h2><button type="button" class="icon-btn" data-act="salaTab" data-v="sala" aria-label="Cerrar">${ic('x')}</button></div>
       <div class="sala">${cuerpo}</div></div></div>`;
   }
   return `<div class="sala">
@@ -9256,7 +9265,7 @@ function viewSala(){
         ${nvPill()}
         <div class="sl-tools">${tool('salaTab', 'plan', SL_IC.plan, 'Planificación', 'azul')}${tool('salaTab', 'semana', SL_IC.horas, 'Informe horario')}${tool('salaTab', 'panel', SL_IC.lista, 'Cómo va el día')}</div>
         ${foco ? `<div class="sl-foco-w">${B.length > 1 ? `<div class="sl-fles">${flecha(-1, 'MINION anterior')}${flecha(1, 'MINION siguiente')}</div>` : ''}<div class="sl-foco"><button type="button" class="sl-foco-x" data-act="salaAjustar" aria-label="Cerrar">${ic('x')}</button>${slTarjeta(foco)}</div></div>`
-        : `${tool('salaNuevo', '', SL_IC.nuevo, 'Nuevo MINION', 'azul grande sl-abi')}${tool('salaAjustar', '', SL_IC.ajustar, 'Ajustar al ancho', 'grande sl-abd sl-fit')}`}
+        : `${tool('salaTab', 'carro', SL_CART, 'Carrito: qué voy a invertir', 'azul grande sl-abi sl-abi2')}${tool('salaNuevo', '', SL_IC.nuevo, 'Nuevo MINION', 'azul grande sl-abi')}${tool('salaAjustar', '', SL_IC.ajustar, 'Ajustar al ancho', 'grande sl-abd sl-fit')}`}
       </div>
     </div>${win}`;
 }
@@ -9619,7 +9628,55 @@ function nvBicho(b){ // nivel propio del MINION: horas trabajadas en total
   const min = l.reduce((x, s) => x + (s.min || 0), 0) + run, hoyM = l.filter(s => iso(new Date(s.ini)) === hoy).reduce((x, s) => x + (s.min || 0), 0) + run, h = min / 60, L = Math.floor(Math.sqrt(h)) + 1;
   return {L, min, hoyM, p:(h - (L - 1) ** 2) / (L ** 2 - (L - 1) ** 2)};
 }
+const SL_CART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.5" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2.5 3.5h3l2.4 11.2h10.6l2-8.200H6.200"/></svg>';
 const SL_STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.9 6.2 6.7.8-4.9 4.7 1.3 6.7L12 17.4l-6 3.4 1.3-6.7L2.4 9.4l6.7-.8z"/></svg>';
+/* ---- Ahorro y carrito dentro de la Sala (18-12-2026) ----
+   Solo lo que ayuda a decidir en qué gastar o invertir: el saldo, lo ahorrado en las huchas y un carrito.
+   S.dinero.carro = {items:[{id, n, ico, imp, nota, done:ms|0}]}: lo que quieres invertir o comprar, por orden de prioridad.
+   El dinero disponible (lo ahorrado en las huchas) va cubriendo el carrito en ese orden; el resto de Finanzas sigue en su apartado. */
+const dnCarro = () => { const D = dnD(); if (!D.carro || !Array.isArray(D.carro.items)) D.carro = {items:[]}; return D.carro; };
+const CR_TIPOS = [['📈', 'Fondo indexado'], ['🌍', 'ETF'], ['🏦', 'Cuenta remunerada'], ['🏢', 'Acciones'], ['🪙', 'Cripto'], ['🏠', 'Inmueble'], ['🚀', 'Mi proyecto o negocio'], ['🎓', 'Formación'], ['🎥', 'Equipo'], ['🛒', 'Otro']];
+function crDisp(){ let inv = 0; try { const R = dnD().reparto || {}; if (R.ctaInv) inv = Math.max(0, dnInv().pend || 0); } catch (e) {} const H = dnHucha(); return {disp:H.saldo || 0, hay:H.saldo != null, inv}; }
+function viewSalaCarro(){
+  const C = dnCarro(), {disp, hay, inv} = crDisp(); let resto = disp;
+  const pend = C.items.filter(x => !x.done), hechos = C.items.filter(x => x.done).sort((a, b) => b.done - a.done).slice(0, 8), total = pend.reduce((s, x) => s + (x.imp || 0), 0);
+  const fila = (x, i) => { const cub = Math.min(resto, x.imp || 0); resto = dnRed(resto - cub); const ok = cub >= (x.imp || 0) - .005, p = x.imp ? cub / x.imp : 1;
+    return `<div class="cr-i ${ok ? 'ok' : ''}"><button type="button" class="cr-m" data-act="crEditar" data-id="${x.id}"><span class="cr-ic">${x.ico || '🛒'}</span><span class="cr-t"><b>${esc(x.n)}</b><small>${fmtEur0(x.imp)} · ${ok ? 'Ya te llega' : 'te faltan ' + fmtEur0((x.imp || 0) - cub)}</small><i class="nv-pb"><u style="width:${Math.max(p ? 3 : 0, Math.round(p * 100))}%"></u></i></span></button><button type="button" class="cr-ok" data-act="crHecho" data-id="${x.id}" aria-label="Marcar como hecho">${ic('check')}</button></div>`; };
+  return `<div class="cr-h"><div><small>Ahorrado en tus huchas</small><b>${hay ? fmtEur(disp) : 'Sin huchas'}</b></div>${inv > 0 ? `<div><small>Por invertir este periodo</small><b>${fmtEur(inv)}</b></div>` : ''}</div>
+    <p class="nv-ay">Apunta aquí en qué quieres invertir o gastar. El dinero ahorrado va cubriendo lo de arriba primero; ordénalo por lo que más te importa.</p>
+    <div class="nv-sec">Mi carrito ${pend.length ? `· ${fmtEur0(total)}` : ''}</div>
+    ${pend.length ? pend.map(fila).join('') : '<p class="muted" style="margin:10px 2px">Aún no hay nada. Añade el tipo de inversión que quieres hacer cuando tengas el dinero.</p>'}
+    <button type="button" class="btn cr-add" data-act="crNuevo">${ic('plus')} Añadir al carrito</button>
+    ${hechos.length ? `<div class="nv-sec">Hecho</div>${hechos.map(x => `<button type="button" class="cr-d" data-act="crEditar" data-id="${x.id}"><span>${x.ico || '🛒'}</span><b>${esc(x.n)}</b><em>${fmtEur0(x.imp)}</em></button>`).join('')}` : ''}`;
+}
+function crHoja(id){
+  const x = id ? dnCarro().items.find(y => y.id === id) : null, ico = x ? x.ico : CR_TIPOS[0][0], pend = dnCarro().items.filter(y => !y.done), i = x ? pend.findIndex(y => y.id === x.id) : -1;
+  coHoja(`${coCab(x ? 'Editar' : 'Añadir al carrito')}
+    <div class="fields"><div class="field"><label for="crT">Tipo</label><select id="crT">${CR_TIPOS.map(([e, n]) => `<option value="${e}" ${e === ico ? 'selected' : ''}>${e} ${n}</option>`).join('')}</select></div>
+      <div class="field"><label for="crN">Nombre</label><input id="crN" value="${x ? esc(x.n) : ''}" placeholder="p. ej. Fondo indexado mundial" autocomplete="off"></div>
+      <div class="field"><label for="crI">Cuánto quieres poner (€)</label><input id="crI" inputmode="decimal" enterkeyhint="done" value="${x && x.imp ? dnNum(x.imp) : ''}" placeholder="p. ej. 500"></div>
+      <div class="field"><label for="crO">Nota</label><input id="crO" value="${x ? esc(x.nota || '') : ''}" placeholder="plataforma, plazo, por qué…" autocomplete="off"></div></div>
+    ${x && !x.done ? `<div class="cr-mv"><button type="button" class="btn ghost sm" data-act="crMover" data-id="${x.id}" data-v="-1" ${i <= 0 ? 'disabled' : ''}>↑ Más prioridad</button><button type="button" class="btn ghost sm" data-act="crMover" data-id="${x.id}" data-v="1" ${i >= pend.length - 1 ? 'disabled' : ''}>↓ Menos</button></div>` : ''}
+    <div class="sheet-f">${x ? `<button class="btn ghost danger" data-act="crBorrar" data-id="${x.id}">Eliminar</button>` : '<span></span>'}${x && x.done ? `<button class="btn ghost" data-act="crHecho" data-id="${x.id}">Volver al carrito</button>` : ''}<button class="btn" data-act="crGuardar" data-id="${id || ''}">Guardar</button></div>`, 'co-ed sl-sheet');
+  const s = $('#crT'), n = $('#crN'); if (s && n && !x) s.addEventListener('change', () => { if (!n.value.trim() || CR_TIPOS.some(([e, nm]) => nm === n.value.trim())) n.value = s.options[s.selectedIndex].text.replace(/^\S+\s/, ''); });
+  if (!x && n) n.value = CR_TIPOS[0][1];
+}
+function crGuarda(id){
+  const C = dnCarro(), ico = ($('#crT') || {}).value || '🛒', n = (($('#crN') || {}).value || '').trim(), imp = dnParse(($('#crI') || {}).value) || 0, nota = (($('#crO') || {}).value || '').trim();
+  if (!n){ toast('Ponle un nombre'); return; } if (!(imp > 0)){ toast('Pon cuánto quieres poner'); return; }
+  const x = id && C.items.find(y => y.id === id); if (x) Object.assign(x, {ico, n, imp, nota}); else C.items.push({id:'cr' + uid(), ico, n, imp, nota, done:0});
+  dnTocar(); save(); closeSheet(); render();
+}
+function viewSalaHucha(){
+  const D = dnD(), H = dnHuchas(), tot = dnTotal(), T = dnHucha(), {inv} = crDisp();
+  const fila = h => { const x = dnHucha(h.id), eta = dnHuEtaTxt(h.id), c = h.color || '#F2A7C3';
+    return `<button type="button" class="hu-f" data-act="dnHuchaVer" data-id="${h.id}" style="--c:${esc(c)}"><span class="hu-ic">🐷</span><span class="hu-t"><b>${esc(h.n)}</b><small>${fmtEur0(x.saldo || 0)}${x.obj ? ' de ' + fmtEur0(x.obj) + ' · ' + Math.round(x.pct * 100) + ' %' : ' · solo acumular'}</small>${x.obj ? `<i class="nv-pb"><u style="width:${Math.max(x.pct ? 3 : 0, Math.round(x.pct * 100))}%"></u></i>` : ''}${eta ? `<em>${eta}</em>` : ''}</span></button>`; };
+  return `<div class="cr-h"><div><small>Total en tus cuentas</small><b class="${tot < 0 ? 'neg' : ''}">${fmtEur(tot)}</b></div><div><small>Ahorrado en huchas</small><b>${T.saldo != null ? fmtEur(T.saldo) : '–'}</b></div>${inv > 0 ? `<div><small>Por invertir</small><b>${fmtEur(inv)}</b></div>` : ''}</div>
+    <div class="nv-sec">Huchas</div>${H.length ? H.map(fila).join('') : '<p class="muted" style="margin:10px 2px">Aún no tienes huchas. Crea una por cada propósito: fondo de emergencia, viaje, inversión…</p>'}
+    <button type="button" class="btn cr-add" data-act="dnHuchaEditar" data-id="">${ic('plus')} Nueva hucha</button>
+    <button type="button" class="btn ghost cr-add" data-act="crIrCarro">${SL_CART.replace('<svg', '<svg class=\"i\" style=\"width:18px;height:18px;vertical-align:-3px\"')} Ver el carrito</button>
+    <p class="muted small" style="margin:14px 2px 0">Las cuentas, el presupuesto y el cierre de mes siguen completos en FINANZAS, en el menú.</p>`;
+}
 const SL_HU = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 14c0-4.4 4.3-7.5 9.5-7.5 1.6 0 3 .3 4.3.8L25 5.5l-.8 4.4c1.7 1.4 2.8 3.2 2.8 5.1v4.5l-3 1.2v3.3h-4.2v-2.3h-5.6v2.3H10v-3.6C8.200 18.200 7 16.300 7 14z" fill="#fff"/><circle cx="21" cy="13" r="1.4" fill="#27304a"/><path d="M14 5.400h5" stroke="#27304a" stroke-width="2.200" stroke-linecap="round"/><path d="M4.500 14.500c-1.500.2-2 1.200-2 2.200" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/></svg>';
 const SL_EUR = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffcf4a" stroke="#c98a0b" stroke-width="1.500"/><path d="M15.500 8.200A4.600 4.600 0 0 0 8.600 10M8 12.200h6M8.600 14.200A4.600 4.600 0 0 0 15.500 15.800M7.500 10h5.500" stroke="#7a4f00" stroke-width="1.700" stroke-linecap="round" fill="none"/></svg>';
 function finHUD(){
@@ -9963,7 +10020,6 @@ function enterAnim(){
 }
 function render(){
   if (plDrag || poDrag){ plRenderPend = true; return; } // no se repinta debajo del dedo
-  if (S.ui.view === 'dinero'){ S.ui.view = 'sala'; S.ui.slTab = 'dinero'; slWinSc = 0; } // las finanzas viven dentro de la Sala de mando (17-12-2026)
   if (VIS && S.ui.view !== 'health') visorSalir(); // al salir de Health vuelven tus datos
   S.projects.forEach(syncRoadmapTasks);
   recGenerar(); // sesiones de las tareas que se repiten
