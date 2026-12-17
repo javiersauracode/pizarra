@@ -1833,7 +1833,7 @@ body.kb-on .co-pk-ay{display:none}
 .sl-tabs{margin:4px 0 12px}
 .sl-sueno{display:block;width:100%;margin:10px 0 2px;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:12.5px;text-align:center} .sl-sueno b{color:var(--text)}
 .po-n{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;margin-left:4px;border-radius:9px;background:var(--brand);color:#fff;font-size:11px;font-style:normal;font-weight:800}
-.hor{--ph-h:max(280px,calc(100dvh - 520px))}
+.hor{--ph-h:clamp(190px,30dvh,300px)}
 .ph-scroll{position:relative;height:var(--ph-h);overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface);overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .ph-in{min-width:0}
 .ph-quien{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
@@ -1850,7 +1850,7 @@ body.kb-on .co-pk-ay{display:none}
 .hor.junto .ph-asa{right:0} .hor.junto .ph-asa::after{left:50%;width:18px}
 .ph-head{position:sticky;top:0;z-index:6;display:grid;grid-template-columns:46px repeat(var(--ph-n),minmax(0,1fr));background:var(--surface2);border-bottom:1px solid var(--line)}
 .ph-head div{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 4px;font-size:12.5px;font-weight:700;min-width:0;overflow:hidden;white-space:nowrap;border-left:1px solid var(--line)} .ph-head i{width:10px;height:10px;flex:none;border-radius:50%;background:var(--bc)}
-.ph-grid{position:relative;display:grid;grid-template-columns:46px repeat(var(--ph-n),minmax(0,1fr));background:repeating-linear-gradient(var(--line) 0 1px,transparent 1px 84px)}
+.ph-grid{position:relative;display:grid;grid-template-columns:46px repeat(var(--ph-n),minmax(0,1fr));background:repeating-linear-gradient(var(--line) 0 1px,transparent 1px var(--hh,54px))}
 .ph-horas{position:relative} .ph-horas span{position:absolute;left:5px;padding-top:2px;font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}
 .ph-col{position:relative;border-left:1px solid var(--line);min-width:0}
 .ph-pasado{position:absolute;left:0;right:0;top:0;background:rgba(0,0,0,.28);pointer-events:none;z-index:4}
@@ -9597,7 +9597,7 @@ function slHorasYa(b, ini, fin){ // nuevas horas de lo que está en marcha, sean
    (o una nueva, apuntando solo el nombre) a la columna de quien la va a hacer; la tarjeta se mueve con el dedo (hora y MINION) y
    sus dos asas cambian la hora de inicio y la de fin. Todo encaja de 5 en 5 minutos y queda programado al soltar (b.cola).
    Las tareas nuevas nacen sin proyecto (projectId ''): esperan en Planificar → «Por ordenar» hasta que se arrastran a su proyecto o fase. */
-const PL_PX = 1.4; // píxeles por minuto (5 min = 7 px)
+const PL_PX = .9; // píxeles por minuto (una hora = 54 px; 5 min = 4,5 px)
 let plDrag = null, plScrollY = null, plScrollX = 0, plScrollK = '', plRenderPend = false;
 const plSinOrdenar = () => S.tasks.filter(t => !t.projectId && (t.title || '').trim() && !t.rm);
 const plA0 = d => new Date(d + 'T00:00').getTime();
@@ -9623,7 +9623,7 @@ function viewSalaHorario(d){
   return `<div class="hor ${B.length > 3 ? 'junto' : ''}" style="--ph-n:${B.length}">${quien}
     <div class="ph-scroll" id="phScroll"><div class="ph-in">
       <div class="ph-head"><span></span>${B.map(b => `<div style="--bc:${esc(b.color)}"><i></i>${esc(b.n)}</div>`).join('')}</div>
-      <div class="ph-grid" style="height:${1440 * PL_PX}px"><div class="ph-horas">${horas}</div>${cols}
+      <div class="ph-grid" style="height:${1440 * PL_PX}px;--hh:${60 * PL_PX}px"><div class="ph-horas">${horas}</div>${cols}
         ${ahora >= 0 ? `<div class="ph-pasado" style="height:${ahora * PL_PX}px"></div><div class="ph-ahora" style="top:${ahora * PL_PX}px"></div>` : ''}</div>
     </div></div>
     <div class="ph-bandeja" id="phBandeja">
