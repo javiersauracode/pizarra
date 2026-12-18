@@ -2097,7 +2097,12 @@ body.kb-on .co-pk-ay{display:none}
 .dn-hdots button.on{width:24px;background:var(--c)}
 .dn-hucha-tot{margin:8px 0 0;font-size:13px;color:var(--muted)} .dn-hucha-tot b{color:var(--text)}
 .dn-hnew{justify-content:center;margin-top:10px}
-.co-tf{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.co-tf{display:flex;gap:10px;margin-top:10px;justify-content:space-between}
+.co-ib{width:52px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--text)}
+.co-ib svg{width:22px;height:22px} .co-ib.ok{background:var(--ok);border-color:var(--ok);color:#fff} .co-ib:active{transform:scale(.96)}
+.co-mas{width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;color:var(--muted);flex:none} .co-mas svg{width:20px;height:20px}
+.co-gt b{display:inline-flex;align-items:center;gap:7px} .co-gd{width:9px;height:9px;border-radius:50%;background:var(--tc);flex:none}
+.co-tc>*{box-shadow:inset 3px 0 0 var(--tc)} .co-op.co-tc{box-shadow:inset 3px 0 0 var(--tc)} .co-tn{font-weight:700}
 .co-selbar{position:sticky;top:calc(58px + env(safe-area-inset-top));z-index:6;margin:10px 0 0;padding:10px 12px;border-radius:14px;background:var(--surface);border:1px solid #2F80ED;display:flex;flex-direction:column;gap:6px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .co-selbar-h{display:flex;justify-content:space-between;align-items:center} .co-selbar small{color:var(--muted)}
 .co-selt{display:flex;flex-wrap:wrap;gap:6px}
@@ -2125,7 +2130,7 @@ body.kb-on .co-pk-ay{display:none}
 .hl-seg button.ico{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:6px;min-width:42px}
 .hl-seg button.ico svg{width:21px;height:21px;flex:none}
 .hl-seg button.ico span{display:none} .hl-seg button.ico.on span{display:inline}
-.pill.co-bib{display:inline-flex;align-items:center;gap:7px} .pill.co-bib svg{width:19px;height:19px}
+.pill.co-bib{display:inline-flex;align-items:center;gap:7px} .pill.co-bib svg{width:19px;height:19px} .pill.co-bib span{display:none} .pill.co-bib.on span{display:inline}
 .co-selbar.flota{position:fixed;top:auto;height:fit-content;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;max-width:520px;margin:0 auto;box-shadow:0 10px 30px rgba(0,0,0,.45)}
 .co-it.sel-ok,.co-selit{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .co-pleg{margin-top:10px;padding:10px 6px 8px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
@@ -2660,6 +2665,8 @@ const COLOR_GRID = (() => {
 
 /* ---------- Icons ---------- */
 const ICONS = {
+  refresh:'<path d="M20.5 11A8.5 8.5 0 0 0 5.4 6.6L3.5 8.5M3.5 3.5v5h5M3.500 13A8.5 8.5 0 0 0 18.600 17.400l1.900-1.900M20.500 20.500v-5h-5"/>',
+  more:'<circle cx="5" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.7" fill="currentColor" stroke="none"/>',
   menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
@@ -4631,13 +4638,16 @@ function coCarpOk(p, etId){
   const ids = (((S.comida.etCarp || {})[etId]) || []).filter(coCarp);
   return !ids.length || !coCarp(p.carp) || ids.includes(p.carp);
 }
+const coTomaCol = t => CO_TIC[coTomaTipo(t)][0];
+const coTcSt = t => t ? `style="--tc:${coTomaCol(t)}"` : '';
+const coGrpH = (n, t, extra = '') => `<div class="co-grp ${t ? 'co-gt' : ''}" ${coTcSt(t)}><b>${t ? '<i class="co-gd"></i>' : ''}${esc(n)}</b>${extra}</div>`;
 function coPorToma(tid, etId, sel){ // planes para elegir en una toma: primero los suyos, luego los de cualquier toma y al final los de otras → [[título, planes]]
   const C = S.comida, ord = p => (coCarp(p.carp) ? coCarp(p.carp).n : '~') + '|' + (p.n || '');
   const l = C.planes.filter(p => p.id === sel || coCarpOk(p, etId)).sort((x, y) => ord(x).localeCompare(ord(y), 'es'));
   const t0 = coToma(tid), G = [];
-  if (t0) G.push(['★ Para ' + t0.n, l.filter(p => p.toma === tid)]);
-  G.push(['Para cualquier toma', l.filter(p => !coToma(p.toma))]);
-  C.tomas.forEach(t => { if (t.id !== tid) G.push(['Otras · ' + t.n, l.filter(p => p.toma === t.id)]); });
+  if (t0) G.push(['★ Para ' + t0.n, l.filter(p => p.toma === tid), t0]);
+  G.push(['Para cualquier toma', l.filter(p => !coToma(p.toma)), null]);
+  C.tomas.forEach(t => { if (t.id !== tid) G.push(['Otras · ' + t.n, l.filter(p => p.toma === t.id), t]); });
   return G.filter(g => g[1].length);
 }
 function coCarpHoja(){
@@ -4892,7 +4902,7 @@ function coTomaCard(d, t, D, obj){
   // opciones: los planes de esta toma; tocar una la elige para este día
   const ops = reg ? [] : S.comida.planes.filter(p => p.toma === t.id && coCarpOk(p, (etapaDe(d) || {}).id));
   const opts = ops.length > 1 || (ops.length && !plan) ? coSec(plan ? 'Otras opciones' : 'Elige una opción', `<small>${ops.length} plan${ops.length === 1 ? '' : 'es'}</small>`) + `<div class="co-ops">${ops.map(p => { const pt = coTotal(p.items), fit = to && coEncaja(pt, to);
-      return `<button class="co-op ${plan === p ? 'on' : ''} ${fit ? 'fit' : ''}" data-act="coOpcion" ${a} data-id="${p.id}">${coK('p', 'sm')}<span><b>${esc(p.n || 'Plan')}</b><small>${fit ? '✓ encaja · ' : ''}${fmtNum(pt.kcal)} kcal · P ${fmtNum(pt.p)}</small></span></button>`; }).join('')}</div>` : '';
+      return `<button class="co-op co-tc ${plan === p ? 'on' : ''} ${fit ? 'fit' : ''}" ${coTcSt(t)} data-act="coOpcion" ${a} data-id="${p.id}">${coK('p', 'sm')}<span><b>${esc(p.n || 'Plan')}</b><small>${fit ? '✓ encaja · ' : ''}${fmtNum(pt.kcal)} kcal · P ${fmtNum(pt.p)}</small></span></button>`; }).join('')}</div>` : '';
   const rows = items.map((it, i) => { const sk = t.id + '|' + (reg ? i : 'plan'); return coSelOn
     ? `<button class="co-it co-selit ${coSelSet.has(sk) ? 'on' : ''}" data-act="coSelTog" data-k="${sk}"><span class="dn-chk">${ic('check')}</span>${coKit(it, 'sm')}<span class="co-n">${esc(coNombre(it))}<small>${fmtQ(it.q)} ${coUnidad(it)} · ${fmtNum(coMacrosItem(it).kcal)} kcal</small></span></button>`
     : reg
@@ -4900,13 +4910,12 @@ function coTomaCard(d, t, D, obj){
     : `<div class="co-it pl sel-ok" data-sk="${sk}">${coKit(it, 'sm')}<span class="co-n">${esc(coNombre(it))}</span><span class="co-qv">${fmtQ(it.q)} ${coUnidad(it)}</span><b>${fmtNum(coMacrosItem(it).kcal)}</b></div>`; }).join('');
   const deTxt = de === 'semana' ? 'de tu semana' : de === 'dia' ? 'elegido para hoy' : '';
   const itsSec = reg ? coSec('Lo que has comido', `<small>${items.length} ${items.length === 1 ? 'cosa' : 'cosas'}</small>`) : plan ? coSec(`Plan «${esc(plan.n || 'sin nombre')}»`, deTxt ? `<small>${deTxt}</small>` : '') : '';
-  const otro = `<button class="btn ghost sm" data-act="coElegirPlan" ${a}>${coK('p', 'xs')} ${plan ? 'Otro plan' : 'Elegir plan'}</button>`;
-  const pie = reg
-    ? `<button class="btn sm" data-act="coAnadir" ${a}>${ic('plus')} Añadir algo</button>${reg.length ? `<button class="btn ghost sm" data-act="coGuardarPlan" ${a}>${coK('p', 'xs')} Guardar como plan</button>` : ''}${plan ? `<button class="btn ghost sm" data-act="coReplan" ${a}>Volver al plan</button>` : reg.length ? '' : `<button class="btn ghost sm" data-act="coReplan" ${a}>Quitar</button>`}`
-    : plan ? `<button class="btn sm co-comi" data-act="coComi" ${a}>${ic('check')} Lo he comido</button><button class="btn ghost sm" data-act="coCambiar" ${a}>Cambiar algo</button>${otro}<button class="btn ghost sm" data-act="coMoverPlanHoja" ${a}>⇄ A otra toma</button>`
-    : `<button class="btn sm" data-act="coAnadir" ${a}>${ic('plus')} Apuntar lo comido</button>${ops.length ? '' : otro}`;
+  // abajo solo iconos: «+» para añadir lo que quieras; «✓» lo he comido (con plan elegido); «🔃» reinicia lo apuntado y vuelven los planes
+  const bMas = `<button type="button" class="co-ib" data-act="coAnadir" ${a} aria-label="Añadir alimentos, comidas o planes de la biblioteca" title="Añadir">${ic('plus')}</button>`;
+  const pie = reg ? bMas + `<button type="button" class="co-ib" data-act="coReplan" ${a} aria-label="Reiniciar la toma: vuelven los planes" title="Reiniciar">${ic('refresh')}</button>`
+    : plan ? bMas + `<button type="button" class="co-ib ok" data-act="coComi" ${a} aria-label="Lo he comido" title="Lo he comido">${ic('check')}</button>` : bMas;
   const hr = coHoraDe(d, t.id);
-  const badge = `<span class="co-badge ${est}">${reg ? '✓ Apuntado' : plan ? 'Planificado' : 'Vacío'}</span>`;
+  const badge = `<span class="co-badge ${est}">${reg ? '✓ Apuntado' : plan ? 'Planificado' : 'Vacío'}</span><button type="button" class="co-mas" data-act="coTomaMenu" ${a} aria-label="Más opciones de ${esc(t.n)}">${ic('more')}</button>`;
   return `<div class="co-toma ${est}">
     <div class="co-th" ${coSelOn ? '' : `data-act="coPlegar" ${a} title="Plegar"`}><div class="co-th-t"><b>${esc(t.n)}</b><button class="co-hora ${hr.h ? 'on' : ''}" data-act="coHora" ${a} aria-label="Hora de ${esc(t.n)}">${ic('clock')}${hr.h ? hr.h + (hr.de === 'dia' ? ' <small>este día</small>' : '') : 'Hora'}</button></div>${badge}</div>
     ${items.length || to ? `<div class="co-tm-m">${items.length ? `<span>${to ? coLineaT(tot, to) : coMacTxt(tot)}</span>` : ''}${to ? `<small>Objetivo: ${coObjTxt(to)}</small>` : ''}</div>` : ''}
@@ -5124,12 +5133,12 @@ function viewPlanes(){
   });
   const oHoy = etapaObj(etapaDe(hoy), hoy);
   // Planes agrupados por toma: cada toma con sus opciones
-  const grupos = [...C.tomas.map(t => [t.n, C.planes.filter(p => p.toma === t.id)]), ['Cualquier toma', C.planes.filter(p => !coToma(p.toma))]].filter(g => g[1].length);
-  const filaP = (p, conToma) => row('coPlanEditar', p.id, esc(p.n || 'Plan sin nombre') + coEncajaTag(p, oHoy), `${conToma && coToma(p.toma) ? esc(coToma(p.toma).n) + ' · ' : ''}${p.hora ? p.hora + ' · ' : ''}${coMacTxt(coTotal(p.items))}`, '', 'p');
+  const grupos = [...C.tomas.map(t => [t.n, C.planes.filter(p => p.toma === t.id), t]), ['Cualquier toma', C.planes.filter(p => !coToma(p.toma)), null]].filter(g => g[1].length);
+  const filaP = (p, conToma) => row('coPlanEditar', p.id, esc(p.n || 'Plan sin nombre') + coEncajaTag(p, oHoy), `${conToma && coToma(p.toma) ? `<span class="co-tn" style="color:${coTomaCol(coToma(p.toma))}">${esc(coToma(p.toma).n)}</span> · ` : ''}${p.hora ? p.hora + ' · ' : ''}${coMacTxt(coTotal(p.items))}`, '', 'p');
   const posT = p => { const i = C.tomas.findIndex(t => t.id === p.toma); return i < 0 ? 99 : i; };
   const porCarp = coCarps().length && C.planes.length ? [...coCarps(), null].map(c => { const l = C.planes.filter(p => c ? p.carp === c.id : !coCarp(p.carp)).sort((x, y) => posT(x) - posT(y));
     return l.length || c ? `<details class="co-cpd" open><summary><span>${c ? '📁 ' + esc(c.n) : 'Sin carpeta'}</span><small>${l.length}</small></summary><div class="hl-list">${l.map(p => filaP(p, 1)).join('') || '<p class="hint">Vacía: mete planes aquí desde «Carpeta», al editarlos.</p>'}</div></details>` : ''; }).join('') : '';
-  const planes = porCarp || grupos.map(([n, l]) => `<div class="co-grp"><b>${esc(n)}</b><small>${l.length} opci${l.length === 1 ? 'ón' : 'ones'}</small></div><div class="hl-list">${l.map(p => filaP(p)).join('')}</div>`).join('');
+  const planes = porCarp || grupos.map(([n, l, tt]) => `${coGrpH(n, tt, `<small>${l.length} opci${l.length === 1 ? 'ón' : 'ones'}</small>`)}<div class="hl-list ${tt ? 'co-tc' : ''}" ${coTcSt(tt)}>${l.map(p => filaP(p)).join('')}</div>`).join('');
   const recs = C.recetas.map(r => row('coRecEditar', r.id, esc(r.n || 'Comida sin nombre'), `${r.items.length} alimento${r.items.length === 1 ? '' : 's'} · ${fmtQ(r.rac || 1)} rac. · por ración ${coMacTxt(coSum(CZ(), coTotal(r.items), 1 / (numES(r.rac) || 1)))}`, '', 'r', r.n || ''));
   const alis = C.alimentos.slice().sort((x, y) => x.n.localeCompare(y.n, 'es')).map(a => row('coAliEditar', a.id, esc(a.n), `por ${fmtQ(numES(a.base) || (a.u === 'ud' ? 1 : 100))} ${coU(a)} · ${coMacTxt({kcal:coKcalAli(a), p:numES(a.p) || 0, c:numES(a.c) || 0, g:numES(a.g) || 0})}`, '', 'a', a.n));
   const Z = {
@@ -5168,7 +5177,7 @@ function coPicker(dest){
   const cnt = {a:C.alimentos.length, r:C.recetas.length, p:C.planes.length};
   const l = tab === 'a' ? C.alimentos.slice().sort((x, y) => x.n.localeCompare(y.n, 'es')).map(a => ({id:a.id, n:a.n, s:`por ${fmtQ(numES(a.base) || (a.u === 'ud' ? 1 : 100))} ${coU(a)} · ${coMacTxt({kcal:coKcalAli(a), p:numES(a.p) || 0, c:numES(a.c) || 0, g:numES(a.g) || 0})}`}))
     : tab === 'r' ? C.recetas.map(r => ({id:r.id, n:r.n, s:'por ración · ' + coMacTxt(coSum(CZ(), coTotal(r.items), 1 / (numES(r.rac) || 1)))}))
-    : C.planes.slice().sort((x, y) => (y.toma === dest.t) - (x.toma === dest.t)).map(p => ({id:p.id, n:p.n, s:(p.toma && coToma(p.toma) ? coToma(p.toma).n + ' · ' : '') + coMacTxt(coTotal(p.items))}));
+    : C.planes.slice().sort((x, y) => { const r = p => p.toma === dest.t ? -1 : coToma(p.toma) ? C.tomas.findIndex(q => q.id === p.toma) : 99; return r(x) - r(y); }).map(p => ({id:p.id, n:p.n, g:coToma(p.toma) ? p.toma : '', s:coMacTxt(coTotal(p.items))}));
   const nuevo = tab === 'a' ? '<button class="btn ghost sm" data-act="coAliEditar" data-v="pick">' + ic('plus') + ' Nuevo alimento</button>' : '';
   const dnd = dest.dest === 'dia' ? esc((coToma(dest.t) || {}).n || 'la toma') : coEd && coEd.obj.n ? '«' + esc(coEd.obj.n) + '»' : coEd && coEd.tipo === 'receta' ? 'la comida' : 'el plan';
   const ayuda = {a:'Un ingrediente suelto: luego ajustas la cantidad.', r:'Una comida añade todos sus alimentos de una vez.', p:'Un plan copia todos sus alimentos y comidas.'}[tab];
@@ -5176,7 +5185,8 @@ function coPicker(dest){
     ${tabs.length > 1 ? `<div class="co-zonas co-pk-tabs">${tabs.map(([k, n]) => `<button class="co-zona ${tab === k ? 'on' : ''}" data-act="coPickTab" data-v="${k}">${coK(k, 'sm')}<b>${n}</b><small>${cnt[k]}</small></button>`).join('')}</div>` : ''}
     <p class="muted small co-pk-ay">${ayuda}</p>
     <input class="co-busca" id="coBusca" placeholder="Buscar ${{a:'alimento', r:'comida', p:'plan'}[tab]}…" autocomplete="off">
-    <div class="hl-list co-pk-l">${l.map(x => `<button class="hl-row co-pk" data-act="coPickIt" data-k="${tab}" data-id="${x.id}" data-n="${esc((x.n || '').toLowerCase())}">${tab === 'p' ? coK(tab) : coSprId(tab, x.id)}<div><b>${esc(x.n || 'Sin nombre')}</b><small>${x.s}</small></div><span class="co-pk-add">${ic('plus')}</span></button>`).join('') || `<p class="hint">${tab === 'a' ? 'Aún no hay alimentos: crea el primero.' : tab === 'r' ? 'Aún no hay comidas: créalas en Biblioteca → Comidas.' : 'Aún no hay planes: créalos en la Biblioteca.'}</p>`}</div>
+    <div class="hl-list co-pk-l">${(() => { let pg = null; return l.map(x => { let h = ''; if (tab === 'p' && x.g !== pg){ pg = x.g; const tt = coToma(x.g); h = coGrpH(tt ? (x.g === dest.t ? '★ ' : '') + tt.n : 'Para cualquier toma', tt); }
+      return h + `<button class="hl-row co-pk ${tab === 'p' && x.g ? 'co-tc' : ''}" ${tab === 'p' ? coTcSt(coToma(x.g)) : ''} data-act="coPickIt" data-k="${tab}" data-id="${x.id}" data-n="${esc((x.n || '').toLowerCase())}">${tab === 'p' ? coK(tab) : coSprId(tab, x.id)}<div><b>${esc(x.n || 'Sin nombre')}</b><small>${x.s}</small></div><span class="co-pk-add">${ic('plus')}</span></button>`; }).join(''); })() || `<p class="hint">${tab === 'a' ? 'Aún no hay alimentos: crea el primero.' : tab === 'r' ? 'Aún no hay comidas: créalas en Biblioteca → Comidas.' : 'Aún no hay planes: créalos en la Biblioteca.'}</p>`}</div>
     <div class="row-btns" style="margin-top:12px">${nuevo}</div>`, 'co-pick');
 }
 function coEdLeer(){ // del formulario abierto al borrador
@@ -5306,7 +5316,7 @@ function coSemPanel(){
     <div class="sheet-h"><h2>${esc(t.n || 'Toma')} del ${DSEM[P.n].toLowerCase()}</h2><button type="button" class="icon-btn" data-act="coSemVolver" aria-label="Cerrar">${ic('x')}</button></div>
     <p class="muted small" style="margin:-4px 0 8px">Marca los días en los que lo quieres y toca el plato.</p>
     <div class="co-semp-d">${[1, 2, 3, 4, 5, 6, 7].map(n => `<button type="button" data-act="coSemDiaOn" data-v="${n}" class="${P.dias.includes(n) ? 'on' : ''}" aria-pressed="${P.dias.includes(n)}" aria-label="${DSEM[n]}">${['', 'L', 'M', 'X', 'J', 'V', 'S', 'D'][n]}</button>`).join('')}</div>
-    ${coPorToma(P.t, E.et, cur).map(([g, l]) => `<div class="co-grp"><b>${esc(g)}</b></div><div class="co-semp-l">${l.map(p => `<button type="button" class="co-hu ${p.id === cur ? 'on' : ''}" data-act="coSemPon" data-id="${p.id}">${coCarp(p.carp) ? `<small class="co-hu-t">📁 ${esc(coCarp(p.carp).n)}</small>` : ''}<b>${esc(p.n || 'Plan sin nombre')}</b>
+    ${coPorToma(P.t, E.et, cur).map(([g, l, tt]) => `${coGrpH(g, tt)}<div class="co-semp-l ${tt ? 'co-tc' : ''}" ${coTcSt(tt)}>${l.map(p => `<button type="button" class="co-hu ${p.id === cur ? 'on' : ''}" data-act="coSemPon" data-id="${p.id}">${coCarp(p.carp) ? `<small class="co-hu-t">📁 ${esc(coCarp(p.carp).n)}</small>` : ''}<b>${esc(p.n || 'Plan sin nombre')}</b>
       <span class="co-hu-i">${(p.items || []).map(it => `<span><i>${esc(coNombre(it))}</i><em>${fmtQ(it.q)} ${coUnidad(it)}</em></span>`).join('')}</span>
       <small class="co-hu-m">${coMacTxt(coTotal(p.items))}</small></button>`).join('')}</div>`).join('') || '<p class="hint">No hay planes de comida para elegir aquí.</p>'}
     <div class="row-btns" style="margin-top:14px"><button type="button" class="btn ghost sm" data-act="coSemPon" data-id="">Dejar el hueco vacío</button></div></div>`;
@@ -5345,7 +5355,7 @@ function coElegirPlan(d, tid){
   const G = coPorToma(tid, (etapaDe(d) || {}).id, cur.plan && cur.plan.id);
   coHoja(`${coCab('Plan de ' + esc((coToma(tid) || {}).n || '') + ' · ' + fmtShort(d))}
     <p class="muted small" style="margin:-4px 0 10px">Solo para este día. Para todas las semanas, usa un plan semanal (Planes).</p>
-    ${G.map(([n, l]) => `<div class="co-grp"><b>${esc(n)}</b></div><div class="hl-list">${l.map(p => `<button class="hl-row co-pk ${cur.plan === p ? 'on' : ''}" data-act="coPlanDia" data-d="${d}" data-t="${tid}" data-id="${p.id}"><div><b>${esc(p.n || 'Plan sin nombre')}${p.toma === tid ? coEncajaTag(p, etapaObj(etapaDe(d))) : ''}</b><small>${coCarp(p.carp) ? '📁 ' + esc(coCarp(p.carp).n) + ' · ' : ''}${p.hora ? p.hora + ' · ' : ''}${coMacTxt(coTotal(p.items))}</small></div>${cur.plan === p ? ic('check') : ''}</button>`).join('')}</div>`).join('') || '<p class="hint">No hay planes de comida para elegir aquí.</p>'}
+    ${G.map(([n, l, tt]) => `${coGrpH(n, tt)}<div class="hl-list ${tt ? 'co-tc' : ''}" ${coTcSt(tt)}>${l.map(p => `<button class="hl-row co-pk ${cur.plan === p ? 'on' : ''}" data-act="coPlanDia" data-d="${d}" data-t="${tid}" data-id="${p.id}"><div><b>${esc(p.n || 'Plan sin nombre')}${p.toma === tid ? coEncajaTag(p, etapaObj(etapaDe(d))) : ''}</b><small>${coCarp(p.carp) ? '📁 ' + esc(coCarp(p.carp).n) + ' · ' : ''}${p.hora ? p.hora + ' · ' : ''}${coMacTxt(coTotal(p.items))}</small></div>${cur.plan === p ? ic('check') : ''}</button>`).join('')}</div>`).join('') || '<p class="hint">No hay planes de comida para elegir aquí.</p>'}
     <div class="row-btns" style="margin-top:12px">
       ${cur.de === 'dia' ? `<button class="btn ghost sm" data-act="coPlanDia" data-d="${d}" data-t="${tid}" data-id="~">${w && wp ? 'Como la semana' : 'Quitar el plan de este día'}</button>` : ''}
       ${cur.de === 'semana' ? `<button class="btn ghost sm" data-act="coPlanDia" data-d="${d}" data-t="${tid}" data-id="">Sin plan este día</button>` : ''}
@@ -5413,7 +5423,8 @@ document.addEventListener('input', e => { // cantidades en el editor: los totale
     const g = $('#coRepG' + el.dataset.corep); if (g) g.textContent = coRepG(t, coEtObj()); const s = $('#coRepSum'); if (s) s.innerHTML = coRepSuma(); return; }
   if (el.id === 'coEdR' && coEd){ coEdLeer(); const t = $('#coEdTot'); if (t) t.innerHTML = coEdTot(); return; }
   if (el.id === 'coBuscaL'){ const q = el.value.trim().toLowerCase(); document.querySelectorAll('.co-lst .co-row').forEach(r => { r.style.display = !q || (r.dataset.n || '').includes(q) ? '' : 'none'; }); return; }
-  if (el.id === 'coBusca'){ const q = el.value.trim().toLowerCase(); document.querySelectorAll('.co-pk-l .co-pk').forEach(r => { r.style.display = !q || r.dataset.n.includes(q) ? '' : 'none'; }); return; }
+  if (el.id === 'coBusca'){ const q = el.value.trim().toLowerCase(); document.querySelectorAll('.co-pk-l .co-pk').forEach(r => { r.style.display = !q || r.dataset.n.includes(q) ? '' : 'none'; });
+    document.querySelectorAll('.co-pk-l .co-grp').forEach(g => { let n = g.nextElementSibling, v = false; while (n && !n.classList.contains('co-grp')){ if (n.style.display !== 'none') v = true; n = n.nextElementSibling; } g.style.display = v ? '' : 'none'; }); return; }
   if (el.dataset && el.dataset.cotoma != null && coEd){ const t = coEd.obj[+el.dataset.cotoma]; if (t) t.n = el.value; }
   if (el.dataset && el.dataset.cohora != null && coEd){ const t = coEd.obj[+el.dataset.cohora]; if (t) t.hora = el.value; }
 });
@@ -5651,12 +5662,22 @@ const COMIDA_ACTS = {
   salaBorrar(el){ const D = salaD(), b = salaBicho(el.dataset.id); if (!b || !confirm(`¿Quitar a ${b.n} de la sala?`)) return;
     D.bichos = D.bichos.filter(x => x.id !== b.id); salaLog(b.n + ' sale de la sala'); save(); closeSheet(); render(); },
   coQuitar(el){ const l = S.comida.diario[el.dataset.d][el.dataset.t]; l.splice(+el.dataset.i, 1); coTocar(); render(); },
-  coComi(el){ coPleg.delete(el.dataset.d + '|' + el.dataset.t); const {d, t} = el.dataset, p = coPlanDe(d, t).plan; if (!p) return;
+  coComi(el){ coPleg.set(el.dataset.d + '|' + el.dataset.t, false); // la toma se queda desplegada, como estaba
+    const {d, t} = el.dataset, p = coPlanDe(d, t).plan; if (!p) return;
     const D = S.comida.diario[d] = S.comida.diario[d] || {}; D[t] = JSON.parse(JSON.stringify(p.items)); coTocar(); render(); toast('Apuntado en tu diario'); },
   coCambiar(el){ coSolo(el.dataset.d, el.dataset.t); const {d, t} = el.dataset, p = coPlanDe(d, t).plan;
     const D = S.comida.diario[d] = S.comida.diario[d] || {}; D[t] = JSON.parse(JSON.stringify(p ? p.items : [])); coTocar(); render(); toast('Copiado al diario: cambia cantidades, quita o añade'); },
   coReplan(el){ const {d, t} = el.dataset, D = S.comida.diario[d]; if (D){ delete D[t]; if (!Object.keys(D).length) delete S.comida.diario[d]; } coTocar(); render(); },
   coElegirPlan(el){ coElegirPlan(el.dataset.d, el.dataset.t); },
+  coTomaMenu(el){
+    const {d, t} = el.dataset, C = S.comida, reg = (C.diario[d] || {})[t], plan = coPlanDe(d, t).plan, tm = coToma(t) || {};
+    const fila = (act, ico, tit, sub, cierra) => `<button class="hl-row" data-act="coMenuDo" data-do="${act}" data-d="${d}" data-t="${t}" data-x="${cierra ? 1 : ''}"><div><b>${tit}</b><small>${sub}</small></div>${ico}</button>`;
+    const f = reg ? (reg.length ? fila('coGuardarPlan', coK('p', 'sm'), 'Guardar como plan', 'Crea un plan nuevo o sustituye uno que ya tienes') : '')
+      : (plan ? fila('coCambiar', coK('r', 'sm'), 'Cambiar algo', 'Copia el plan a tu diario para ajustar cantidades', 1) + fila('coElegirPlan', coK('p', 'sm'), 'Otro plan', 'Elige otro plan para este día') + fila('coMoverPlanHoja', ic('chev'), 'Mover a otra toma', 'Pasa este plan a otra toma de hoy')
+      : fila('coElegirPlan', coK('p', 'sm'), 'Elegir plan', 'Entre los planes que tienes'));
+    coHoja(`${coCab(esc(tm.n || 'Toma'))}<div class="hl-list">${f || '<p class="hint">Aún no hay opciones: apunta algo con «+».</p>'}</div>`);
+  },
+  coMenuDo(el){ const {do:a, d, t, x} = el.dataset; if (x) closeSheet(); actions[a]({dataset:{d, t}}); },
   coHora(el){ coHoraHoja(el.dataset.d, el.dataset.t); },
   coHoraGuardar(el){ const {d, t} = el.dataset, h = ($('#coHoraIn') || {}).value || '', H = S.comida.horas;
     if (h) (H[d] = H[d] || {})[t] = h; else if (H[d]){ delete H[d][t]; if (!Object.keys(H[d]).length) delete H[d]; }
