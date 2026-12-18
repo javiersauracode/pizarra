@@ -2138,6 +2138,13 @@ body.kb-on .co-pk-ay{display:none}
 .co-pk.on b{color:var(--brand)}
 .co-ed-its{margin-top:14px;background:var(--surface2);border-radius:12px;padding:4px 10px}
 .co-ed-its .co-q{background:var(--surface)}
+.co-mic{margin-top:10px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);padding:0 12px;font-size:12.5px;color:var(--muted)} .co-mic[open]{padding-bottom:10px}
+.co-mic>summary{cursor:pointer;list-style:none;padding:9px 0;font-weight:700;font-size:13px;color:var(--text);display:flex;align-items:center;gap:8px} .co-mic>summary::-webkit-details-marker{display:none}
+.co-mic>summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid var(--brand);border-bottom:2px solid var(--brand);transform:rotate(45deg);transition:transform .2s} .co-mic[open]>summary::after{transform:rotate(-135deg)}
+.co-mic summary small{font-weight:500;color:var(--muted);font-size:11px}
+.co-mih{margin:8px 0 4px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.co-mig{display:flex;flex-wrap:wrap;gap:5px} .co-mi{padding:3px 8px;border-radius:8px;background:var(--surface);border:1px solid var(--line);font-variant-numeric:tabular-nums} .co-mi b{font-weight:600;margin-right:5px;color:var(--muted)}
+.co-mia{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px} .co-miin{display:flex;flex-direction:column;gap:2px;font-size:11.5px;font-weight:600;color:var(--muted)} .co-miin i{font-style:normal;opacity:.7} .co-miin input{width:100%;height:36px;min-height:0;padding:4px 8px;font-size:14px;text-align:left;border-radius:9px}
 .co-edtot{margin-top:14px;font-size:13px;color:var(--muted);line-height:1.6}
 .co-edtot b{color:var(--text)}
 .co-edtot-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
@@ -4646,8 +4653,24 @@ function importNutri(txt){
    }
    Los días con algo apuntado en el diario cuentan en Nutrición en lugar de lo de Sparky. Sin base de datos de alimentos
    por ahora: los alimentos se crean a mano con sus macros (Sparky solo da los totales de cada día). */
-const CZ = () => ({kcal:0, p:0, c:0, g:0});
-const coSum = (a, b, f = 1) => { a.kcal += b.kcal * f; a.p += b.p * f; a.c += b.c * f; a.g += b.g * f; return a; };
+const CZ = () => ({kcal:0, p:0, c:0, g:0, m:{}});
+const coSum = (a, b, f = 1) => { a.kcal += b.kcal * f; a.p += b.p * f; a.c += b.c * f; a.g += b.g * f;
+  if (b.m){ const m = a.m = a.m || {}; for (const k in b.m) m[k] = (m[k] || 0) + b.m[k] * f; } return a; };
+/* Unidades en las que se mide un alimento: [nombre plural, abreviatura]. Las que no son g, mg ni ml se cuentan de uno en uno. */
+const CO_UN = {g:['gramos', 'g'], mg:['miligramos', 'mg'], ml:['mililitros', 'ml'], ud:['unidades', 'ud'], taza:['tazas', 'taza'], cda:['cucharadas', 'cda'], cdta:['cucharaditas', 'cdta'], lonch:['lonchas', 'lonch.'], rodaja:['rodajas', 'rodaja'], pieza:['piezas', 'pieza'], scoop:['cacitos (scoops)', 'scoop'], rac:['raciones', 'rac.']};
+const coDisc = u => !!u && !['g', 'mg', 'ml'].includes(u);
+const coBaseDef = u => coDisc(u) ? 1 : 100;
+/* Vitaminas y minerales (por la cantidad de referencia del alimento): [clave, nombre, unidad] */
+const CO_VIT = [['vA', 'Vitamina A', 'µg'], ['vC', 'Vitamina C', 'mg'], ['vD', 'Vitamina D', 'µg'], ['vE', 'Vitamina E', 'mg'], ['vK', 'Vitamina K', 'µg'], ['b1', 'B1 (tiamina)', 'mg'], ['b2', 'B2 (riboflavina)', 'mg'], ['b3', 'B3 (niacina)', 'mg'], ['b5', 'B5 (pantoténico)', 'mg'], ['b6', 'B6', 'mg'], ['b7', 'B7 (biotina)', 'µg'], ['b9', 'B9 (folato)', 'µg'], ['b12', 'B12', 'µg']];
+const CO_MIN = [['ca', 'Calcio', 'mg'], ['fe', 'Hierro', 'mg'], ['mg', 'Magnesio', 'mg'], ['fos', 'Fósforo', 'mg'], ['k', 'Potasio', 'mg'], ['na', 'Sodio', 'mg'], ['zn', 'Zinc', 'mg'], ['cu', 'Cobre', 'mg'], ['mn', 'Manganeso', 'mg'], ['se', 'Selenio', 'µg'], ['yo', 'Yodo', 'µg']];
+const coMiFmt = v => fmtQ(v >= 100 ? Math.round(v) : Math.round(v * 10) / 10);
+const coMicAb = new Set();   // secciones de micronutrientes que el usuario ha desplegado en esta sesión
+document.addEventListener('toggle', e => { const d = e.target; if (d && d.classList && d.classList.contains('co-mic') && d.dataset.k){ if (d.open) coMicAb.add(d.dataset.k); else coMicAb.delete(d.dataset.k); } }, true);
+function coMicHTML(tot, key){ // vitaminas y minerales de un total: plegado por defecto
+  const m = (tot && tot.m) || {}, fila = l => l.filter(([k]) => m[k] > 0).map(([k, n, u]) => `<span class="co-mi"><b>${n}</b>${coMiFmt(m[k])} ${u}</span>`).join('');
+  const v = fila(CO_VIT), mi = fila(CO_MIN);
+  return `<details class="co-mic" data-k="${key}" ${coMicAb.has(key) ? 'open' : ''}><summary>Vitaminas y minerales</summary>${v || mi ? (v ? `<div class="co-mih">Vitaminas</div><div class="co-mig">${v}</div>` : '') + (mi ? `<div class="co-mih">Minerales</div><div class="co-mig">${mi}</div>` : '') : '<p class="muted small" style="margin:6px 0 0">Sin datos: se rellenan en cada alimento.</p>'}</details>`;
+}
 const coTocar = () => { S.comida.v = (S.comida.v || 0) + 1; };
 const coAli = id => S.comida.alimentos.find(x => x.id === id);
 const coRec = id => S.comida.recetas.find(x => x.id === id);
@@ -4698,18 +4721,19 @@ document.addEventListener('change', e => {
 });
 const fmtQ = q => q == null || q === '' ? '' : String(Math.round(Number(q) * 100) / 100).replace('.', ',');
 const coKcalAli = a => numES(a.kcal) || (numES(a.p) || 0) * 4 + (numES(a.c) || 0) * 4 + (numES(a.g) || 0) * 9;
-const coU = a => ({g:'g', ml:'ml', ud:'ud'})[a && a.u] || 'g';
+const coU = a => (CO_UN[a && a.u] || CO_UN.g)[1];
 function coMacrosItem(it, prof = 0){
   if (!it || prof > 3) return CZ();
-  if (it.k === 'a'){ const a = coAli(it.id); if (!a) return CZ(); const f = (numES(it.q) || 0) / (numES(a.base) || (a.u === 'ud' ? 1 : 100));
-    return {kcal:coKcalAli(a) * f, p:(numES(a.p) || 0) * f, c:(numES(a.c) || 0) * f, g:(numES(a.g) || 0) * f}; }
+  if (it.k === 'a'){ const a = coAli(it.id); if (!a) return CZ(); const f = (numES(it.q) || 0) / (numES(a.base) || coBaseDef(a.u));
+    const m = {}; for (const k in (a.mi || {})){ const v = numES(a.mi[k]); if (v) m[k] = v * f; }
+    return {kcal:coKcalAli(a) * f, p:(numES(a.p) || 0) * f, c:(numES(a.c) || 0) * f, g:(numES(a.g) || 0) * f, m}; }
   if (it.k === 'r'){ const r = coRec(it.id); if (!r) return CZ(); return coSum(CZ(), coTotal(r.items, prof + 1), (numES(it.q) || 0) / (numES(r.rac) || 1)); }
   return CZ();
 }
 function coTotal(items, prof = 0){ return (items || []).reduce((t, it) => coSum(t, coMacrosItem(it, prof)), CZ()); }
 const coNombre = it => { const x = it.k === 'a' ? coAli(it.id) : coRec(it.id); return x ? x.n : '(borrado)'; };
 const coUnidad = it => it.k === 'r' ? 'rac.' : coU(coAli(it.id));
-const coQDef = (k, id) => k === 'r' ? 1 : (x => numES(x && x.base) || (x && x.u === 'ud' ? 1 : 100))(coAli(id));
+const coQDef = (k, id) => k === 'r' ? 1 : (x => numES(x && x.base) || coBaseDef(x && x.u))(coAli(id));
 const coMacTxt = t => `${fmtNum(t.kcal)} kcal · P ${fmtNum(t.p)} · CH ${fmtNum(t.c)} · G ${fmtNum(t.g)}`;
 function coSemana(d){ // plan semanal activo ese día (el que empezó más tarde)
   return S.comida.semanas.filter(w => w.desde && w.desde <= d && (!w.hasta || w.hasta >= d)).sort((x, y) => x.desde.localeCompare(y.desde)).pop() || null;
@@ -4944,6 +4968,7 @@ function coTomaCard(d, t, D, obj){
   return `<div class="co-toma ${est}" ${coTcSt(t)}>
     <div class="co-th" ${coSelOn ? '' : `data-act="coPlegar" ${a} title="Plegar"`}><div class="co-th-t"><b>${esc(t.n)}</b><button class="co-hora ${hr.h ? 'on' : ''}" data-act="coHora" ${a} aria-label="Hora de ${esc(t.n)}">${ic('clock')}${hr.h ? hr.h + (hr.de === 'dia' ? ' <small>este día</small>' : '') : 'Hora'}</button></div>${badge}</div>
     ${items.length || to ? `<div class="co-tm-m">${items.length ? `<span>${to ? coLineaT(tot, to) : coMacTxt(tot)}</span>` : ''}${to ? `<small>Objetivo: ${coObjTxt(to)}</small>` : ''}</div>` : ''}
+    ${items.length ? coMicHTML(tot, 'd' + d + t.id) : ''}
     ${opts}
     ${rows ? itsSec + `<div class="co-its">${rows}</div>` : ''}
     <div class="co-tf">${pie}</div></div>`;
@@ -5163,7 +5188,7 @@ function viewPlanes(){
     return l.length || c ? `<details class="co-cpd" open><summary><span>${c ? '📁 ' + esc(c.n) : 'Sin carpeta'}</span><small>${l.length}</small></summary>${gs.map(([tt, ll]) => coGrpH(tt ? tt.n : 'Cualquier toma', tt) + `<div class="hl-list ${tt ? 'co-tc' : ''}" ${coTcSt(tt)}>${ll.map(p => filaP(p)).join('')}</div>`).join('') || '<p class="hint">Vacía: mete planes aquí desde «Carpeta», al editarlos.</p>'}</details>` : ''; }).join('') : '';
   const planes = porCarp || grupos.map(([n, l, tt]) => `${coGrpH(n, tt, `<small>${l.length} opci${l.length === 1 ? 'ón' : 'ones'}</small>`)}<div class="hl-list ${tt ? 'co-tc' : ''}" ${coTcSt(tt)}>${l.map(p => filaP(p)).join('')}</div>`).join('');
   const recs = C.recetas.map(r => row('coRecEditar', r.id, esc(r.n || 'Comida sin nombre'), `${r.items.length} alimento${r.items.length === 1 ? '' : 's'} · ${fmtQ(r.rac || 1)} rac. · por ración ${coMacTxt(coSum(CZ(), coTotal(r.items), 1 / (numES(r.rac) || 1)))}`, '', 'r', r.n || ''));
-  const alis = C.alimentos.slice().sort((x, y) => x.n.localeCompare(y.n, 'es')).map(a => row('coAliEditar', a.id, esc(a.n), `por ${fmtQ(numES(a.base) || (a.u === 'ud' ? 1 : 100))} ${coU(a)} · ${coMacTxt({kcal:coKcalAli(a), p:numES(a.p) || 0, c:numES(a.c) || 0, g:numES(a.g) || 0})}`, '', 'a', a.n));
+  const alis = C.alimentos.slice().sort((x, y) => x.n.localeCompare(y.n, 'es')).map(a => row('coAliEditar', a.id, esc(a.n), `por ${fmtQ(numES(a.base) || coBaseDef(a.u))} ${coU(a)} · ${coMacTxt({kcal:coKcalAli(a), p:numES(a.p) || 0, c:numES(a.c) || 0, g:numES(a.g) || 0})}`, '', 'a', a.n));
   const Z = {
     semana:['Plan semanal', C.semanas.length, 'Nuevo plan semanal', 'coSemEditar'],
     planes:['Tomas', C.planes.length, 'Añadir', 'coPlanEditar'],
@@ -5222,7 +5247,7 @@ function coPicker(dest){
   const tabs = solo ? [['a', 'Alimentos']] : enEd ? [['a', 'Alimentos'], ['r', 'Recetas']] : [['a', 'Alimentos'], ['r', 'Recetas'], ['p', 'Tomas']];
   const tab = tabs.some(x => x[0] === dest.tab) ? dest.tab : 'a', C = S.comida;
   const cnt = {a:C.alimentos.length, r:C.recetas.length, p:C.planes.length};
-  const l = tab === 'a' ? C.alimentos.slice().sort((x, y) => x.n.localeCompare(y.n, 'es')).map(a => ({id:a.id, n:a.n, s:`por ${fmtQ(numES(a.base) || (a.u === 'ud' ? 1 : 100))} ${coU(a)} · ${coMacTxt({kcal:coKcalAli(a), p:numES(a.p) || 0, c:numES(a.c) || 0, g:numES(a.g) || 0})}`}))
+  const l = tab === 'a' ? C.alimentos.slice().sort((x, y) => x.n.localeCompare(y.n, 'es')).map(a => ({id:a.id, n:a.n, s:`por ${fmtQ(numES(a.base) || coBaseDef(a.u))} ${coU(a)} · ${coMacTxt({kcal:coKcalAli(a), p:numES(a.p) || 0, c:numES(a.c) || 0, g:numES(a.g) || 0})}`}))
     : tab === 'r' ? C.recetas.map(r => ({id:r.id, n:r.n, s:'por ración · ' + coMacTxt(coSum(CZ(), coTotal(r.items), 1 / (numES(r.rac) || 1)))}))
     : C.planes.slice().sort((x, y) => { const r = p => p.toma === dest.t ? -1 : coToma(p.toma) ? C.tomas.findIndex(q => q.id === p.toma) : 99; return r(x) - r(y); }).map(p => ({id:p.id, n:p.n, g:coToma(p.toma) ? p.toma : '', s:coMacTxt(coTotal(p.items))}));
   const nuevo = tab === 'a' ? '<button class="btn ghost sm" data-act="coAliEditar" data-v="pick">' + ic('plus') + ' Nuevo alimento</button>' : '';
@@ -5255,13 +5280,13 @@ const coEtObj = () => etapaObj(macroPeriods().find(m => m.id === coEd.et));
 function coFijo(it){
   if (it.fijo != null) return !!it.fijo;
   if (it.k !== 'a') return true;
-  const a = coAli(it.id); return !a || a.u === 'ud' || coKcalAli(a) / (numES(a.base) || 100) < .6;
+  const a = coAli(it.id); return !a || coDisc(a.u) || coKcalAli(a) / (numES(a.base) || 100) < .6;
 }
 function coCuadrar(items, obj){ // cambia los q de items; devuelve cuántos alimentos podía mover
   const V = items.filter(it => it.k === 'a' && !coFijo(it) && coAli(it.id)).map(it => {
-    const a = coAli(it.id), b = numES(a.base) || (a.u === 'ud' ? 1 : 100), q0 = numES(it.q) || 0;
+    const a = coAli(it.id), b = numES(a.base) || coBaseDef(a.u), q0 = numES(it.q) || 0;
     return {it, q0, q:q0, m:['p', 'c', 'g'].map(k => (numES(a[k]) || 0) / b), ref:Math.max(q0, b),
-      paso:a.u === 'ud' ? 1 : (numES(a.g) || 0) / b >= .5 ? 1 : 5, max:a.u === 'ud' ? 30 : 2000};
+      paso:coDisc(a.u) ? 1 : (numES(a.g) || 0) / b >= .5 ? 1 : 5, max:coDisc(a.u) ? 30 : 2000};
   }).filter(v => v.m.some(x => x > 0));
   if (!V.length) return 0;
   const fijo = coTotal(items.filter(it => !V.some(v => v.it === it)));
@@ -5280,18 +5305,18 @@ function coCuadrar(items, obj){ // cambia los q de items; devuelve cuántos alim
 }
 function coEdTot(){
   const o = coEd.obj, t = coTotal(o.items);
-  if (coEd.tipo === 'receta'){ const r = numES(o.rac) || 1; return `<div class="co-edtot"><div class="co-sec"><span>Total de la comida</span></div><b>Total</b> ${coMacTxt(t)}<br><b>Por ración</b> ${coMacTxt(coSum(CZ(), t, 1 / r))}</div>`; }
+  if (coEd.tipo === 'receta'){ const r = numES(o.rac) || 1; return `<div class="co-edtot"><div class="co-sec"><span>Total de la comida</span></div><b>Total</b> ${coMacTxt(t)}<br><b>Por ración</b> ${coMacTxt(coSum(CZ(), t, 1 / r))}${coMicHTML(t, 'ed')}</div>`; }
   const tm = coToma(o.toma), to = coTomaObj(tm, coEtObj());
   if (to) return `<div class="co-edtot"><div class="co-sec"><span>Total del plan</span></div><div class="co-edtot-h"><b>${coEncaja(t, to) ? `<em class="co-fit">✓ Encaja en ${esc(tm.n)}</em>` : `<em class="co-nofit">Aún no encaja en ${esc(tm.n)}</em>`}</b>${coEtapas(coEd.et)}</div>
     ${coBarras({prev:t, obj:to, modo:'toma'})}
     ${o.items.length ? `<div class="co-cua"><button type="button" class="btn" data-act="coEdCuadrar">⚖︎ Cuadrar macros</button>${coEd.antes ? '<button type="button" class="btn ghost" data-act="coEdDeshacer">Deshacer</button>' : ''}</div>
     <p class="muted small" style="margin:6px 0 0">Calcula los gramos de lo que está en «Se ajusta». Lo que no quieras que toque, ponlo en «Fijo». Después puedes retocar cualquier cantidad a mano.</p>` : ''}
-    <p class="muted small" style="margin:6px 0 0">Encaja si las kcal y la proteína están a ±10 % del reparto de la toma; hidratos y grasas pueden moverse algo más.</p></div>`;
+    <p class="muted small" style="margin:6px 0 0">Encaja si las kcal y la proteína están a ±10 % del reparto de la toma; hidratos y grasas pueden moverse algo más.</p>${coMicHTML(t, 'ed')}</div>`;
   return `<div class="co-edtot"><div class="co-sec"><span>Total del plan</span></div><div class="co-edtot-h"><b>${coMacTxt(t)}</b>${coEtapas(coEd.et)}</div>${coBarras({prev:t, obj:coEtObj(), modo:'plan'})}
-    ${tm ? `<p class="muted small" style="margin:6px 0 0">Pon el reparto de ${esc(tm.n)} (en tu plan de macros, «Horas y reparto») para ver si este plan encaja.</p>` : ''}</div>`;
+    ${tm ? `<p class="muted small" style="margin:6px 0 0">Pon el reparto de ${esc(tm.n)} (en tu plan de macros, «Horas y reparto») para ver si este plan encaja.</p>` : ''}${coMicHTML(t, 'ed')}</div>`;
 }
 /* Fila de cantidad del editor: nombre y quitar arriba; abajo − cantidad + y sus macros. La cantidad se selecciona entera al tocarla. */
-const coPaso = it => it.k === 'r' ? .5 : (x => x && x.u === 'ud' ? 1 : (numES(it.q) || 0) < 30 ? 5 : 10)(coAli(it.id));
+const coPaso = it => it.k === 'r' ? .5 : (x => coDisc(x && x.u) ? 1 : (numES(it.q) || 0) < 30 ? 5 : 10)(coAli(it.id));
 function coEdFila(it, i){
   const m = coMacrosItem(it), fx = coFijo(it);
   return `<div class="co-eit" data-i="${i}"><div class="co-eit-h">${coKit(it, 'sm')}<span class="co-n">${esc(coNombre(it))}</span>${coEd.tipo === 'plan' && it.k === 'a' ? `<button type="button" class="co-fj ${fx ? '' : 'on'}" data-act="coEdFijo" data-i="${i}" aria-pressed="${fx}">${fx ? 'Fijo' : 'Se ajusta'}</button>` : ''}<button class="co-x" data-act="coEdQuitar" data-i="${i}" aria-label="Quitar">${ic('x')}</button></div>
@@ -5472,18 +5497,24 @@ function coHoraHoja(d, tid){
 }
 function coGuardarAli(a, v){
   const n = x => { const r = numES(x); return r == null ? '' : r; };
-  Object.assign(a, {n:v.n.trim(), u:v.u || 'g', base:n(v.base) || (v.u === 'ud' ? 1 : 100), kcal:n(v.kcal), p:n(v.p) || 0, c:n(v.c) || 0, g:n(v.g) || 0});
+  Object.assign(a, {n:v.n.trim(), u:v.u || 'g', base:n(v.base) || (coBaseDef(v.u)), kcal:n(v.kcal), p:n(v.p) || 0, c:n(v.c) || 0, g:n(v.g) || 0});
+  if (v.mi){ const mi = {}; for (const k in v.mi){ const x = numES(v.mi[k]); if (x) mi[k] = x; } if (Object.keys(mi).length) a.mi = mi; else delete a.mi; }
+}
+function coMiCampos(mi){
+  const c = ([k, n, u]) => `<label class="co-miin"><span>${n} <i>${u}</i></span><input inputmode="decimal" enterkeyhint="done" data-mi="${k}" value="${fmtQ((mi || {})[k])}" placeholder="—" autocomplete="off"></label>`;
+  return `<div class="co-mih">Vitaminas</div><div class="co-mia">${CO_VIT.map(c).join('')}</div><div class="co-mih">Minerales</div><div class="co-mia">${CO_MIN.map(c).join('')}</div>`;
 }
 function coAliEditar(id, desdePicker){
   const a = id ? coAli(id) : null;
   openForm({title:a ? 'Editar alimento' : 'Nuevo alimento', values:a ? {n:a.n, u:a.u || 'g', base:fmtQ(a.base), kcal:fmtQ(a.kcal), p:fmtQ(a.p), c:fmtQ(a.c), g:fmtQ(a.g)} : {u:'g', base:'100'},
-    note:'Macros por la cantidad de referencia (lo de la etiqueta: por 100 g, 100 ml o por unidad). Las kcal, si las dejas vacías, salen de las macros.',
+    note:'Los valores son por la cantidad que indiques arriba (lo de la etiqueta: por 100 g, 100 ml, 1 taza o 1 unidad). Las kcal, si las dejas vacías, salen de las macros.',
     fields:[{key:'n', label:'Nombre', required:true, placeholder:'p. ej. Copos de avena'},
-      {key:'u', label:'Se mide en', type:'select', half:true, options:[{v:'g', l:'gramos'}, {v:'ml', l:'mililitros'}, {v:'ud', l:'unidades'}]},
-      {key:'base', label:'Valores por', type:'text', half:true, placeholder:'100', inputmode:'decimal'},
+      {key:'u', label:'Se mide en', type:'select', half:true, options:Object.entries(CO_UN).map(([v, l]) => ({v, l:l[0]}))},
+      {key:'base', label:'Número de unidades', type:'text', half:true, placeholder:'100', inputmode:'decimal'},
       {key:'kcal', label:'Kcal', type:'text', half:true, placeholder:'auto', inputmode:'decimal'}, {key:'p', label:'Proteína (g)', type:'text', half:true, inputmode:'decimal'},
       {key:'c', label:'Hidratos (g)', type:'text', half:true, inputmode:'decimal'}, {key:'g', label:'Grasa (g)', type:'text', half:true, inputmode:'decimal'}],
     onSave:v => {
+      v.mi = {}; document.querySelectorAll('#sheet [data-mi]').forEach(i => { v.mi[i.dataset.mi] = i.value; });
       if (a) coGuardarAli(a, v); else { const x = {id:uid()}; coGuardarAli(x, v); S.comida.alimentos.push(x); if (desdePicker) coPick.ultimo = x.id; }
       coTocar(); toast(a ? 'Alimento guardado' : 'Alimento creado');
       if (desdePicker) setTimeout(() => { if (coPick && coPick.ultimo){ const id2 = coPick.ultimo; delete coPick.ultimo; coAddItem('a', id2); } }, 340);
@@ -5493,6 +5524,10 @@ function coAliEditar(id, desdePicker){
       if (usos && !confirm(`«${a.n}» está en ${usos} comida${usos === 1 ? '' : 's'} o plan${usos === 1 ? '' : 'es'}. ¿Borrarlo igualmente? Ahí contará 0.`)) return false;
       S.comida.alimentos = S.comida.alimentos.filter(x => x !== a); coTocar(); toast('Alimento borrado');
     } : null});
+  const form = document.querySelector('#sheet form'), pie = form && form.querySelector('.sheet-f');
+  if (pie){ const d = document.createElement('details'); d.className = 'co-mic co-mic-f'; if (!a) d.open = true; d.innerHTML = `<summary>Vitaminas y minerales <small>por la cantidad de arriba · opcional</small></summary>${coMiCampos(a && a.mi)}`; pie.before(d);
+    let ant = (form.querySelector('[name=u]') || {}).value || 'g';
+    form.addEventListener('change', e => { if (e.target.name !== 'u') return; const b = form.querySelector('[name=base]'); if (b && (!b.value.trim() || numES(b.value) === coBaseDef(ant))) b.value = String(coBaseDef(e.target.value)); ant = e.target.value; }); }
 }
 function coAddItem(k, id){ // lo elegido en el selector va a su destino
   const P = coPick; if (!P) return;
