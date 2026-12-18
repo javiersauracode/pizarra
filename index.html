@@ -2133,6 +2133,7 @@ button.co-fecha{display:block;width:auto;font-family:inherit;color:var(--text);c
 .cc-d.ok{background:color-mix(in srgb,var(--ok) 24%,var(--surface2));border-color:var(--ok)} .cc-d.ok b{color:var(--ok);font-weight:800}
 .cc-d.hoy{box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px var(--brand)} .cc-d.hoy b{color:var(--brand);font-weight:800}
 .cc-g>span{aspect-ratio:1}
+#sheet .btn.cc-hoy{background:color-mix(in srgb,var(--brand) 13%,transparent);color:var(--brand);border:1px solid color-mix(in srgb,var(--brand) 38%,var(--line));box-shadow:none;gap:7px} .cc-hoy .i{width:16px;height:16px}
 .cc-d.dst{border-color:transparent} .cc-d.dst b{font-weight:800}
 .co-hab{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 2px;font-size:12.5px;font-weight:700;color:var(--muted)} .co-hab span{display:flex;align-items:center;gap:6px} .co-hab .i{width:15px;height:15px}
 .co-hab input{width:auto;min-width:0;padding:6px 8px;border-radius:9px;border:1px solid var(--line);background:var(--surface2);color:var(--text);font-size:16px;font-family:inherit}
@@ -4807,11 +4808,11 @@ function coCalPartes(){ // lo que cambia al elegir día o mes: se repinta por de
   const hoy = TODAY(), [Y, M] = coCal.mes.split('-').map(Number), n = new Date(Y, M, 0).getDate(), pre = (new Date(Y, M - 1, 1).getDay() + 6) % 7;
   const nom = new Date(Y, M - 1, 1).toLocaleDateString('es-ES', {month:'long', year:'numeric'});
   const celdas = [...Array(pre)].map(() => '<span></span>').concat([...Array(n)].map((_, i) => { const d = `${coCal.mes}-${String(i + 1).padStart(2, '0')}`;
-    const dst = d === coCal.sel && d !== S.ui.coDia, cl = ['cc-d', dst ? 'dst' : '', d === hoy ? 'hoy' : '', d <= hoy && coCumple(d) ? 'ok' : ''].filter(Boolean).join(' ');
+    const dst = d === coCal.sel, cl = ['cc-d', dst ? 'dst' : '', d === hoy ? 'hoy' : '', d <= hoy && coCumple(d) ? 'ok' : ''].filter(Boolean).join(' ');
     return `<button type="button" class="${cl}" data-act="coCalSel" data-d="${d}" aria-label="${fmtLong(d)}${d === hoy ? ', hoy' : ''}"><b>${i + 1}</b>${dst ? '<svg class="co-giro" viewBox="0 0 44 44" preserveAspectRatio="none" aria-hidden="true"><rect x="1.500" y="1.500" width="41" height="41" rx="11"/></svg>' : ''}</button>`; }));
-  const dest = coCal.sel && coCal.sel !== S.ui.coDia;
+  const dest = !!coCal.sel;
   while (celdas.length < 42) celdas.push('<span></span>'); // siempre 6 filas: la hoja no cambia de alto al cambiar de mes
-  return {nom, celdas:celdas.join(''), dest, hoyOff:S.ui.coDia === hoy && coCal.mes === hoy.slice(0, 7),
+  return {nom, celdas:celdas.join(''), dest, hoyOff:false,
     ir:dest ? 'Ver ' + parseISO(coCal.sel).toLocaleDateString('es-ES', {weekday:'long', day:'numeric', month:'short'}) : 'Toca un día'};
 }
 function coCalHoja(){
@@ -4820,12 +4821,12 @@ function coCalHoja(){
     <div class="cc-nav"><button type="button" class="icon-btn" data-act="coCalMes" data-v="-1" aria-label="Mes anterior">${ic('left')}</button><b class="cap" id="ccMes">${esc(P.nom)}</b><button type="button" class="icon-btn" data-act="coCalMes" data-v="1" aria-label="Mes siguiente">${ic('chev')}</button></div>
     <div class="cc-sem">${['L', 'M', 'X', 'J', 'V', 'S', 'D'].map(x => `<span>${x}</span>`).join('')}</div>
     <div class="cc-g" id="ccG">${P.celdas}</div>
-    <div class="sheet-f"><button type="button" class="btn ghost" id="ccHoy" data-act="coCalHoy" ${P.hoyOff ? 'disabled' : ''}>Ir a hoy</button><button type="button" class="btn" id="ccIr" data-act="coCalIr" ${P.dest ? '' : 'disabled'}>${esc(P.ir)}</button></div>`, 'co-ed cc-hoja');
+    <div class="sheet-f"><button type="button" class="btn cc-hoy" id="ccHoy" data-act="coCalHoy">${ic('cal')} Ir a hoy</button><button type="button" class="btn" id="ccIr" data-act="coCalIr" ${P.dest ? '' : 'disabled'}>${esc(P.ir)}</button></div>`, 'co-ed cc-hoja');
 }
 function coCalRepintar(){
   const P = coCalPartes(), g = $('#ccG'); if (!g){ coCalHoja(); return; }
   g.innerHTML = P.celdas; $('#ccMes').textContent = P.nom;
-  const ir = $('#ccIr'); ir.disabled = !P.dest; ir.textContent = P.ir; $('#ccHoy').disabled = P.hoyOff;
+  const ir = $('#ccIr'); ir.disabled = !P.dest; ir.textContent = P.ir; 
 }
 function viewDiario(){
   const C = S.comida, d = S.ui.coDia || TODAY(), D = C.diario[d] || {};
@@ -5348,10 +5349,10 @@ document.addEventListener('change', e => {
 });
 const COMIDA_ACTS = {
   nuSub(el){ S.ui.nuSub = el.dataset.v; render(); },
-  coCalAbrir(){ const d = S.ui.coDia || TODAY(); coCal = {mes:d.slice(0, 7), sel:d}; coCalHoja(); },
+  coCalAbrir(){ const d = S.ui.coDia || TODAY(); coCal = {mes:d.slice(0, 7), sel:''}; coCalHoja(); },
   coCalMes(el){ const [Y, M] = coCal.mes.split('-').map(Number), x = new Date(Y, M - 1 + +el.dataset.v, 1); coCal.mes = x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0'); coCalRepintar(); },
   coCalSel(el){ coCal.sel = el.dataset.d; coCalRepintar(); },
-  coCalIr(){ if (!coCal || !coCal.sel) return; coPleg.clear(); S.ui.coDia = coCal.sel; coCal = null; closeSheet(); render(); },
+  coCalIr(){ if (!coCal || !coCal.sel) return; if (coCal.sel === (S.ui.coDia || TODAY())){ coCal = null; closeSheet(); return; } coPleg.clear(); S.ui.coDia = coCal.sel; coCal = null; closeSheet(); render(); },
   coCalHoy(){ coPleg.clear(); S.ui.coDia = TODAY(); coCal = null; closeSheet(); render(); },
   coDia(el){ coPleg.clear(); coSelDest = false; coSelOn = false; coSelSet.clear(); const v = +el.dataset.v; S.ui.coDia = v ? iso(addDays(parseISO(S.ui.coDia || TODAY()), v)) : TODAY(); render(); },
   coIrDia(el){ S.ui.coDia = el.dataset.d; S.ui.nuSub = 'diario'; render(); scrollTo(0, 0); },
