@@ -2113,7 +2113,13 @@ body.kb-on .co-pk-ay{display:none}
 .co-selit .co-n small{display:block;color:var(--muted);font-size:12px}
 .co-pie{margin-top:14px}
 .co-zon{padding:8px 4px 6px;margin-top:12px} .co-zon .co-pleg-g{grid-template-columns:repeat(4,1fr)} .co-zon .co-cuad{width:100%;max-width:74px;gap:4px} .co-zon .co-cuad>span{width:46px;height:46px;border-radius:14px} .co-zon .co-cuad>span>svg{width:25px;height:25px}
-.co-zh{display:flex;align-items:center;gap:8px;margin:16px 2px 8px} .co-zh b{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--muted)} .co-zh small{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.co-zh{position:relative;display:flex;align-items:center;gap:8px;margin:16px 2px 8px}
+.co-pop{position:absolute;right:0;top:calc(100% + 6px);z-index:30;display:flex;flex-direction:column;min-width:170px;padding:4px 10px;border-radius:10px;background:#fff;box-shadow:0 4px 0 #c9d3ee,0 10px 22px rgba(0,0,0,.28)} .co-pop[hidden]{display:none}
+.co-pop button{display:flex;align-items:center;gap:8px;padding:10px 2px;border:0;background:none;color:#1d2247;font-family:inherit;font-size:14px;font-weight:700;text-align:left;cursor:pointer} .co-pop button+button{border-top:2px dashed #dfe3f0} .co-pop svg{width:16px;height:16px;color:#3D8BFF;stroke-width:2.6}
+.co-mx{margin-top:6px} .co-mxd{margin:10px 0 0} .co-mxd-b{padding:2px 12px 12px;border-top:1px solid var(--line)}
+.co-mxl{display:flex;flex-direction:column;gap:8px} .co-mxr{padding:8px 10px;border:1px solid var(--line);border-radius:12px;border-left:3px solid var(--tc)}
+.co-mxh{display:flex;align-items:center;gap:6px} .co-mxh .co-mxn{flex:1 1 0;width:auto!important;min-width:0;font:inherit;font-size:15px;font-weight:700;padding:6px 8px;border-radius:9px;border:1px solid transparent;background:none;color:var(--text)} .co-mxn:focus{border-color:var(--line);background:var(--surface2);outline:none}
+.co-mxh .co-mxt{flex:none;width:104px!important;min-width:0;font:inherit;font-size:14px;padding:6px 6px;border-radius:9px;border:1px solid var(--line);background:var(--surface2);color:var(--text)} .co-mxr .co-rep{margin-top:6px} .co-zh b{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--muted)} .co-zh small{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 .co-add{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:11px;color:#fff;background:var(--brand)} .co-add svg{width:18px;height:18px;stroke-width:2.4} .co-add:active{transform:scale(.95)}
 .co-semc{display:flex;align-items:flex-start;gap:10px;position:relative;padding:12px 40px 12px 14px;margin-top:0}
 .co-semc-n{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px} .co-semc-n small{font-size:11.5px;color:var(--muted)} .co-semc-n b{font-size:16px;line-height:1.25}
@@ -4679,6 +4685,7 @@ function coCarpHoja(){
     ${E.map(m => { const ids = (C.etCarp || {})[m.id] || []; return `<div class="co-cpe"><b>Desde ${fmtShort(m.from)} · ${fmtKcal(Number(m.kcal) || macroKcal(m))} kcal${m.id === (etapaDe(TODAY()) || {}).id ? ' <span class="et-badge">Actual</span>' : ''}</b>
       <div class="co-cpe-l">${coCarps().map(c => `<button type="button" class="co-fj ${ids.includes(c.id) ? 'on' : ''}" data-act="coCarpEt" data-et="${m.id}" data-id="${c.id}" aria-pressed="${ids.includes(c.id)}">${ids.includes(c.id) ? '✓ ' : ''}${esc(c.n)}</button>`).join('')}</div></div>`; }).join('') || '<p class="hint">Aún no tienes planes de macros.</p>'}` : ''}`, 'co-ed');
 }
+document.addEventListener('click', e => { const p = $('#coPop'); if (p && !p.hidden && !e.target.closest('#coPop') && !e.target.closest('[data-act=coMasTomas]')) p.hidden = true; });
 document.addEventListener('change', e => {
   const el = e.target; if (!el.dataset) return;
   if (el.dataset.cocarp){ const c = coCarp(el.dataset.cocarp), n = el.value.trim(); if (c && n){ c.n = n; coTocar(); render(); } return; }
@@ -5165,7 +5172,8 @@ function viewPlanes(){
   const [nom, cnt, tit, act] = Z[zona];
   const tabs = `<div class="co-pleg co-zon"><div class="co-pleg-g">${Object.entries(Z).map(([z, [n]]) => { const on = z === zona; return `<button type="button" class="co-cuad ${on ? 'abierta' : ''}" data-act="coPl" data-v="${z}" aria-label="${n}">
       <span>${coZonaIc(z)}${on ? '<svg class="co-giro" viewBox="0 0 58 58" aria-hidden="true"><rect x="1.500" y="1.500" width="55" height="55" rx="15"/></svg>' : ''}</span><small>${n}</small></button>`; }).join('')}</div></div>`;
-  const cab = `<div class="co-zh"><b>${nom.toUpperCase()}</b><small>${cnt}</small><button type="button" class="co-add" data-act="${zona === 'planes' ? 'coMasTomas' : act}" aria-label="${tit}" title="${tit}">${ic('plus')}</button></div>`;
+  const pop = zona === 'planes' ? `<div class="co-pop" id="coPop" hidden><button type="button" data-act="coMasItem" data-do="coPlanEditar" data-v="nuevo">${ic('plus')} Nueva toma</button><button type="button" data-act="coMasItem" data-do="coCarpNuevaRapida">${ic('plus')} Nueva carpeta</button></div>` : '';
+  const cab = `<div class="co-zh"><b>${nom.toUpperCase()}</b><small>${cnt}</small><button type="button" class="co-add" data-act="${zona === 'planes' ? 'coMasTomas' : act}" aria-label="${tit}" title="${tit}">${ic('plus')}</button>${pop}</div>`;
   const busca = id => `<input class="co-busca" id="coBuscaL" placeholder="Buscar ${id}…" autocomplete="off">`;
   let cuerpo;
   if (zona === 'semana') cuerpo = coSemanaVista(wAct, sems, oHoy);
@@ -5280,7 +5288,7 @@ function coEdTot(){
     <p class="muted small" style="margin:6px 0 0">Calcula los gramos de lo que está en «Se ajusta». Lo que no quieras que toque, ponlo en «Fijo». Después puedes retocar cualquier cantidad a mano.</p>` : ''}
     <p class="muted small" style="margin:6px 0 0">Encaja si las kcal y la proteína están a ±10 % del reparto de la toma; hidratos y grasas pueden moverse algo más.</p></div>`;
   return `<div class="co-edtot"><div class="co-sec"><span>Total del plan</span></div><div class="co-edtot-h"><b>${coMacTxt(t)}</b>${coEtapas(coEd.et)}</div>${coBarras({prev:t, obj:coEtObj(), modo:'plan'})}
-    ${tm ? `<p class="muted small" style="margin:6px 0 0">Pon el reparto de ${esc(tm.n)} (Biblioteca → Tomas → Horas y reparto) para ver si este plan encaja.</p>` : ''}</div>`;
+    ${tm ? `<p class="muted small" style="margin:6px 0 0">Pon el reparto de ${esc(tm.n)} (en tu plan de macros, «Horas y reparto») para ver si este plan encaja.</p>` : ''}</div>`;
 }
 /* Fila de cantidad del editor: nombre y quitar arriba; abajo − cantidad + y sus macros. La cantidad se selecciona entera al tocarla. */
 const coPaso = it => it.k === 'r' ? .5 : (x => x && x.u === 'ud' ? 1 : (numES(it.q) || 0) < 30 ? 5 : 10)(coAli(it.id));
@@ -5366,6 +5374,44 @@ function coSemEditar(id){
   coEd = {tipo:'semana', id:src ? id : null, et:(etapaDe(TODAY()) || {}).id || '', obj:src ? JSON.parse(JSON.stringify(src)) : {n:'', desde:lun, hasta:'', dias:{}}};
   paintCoSem();
 }
+/* Dentro del plan de macros (18-12-2026): qué carpetas de tomas salen con él y las horas y el reparto de macros de las tomas.
+   Los cambios se guardan al momento (no esperan al «Guardar» del plan): son datos de las tomas, no del plan. */
+let coMxT = null;
+const coMxRender = () => { clearTimeout(coMxT); coMxT = setTimeout(render, 400); };
+function coMxObj(mid){ return etapaObj(macroPeriods().find(x => x.id === mid) || etapaDe(TODAY())); }
+function coMxSuma(){
+  const l = S.comida.tomas, s = k => l.reduce((a, t) => a + (numES((t.rep || {})[k]) || 0), 0);
+  return [['p', 'P'], ['c', 'CH'], ['g', 'G']].map(([k, n]) => { const v = Math.round(s(k) * 10) / 10; return `<span class="${Math.abs(v - 100) < .6 ? 'ok' : 'off'}">${n} ${fmtNum(v)} %</span>`; }).join('');
+}
+function coMxHTML(mid){
+  const C = S.comida, o = coMxObj(mid), ids = (C.etCarp || {})[mid] || [], pin = (i, k, n, t) => `<label><span>${n}</span><input class="co-q" inputmode="decimal" enterkeyhint="done" data-mx="${k}" data-i="${i}" value="${fmtQ((t.rep || {})[k])}" placeholder="0" aria-label="% de ${n} en ${esc(t.n)}"></label>`;
+  const carp = mid ? `<p class="muted small" style="margin:2px 2px 6px">Las que salen al elegir toma durante este plan de macros. Ninguna marcada: salen todas. Las tomas sin carpeta salen siempre.</p>
+      <div class="co-cpe-l">${coCarps().map(c => `<button type="button" class="co-fj ${ids.includes(c.id) ? 'on' : ''}" data-act="coMxCarp" data-et="${mid}" data-id="${c.id}" aria-pressed="${ids.includes(c.id)}">${ids.includes(c.id) ? '✓ ' : ''}${esc(c.n)}</button>`).join('') || '<span class="muted small">Aún no tienes carpetas: crea la primera aquí abajo.</span>'}</div>`
+    : '<p class="muted small" style="margin:2px 2px 6px">Guarda el plan de macros y vuelve a abrirlo para elegir sus carpetas.</p>';
+  return `<div class="co-sec"><span>Carpetas de tomas</span></div>${carp}
+    <details class="co-otras co-mxd"><summary><span>Crear, renombrar o borrar carpetas</span></summary><div class="co-mxd-b">
+      ${coCarps().map(c => { const n = C.planes.filter(p => p.carp === c.id).length; return `<div class="co-cp"><input value="${esc(c.n)}" data-cocarp="${c.id}" aria-label="Nombre de la carpeta"><small>${n} toma${n === 1 ? '' : 's'}</small><button type="button" class="co-x" data-act="coCarpQuitar" data-id="${c.id}" aria-label="Borrar carpeta">${ic('x')}</button></div>`; }).join('')}
+      <div class="co-cp"><input id="coMxNc" placeholder="Nueva carpeta" autocomplete="off"><button type="button" class="btn sm" data-act="coMxCarpAdd">${ic('plus')}</button></div></div></details>
+    <div class="co-sec"><span>Horas y reparto de macros</span></div>
+    <p class="muted small" style="margin:2px 2px 6px">Hora habitual de cada toma y qué % de P, CH y G del día lleva. Los gramos salen de este plan de macros.</p>
+    <div class="co-mxl">${C.tomas.map((t, i) => `<div class="co-mxr" style="--tc:${coTomaCol(t)}"><div class="co-mxh"><i class="co-gd"></i><input class="co-mxn" value="${esc(t.n)}" data-mx="n" data-i="${i}" aria-label="Nombre de la toma"><input type="time" class="co-mxt" value="${esc(t.hora || '')}" data-mx="hora" data-i="${i}" aria-label="Hora habitual de ${esc(t.n)}"><button type="button" class="co-x" data-act="coMxQuitar" data-i="${i}" aria-label="Quitar toma">${ic('x')}</button></div>
+      <div class="co-rep">${pin(i, 'p', 'P', t)}${pin(i, 'c', 'CH', t)}${pin(i, 'g', 'G', t)}</div><small class="co-rep-g" id="coMxG${i}">${coRepG(t, o)}</small></div>`).join('')}</div>
+    <div class="co-rep-sum"><span class="muted small">Suma del día</span><span id="coMxSum">${coMxSuma()}</span></div>
+    <div class="row-btns" style="margin-top:8px"><button type="button" class="btn ghost sm" data-act="coMxToma">${ic('plus')} Toma</button><button type="button" class="btn ghost sm" data-act="coMxIgual">Repartir a partes iguales</button></div>`;
+}
+function coMxRepintar(){ const b = document.querySelector('.co-mx'); if (b) b.innerHTML = coMxHTML(b.dataset.m); }
+function coMacExtra(m){ // se añade al formulario del plan de macros, antes de «Guardar»
+  const form = document.querySelector('#sheet form'), pie = form && form.querySelector('.sheet-f'); if (!pie) return;
+  const b = document.createElement('div'); b.className = 'co-mx'; b.dataset.m = m ? m.id : ''; b.innerHTML = coMxHTML(m ? m.id : ''); pie.before(b);
+}
+document.addEventListener('input', e => {
+  const el = e.target, k = el.dataset && el.dataset.mx; if (k == null) return;
+  const t = S.comida.tomas[+el.dataset.i]; if (!t) return;
+  if (k === 'n') t.n = el.value; else if (k === 'hora'){ if (/^\d\d:\d\d$/.test(el.value)) t.hora = el.value; else delete t.hora; }
+  else t.rep = Object.assign({}, t.rep, {[k]:numES(el.value) || 0});
+  coTocar(); const box = document.querySelector('.co-mx'), o = coMxObj(box ? box.dataset.m : '');
+  const g = $('#coMxG' + el.dataset.i); if (g) g.textContent = coRepG(t, o); const s = $('#coMxSum'); if (s) s.innerHTML = coMxSuma(); coMxRender();
+});
 /* Tomas del día y su reparto: % de la proteína, los hidratos y la grasa del día que va a cada toma, con los gramos de la
    etapa elegida al lado y la suma de cada macro (verde al llegar al 100 %). */
 const coRepG = (t, o) => { const x = coTomaObj(t, o); return x ? `${fmtNum(x.kcal)} kcal · P ${fmtNum(x.p)} g · CH ${fmtNum(x.c)} g · G ${fmtNum(x.g)} g` : 'sin reparto'; };
@@ -5734,20 +5780,22 @@ const COMIDA_ACTS = {
   coEdAnadir(){ coEdLeer(); coPicker({dest:'ed', tab:'a'}); },
   coEdQuitar(el){ coEdLeer(); delete coEd.antes; coEd.obj.items.splice(+el.dataset.i, 1); const sc = (document.querySelector('#sheet .sheet') || {}).scrollTop; paintCoEd(); const s2 = document.querySelector('#sheet .sheet'); if (s2 && sc) s2.scrollTop = sc; },
   coCarpetas(){ coCarpHoja(); },
-  coMasTomas(){ // el «+» de TOMAS: nueva toma o nueva carpeta (y, más abajo y discretos, los ajustes de siempre)
-    const fila = (act, tit, sub, v) => `<button class="hl-row" data-act="${act}" ${v ? `data-v="${v}"` : ''}><div><b>${tit}</b><small>${sub}</small></div>${ic('chev')}</button>`;
-    coHoja(`${coCab('Añadir')}<div class="hl-list">${fila('coPlanEditar', 'NUEVA TOMA', 'Nombre, tipo de toma, carpeta y lo que lleva', 'nuevo')}${fila('coCarpNuevaRapida', 'NUEVA CARPETA', 'Para ordenar tus tomas')}</div>
-      <div class="co-sec" style="margin-top:18px"><span>Ajustes</span></div><div class="hl-list">${fila('coTomas', 'Horas y reparto de macros', C0().tomas.map(x => esc(x.n)).join(' · '))}${fila('coCarpetas', 'Carpetas', 'Renombrar, borrar y qué sale con cada plan de macros')}</div>`);
-  },
+  coMasTomas(){ const p = $('#coPop'); if (p) p.hidden = !p.hidden; },
+  coMasItem(el){ const p = $('#coPop'); if (p) p.hidden = true; actions[el.dataset.do](el); },
   coCarpNuevaRapida(){
     openForm({title:'Nueva carpeta', values:{n:''}, fields:[{key:'n', label:'Nombre', type:'text', required:true, placeholder:'p. ej. Volumen'}],
       onSave:v => { const n = String(v.n || '').trim(); if (!n) return; (S.comida.carpetas = coCarps()).push({id:uid(), n}); coTocar(); setTimeout(() => { render(); toast('Carpeta creada'); }, 320); }});
   },
   coPickVolver(){ if (coEd) paintCoEd(); else closeSheet(); },
   coCarpNueva(){ const n = (prompt('Nombre de la carpeta') || '').trim(); if (!n) return; (S.comida.carpetas = coCarps()).push({id:uid(), n}); coTocar(); render(); coCarpHoja(); },
-  coCarpQuitar(el){ const c = coCarp(el.dataset.id), C = S.comida; if (!c || !confirm(`¿Borrar la carpeta «${c.n}»? Sus planes no se borran: se quedan sin carpeta.`)) return;
+  coCarpQuitar(el){ const c = coCarp(el.dataset.id), C = S.comida; if (!c || !confirm(`¿Borrar la carpeta «${c.n}»? Sus tomas no se borran: se quedan sin carpeta.`)) return;
     C.carpetas = coCarps().filter(x => x !== c); C.planes.forEach(p => { if (p.carp === c.id) delete p.carp; });
-    Object.values(C.etCarp || {}).forEach(l => { const i = l.indexOf(c.id); if (i >= 0) l.splice(i, 1); }); coTocar(); render(); coCarpHoja(); },
+    Object.values(C.etCarp || {}).forEach(l => { const i = l.indexOf(c.id); if (i >= 0) l.splice(i, 1); }); coTocar(); render(); if (document.querySelector('.co-mx')) coMxRepintar(); else coCarpHoja(); },
+  coMxCarp(el){ const C = S.comida, M = C.etCarp = C.etCarp || {}, l = M[el.dataset.et] = M[el.dataset.et] || [], i = l.indexOf(el.dataset.id); if (i >= 0) l.splice(i, 1); else l.push(el.dataset.id); coTocar(); coMxRepintar(); coMxRender(); },
+  coMxCarpAdd(){ const i = $('#coMxNc'), n = i ? i.value.trim() : ''; if (!n){ if (i) i.focus(); return; } (S.comida.carpetas = coCarps()).push({id:uid(), n}); coTocar(); coMxRepintar(); coMxRender(); toast('Carpeta creada'); },
+  coMxToma(){ S.comida.tomas.push({id:'t' + uid(), n:'Nueva toma'}); coTocar(); coMxRepintar(); coMxRender(); const l = document.querySelectorAll('.co-mx [data-mx=n]'), x = l[l.length - 1]; if (x){ x.focus(); x.select(); } },
+  coMxQuitar(el){ const C = S.comida; if (C.tomas.length <= 1){ toast('Deja al menos una toma'); return; } const x = C.tomas[+el.dataset.i]; if (!x || !confirm(`¿Quitar la toma «${x.n}»? Lo ya apuntado se conserva en los totales de cada día.`)) return; C.tomas.splice(+el.dataset.i, 1); coTocar(); coMxRepintar(); coMxRender(); },
+  coMxIgual(){ const l = S.comida.tomas, v = Math.round(1000 / l.length) / 10; l.forEach(x => { x.rep = {p:v, c:v, g:v}; }); coTocar(); coMxRepintar(); coMxRender(); },
   coCarpEt(el){ const C = S.comida, M = C.etCarp = C.etCarp || {}, l = M[el.dataset.et] = M[el.dataset.et] || [], i = l.indexOf(el.dataset.id);
     if (i >= 0) l.splice(i, 1); else l.push(el.dataset.id);
     coTocar(); render(); const sc = (document.querySelector('#sheet .sheet') || {}).scrollTop; coCarpHoja(); const s2 = document.querySelector('#sheet .sheet'); if (s2 && sc) s2.scrollTop = sc; },
@@ -11754,6 +11802,7 @@ const actions = {
         S.health.tab = 'nutricion'; toast(m ? 'Macros guardadas' : 'Plan de macros guardado');
       },
       onDelete: m ? () => { S.health.macros = S.health.macros.filter(y => y !== m); toast('Plan de macros borrado'); } : null});
+    coMacExtra(m);
   },
   macroColors(){
     const c = Object.assign({}, MC_DEF, S.macroCols || {});
