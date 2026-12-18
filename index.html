@@ -4456,7 +4456,7 @@ function paintNutriTools(open){
 function viewNutricion(){
   // Subpestañas: Resumen (gráfica y etapas), Diario (lo comido y lo planificado de cada día) y Planes. En el visor, solo Resumen
   const sub = VIS ? 'resumen' : S.ui.nuSub || 'resumen';
-  const seg = VIS ? '' : `<div class="pills co-seg" style="padding-top:12px;padding-bottom:0">${[['resumen', 'Resumen'], ['diario', 'Diario'], ['planes', 'Biblioteca']].map(([k, l]) => `<button class="pill ${sub === k ? 'on' : ''} ${k === 'planes' ? 'co-bib' : ''}" data-act="nuSub" data-v="${k}" aria-label="${l}">${k === 'planes' ? HL_TAB_IC.planes + `<span>${l}</span>` : l}</button>`).join('')}</div>`;
+  const seg = VIS ? '' : `<div class="seg hl-seg co-seg" role="tablist">${[['resumen', 'Resumen'], ['diario', 'Diario'], ['planes', 'Biblioteca']].map(([k, l]) => `<button class="${sub === k ? 'on' : ''} ${k === 'planes' ? 'ico' : ''}" data-act="nuSub" data-v="${k}" role="tab" aria-label="${l}">${k === 'planes' ? HL_TAB_IC.planes + `<span>${l}</span>` : l}</button>`).join('')}</div>`;
   if (sub === 'diario') return seg + viewDiario();
   if (sub === 'planes') return seg + viewPlanes();
   return seg + viewResumenNu();
