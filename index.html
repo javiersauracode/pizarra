@@ -386,6 +386,7 @@ h3.sec{display:flex;align-items:center;gap:8px;font-size:14px;margin:20px 0 8px}
 #sheet{position:fixed;inset:0;z-index:60;display:none}
 #sheet.open{display:block}
 .sheet-bg{position:absolute;inset:0;background:rgba(0,0,0,.45);animation:fade .2s}
+#sheet.re .sheet-bg,#sheet.re .sheet{animation:none}
 .sheet{position:absolute;left:0;right:0;bottom:0;max-height:92dvh;overflow-y:auto;background:var(--surface);border-radius:20px 20px 0 0;
   padding:6px 16px calc(16px + env(safe-area-inset-bottom));animation:up .28s cubic-bezier(.2,.8,.2,1)}
 button,select,label{touch-action:manipulation}
@@ -5295,9 +5296,9 @@ function coPicker(dest){
     : tab === 'r' ? C.recetas.map(r => ({id:r.id, n:r.n, s:'por ración · ' + coMacTxt(coSum(CZ(), coTotal(r.items), 1 / (numES(r.rac) || 1)))}))
     : C.planes.slice().sort((x, y) => { const r = p => p.toma === dest.t ? -1 : coToma(p.toma) ? C.tomas.findIndex(q => q.id === p.toma) : 99; return r(x) - r(y); }).map(p => ({id:p.id, n:p.n, g:coToma(p.toma) ? p.toma : '', s:coMacTxt(coTotal(p.items))}));
   const nuevo = tab === 'a' ? '<button class="btn ghost sm" data-act="coAliEditar" data-v="pick">' + ic('plus') + ' Nuevo alimento</button>' : '';
-  const dnd = dest.dest === 'dia' ? esc((coToma(dest.t) || {}).n || 'la toma') : coEd && coEd.obj.n ? '«' + esc(coEd.obj.n) + '»' : coEd && coEd.tipo === 'receta' ? 'la comida' : 'el plan';
+  const dnd = dest.dest === 'dia' ? esc((coToma(dest.t) || {}).n || 'la toma') : '', tit = enEd ? (solo ? 'Añadir alimentos a la receta' : 'Añadir a la toma') : 'Añadir a ' + dnd;
   const ayuda = {a:'Un ingrediente suelto: luego ajustas la cantidad.', r:'Una comida añade todos sus alimentos de una vez.', p:'Un plan copia todos sus alimentos y comidas.'}[tab];
-  coHoja(`${enEd ? `<div class="sheet-h"><h2>Añadir a ${dnd}</h2><button type="button" class="icon-btn" data-act="coPickVolver" aria-label="Volver sin añadir">${ic('x')}</button></div>` : coCab('Añadir a ' + dnd)}
+  coHoja(`${enEd ? `<div class="sheet-h"><h2>${tit}</h2><button type="button" class="icon-btn" data-act="coPickVolver" aria-label="Volver sin añadir">${ic('x')}</button></div>` : coCab(tit)}
     ${tabs.length > 1 ? `<div class="co-zonas co-pk-tabs">${tabs.map(([k, n]) => `<button class="co-zona ${tab === k ? 'on' : ''}" data-act="coPickTab" data-v="${k}"><span class="co-zi2">${coZonaIc({a:'alimentos', r:'comidas', p:'planes'}[k])}</span><b>${n}</b><small>${cnt[k]}</small></button>`).join('')}</div>` : ''}
     <p class="muted small co-pk-ay">${ayuda}</p>
     <input class="co-busca" id="coBusca" placeholder="Buscar ${{a:'alimento', r:'comida', p:'plan'}[tab]}…" autocomplete="off">
@@ -5413,7 +5414,7 @@ function coSemHueco(n, t, w, act){
 }
 function paintCoSem(){
   const E = coEd, o = E.obj, C = S.comida, dia = E.dia || (E.dia = diaSem(TODAY()));
-  coHoja(`${coCab(E.id ? 'Editar plan semanal' : 'Nuevo plan semanal')}
+  coHoja(`${coCab(`<span class="co-zi">${coZonaIc('semana')}</span>` + (E.id ? 'Editar plan semanal' : 'Nuevo plan semanal'))}
     <div class="fields"><div class="field"><label for="coEdN">Nombre</label><input id="coEdN" value="${esc(o.n || '')}" placeholder="p. ej. Semana de volumen" autocomplete="off"></div>
       <div class="field"><label for="coEdEt">Plan de macros con el que comparar</label>${coEtapas(E.et)}</div>
       <div class="field half"><label for="coEdDesde">Activo desde</label><input type="date" id="coEdDesde" value="${esc(o.desde || '')}"></div>
@@ -5550,7 +5551,7 @@ function coMiCampos(mi){
 }
 function coAliEditar(id, desdePicker){
   const a = id ? coAli(id) : null;
-  openForm({title:a ? 'Editar alimento' : 'Nuevo alimento', values:a ? {n:a.n, u:a.u || 'g', base:fmtQ(a.base), kcal:fmtQ(a.kcal), p:fmtQ(a.p), c:fmtQ(a.c), g:fmtQ(a.g)} : {u:'g', base:'100'},
+  openForm({title:a ? 'Editar alimento' : 'Nuevo alimento', icon:`<span class="co-zi">${coZonaIc('alimentos')}</span>`, values:a ? {n:a.n, u:a.u || 'g', base:fmtQ(a.base), kcal:fmtQ(a.kcal), p:fmtQ(a.p), c:fmtQ(a.c), g:fmtQ(a.g)} : {u:'g', base:'100'},
     note:'Los valores son por la cantidad que indiques arriba (lo de la etiqueta: por 100 g, 100 ml, 1 taza o 1 unidad). Las kcal, si las dejas vacías, salen de las macros.',
     fields:[{key:'n', label:'Nombre', required:true, placeholder:'p. ej. Copos de avena'},
       {key:'u', label:'Se mide en', type:'select', half:true, options:Object.entries(CO_UN).map(([v, l]) => ({v, l:l[0]}))},
@@ -5620,7 +5621,7 @@ const COMIDA_ACTS = {
   coAbrir(el){ coSolo(el.dataset.d, el.dataset.t); render(); },
   coPlegar(el){ coPleg.set(el.dataset.d + '|' + el.dataset.t, true); render(); },
   coAnadir(el){ coSolo(el.dataset.d, el.dataset.t); coPicker({dest:'dia', d:el.dataset.d, t:el.dataset.t, tab:'a'}); },
-  coPickTab(el){ coPicker({...coPick, tab:el.dataset.v}); },
+  coPickTab(el){ coPicker({...coPick, tab:el.dataset.v}); const s = document.querySelector('#sheet .sheet'); if (s) s.scrollTop = 0; },
   coPl(el){ S.ui.coPl = el.dataset.v; render(); },
   coPickIt(el){ coAddItem(el.dataset.k, el.dataset.id); },
   coSel(){ coSelOn = false; coSelDest = false; coSelSet.clear(); render(); },
@@ -10689,7 +10690,7 @@ const readForm = (form, fields) => {
     : String(fd.get(f.key) ?? '').trim();
   return v;
 };
-function openForm({title, fields, values = {}, onSave, onDelete, note, preview, saveLabel = 'Guardar', saveDanger = false}){
+function openForm({title, icon, fields, values = {}, onSave, onDelete, note, preview, saveLabel = 'Guardar', saveDanger = false}){
   const sh = $('#sheet');
   delete sh.dataset.day;
   sh.classList.toggle('has-pv', !!preview);
@@ -10697,7 +10698,7 @@ function openForm({title, fields, values = {}, onSave, onDelete, note, preview, 
     ${preview ? '<div class="pv" aria-hidden="true"><div class="pv-l">Vista previa</div><div class="pv-b" id="pvBody"></div></div>' : ''}
     <form class="sheet" novalidate>
       <div class="grab"></div>
-      <div class="sheet-h"><h2>${esc(title)}</h2><button type="button" class="icon-btn" data-act="closeSheet" aria-label="Cerrar">${ic('x')}</button></div>
+      <div class="sheet-h"><h2>${icon || ''}${esc(title)}</h2><button type="button" class="icon-btn" data-act="closeSheet" aria-label="Cerrar">${ic('x')}</button></div>
       ${note ? `<div class="muted small" style="margin:-4px 0 14px">${note}</div>` : ''}
       <div class="fields">${fields.map(f => fieldHTML(f, values[f.key])).join('')}</div>
       <div class="sheet-f">${onDelete ? '<button type="button" class="btn ghost danger" id="delBtn">Eliminar</button>' : '<span></span>'}<button type="submit" class="btn${saveDanger ? ' btn-danger' : ''}">${esc(saveLabel)}</button></div>
@@ -10813,6 +10814,17 @@ const calmMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (kb){ sh.style.top = vv.offsetTop + 'px'; sh.style.height = vv.height + 'px'; sh.style.bottom = 'auto'; }
     else sh.style.top = sh.style.height = sh.style.bottom = ''; };
   vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit);
+})();
+/* Sin saltos (18-12-2026): cada hoja se repinta escribiendo #sheet.innerHTML. Si la hoja YA estaba abierta es un cambio de contenido, no
+   una apertura: se apaga la animación de entrada (clase «re») y, si el título es el mismo, se conserva el scroll. Al cerrar (innerHTML = '') se quita. */
+(function(){
+  const sh = document.getElementById('sheet'); if (!sh) return;
+  const d = Object.getOwnPropertyDescriptor(Element.prototype, 'innerHTML');
+  Object.defineProperty(sh, 'innerHTML', {configurable:true, get(){ return d.get.call(this); }, set(v){
+    const h = this.querySelector('h2'), s = this.querySelector('.sheet'), re = !!v && this.classList.contains('open') && !!s, tit = h ? h.textContent : '', sc = s ? s.scrollTop : 0;
+    this.classList.toggle('re', re); d.set.call(this, v);
+    if (re){ const n = this.querySelector('h2'), s2 = this.querySelector('.sheet'); if (s2 && n && n.textContent === tit) s2.scrollTop = sc; }
+  }});
 })();
 function closeSheet(rapido){
   const sh = $('#sheet');
