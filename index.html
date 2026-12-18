@@ -2106,7 +2106,15 @@ body.kb-on .co-pk-ay{display:none}
 .pill.co-bib{display:inline-flex;align-items:center;gap:7px} .pill.co-bib svg{width:19px;height:19px}
 .co-selbar.flota{position:fixed;top:auto;height:fit-content;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;max-width:520px;margin:0 auto;box-shadow:0 10px 30px rgba(0,0,0,.45)}
 .co-it.sel-ok,.co-selit{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.co-pleg{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.co-pleg{margin-top:10px;padding:10px 6px 8px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.co-pleg-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:6px;justify-items:center}
+.co-pleg + .co-toma{margin-top:8px}
+.co-mini{padding:9px 12px 9px} .co-mini .hl-card-h{margin-bottom:4px} .co-mini .co-bars{gap:5px;margin:2px 0 0} .co-mini .co-bar i{height:7px} .co-mini .co-bar small{margin-top:1px;font-size:11.5px} .co-mini .co-leg{margin:6px 0 0;gap:10px;font-size:10.5px} .co-mini .co-sp{margin-top:8px;padding-top:6px}
+.co-fecha.hoy{background:color-mix(in srgb,var(--brand) 16%,var(--surface));border-color:var(--brand)} .co-fecha.hoy b{color:var(--brand);display:inline}
+.co-fecha em{display:inline-block;margin-right:7px;padding:2px 7px;border-radius:7px;background:var(--brand);color:#fff;font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.06em;vertical-align:1px}
+.co-hoy{flex:none;height:30px;padding:0 11px;border-radius:15px;border:1px solid color-mix(in srgb,var(--brand) 55%,var(--line));background:color-mix(in srgb,var(--brand) 12%,transparent);color:var(--brand);font-size:12.5px;font-weight:700}
+@media (max-width:460px){ #tbActs .tb-t{display:none} #tbActs .btn.ghost.sm{padding:0 9px} }
+#tbActs{display:flex;align-items:center;gap:2px} #tbActs .hl-acts{gap:5px} #tbActs .btn.sm,#tbActs .hl-hbtn{min-height:34px;height:34px} #tbActs .hl-paste{padding:0 11px;box-shadow:none}
 .co-cuad{display:flex;flex-direction:column;align-items:center;gap:5px;width:72px;padding:0;border:0;background:none;color:var(--muted);font-family:inherit;cursor:pointer;min-width:0}
 .co-cuad>span{position:relative;display:grid;place-items:center;width:58px;height:58px;border-radius:16px;border:1px solid var(--line);background:var(--surface2)}
 .co-cuad>span>svg{width:30px;height:30px}
@@ -3789,6 +3797,7 @@ const healthTabs = () => { const off = new Set(S.health.tabsOff || []), l = HEAL
 const HL_TAB_IC = {
   pasos:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="7.3" cy="7.4" rx="3" ry="5" transform="rotate(-8 7.3 7.4)"/><ellipse cx="8" cy="15.6" rx="2.2" ry="2.4"/><ellipse cx="16.7" cy="11.2" rx="3" ry="5" transform="rotate(8 16.7 11.2)"/><ellipse cx="16" cy="19.4" rx="2.2" ry="2.4"/></svg>',
   planes:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.500V5a2 2 0 0 1 2-2h14v15H6a2 2 0 0 0 0 4h14v-4"/><path d="M9 8h7M9 12h5"/></svg>'};
+let hlTbActs = ''; // botones de la pestaña (Objetivo, importar, Pegar…): van en la barra de arriba
 function viewHealth(){
   if (S.health.tab === 'macros') S.health.tab = 'nutricion';
   if (S.health.tab === 'fotos'){ S.health.tab = 'metricas'; S.ui.mtVista = 'fotos'; }   // las fotos viven ahora dentro de Métricas
@@ -3808,11 +3817,12 @@ function viewHealth(){
   // directamente) y el botón de importar (despliega la hoja para elegir un archivo o pegar el texto a mano)
   const imp = VIS || (t === 'metricas' && S.ui.mtVista === 'fotos') ? null : {metricas:['healthPaste', 'healthImport', 'pesadas'], pasos:['stepsPaste', 'stepsImport', 'pasos'], nutricion:['nutriPaste', 'nutriImport', 'nutrición'], fuerza:['fuerzaPaste', 'fuerzaImport', 'entrenos']}[t];
   const fotos = t === 'metricas' && S.ui.mtVista === 'fotos';
-  const acts = fotos ? (VIS ? '' : `<label class="btn ghost sm">${ic('upload')} Importar<input type="file" class="ft-bulk" accept="image/*" multiple hidden></label><button class="btn sm hl-paste" data-act="ftNuevoDia">${ic('camera')} Nuevo día</button>`)
-    : ((t === 'metricas' || t === 'pasos') && !VIS ? `<button class="btn ghost sm" data-act="${t === 'pasos' ? 'stepsGoal' : 'healthGoal'}">${ic('flag')} Objetivo</button>` : '')
+  const acts = fotos ? (VIS ? '' : `<label class="btn ghost sm">${ic('upload')}<span class="tb-t">Importar</span><input type="file" class="ft-bulk" accept="image/*" multiple hidden></label><button class="btn sm hl-paste" data-act="ftNuevoDia">${ic('camera')} Nuevo día</button>`)
+    : ((t === 'metricas' || t === 'pasos') && !VIS ? `<button class="btn ghost sm" data-act="${t === 'pasos' ? 'stepsGoal' : 'healthGoal'}" aria-label="Objetivo">${ic('flag')}<span class="tb-t">Objetivo</span></button>` : '')
     + (imp ? `<button class="icon-btn hl-hbtn" data-act="${imp[1]}" aria-label="Añadir o importar ${imp[2]}" title="Añadir a mano o importar">${ic('upload')}</button>
       <button class="btn sm hl-paste" data-act="${imp[0]}" aria-label="Pegar ${imp[2]} del portapapeles">${ic('paste')} Pegar</button>` : '');
-  const head = `<div class="sec-h"><h1>HEALTH</h1>${acts ? `<div class="hl-acts">${acts}</div>` : ''}</div>${who}
+  hlTbActs = acts ? `<div class="hl-acts">${acts}</div>` : '';
+  const head = `${who}
     <div class="seg hl-seg" role="tablist" style="margin-top:8px">${tabs.map(([k, l]) => `<button class="${t === k ? 'on' : ''} ${HL_TAB_IC[k] ? 'ico' : ''}" data-act="healthTab" data-t="${k}" role="tab" aria-label="${l}">${HL_TAB_IC[k] ? HL_TAB_IC[k] + `<span>${l}</span>` : l}</button>`).join('')}</div>`;
   if (t === 'nutricion') return head + viewNutricion();
   if (t === 'pasos') return head + viewPasos();
@@ -4753,11 +4763,11 @@ function viewDiario(){
       <button class="nu-ign ${ign ? 'off' : ''}" data-act="nutriIgn" data-d="${d}">${ign ? 'No cuenta' : 'Cuenta'}</button></div>` : '';
   const px = S.ui.coVista === 'pixel';
   const nav = `<div class="co-nav"><button class="icon-btn" data-act="coDia" data-v="-1" aria-label="Día anterior">${ic('left')}</button>
-      <label class="co-fecha"><b class="cap">${d === TODAY() ? 'Hoy · ' : ''}${fmtLong(d)}</b><input type="date" id="coFecha" value="${d}" aria-label="Elegir día"></label>
+      <label class="co-fecha ${d === TODAY() ? 'hoy' : ''}">${d === TODAY() ? '<em>HOY</em>' : ''}<b class="cap">${parseISO(d).toLocaleDateString("es-ES", {weekday:"long", day:"numeric", month:"short"})}</b><input type="date" id="coFecha" value="${d}" aria-label="Elegir día"></label>${d === TODAY() ? '' : `<button class="co-hoy" data-act="coDia" data-v="0" aria-label="Ir a hoy">Hoy</button>`}
       <button class="icon-btn" data-act="coDia" data-v="1" aria-label="Día siguiente">${ic('chev')}</button>
       <div class="dv-switch" role="tablist" aria-label="Forma de ver el día"><button class="${px ? '' : 'on'}" data-act="coVista" data-v="plan" role="tab" aria-label="Plan en lista">${ic('list')}</button><button class="${px ? 'on' : ''}" data-act="coVista" data-v="pixel" role="tab" aria-label="Visualizador en pixel art">${ic('pixel')}</button></div></div>`;
   if (px) return nav + viewDiarioPixel(d);
-  return nav + `<div class="hl-card co-tot"><div class="hl-card-h"><b>Comido y previsto</b><span class="muted small">${et ? `Macros desde ${fmtShort(et.from)}` : 'Sin plan de macros'}</span></div>
+  return nav + `<div class="hl-card co-tot co-mini"><div class="hl-card-h"><b>Comido y previsto</b><span class="muted small">${et ? `Macros desde ${fmtShort(et.from)}` : 'Sin plan de macros'}</span></div>
       ${coBarras({com, prev, obj})}
       <div class="co-leg"><span><i class="bco"></i>Comido</span><span><i class="bpv"></i>Con lo planificado</span>${obj ? '<span><i class="bob"></i>Tu etapa de macros</span>' : ''}</div>
       ${spl}</div>
@@ -4765,8 +4775,7 @@ function viewDiario(){
     ${coSelOn ? `<div class="co-selbar flota"><div class="co-selbar-h"><b>${coSelSet.size} seleccionado${coSelSet.size === 1 ? '' : 's'}</b><button class="btn ghost sm" data-act="coSel">Cancelar</button></div>
       ${coSelDest ? `<small>¿A qué toma?</small><div class="co-selt">${C.tomas.map(t => `<button class="btn ghost sm" data-act="coMover" data-d="${d}" data-t="${t.id}">${esc(t.n)}</button>`).join('')}</div>`
       : `<button class="btn" style="width:100%;justify-content:center;margin-top:8px" data-act="coSelDestino" ${coSelSet.size ? '' : 'disabled'}>⇄ Cambiar de toma</button>`}</div>` : ''}
-    ${coTomasHTML(d, D, obj)}
-    <div class="row-btns co-pie"><button class="btn ghost sm" data-act="coTomas">${ic('edit')} Tomas y reparto de macros</button>${coSemana(d) ? `<button class="btn ghost sm" data-act="coSemEditar" data-id="${coSemana(d).id}">${ic('cal')} Semana «${esc(coSemana(d).n || 'sin nombre')}»</button>` : ''}</div>`;
+    ${coTomasHTML(d, D, obj)}`;
 }
 /* Lenguaje visual de Comida: cada tipo con su icono fijo (alimento, comida, plan) y cada zona con su título */
 const CO_K = {a:['🥕', 'Alimento'], r:['🍳', 'Comida'], p:['📋', 'Plan'], s:['📅', 'Semana']};
@@ -4774,6 +4783,7 @@ const coK = (k, cls = '') => `<span class="co-k ${cls}" title="${CO_K[k][1]}" ar
 const coSec = (t, extra = '') => `<div class="co-sec"><span>${t}</span>${extra}</div>`;
 /* Cualquier toma se pliega tocando su encabezado, en un cuadradito con su símbolo (como los botones de cambiar de vista);
    tocarlo la despliega. Lo comido sale plegado de serie; sin marcar, el cuadradito va discontinuo y con el símbolo apagado. */
+const coSolo = (d, t) => { S.comida.tomas.forEach(x => coPleg.set(d + '|' + x.id, x.id !== t)); }; // una sola toma abierta: las demás se pliegan
 const coPleg = new Map(); // 'día|toma' → plegada sí/no, cuando se ha cambiado a mano
 const CO_TIC = {
   desayuno:['#F2A93B', '<path d="M5 10h11v3.5a5.5 5.5 0 0 1-11 0z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H15.7M4 21h13M8 7c-1-1.3 1-2.2 0-3.6M12 7c-1-1.3 1-2.2 0-3.6"/>'],
@@ -4787,8 +4797,8 @@ function coTomaTipo(t){
 }
 const coTomaIc = t => { const [c, p] = CO_TIC[coTomaTipo(t)]; return `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`; };
 function coTomasHTML(d, D, obj){
-  const L = S.comida.tomas, pl = L.filter(t => !coSelOn && (coPleg.has(d + '|' + t.id) ? coPleg.get(d + '|' + t.id) : !!(D[t.id] || []).length));
-  return (pl.length ? `<div class="co-pleg">${pl.map(t => `<button type="button" class="co-cuad ${(D[t.id] || []).length ? '' : 'pend'}" data-act="coAbrir" data-d="${d}" data-t="${t.id}" aria-label="${esc(t.n)}, ${(D[t.id] || []).length ? 'comido' : 'sin marcar'}. Desplegar"><span>${coTomaIc(t)}${(D[t.id] || []).length ? `<i>${ic('check')}</i>` : ''}</span><small>${esc(t.n)}</small></button>`).join('')}</div>` : '')
+  const L = S.comida.tomas, pl = L.filter(t => !coSelOn && (coPleg.has(d + '|' + t.id) ? coPleg.get(d + '|' + t.id) : true));
+  return (pl.length ? `<div class="co-pleg"><div class="co-pleg-g">${pl.map(t => `<button type="button" class="co-cuad ${(D[t.id] || []).length ? '' : 'pend'}" data-act="coAbrir" data-d="${d}" data-t="${t.id}" aria-label="${esc(t.n)}, ${(D[t.id] || []).length ? 'comido' : 'sin marcar'}. Desplegar"><span>${coTomaIc(t)}${(D[t.id] || []).length ? `<i>${ic('check')}</i>` : ''}</span><small>${esc(t.n)}</small></button>`).join('')}</div></div>` : '')
     + L.filter(t => !pl.includes(t)).map(t => coTomaCard(d, t, D, obj)).join('');
 }
 function coTomaCard(d, t, D, obj){
@@ -4974,7 +4984,8 @@ function viewPlanes(){
   const busca = id => `<input class="co-busca" id="coBuscaL" placeholder="Buscar ${id}…" autocomplete="off">`;
   let cuerpo;
   if (zona === 'semana') cuerpo = `${lista(sems, '<b>Sin planes semanales</b>Primero crea planes de comida; luego repártelos aquí por día y toma.')}
-    <div class="co-grp"><b>Próximos 7 días</b><small>toca uno para abrirlo en el Diario</small></div><div class="hl-list">${prox.join('')}</div>`;
+    <div class="co-grp"><b>Próximos 7 días</b><small>toca uno para abrirlo en el Diario</small></div><div class="hl-list">${prox.join('')}</div>
+    <div class="row-btns co-pie"><button class="btn ghost sm" data-act="coTomas">${ic('edit')} Tomas y reparto de macros</button>${coSemana(TODAY()) ? `<button class="btn ghost sm" data-act="coSemEditar" data-id="${coSemana(TODAY()).id}">${ic('cal')} Semana «${esc(coSemana(TODAY()).n || 'sin nombre')}»</button>` : ''}</div>`;
   else if (zona === 'planes') cuerpo = (planes || `<div class="empty" style="margin-top:4px"><b>Sin planes de comida</b>Crea el primero: elige su toma y añade alimentos o comidas.</div>`)
     + `<div class="row-btns co-pie"><button class="btn ghost sm" data-act="coCarpetas">📁 Carpetas y qué sale con cada plan de macros</button><button class="btn ghost sm" data-act="coTomas">${ic('edit')} Tomas y reparto de macros: ${C.tomas.map(t => esc(t.n)).join(' · ')}</button></div>`;
   else if (zona === 'comidas') cuerpo = (recs.length > 6 ? busca('comida') : '') + `<div class="co-lst">${lista(recs, '<b>Sin comidas</b>Agrupa alimentos que sueles tomar juntos.')}</div>`;
@@ -5255,16 +5266,16 @@ document.addEventListener('change', e => {
   if (el.id === 'coEdT' && coEd){ coEdLeer(); const t = $('#coEdTot'); if (t) t.innerHTML = coEdTot(); return; }
   if (el.id === 'coEdEt' && coEd && coEd.tipo === 'tomas'){ coEd.et = el.value; coEd.obj.forEach((t, i) => { const g = $('#coRepG' + i); if (g) g.textContent = coRepG(t, coEtObj()); }); return; }
   if (el.id === 'coEdEt' && coEd){ coEd.et = el.value; if (coEd.tipo === 'semana'){ coEdLeer(); const sc = (document.querySelector('#sheet .sheet') || {}).scrollTop; paintCoSem(); const s2 = document.querySelector('#sheet .sheet'); if (s2 && sc) s2.scrollTop = sc; } else { const t = $('#coEdTot'); if (t){ coEdLeer(); t.innerHTML = coEdTot(); } } return; }
-  if (el.id === 'coFecha' && el.value){ S.ui.coDia = el.value; render(); }
+  if (el.id === 'coFecha' && el.value){ coPleg.clear(); S.ui.coDia = el.value; render(); }
 });
 const COMIDA_ACTS = {
   nuSub(el){ S.ui.nuSub = el.dataset.v; render(); },
-  coDia(el){ coSelDest = false; coSelOn = false; coSelSet.clear(); const v = +el.dataset.v; S.ui.coDia = v ? iso(addDays(parseISO(S.ui.coDia || TODAY()), v)) : TODAY(); render(); },
+  coDia(el){ coPleg.clear(); coSelDest = false; coSelOn = false; coSelSet.clear(); const v = +el.dataset.v; S.ui.coDia = v ? iso(addDays(parseISO(S.ui.coDia || TODAY()), v)) : TODAY(); render(); },
   coIrDia(el){ S.ui.coDia = el.dataset.d; S.ui.nuSub = 'diario'; render(); scrollTo(0, 0); },
   plVerB(el){ S.ui.plB = el.dataset.id; render(); },
-  coAbrir(el){ coPleg.set(el.dataset.d + '|' + el.dataset.t, false); render(); },
+  coAbrir(el){ coSolo(el.dataset.d, el.dataset.t); render(); },
   coPlegar(el){ coPleg.set(el.dataset.d + '|' + el.dataset.t, true); render(); },
-  coAnadir(el){ coPleg.set(el.dataset.d + '|' + el.dataset.t, false); coPicker({dest:'dia', d:el.dataset.d, t:el.dataset.t, tab:'a'}); },
+  coAnadir(el){ coSolo(el.dataset.d, el.dataset.t); coPicker({dest:'dia', d:el.dataset.d, t:el.dataset.t, tab:'a'}); },
   coPickTab(el){ coPicker({...coPick, tab:el.dataset.v}); },
   coPl(el){ S.ui.coPl = el.dataset.v; render(); },
   coPickIt(el){ coAddItem(el.dataset.k, el.dataset.id); },
@@ -5283,7 +5294,7 @@ const COMIDA_ACTS = {
       else { if (!(D[to] || []).length && coPlanDe(d, to).plan) mov.unshift(...JSON.parse(JSON.stringify(coPlanDe(d, to).plan.items)));
         planes.forEach(([, p]) => mov.push(...JSON.parse(JSON.stringify(p.items)))); }
       planes.forEach(([tid]) => { dd[tid] = ''; }); n += planes.length; }
-    if (mov.length){ C.diario[d] = D; (D[to] = D[to] || []).push(...mov); coPleg.set(d + '|' + to, false); }
+    if (mov.length){ C.diario[d] = D; (D[to] = D[to] || []).push(...mov); coSolo(d, to); }
     coSelOn = false; coSelDest = false; coSelSet.clear(); coTocar(); render(); toast(n ? `Movido a ${coToma(to).n}` : 'Ya estaba en esa toma');
   },
   coMoverPlanHoja(el){ const {d, t} = el.dataset, p = coPlanDe(d, t).plan; if (!p) return;
@@ -5466,7 +5477,7 @@ const COMIDA_ACTS = {
   coQuitar(el){ const l = S.comida.diario[el.dataset.d][el.dataset.t]; l.splice(+el.dataset.i, 1); coTocar(); render(); },
   coComi(el){ coPleg.delete(el.dataset.d + '|' + el.dataset.t); const {d, t} = el.dataset, p = coPlanDe(d, t).plan; if (!p) return;
     const D = S.comida.diario[d] = S.comida.diario[d] || {}; D[t] = JSON.parse(JSON.stringify(p.items)); coTocar(); render(); toast('Apuntado en tu diario'); },
-  coCambiar(el){ coPleg.set(el.dataset.d + '|' + el.dataset.t, false); const {d, t} = el.dataset, p = coPlanDe(d, t).plan;
+  coCambiar(el){ coSolo(el.dataset.d, el.dataset.t); const {d, t} = el.dataset, p = coPlanDe(d, t).plan;
     const D = S.comida.diario[d] = S.comida.diario[d] || {}; D[t] = JSON.parse(JSON.stringify(p ? p.items : [])); coTocar(); render(); toast('Copiado al diario: cambia cantidades, quita o añade'); },
   coReplan(el){ const {d, t} = el.dataset, D = S.comida.diario[d]; if (D){ delete D[t]; if (!Object.keys(D).length) delete S.comida.diario[d]; } coTocar(); render(); },
   coElegirPlan(el){ coElegirPlan(el.dataset.d, el.dataset.t); },
@@ -10054,7 +10065,7 @@ function render(){
   const sameView = lastView === S.ui.view && S.ui.view === 'calendario', keepY = scrollY;
   const keepIn = $('#calbox') ? $('#calbox').scrollTop : 0, keepDv = $('#dvGrid') ? $('#dvGrid').scrollTop : 0;
   $('#title').textContent = title;
-  $('#tbActs').innerHTML = v === 'health' ? `<button class="icon-btn tb-help ${healthHelpPendiente() ? 'pend' : ''}" data-act="healthHelp" aria-label="Ayuda e información de esta pestaña">${ic('help')}</button>` : '';
+  $('#tbActs').innerHTML = v === 'health' ? hlTbActs + `<button class="icon-btn tb-help ${healthHelpPendiente() ? 'pend' : ''}" data-act="healthHelp" aria-label="Ayuda e información de esta pestaña">${ic('help')}</button>` : '';
   paintHealthHelp();
   $('#view').dataset.v = S.ui.view; // permite anchos distintos por vista
   document.body.classList.toggle('v-sala', S.ui.view === 'sala');
