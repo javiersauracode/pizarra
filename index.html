@@ -1418,6 +1418,7 @@ b.ok,.hl-d.ok{color:var(--ok)} b.off,.hl-d.off{color:var(--off)}
 .co-toma .co-sec{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
 .co-k{flex-shrink:0;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--surface2);font-size:18px;line-height:1}
 .co-k.sm{width:24px;height:24px;border-radius:7px;font-size:13px}
+.co-spr{padding:3px;box-sizing:border-box} .co-spr.sm{width:30px;height:30px;padding:2px}
 .co-k.xs{width:auto;height:auto;background:none;font-size:13px}
 .co-k.lg{width:46px;height:46px;border-radius:13px;font-size:24px}
 .co-k.hd{width:30px;height:30px;font-size:16px;margin-right:8px;vertical-align:middle}
@@ -1819,32 +1820,10 @@ body.kb-on #sheet .sheet{max-height:calc(100% - 8px)}
 body.kb-on #sheet .co-pick{height:calc(100% - 8px)}
 body.kb-on .co-pk-ay{display:none}
 .co-pick .co-busca{position:sticky;top:-6px;z-index:3;box-shadow:0 8px 12px -10px rgba(0,0,0,.35)}
-/* Diario en pixel art */
+/* Sprites en pixel art de los alimentos */
 .co-nav .dv-switch{margin-left:auto}
 .px{display:block;image-rendering:pixelated}
-.px-dia{display:flex;align-items:baseline;gap:8px;margin:12px 2px 0;font-size:13px;color:var(--muted)} .px-dia b{color:var(--text);font-size:15px}
-.px-tomas{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:10px}
-.px-toma{display:flex;flex-direction:column;gap:8px}
-.px-esc,.px-leyc{background:var(--surface);border:1px solid var(--line);border-radius:16px}
-.px-esc{padding:10px 10px 10px} .px-leyc{padding:4px 12px}
-.px-toma.vac .px-esc{opacity:.8}
-.px-h{display:flex;align-items:center;gap:8px;padding:0 4px 8px} .px-h b{font-size:15px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.px-h .co-badge{max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.px-hr{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:700;color:var(--muted)} .px-hr .i{width:13px;height:13px}
-.px-mesa{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
-.px-plato{width:100%;height:auto}
-.px-n rect{fill:#2e2538} .px-n text{fill:#fff;font:700 4px ui-monospace,monospace}
-.px-mas{position:absolute;right:8px;bottom:6px;background:#2e2538;color:#fff;border-radius:6px;padding:1px 6px;font-size:11px;font-weight:700}
-.px-ley{display:grid}
-.px-li{display:flex;align-items:center;gap:10px;min-width:0;padding:9px 0;border-bottom:1px solid var(--line)} .px-li:last-child{border-bottom:0}
-.px-num{flex-shrink:0;width:20px;height:20px;border-radius:7px;background:var(--surface2);color:var(--muted);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:11px}
-.px-ico{flex-shrink:0;width:36px;height:36px;border-radius:10px;background:var(--surface2);display:grid;place-items:center} .px-mini{width:28px;height:28px}
-.px-nm{display:flex;flex-direction:column;min-width:0;flex:1} .px-nm b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .px-nm small{color:var(--muted);font-size:12px}
-.px-li em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
-.px-rec{display:flex;justify-content:space-between;gap:8px;padding:10px 0 2px;font-size:13px;font-weight:800} .px-rec small{color:var(--muted);font-weight:600}
-.px-recl{display:grid;margin:0 0 6px 17px;padding-left:10px;border-left:2px solid var(--line)} .px-li.sub{padding:6px 0;border-bottom:0} .px-li.sub .px-ico{width:28px;height:28px;border-radius:8px} .px-li.sub .px-mini{width:22px;height:22px} .px-li.sub .px-nm b{font-size:13px;font-weight:600} .px-li.sub em{font-weight:600}
-.px-tot{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:10px 0 11px;border-top:1px solid var(--line)} .px-tot b{font-size:15px} .px-tot span{color:var(--muted);font-size:12.5px}
-.px-vacio{margin:8px 0;color:var(--muted);font-size:13px}
+.px-mini{width:100%;height:100%}
 /* Health → Fotos */
 .ft-pills{padding:12px 0 0} .ft-pills small{margin-left:6px;opacity:.6}
 .ft-hero{margin-top:16px;padding:26px 20px;border-radius:20px;background:var(--surface);border:1px solid var(--line);text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
@@ -2708,7 +2687,6 @@ ICONS.upload = '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2
 ICONS.camera = '<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/>';
 ICONS.crop = '<path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/>';
 ICONS.columns = '<rect x="3" y="4" width="7.5" height="16" rx="1.5"/><rect x="13.5" y="4" width="7.5" height="16" rx="1.5"/>';
-ICONS.pixel = '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16"/>';
 ICONS.trash = '<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/>';
 ICONS.sidebar = '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>';
 ICONS.scale = '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 9a5 5 0 0 1 8 0"/><path d="M12 9l1.5-2"/>';
@@ -4853,12 +4831,9 @@ function viewDiario(){
   const sp = (S.health.nutri || []).find(n => n.d === d && n.kcal > 0), ign = (S.health.nuIgn || []).includes(d);
   const spl = sp ? `<div class="co-sp"><span>Sparky: <b>${fmtKcal(sp.kcal)} kcal</b>${com.kcal > 0 ? ' · ese día manda tu diario de Axis' : ign ? ' · no cuenta en los totales' : ''}</span>
       <button class="nu-ign ${ign ? 'off' : ''}" data-act="nutriIgn" data-d="${d}">${ign ? 'No cuenta' : 'Cuenta'}</button></div>` : '';
-  const px = S.ui.coVista === 'pixel';
   const nav = `<div class="co-nav"><button class="icon-btn" data-act="coDia" data-v="-1" aria-label="Día anterior">${ic('left')}</button>
       <button type="button" class="co-fecha ${d === TODAY() ? 'hoy' : ''}" data-act="coCalAbrir" aria-label="Elegir día en el calendario">${d === TODAY() ? '<em>HOY</em>' : ''}<b class="cap">${parseISO(d).toLocaleDateString("es-ES", {weekday:"long", day:"numeric", month:"short"})}</b></button>${d === TODAY() ? '' : `<button class="co-hoy" data-act="coDia" data-v="0" aria-label="Ir a hoy">Hoy</button>`}
-      <button class="icon-btn" data-act="coDia" data-v="1" aria-label="Día siguiente">${ic('chev')}</button>
-      <div class="dv-switch" role="tablist" aria-label="Forma de ver el día"><button class="${px ? '' : 'on'}" data-act="coVista" data-v="plan" role="tab" aria-label="Plan en lista">${ic('list')}</button><button class="${px ? 'on' : ''}" data-act="coVista" data-v="pixel" role="tab" aria-label="Visualizador en pixel art">${ic('pixel')}</button></div></div>`;
-  if (px) return nav + viewDiarioPixel(d);
+      <button class="icon-btn" data-act="coDia" data-v="1" aria-label="Día siguiente">${ic('chev')}</button></div>`;
   return nav + `<div class="hl-card co-tot co-mini"><div class="hl-card-h"><b>Comido y previsto</b><span class="muted small">${et ? `Macros desde ${fmtShort(et.from)}` : 'Sin plan de macros'}</span></div>
       ${coBarras({com, prev, obj})}
       <div class="co-leg"><span><i class="bco"></i>Comido</span><span><i class="bpv"></i>Con lo planificado</span>${obj ? '<span><i class="bob"></i>Tu etapa de macros</span>' : ''}</div>
@@ -4871,6 +4846,13 @@ function viewDiario(){
 }
 /* Lenguaje visual de Comida: cada tipo con su icono fijo (alimento, comida, plan) y cada zona con su título */
 const CO_K = {a:['🥕', 'Alimento'], r:['🍳', 'Comida'], p:['📋', 'Plan'], s:['📅', 'Semana']};
+function coSprId(k, id, cls = ''){ // el dibujo del alimento (o el plato de la comida) en el hueco del icono
+  let g;
+  if (k === 'a'){ const a = coAli(id); g = pxSprite(a ? a.n : '').g; }
+  else { const r = coRec(id); g = pxSpriteRec(r ? r.n || '' : '', (r ? r.items || [] : []).filter(x => x.k !== 'r').map(x => ({n:(coAli(x.id) || {}).n || '', q:x.q}))).g; }
+  return `<span class="co-k co-spr ${cls}" title="${CO_K[k][1]}" aria-hidden="true">${pxSvg(g, '', 'px-mini')}</span>`;
+}
+const coKit = (it, cls = '') => it.k === 'a' || it.k === 'r' ? coSprId(it.k, it.id, cls) : coK(it.k, cls);
 const coK = (k, cls = '') => `<span class="co-k ${cls}" title="${CO_K[k][1]}" aria-hidden="true">${CO_K[k][0]}</span>`;
 const coSec = (t, extra = '') => `<div class="co-sec"><span>${t}</span>${extra}</div>`;
 /* Cualquier toma se pliega tocando su encabezado, en un cuadradito con su símbolo (como los botones de cambiar de vista);
@@ -4903,10 +4885,10 @@ function coTomaCard(d, t, D, obj){
   const opts = ops.length > 1 || (ops.length && !plan) ? coSec(plan ? 'Otras opciones' : 'Elige una opción', `<small>${ops.length} plan${ops.length === 1 ? '' : 'es'}</small>`) + `<div class="co-ops">${ops.map(p => { const pt = coTotal(p.items), fit = to && coEncaja(pt, to);
       return `<button class="co-op ${plan === p ? 'on' : ''} ${fit ? 'fit' : ''}" data-act="coOpcion" ${a} data-id="${p.id}">${coK('p', 'sm')}<span><b>${esc(p.n || 'Plan')}</b><small>${fit ? '✓ encaja · ' : ''}${fmtNum(pt.kcal)} kcal · P ${fmtNum(pt.p)}</small></span></button>`; }).join('')}</div>` : '';
   const rows = items.map((it, i) => { const sk = t.id + '|' + (reg ? i : 'plan'); return coSelOn
-    ? `<button class="co-it co-selit ${coSelSet.has(sk) ? 'on' : ''}" data-act="coSelTog" data-k="${sk}"><span class="dn-chk">${ic('check')}</span>${coK(it.k, 'sm')}<span class="co-n">${esc(coNombre(it))}<small>${fmtQ(it.q)} ${coUnidad(it)} · ${fmtNum(coMacrosItem(it).kcal)} kcal</small></span></button>`
+    ? `<button class="co-it co-selit ${coSelSet.has(sk) ? 'on' : ''}" data-act="coSelTog" data-k="${sk}"><span class="dn-chk">${ic('check')}</span>${coKit(it, 'sm')}<span class="co-n">${esc(coNombre(it))}<small>${fmtQ(it.q)} ${coUnidad(it)} · ${fmtNum(coMacrosItem(it).kcal)} kcal</small></span></button>`
     : reg
-    ? `<div class="co-it sel-ok" data-sk="${sk}">${coK(it.k, 'sm')}<span class="co-n">${esc(coNombre(it))}<small>${fmtNum(coMacrosItem(it).kcal)} kcal</small></span><input class="co-q" inputmode="decimal" value="${fmtQ(it.q)}" data-coq="dia" ${a} data-i="${i}" aria-label="Cantidad de ${esc(coNombre(it))}"><span class="co-u">${coUnidad(it)}</span><button class="co-x" data-act="coQuitar" ${a} data-i="${i}" aria-label="Quitar">${ic('x')}</button></div>`
-    : `<div class="co-it pl sel-ok" data-sk="${sk}">${coK(it.k, 'sm')}<span class="co-n">${esc(coNombre(it))}</span><span class="co-qv">${fmtQ(it.q)} ${coUnidad(it)}</span><b>${fmtNum(coMacrosItem(it).kcal)}</b></div>`; }).join('');
+    ? `<div class="co-it sel-ok" data-sk="${sk}">${coKit(it, 'sm')}<span class="co-n">${esc(coNombre(it))}<small>${fmtNum(coMacrosItem(it).kcal)} kcal</small></span><input class="co-q" inputmode="decimal" value="${fmtQ(it.q)}" data-coq="dia" ${a} data-i="${i}" aria-label="Cantidad de ${esc(coNombre(it))}"><span class="co-u">${coUnidad(it)}</span><button class="co-x" data-act="coQuitar" ${a} data-i="${i}" aria-label="Quitar">${ic('x')}</button></div>`
+    : `<div class="co-it pl sel-ok" data-sk="${sk}">${coKit(it, 'sm')}<span class="co-n">${esc(coNombre(it))}</span><span class="co-qv">${fmtQ(it.q)} ${coUnidad(it)}</span><b>${fmtNum(coMacrosItem(it).kcal)}</b></div>`; }).join('');
   const deTxt = de === 'semana' ? 'de tu semana' : de === 'dia' ? 'elegido para hoy' : '';
   const itsSec = reg ? coSec('Lo que has comido', `<small>${items.length} ${items.length === 1 ? 'cosa' : 'cosas'}</small>`) : plan ? coSec(`Plan «${esc(plan.n || 'sin nombre')}»`, deTxt ? `<small>${deTxt}</small>` : '') : '';
   const otro = `<button class="btn ghost sm" data-act="coElegirPlan" ${a}>${coK('p', 'xs')} ${plan ? 'Otro plan' : 'Elegir plan'}</button>`;
@@ -4924,12 +4906,10 @@ function coTomaCard(d, t, D, obj){
     <div class="co-tf">${pie}</div></div>`;
 }
 
-/* ---------- Visualizador de comidas en pixel art (16-12-2026) ----------
-   Diario → interruptor «lista | plato»: cada toma del día se dibuja como un plato real sobre un mantel, con un sprite
-   por alimento (las comidas se abren en sus alimentos); la leyenda numerada va en una tarjeta aparte, al estilo de Axis.
-   Los sprites son formas simples (elipses y rectángulos) rasterizadas a una rejilla de 14×14 con contorno y luz y
-   sombra automáticos, así todos comparten estilo. El tipo de sprite sale del nombre del alimento (PX_SP);
-   lo que no se reconoce es una bola de un color propio de su nombre. Las bebidas van en un vaso junto al plato. */
+/* ---------- Pixel art de los alimentos (16-12-2026; el visualizador del Diario se quitó el 18-12-2026) ----------
+   Cada alimento tiene su dibujo y sale junto a él allí donde se elige o se ve (coSprId). Los sprites son los de PX_ART
+   (a mano) o, si el alimento no tiene dibujo propio, formas sencillas (PX_SP) o una bola de color. Las comidas
+   (recetas) tienen su plato (pxSpriteRec). */
 const PX_INK = '#2e2538';
 const PX_SP = [ // [nombre normalizado, clave, bebida, formas: ['e', cx, cy, rx, ry, color, modo] | ['r', x, y, w, h, color, modo]; modo 'in' = solo sobre lo ya pintado]
   [/proteina|whey|batido|shake|isolate/, 'batido', 1, [['r', 4, 4, 6, 9, '#4C7BD9'], ['r', 4.5, 1.5, 5, 2.6, '#3a3550'], ['r', 5, 6, 1, 5, '#8fb2f2', 'in']]],
@@ -5086,15 +5066,13 @@ function pxSprite(nombre){ // {k, beb, g}
 }
 function pxRecorta(g){ const H = g.length, W = g[0].length; return g; } // las formas sencillas ya traen su contorno de 14×14
 /* Comidas (recetas): se dibujan como UN plato —crema en cuenco, guiso, tiesto…— y no como sus ingredientes sueltos.
-   Si la receta no es de cuenco, se usa el sprite de su ingrediente principal. Las salsas y quesos van como cobertura del plato base. */
+   Si la receta no es de cuenco, se usa el sprite de su ingrediente principal. */
 const PX_REC = [[/crema (de )?arroz|natilla|papilla/, 'cremaArroz'], [/crema|sopa|gazpacho|salmorejo|pure|velute|vichyssoise/, 'crema'], [/guacamole|hummus|humus/, 'guac'],
   [/tiesto|avena|porridge|overnight|gachas|bowl/, 'tiesto'], [/lenteja|garbanzo|alubia|potaje|guiso|cocido|fabada|judias|estofado/, 'guiso'], [/yogur/, 'yogurBowl'],
   [/cafe|\bte\b|infusion|chocolate caliente/, 'cafe'], [/batido|smoothie/, 'batido']];
-const PX_TOP = new Set(['salsaRoja', 'salsaQueso', 'salsaTrufa', 'salsaGuac', 'quesopolvo', 'mozzarella']);
 const PX_PRIN = [/pollo|pechuga|pavo/, /trucha|salmon|panga|merluza|pescado/, /huevo/, /ternera|carne|cerdo/, /arroz|couscous|pasta|patata|noqui/];
 function pxDom(g){ const c = {}; g.forEach(r => r.forEach(x => { if (!x) return; const v = parseInt(x.slice(1, 3), 16) * .3 + parseInt(x.slice(3, 5), 16) * .59 + parseInt(x.slice(5, 7), 16) * .11;
   if (v < 90 || v > 238) return; c[x] = (c[x] || 0) + 1; })); return Object.keys(c).sort((a, b) => c[b] - c[a])[0] || '#c8c2b4'; }
-const pxEscala = (g, k) => g.flatMap(r => Array.from({length:k}, () => r.flatMap(c => Array(k).fill(c))));
 const pxRecCache = new Map();
 function pxSpriteRec(nombre, ings){
   const kk = nombre + '|' + ings.map(i => i.n).join(','); if (pxRecCache.has(kk)) return pxRecCache.get(kk);
@@ -5114,95 +5092,17 @@ function pxSpriteRec(nombre, ings){
   else { let mi = null; for (const re of PX_PRIN){ mi = ings.find(i => re.test(normTxt(i.n))); if (mi) break; } r = pxSprite((mi || ings[0] || {n:nombre}).n); }
   pxRecCache.set(kk, r); return r;
 }
-function pxCubre(base, top){ // pone la salsa/queso encima del plato base (un montoncito con su brillo)
-  const g = base.map(r => r.slice()), c = pxDom(top.g), W = g[0].length, o = slSh(c, .5), l = slSh(c, 1.35), put = (x, y, v) => { if (y >= 0 && y < g.length && x >= 0 && x < W && g[y][x]) g[y][x] = v; };
-  [[5, 4], [6, 3], [7, 3], [8, 3], [9, 3], [10, 4], [5, 5], [6, 5], [7, 5], [8, 5], [9, 5], [10, 5], [6, 6], [7, 6], [8, 6], [9, 6]].forEach(([x, y]) => put(x, y, c));
-  [[6, 3], [7, 3], [6, 4]].forEach(([x, y]) => put(x, y, l)); [[9, 6], [10, 5], [8, 6]].forEach(([x, y]) => put(x, y, o));
-  return g;
-}
 function pxSvg(g, extra = '', cls = ''){
   const H = g.length, W = g[0].length; let s = '';
   for (let y = 0; y < H; y++){ let x = 0; while (x < W){ const c = g[y][x]; if (!c){ x++; continue; } let e = x + 1; while (e < W && g[y][e] === c) e++;
     s += `<rect x="${x}" y="${y}" width="${e - x}" height="1.02" fill="${c}"/>`; x = e; } }
   return `<svg class="px ${cls}" viewBox="0 0 ${W} ${H}" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${s}${extra}</svg>`;
 }
-/* La mesa: mantel de cuadros, plato de porcelana con sombra, tenedor y cuchillo. 90×58. */
-const PX_W = 92, PX_H = 54, PX_CX = 38, PX_CY = 29;
-function pxEl(g, W, H, shapes){ shapes.forEach(([t, a, b, c, d, col]) => { for (let y = 0; y < H; y++) for (let x = 0; x < W; x++){ const px = x + .5, py = y + .5;
-  if (t === 'e' ? ((px - a) / c) ** 2 + ((py - b) / d) ** 2 <= 1 : px >= a && px < a + c && py >= b && py < b + d) g[y][x] = col; } }); }
-const pxMesaCache = new Map();
-function pxMesa(c1, c2){
-  const key = c1 + c2; if (pxMesaCache.has(key)) return pxMesaCache.get(key);
-  const g = Array.from({length:PX_H}, (_, y) => Array.from({length:PX_W}, (_, x) => ((x >> 2) + (y >> 2)) & 1 ? c2 : c1));
-  const sombra = slSh(c1, .72);
-  pxEl(g, PX_W, PX_H, [['e', PX_CX + 2, PX_CY + 3, 27, 17, sombra]]);                                         // sombra del plato
-  pxEl(g, PX_W, PX_H, [['r', 5, 9, 2, 32, sombra], ['r', 69, 10, 2, 30, sombra]]);                           // sombra de los cubiertos
-  pxEl(g, PX_W, PX_H, [['e', PX_CX, PX_CY, 27, 17, '#aeb6c6'], ['e', PX_CX, PX_CY - .6, 26, 16.4, '#f6f7fb'], ['e', PX_CX, PX_CY - .2, 21.5, 12.6, '#dfe5ef'],
-    ['e', PX_CX + .6, PX_CY + .6, 20.6, 11.8, '#edf0f6'], ['e', PX_CX, PX_CY + 1, 19.2, 10.6, '#f9fafc']]);          // plato: borde, ala, fondo
-  pxEl(g, PX_W, PX_H, [['e', PX_CX - 14, PX_CY - 11, 5, 1.3, '#ffffff']]);                                      // brillo del borde
-  pxEl(g, PX_W, PX_H, [['r', 3, 6, 1, 7, '#c5ccd9'], ['r', 5, 6, 1, 7, '#c5ccd9'], ['r', 7, 6, 1, 7, '#c5ccd9'], ['r', 2, 12, 7, 3, '#d9dfe9'], ['r', 4, 15, 3, 26, '#d9dfe9'], ['r', 4, 15, 1, 26, '#f4f6fa'],
-    ['r', 66, 9, 4, 20, '#e6ebf3'], ['r', 66, 9, 1, 20, '#ffffff'], ['r', 69, 11, 1, 18, '#b9c1d0'], ['r', 66, 29, 4, 13, '#b9c1d0'], ['r', 66, 29, 1, 13, '#dfe5ef']]);
-  pxMesaCache.set(key, g); return g;
-}
-const PX_MESAS = [['#f3d9a8', '#e8c88c'], ['#cfe8da', '#b9dbc8'], ['#d9ddf6', '#c5cbee'], ['#f6d5e0', '#eebfd0'], ['#fbe8a8', '#f3d98a'], ['#d5edf6', '#bfe0ee']];
-function pxPlato(lista, i){ // lista: [{n, num, rec?, ings?}] en el orden de la leyenda → SVG de la mesa con sus sprites y números
-  const g = pxMesa(...PX_MESAS[i % PX_MESAS.length]).map(r => r.slice()), comida = [], beb = [], tops = [];
-  lista.forEach(x => { const sp = x.rec ? pxSpriteRec(x.n, x.ings) : pxSprite(x.n); (sp.beb ? beb : PX_TOP.has(sp.k) ? tops : comida).push({...x, sp}); });
-  tops.forEach(tp => { const b = comida.find(c => !c.sp.dish) || comida[0]; if (b){ b.sp = {...b.sp, g:pxCubre(b.sp.g, tp.sp)}; (b.extra = b.extra || []).push(tp.num); } else comida.push(tp); });
-  const enPlato = comida.slice(0, 6), lado = beb.concat(comida.slice(6)), vis = lado.slice(0, 3), cx = PX_CX, cy = PX_CY + .5, n = enPlato.length;
-  if (n === 1 && enPlato[0].sp.dish) enPlato[0].sp = {...enPlato[0].sp, g:pxEscala(enPlato[0].sp.g, 2)};
-  const pos = n === 1 ? [[0, 0]] : n === 2 ? [[-8, 1], [8, 1]] : n === 3 ? [[-9, -3], [9, -3], [0, 5]] : n === 4 ? [[-9, -4], [9, -4], [-6, 5], [7, 5]]
-    : n === 5 ? [[-11, -4], [0, -6], [11, -4], [-6, 5], [6, 5]] : [[-12, -4], [0, -6], [12, -4], [-12, 5], [0, 6], [12, 5]];
-  const pl = enPlato.map((x, k) => { const w = x.sp.g[0].length; return {...x, x:Math.round(cx + pos[k][0] - w / 2), y:Math.round(cy + pos[k][1] - w / 2)}; });
-  vis.forEach((x, k) => pl.push({...x, x:74, y:1 + k * 17}));
-  pl.slice().sort((a, b) => (a.y + a.sp.g.length) - (b.y + b.sp.g.length)).forEach(p => p.sp.g.forEach((r, y) => r.forEach((c, x) => { const X = p.x + x, Y = p.y + y; if (c && X >= 0 && X < PX_W && Y >= 0 && Y < PX_H) g[Y][X] = c; })));
-  const nums = pl.map(p => { const w = p.sp.g[0].length, b = [p.num].concat(p.extra || []);
-    return b.map((nn, k) => `<g class="px-n"><rect x="${p.x + w - 5 - k * 6}" y="${p.y + w - 4}" width="5" height="5" rx="1"/><text x="${p.x + w - 2.5 - k * 6}" y="${p.y + w - .4}" text-anchor="middle">${nn}</text></g>`).join(''); }).join('');
-  const mas = lado.length - vis.length;
-  return `<div class="px-mesa">${pxSvg(g, nums, 'px-plato')}${mas > 0 ? `<span class="px-mas">+${mas}</span>` : ''}</div>`;
-}
-
-
-function pxGrupos(items){ // [{rec?, q?, l:[{k:'a', id, q}]}]: las comidas se abren en sus alimentos (a su número de raciones)
-  const out = [];
-  (items || []).forEach(it => {
-    if (it.k === 'r'){ const r = coRec(it.id); if (!r) return; const f = (numES(it.q) || 0) / (numES(r.rac) || 1);
-      out.push({rec:r.n || 'Comida', q:it.q, l:(r.items || []).filter(x => x.k !== 'r').map(x => ({k:'a', id:x.id, q:(numES(x.q) || 0) * f}))}); }
-    else if (it.k === 'a') out.push({l:[{k:'a', id:it.id, q:numES(it.q) || 0}]});
-  });
-  return out;
-}
-function pxTomaCard(d, t, D, i){
-  const reg = D[t.id], {plan} = coPlanDe(d, t.id), items = reg || (plan ? plan.items : []), est = reg ? 'reg' : plan ? 'pl' : 'vac';
-  const grupos = pxGrupos(items); let num = 0; const lista = [];
-  const fila = (nm, sub, kcal, n, ico, cls = '') => `<div class="px-li ${cls}">${n ? `<i class="px-num">${n}</i>` : ''}<span class="px-ico">${pxSvg(ico, '', 'px-mini')}</span><span class="px-nm"><b>${esc(nm)}</b><small>${sub}</small></span><em>${kcal}</em></div>`;
-  const ley = grupos.map(gr => {
-    const it = gr.l.map(x => { const a = coAli(x.id), n = a ? a.n : '(borrado)'; return {x, a, n, m:coMacrosItem(x)}; });
-    if (gr.rec){ num++; const ings = it.map(v => ({n:v.n, q:v.x.q})); lista.push({n:gr.rec, num, rec:1, ings}); const kc = it.reduce((s, v) => s + v.m.kcal, 0);
-      return fila(gr.rec, `${fmtQ(gr.q)} rac. · ${it.length} ingrediente${it.length === 1 ? '' : 's'}`, fmtNum(kc) + ' kcal', num, pxSpriteRec(gr.rec, ings).g)
-        + `<div class="px-recl">${it.map(v => fila(v.n, `${fmtQ(Math.round(v.x.q * 10) / 10)} ${coU(v.a)}`, fmtNum(v.m.kcal) + ' kcal', 0, pxSprite(v.n).g, 'sub')).join('')}</div>`; }
-    return it.map(v => { num++; lista.push({n:v.n, num}); return fila(v.n, `${fmtQ(Math.round(v.x.q * 10) / 10)} ${coU(v.a)}`, fmtNum(v.m.kcal) + ' kcal', num, pxSprite(v.n).g); }).join(''); }).join('');
-  const tot = coTotal(items), hr = coHoraDe(d, t.id);
-  return `<div class="px-toma ${est}">
-    <div class="px-esc">
-      <div class="px-h"><b>${esc(t.n)}</b>${hr.h ? `<span class="px-hr">${ic('clock')}${hr.h}</span>` : ''}<span class="co-badge ${est}">${reg ? '✓ Apuntado' : plan ? esc(plan.n || 'Planificado') : 'Vacío'}</span></div>
-      ${pxPlato(lista, i)}
-    </div>
-    <div class="px-leyc">${lista.length ? `<div class="px-ley">${ley}</div><div class="px-tot"><b>${fmtNum(tot.kcal)} kcal</b><span>P ${fmtNum(tot.p)} · CH ${fmtNum(tot.c)} · G ${fmtNum(tot.g)} g</span></div>`
-      : `<p class="px-vacio">Plato vacío: elige un plan o apunta lo comido en la vista de lista.</p>`}</div>
-  </div>`;
-}
-function viewDiarioPixel(d){
-  const C = S.comida, D = C.diario[d] || {}, obj = etapaObj(etapaDe(d), d);
-  return `<div class="px-dia"><span>🍽️ ${C.tomas.length} toma${C.tomas.length === 1 ? '' : 's'}</span><b>${fmtNum((coPrevisto(d) || CZ()).kcal)} kcal</b>${obj ? `<small>de ${fmtNum(obj.kcal)} objetivo</small>` : ''}</div>
-    <div class="px-tomas">${C.tomas.map((t, i) => pxTomaCard(d, t, D, i)).join('')}</div>`;
-}
-
 /* ---- Pestaña Planes ---- */
 function viewPlanes(){
   const C = S.comida, hoy = TODAY(), wAct = coSemana(hoy);
   const zona = ['semana', 'planes', 'comidas', 'alimentos'].includes(S.ui.coPl) ? S.ui.coPl : 'planes';
-  const row = (act, id, b, s, r = '', k = '', n = '') => `<button class="hl-row co-row" data-act="${act}" data-id="${id}"${n ? ` data-n="${esc(n.toLowerCase())}"` : ''}>${k ? coK(k) : ''}<div><b>${b}</b><small>${s}</small></div>${r}${ic('chev')}</button>`;
+  const row = (act, id, b, s, r = '', k = '', n = '') => `<button class="hl-row co-row" data-act="${act}" data-id="${id}"${n ? ` data-n="${esc(n.toLowerCase())}"` : ''}>${k === 'a' || k === 'r' ? coSprId(k, id) : k ? coK(k) : ''}<div><b>${b}</b><small>${s}</small></div>${r}${ic('chev')}</button>`;
   const lista = (l, vacio) => l.length ? `<div class="hl-list">${l.join('')}</div>` : `<div class="empty" style="margin-top:4px">${vacio}</div>`;
   const prox = Array.from({length:7}, (_, i) => iso(addDays(parseISO(hoy), i))).map(d => {
     const t = coPrevisto(d), o = etapaObj(etapaDe(d), d), np = C.tomas.filter(x => coPlanDe(d, x.id).plan || (C.diario[d] || {})[x.id]).length;
@@ -5267,7 +5167,7 @@ function coPicker(dest){
     ${tabs.length > 1 ? `<div class="co-zonas co-pk-tabs">${tabs.map(([k, n]) => `<button class="co-zona ${tab === k ? 'on' : ''}" data-act="coPickTab" data-v="${k}">${coK(k, 'sm')}<b>${n}</b><small>${cnt[k]}</small></button>`).join('')}</div>` : ''}
     <p class="muted small co-pk-ay">${ayuda}</p>
     <input class="co-busca" id="coBusca" placeholder="Buscar ${{a:'alimento', r:'comida', p:'plan'}[tab]}…" autocomplete="off">
-    <div class="hl-list co-pk-l">${l.map(x => `<button class="hl-row co-pk" data-act="coPickIt" data-k="${tab}" data-id="${x.id}" data-n="${esc((x.n || '').toLowerCase())}">${coK(tab)}<div><b>${esc(x.n || 'Sin nombre')}</b><small>${x.s}</small></div><span class="co-pk-add">${ic('plus')}</span></button>`).join('') || `<p class="hint">${tab === 'a' ? 'Aún no hay alimentos: crea el primero.' : tab === 'r' ? 'Aún no hay comidas: créalas en Biblioteca → Comidas.' : 'Aún no hay planes: créalos en la Biblioteca.'}</p>`}</div>
+    <div class="hl-list co-pk-l">${l.map(x => `<button class="hl-row co-pk" data-act="coPickIt" data-k="${tab}" data-id="${x.id}" data-n="${esc((x.n || '').toLowerCase())}">${tab === 'p' ? coK(tab) : coSprId(tab, x.id)}<div><b>${esc(x.n || 'Sin nombre')}</b><small>${x.s}</small></div><span class="co-pk-add">${ic('plus')}</span></button>`).join('') || `<p class="hint">${tab === 'a' ? 'Aún no hay alimentos: crea el primero.' : tab === 'r' ? 'Aún no hay comidas: créalas en Biblioteca → Comidas.' : 'Aún no hay planes: créalos en la Biblioteca.'}</p>`}</div>
     <div class="row-btns" style="margin-top:12px">${nuevo}</div>`, 'co-pick');
 }
 function coEdLeer(){ // del formulario abierto al borrador
@@ -5327,7 +5227,7 @@ function coEdTot(){
 const coPaso = it => it.k === 'r' ? .5 : (x => x && x.u === 'ud' ? 1 : (numES(it.q) || 0) < 30 ? 5 : 10)(coAli(it.id));
 function coEdFila(it, i){
   const m = coMacrosItem(it), fx = coFijo(it);
-  return `<div class="co-eit" data-i="${i}"><div class="co-eit-h">${coK(it.k, 'sm')}<span class="co-n">${esc(coNombre(it))}</span>${coEd.tipo === 'plan' && it.k === 'a' ? `<button type="button" class="co-fj ${fx ? '' : 'on'}" data-act="coEdFijo" data-i="${i}" aria-pressed="${fx}">${fx ? 'Fijo' : 'Se ajusta'}</button>` : ''}<button class="co-x" data-act="coEdQuitar" data-i="${i}" aria-label="Quitar">${ic('x')}</button></div>
+  return `<div class="co-eit" data-i="${i}"><div class="co-eit-h">${coKit(it, 'sm')}<span class="co-n">${esc(coNombre(it))}</span>${coEd.tipo === 'plan' && it.k === 'a' ? `<button type="button" class="co-fj ${fx ? '' : 'on'}" data-act="coEdFijo" data-i="${i}" aria-pressed="${fx}">${fx ? 'Fijo' : 'Se ajusta'}</button>` : ''}<button class="co-x" data-act="coEdQuitar" data-i="${i}" aria-label="Quitar">${ic('x')}</button></div>
     <div class="co-eit-q"><button class="co-st" data-act="coEdPaso" data-i="${i}" data-v="-1" aria-label="Menos">−</button><input class="co-q" inputmode="decimal" enterkeyhint="done" value="${fmtQ(it.q)}" data-coq="ed" data-i="${i}" aria-label="Cantidad de ${esc(coNombre(it))}"><span class="co-u">${coUnidad(it)}</span><button class="co-st" data-act="coEdPaso" data-i="${i}" data-v="1" aria-label="Más">+</button>
       <small class="co-eit-m">${fmtNum(m.kcal)} kcal · P ${fmtNum(m.p)} · CH ${fmtNum(m.c)} · G ${fmtNum(m.g)}</small></div></div>`;
 }
@@ -5710,7 +5610,6 @@ const COMIDA_ACTS = {
     if ($('#slSh')) s.hecho = $('#slSh').checked; if ($('#slSn')) s.nota = $('#slSn').value.trim();
     const tk = s.tipo !== 'espera' && s.tid && task(s.tid); if (tk) salaFechar(tk, s.ini, s.fin); save(); closeSheet(); render(); toast('Sesión guardada'); },
   salaSesBorrar(el){ if (!confirm('¿Eliminar esta sesión? Su tiempo deja de contar en la semana.')) return; const D = salaD(); D.ses = (D.ses || []).filter(x => x.id !== el.dataset.id); save(); closeSheet(); render(); toast('Sesión eliminada'); },
-  coVista(el){ S.ui.coVista = el.dataset.v; save(); render(); },
   ftPoseF(el){ S.ui.ftPose = el.dataset.v; S.ui.ftA = S.ui.ftB = ''; render(); },
   ftModo(el){ S.ui.ftModo = el.dataset.v; render(); },
   ftVer(el){ ftHoja(el.dataset.id); },
