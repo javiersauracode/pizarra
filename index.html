@@ -41,8 +41,10 @@ p{margin:6px 0}
   padding:calc(16px + env(safe-area-inset-top)) 12px calc(24px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));display:flex;flex-direction:column;gap:2px}
 #scrim{display:none}
 @media (max-width:899px){
-  #side{position:fixed;left:0;top:0;bottom:0;z-index:70;transform:translateX(-105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 40px rgba(0,0,0,.25);will-change:transform;overscroll-behavior:contain}
+  #side{position:fixed;left:0;top:0;bottom:0;height:auto;max-height:none;z-index:70;transform:translateX(-105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 40px rgba(0,0,0,.25);will-change:transform;overscroll-behavior:contain}
   body.nav-open #side{transform:none}
+  html:has(body.nav-open),body.nav-open{overflow:hidden;overscroll-behavior:none} /* con la barra abierta la página de detrás no se mueve */
+  #scrim{touch-action:none}
   body.nav-open #scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:65}
 }
 #main{flex:1;min-width:0}
@@ -10401,7 +10403,7 @@ function closeSheet(rapido){
     g = null; if (e.touches.length !== 1) return;
     const r = raiz(e.target); if (!r || e.target.closest('input[type=range],canvas')) return;
     if (r.classList.contains('sheet') && innerWidth >= 700) return;
-    if (r.style.transition) return; // ya se está cerrando
+    if (r.style.transition || document.body.classList.contains('nav-open')) return; // ya se está cerrando, o la barra lateral está abierta
     const p = e.touches[0]; g = {r, tg:e.target, sx:p.clientX, sy:p.clientY, on:false, no:false, m:[]};
   }, {passive:true});
   document.addEventListener('touchmove', e => {
@@ -10977,7 +10979,8 @@ function profileForm(p){
 const actions = {
   menu(){ // la barra lateral es independiente: si hay una hoja abierta (o a medio deslizar) se cierra antes de abrirla
     const sh = $('#sheet'); if (sh && sh.classList.contains('open')) closeSheet(true);
-    document.body.classList.toggle('nav-open'); },
+    const abre = !document.body.classList.contains('nav-open'); document.body.classList.toggle('nav-open');
+    if (abre){ const sd = $('#side'); if (sd) sd.scrollTop = 0; } }, // siempre aparece entera, desde arriba
   scrim(){ closeNav(); },
   go(el){ S.ui.view = el.dataset.v; closeNav(); if (S.ui.view !== 'calendario') scrollTo(0, 0); render(); },
   group(el){ const g = el.dataset.g; S.ui.groups[g] = !S.ui.groups[g]; render(); },
