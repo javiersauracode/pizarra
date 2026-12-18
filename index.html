@@ -2137,6 +2137,7 @@ body.kb-on .co-pk-ay{display:none}
 .co-edtot-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
 .co-et{max-width:100%;width:100%;height:40px;padding:0 34px 0 12px;border-radius:11px;border:1px solid var(--line);background:var(--surface2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233D8BFF' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center/16px;-webkit-appearance:none;appearance:none;color:var(--text);font-weight:600;font-size:13.5px;font-family:inherit}
 .co-et:focus{outline:none;border-color:var(--brand)}
+.co-rac-c{display:flex;align-items:center;gap:14px;padding:6px 4px} .co-rac-c input[type=range]{flex:1;min-width:0;height:34px;accent-color:var(--brand);background:none;border:0;padding:0} .co-rac-c output{min-width:46px;height:40px;display:grid;place-items:center;border-radius:11px;background:var(--surface2);border:1px solid var(--line);font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
 .co-zi svg{width:22px;height:22px;vertical-align:-4px;margin-right:8px} .co-zi2{display:grid;place-items:center} .co-zi2 svg{width:22px;height:22px}
 .hl-seg button.ico.on{padding:0 12px}
 .hl-seg button.ico{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:6px;min-width:42px}
@@ -5302,10 +5303,10 @@ function paintCoEd(){
   const E = coEd, o = E.obj, pl = E.tipo === 'plan';
   coHoja(`${coCab(`<span class="co-zi">${coZonaIc(pl ? 'planes' : 'comidas')}</span>` + (pl ? (E.id ? 'Editar toma' : 'Nueva toma') : (E.id ? 'Editar receta' : 'Nueva receta')))}
     <div class="co-sec"><span>1 · Datos</span></div>
-    <div class="fields"><div class="field ${pl ? '' : 'half'}"><label for="coEdN">Nombre</label><input id="coEdN" value="${esc(o.n || '')}" placeholder="${pl ? 'p. ej. Desayuno de avena' : 'p. ej. Tortilla de avena'}" autocomplete="off"></div>
+    <div class="fields"><div class="field"><label for="coEdN">Nombre</label><input id="coEdN" value="${esc(o.n || '')}" placeholder="${pl ? 'p. ej. Desayuno de avena' : 'p. ej. Tortilla de avena'}" autocomplete="off"></div>
       ${pl ? `<div class="field"><label for="coEdT">Tipo de toma</label><select id="coEdT"><option value="">Cualquiera</option>${S.comida.tomas.map(t => `<option value="${t.id}" ${o.toma === t.id ? 'selected' : ''}>${esc(t.n)}</option>`).join('')}</select></div>
         <div class="field"><label for="coEdC">Carpeta</label><select id="coEdC"><option value="">Sin carpeta</option>${coCarps().map(c => `<option value="${c.id}" ${o.carp === c.id ? 'selected' : ''}>📁 ${esc(c.n)}</option>`).join('')}<option value="~nueva">+ Nueva carpeta…</option></select></div>`
-        : `<div class="field half"><label for="coEdR">Raciones que salen</label><input id="coEdR" inputmode="decimal" enterkeyhint="done" value="${fmtQ(o.rac || 1)}"></div>`}</div>
+        : `<div class="field co-rac"><label for="coEdR">Raciones que salen</label><div class="co-rac-c"><input type="range" id="coEdR" min="1" max="${Math.max(20, Math.ceil(numES(o.rac) || 1))}" step="1" value="${Math.max(1, Math.round(numES(o.rac) || 1))}" aria-label="Raciones que salen"><output id="coEdRv">${Math.max(1, Math.round(numES(o.rac) || 1))}</output></div></div>`}</div>
     <div class="co-sec co-sec-ed"><span>2 · ${pl ? 'Qué lleva' : 'Ingredientes'}</span><small>${o.items.length} ${o.items.length === 1 ? 'cosa' : 'cosas'} · toca la cantidad para cambiarla</small></div>
     <div class="co-its co-ed-its">${o.items.map(coEdFila).join('') || `<p class="hint">Aún vacío. Añade ${pl ? 'alimentos o recetas' : 'alimentos'}.</p>`}</div>
     <button class="co-addbig" data-act="coEdAnadir">${ic('plus')} ${pl ? 'Añadir alimento o receta' : 'Añadir alimento'}</button>
@@ -5459,7 +5460,7 @@ document.addEventListener('input', e => { // cantidades en el editor: los totale
   if (el.dataset && el.dataset.coq === 'ed' && coEd){ const it = coEd.obj.items[+el.dataset.i]; if (!it) return; it.q = numES(el.value) || 0; coEdFilaRepintar(+el.dataset.i); return; }
   if (el.dataset && el.dataset.corep != null && coEd){ const t = coEd.obj[+el.dataset.corep]; if (!t) return; t.rep = Object.assign({}, t.rep, {[el.dataset.m]:numES(el.value) || 0});
     const g = $('#coRepG' + el.dataset.corep); if (g) g.textContent = coRepG(t, coEtObj()); const s = $('#coRepSum'); if (s) s.innerHTML = coRepSuma(); return; }
-  if (el.id === 'coEdR' && coEd){ coEdLeer(); const t = $('#coEdTot'); if (t) t.innerHTML = coEdTot(); return; }
+  if (el.id === 'coEdR' && coEd){ const rv = $('#coEdRv'); if (rv) rv.textContent = el.value; coEdLeer(); const t = $('#coEdTot'); if (t) t.innerHTML = coEdTot(); return; }
   if (el.id === 'coBuscaL'){ const q = el.value.trim().toLowerCase(); document.querySelectorAll('.co-lst .co-row').forEach(r => { r.style.display = !q || (r.dataset.n || '').includes(q) ? '' : 'none'; }); return; }
   if (el.id === 'coBusca'){ const q = el.value.trim().toLowerCase(); document.querySelectorAll('.co-pk-l .co-pk').forEach(r => { r.style.display = !q || r.dataset.n.includes(q) ? '' : 'none'; });
     document.querySelectorAll('.co-pk-l .co-grp').forEach(g => { let n = g.nextElementSibling, v = false; while (n && !n.classList.contains('co-grp')){ if (n.style.display !== 'none') v = true; n = n.nextElementSibling; } g.style.display = v ? '' : 'none'; }); return; }
