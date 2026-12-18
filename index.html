@@ -4703,6 +4703,8 @@ const etapaObj = (m, d) => { if (!m) return null; const x = etapaAlt(m, d) || m;
 const ALT_DIAS = [['', 'No: todos los días igual'], ['67', 'Sábado y domingo'], ['567', 'Viernes a domingo'], ['6', 'Solo sábado'], ['7', 'Solo domingo'], ['12345', 'Lunes a viernes']];
 const altTxt = a => a && a.dias ? `${(ALT_DIAS.find(x => x[0] === String(a.dias)) || [, 'Días ' + a.dias])[1]}: ${fmtNum(Number(a.kcal) || macroKcal(a))} kcal · CH ${fmtNum(a.ch)} · P ${fmtNum(a.p)} · G ${fmtNum(a.g)}` : '';
 const coDentro = (v, o) => o > 0 && Math.abs(v / o - 1) <= .05;
+/* REGLA ÚNICA: un día cumple las macros si sus kcal están dentro del ±5 % del objetivo. La proteína, los hidratos y las grasas ya no deciden. */
+const coKcalOk = (t, o) => !!(o && o.kcal && t && coDentro(t.kcal || 0, o.kcal));
 /* Reparto por toma (09-12-2026): cada toma lleva el % del día de P, CH y G (toma.rep = {p, c, g}); su objetivo sale de la
    etapa de macros, así que se ajusta solo al cambiar de etapa. Las kcal salen de esas macros, en la proporción de la etapa.
    Una opción (plan de esa toma) «encaja» si sus kcal y su proteína están cerca del objetivo de la toma: ±10 % (mín. 40 kcal
@@ -4715,10 +4717,11 @@ function coTomaObj(t, o){
   return {p, c, g, kcal:mk && o.kcal ? o.kcal * (p * 4 + c * 4 + g * 9) / mk : p * 4 + c * 4 + g * 9};
 }
 const coCerca = (v, o, k) => o > 0 && Math.abs(v - o) <= Math.max(o * .1, k === 'kcal' ? 40 : 4);
-const coEncaja = (t, o) => !!o && coCerca(t.kcal, o.kcal, 'kcal') && (!o.p || coCerca(t.p, o.p, 'p'));
+const coEncaja = (t, o) => !!o && coCerca(t.kcal, o.kcal, 'kcal'); // una opción encaja en su toma solo por las kcal (±10 %, mín. 40)
 const coObjTxt = o => `${fmtNum(o.kcal)} kcal · P ${fmtNum(o.p)} · CH ${fmtNum(o.c)} · G ${fmtNum(o.g)}`;
-function coLineaT(t, o){ // total de una toma frente a su objetivo: en verde lo que está cerca
-  const v = (k, l) => `<span class="${o && o[k] ? (coCerca(t[k], o[k], k) ? 'ok' : 'off') : ''}">${l} ${fmtNum(t[k])}</span>`;
+function coLineaT(t, o){ // total de una toma frente a su objetivo: si las kcal están cerca, los 4 en verde
+  const ok = !!(o && o.kcal && coCerca(t.kcal, o.kcal, 'kcal'));
+  const v = (k, l) => `<span class="${o && o.kcal ? (ok ? 'ok' : k === 'kcal' ? 'off' : '') : ''}">${l} ${fmtNum(t[k])}</span>`;
   return `<span class="co-lin">${v('kcal', 'kcal')}${v('p', 'P')}${v('c', 'CH')}${v('g', 'G')}</span>`;
 }
 const coPlanTomaObj = (p, o) => p && p.toma ? coTomaObj(coToma(p.toma), o) : null;
@@ -4727,23 +4730,25 @@ const coEncajaTag = (p, o) => { const to = coPlanTomaObj(p, o); return to ? (coE
    objetivo en amarillo, y lo que falta o sobra según lo previsto. Modo «plan»: lo del plan y su % del día de la etapa. */
 function coBarras({com, prev, obj, modo = 'dia'}){
   const F = [['kcal', 'Kcal', ''], ['p', 'P', ' g'], ['c', 'CH', ' g'], ['g', 'G', ' g']];
+  const kok = !!(obj && obj.kcal && (modo === 'toma' ? coCerca(prev ? prev.kcal : 0, obj.kcal, 'kcal') : coDentro(prev ? prev.kcal : com ? com.kcal : 0, obj.kcal)));
   return `<div class="co-bars">${F.map(([k, l, u]) => {
     const o = obj ? obj[k] : 0, c = com ? com[k] : 0, pv = prev ? prev[k] : 0;
     const mx = modo === 'plan' ? Math.max(o, pv, 1) : Math.max(o * 1.12, c, pv, 1), pc = v => Math.min(100, v / mx * 100).toFixed(1);
     let txt, q = '';
     if (modo === 'plan'){ txt = fmtNum(pv) + u; if (o) q = `<q>${Math.round(pv / o * 100)} % del día</q>`; }
     else if (modo === 'toma'){ txt = `${fmtNum(pv)}${o ? ' / ' + fmtNum(o) : ''}${u}`;
-      if (o){ const r = o - pv, ok = coCerca(pv, o, k); q = `<q class="${ok ? 'ok' : 'off'}">${ok ? '✓' : (r > 0 ? 'faltan ' : 'sobran ') + fmtNum(Math.abs(r))}</q>`; } }
+      if (o){ const r = o - pv; q = `<q class="${kok ? 'ok' : k === 'kcal' ? 'off' : ''}">${kok ? '✓' : (r > 0 ? 'faltan ' : 'sobran ') + fmtNum(Math.abs(r))}</q>`; } }
     else {
       txt = `${fmtNum(com ? c : pv)}${o ? ' / ' + fmtNum(o) : ''}${u}`;
-      if (o){ const base = prev ? pv : c, r = o - base, ok = coDentro(base, o);
-        q = `<q class="${ok ? 'ok' : 'off'}">${ok ? '✓' : (r > 0 ? 'faltan ' : 'sobran ') + fmtNum(Math.abs(r))}${prev && com ? ' con el plan' : ''}</q>`; }
+      if (o){ const base = prev ? pv : c, r = o - base;
+        q = `<q class="${kok ? 'ok' : k === 'kcal' ? 'off' : ''}">${kok ? '✓' : (r > 0 ? 'faltan ' : 'sobran ') + fmtNum(Math.abs(r))}${prev && com ? ' con el plan' : ''}</q>`; }
     }
     return `<div class="co-bar"><span>${l}</span><i>${prev ? `<em class="${modo === 'toma' ? 'bco' : 'bpv'}" style="width:${pc(pv)}%"></em>` : ''}${com ? `<em class="bco" style="width:${pc(c)}%"></em>` : ''}${o && modo !== 'plan' ? `<b class="bob" style="left:${pc(o)}%"></b>` : ''}</i><small>${txt}${q}</small></div>`;
   }).join('')}</div>`;
 }
-function coLinea(t, o){ // resumen de un día en una línea, en verde lo que cae dentro del ±5 % de la etapa
-  const v = (k, l) => `<span class="${o && o[k] ? (coDentro(t[k], o[k]) ? 'ok' : 'off') : ''}">${l} ${fmtNum(t[k])}</span>`;
+function coLinea(t, o){ // resumen de un día en una línea: si las kcal caen dentro del ±5 % de la etapa, los 4 en verde
+  const ok = coKcalOk(t, o);
+  const v = (k, l) => `<span class="${o && o.kcal ? (ok ? 'ok' : k === 'kcal' ? 'off' : '') : ''}">${l} ${fmtNum(t[k])}</span>`;
   return `<span class="co-lin">${v('kcal', 'kcal')}${v('p', 'P')}${v('c', 'CH')}${v('g', 'G')}</span>`;
 }
 
@@ -4782,7 +4787,7 @@ function nutriSemanaCard(){
     const v = w.com[k], ob = o ? o[k] : 0, an = ob ? Math.min(100, v / ob * 80) : Math.min(100, v ? 80 : 0);
     return `<div><span>${l}</span><i class="ci-obj-i">${ob ? '<u></u>' : ''}<em style="width:${an.toFixed(1)}%;background:${col}"></em></i><b>${fmtKcal(v)}<small>${ob ? ' / ' + fmtKcal(ob) : ''}${u}</small></b></div>`; }).join('');
   const tile = (k, l) => { if (!o || !o[k]) return `<div class="et-tile off"><small>${l}</small><b>–</b><em>sin objetivo</em></div>`;
-    const pc = w.com[k] / o[k] * 100, d = w.com[k] - o[k], cls = Math.abs(pc - 100) <= 5 ? 'ok' : 'mw';
+    const pc = w.com[k] / o[k] * 100, d = w.com[k] - o[k], cls = coDentro(w.com.kcal, o.kcal) ? 'ok' : k === 'kcal' ? 'mw' : '';
     return `<div class="et-tile ${cls}"><small>${l}</small><b>${Math.round(pc)} %</b><em>${d >= 0 ? '+' : '−'}${fmtKcal(Math.abs(d))}${k === 'kcal' ? ' kcal' : ' g'}/día</em></div>`; };
   return `<div class="ci-card" style="--bc:#2F80ED">
     <div class="ci-h"><span class="et-dot"></span>
@@ -4798,10 +4803,10 @@ function coMediaSemanaHTML(){
     ${coBarras({com:w.com, obj:w.obj})}
     <p class="muted small" style="margin:6px 0 0">Media diaria de lo comido frente a la media de tus objetivos esos días (cuenta cada día con su etapa y, si los tiene, con las macros de su día de la semana).</p></div>`;
 }
-/* Calendario para elegir el día del Diario (18-12-2026): el mes en una rejilla. Verde = día con kcal y proteína dentro del ±5 % de su etapa;
+/* Calendario para elegir el día del Diario (18-12-2026): el mes en una rejilla. Verde = día con las kcal dentro del ±5 % de su etapa;
    azul apagado = el día que estás viendo; azul vivo = el día al que vas (se elige tocando y se confirma abajo); anillo = hoy. */
 let coCal = null;
-const coCumple = d => { const com = coComido(d), o = etapaObj(etapaDe(d), d); return !!(com && com.kcal > 0 && o && coDentro(com.kcal, o.kcal) && (!o.p || coDentro(com.p, o.p))); };
+const coCumple = d => { const com = coComido(d); return !!(com && com.kcal > 0 && coKcalOk(com, etapaObj(etapaDe(d), d))); };
 function coCalHoja(){
   const hoy = TODAY(), [Y, M] = coCal.mes.split('-').map(Number), n = new Date(Y, M, 0).getDate(), pre = (new Date(Y, M - 1, 1).getDay() + 6) % 7;
   const nom = new Date(Y, M - 1, 1).toLocaleDateString('es-ES', {month:'long', year:'numeric'});
