@@ -2109,6 +2109,10 @@ body.kb-on .co-pk-ay{display:none}
 .co-pleg{margin-top:10px;padding:10px 6px 8px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
 .co-pleg-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:6px;justify-items:center}
 .co-pleg + .co-toma{margin-top:8px}
+.co-cuad.abierta>span{border-color:transparent;background:color-mix(in srgb,#F2C94C 10%,var(--surface2))} .co-cuad.abierta{color:var(--text)}
+.co-giro{position:absolute;inset:0;width:100%;width:100%!important;height:100%!important;opacity:1!important;filter:none!important;fill:none;stroke:#F2C94C;stroke-width:2.2;stroke-dasharray:7 5;stroke-linecap:round;animation:coGiro 1.2s linear infinite;pointer-events:none}
+@keyframes coGiro{to{stroke-dashoffset:-12}}
+@media (prefers-reduced-motion:reduce){.co-giro{animation:none}}
 .co-mini{padding:9px 12px 9px} .co-mini .hl-card-h{margin-bottom:4px} .co-mini .co-bars{gap:5px;margin:2px 0 0} .co-mini .co-bar i{height:7px} .co-mini .co-bar small{margin-top:1px;font-size:11.5px} .co-mini .co-leg{margin:6px 0 0;gap:10px;font-size:10.5px} .co-mini .co-sp{margin-top:8px;padding-top:6px}
 .co-fecha.hoy{background:color-mix(in srgb,var(--brand) 16%,var(--surface));border-color:var(--brand)} .co-fecha.hoy b{color:var(--brand);display:inline}
 .co-fecha em{display:inline-block;margin-right:7px;padding:2px 7px;border-radius:7px;background:var(--brand);color:#fff;font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.06em;vertical-align:1px}
@@ -4798,7 +4802,9 @@ function coTomaTipo(t){
 const coTomaIc = t => { const [c, p] = CO_TIC[coTomaTipo(t)]; return `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`; };
 function coTomasHTML(d, D, obj){
   const L = S.comida.tomas, pl = L.filter(t => !coSelOn && (coPleg.has(d + '|' + t.id) ? coPleg.get(d + '|' + t.id) : true));
-  return (pl.length ? `<div class="co-pleg"><div class="co-pleg-g">${pl.map(t => `<button type="button" class="co-cuad ${(D[t.id] || []).length ? '' : 'pend'}" data-act="coAbrir" data-d="${d}" data-t="${t.id}" aria-label="${esc(t.n)}, ${(D[t.id] || []).length ? 'comido' : 'sin marcar'}. Desplegar"><span>${coTomaIc(t)}${(D[t.id] || []).length ? `<i>${ic('check')}</i>` : ''}</span><small>${esc(t.n)}</small></button>`).join('')}</div></div>` : '')
+  const cuad = t => { const ab = !pl.includes(t), n = (D[t.id] || []).length;
+    return `<button type="button" class="co-cuad ${n ? '' : 'pend'} ${ab ? 'abierta' : ''}" data-act="${ab ? 'coPlegar' : 'coAbrir'}" data-d="${d}" data-t="${t.id}" aria-label="${esc(t.n)}, ${n ? 'comido' : 'sin marcar'}. ${ab ? 'Plegar' : 'Desplegar'}"><span>${coTomaIc(t)}${n ? `<i>${ic('check')}</i>` : ''}${ab ? '<svg class="co-giro" viewBox="0 0 58 58" aria-hidden="true"><rect x="1.500" y="1.500" width="55" height="55" rx="15"/></svg>' : ''}</span><small>${esc(t.n)}</small></button>`; };
+  return (!coSelOn ? `<div class="co-pleg"><div class="co-pleg-g">${L.map(cuad).join('')}</div></div>` : '')
     + L.filter(t => !pl.includes(t)).map(t => coTomaCard(d, t, D, obj)).join('');
 }
 function coTomaCard(d, t, D, obj){
