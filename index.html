@@ -2168,6 +2168,14 @@ body.kb-on .co-pk-ay{display:none}
 .co-mrow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;align-items:center;gap:8px;padding:3px 0;font-size:12.5px}
 .co-mrow>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text)} .co-mrow b{font-weight:700;font-variant-numeric:tabular-nums;color:var(--text)} .co-mrow b small{font-weight:500;color:var(--muted);font-size:11px}
 .co-mbar{height:7px;border-radius:4px;background:var(--surface);overflow:hidden;border:1px solid var(--line)} .co-mbar em{display:block;height:100%;border-radius:3px;background:var(--brand)} .co-mbar em.ok{background:var(--ok,#3FBF7F)} .co-mbar em.mid{background:#F2A93B} .co-mbar em.bajo{background:#E5675B}
+.nu-mets{display:flex;gap:6px;margin:2px 0 10px}
+.nu-m{flex:1 1 0;min-width:0;padding:6px 9px;border-radius:11px;background:var(--surface2);border:1px solid var(--line);line-height:1.15} .nu-m small{display:block;font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .nu-m b{display:block;font-size:15px;font-variant-numeric:tabular-nums} .nu-m b i{font-style:normal;font-size:11px;font-weight:600;color:var(--muted)} .nu-m.ok b{color:var(--ok,#3FBF7F)} .nu-m.off b{color:#F2A93B} .nu-m[data-act]{cursor:pointer}
+.co-s7{padding:8px 12px 10px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.co-s7r{display:grid;grid-template-columns:34px minmax(0,1fr) auto 40px;align-items:center;gap:8px;padding:4px 0;font-size:13px} .co-s7r>span:first-child{font-weight:700;color:var(--muted);font-size:12px} .co-s7r b{font-variant-numeric:tabular-nums;font-size:13px} .co-s7r b small{font-weight:500;color:var(--muted);font-size:11px} .co-s7p{text-align:right;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums} .co-s7p.ok{color:var(--ok,#3FBF7F);font-weight:700}
+.co-s7 .co-mic{background:none;border:0;border-top:1px solid var(--line);border-radius:0;margin-top:6px;padding:0}
+.co-mxho{position:relative;margin-left:0;flex:none;overflow:hidden;cursor:pointer;padding:3px 9px;font-size:12.5px} .co-mxho svg{width:13px;height:13px} .co-mxho input{position:absolute;inset:0;width:100%!important;height:100%;min-height:0;opacity:0;font-size:16px;cursor:pointer}
+.co-alt{margin-top:14px}
+.co-rep i{font-style:normal;color:var(--muted);font-size:11px}
 .co-edtot{margin-top:14px;font-size:13px;color:var(--muted);line-height:1.6}
 .co-edtot b{color:var(--text)}
 .co-edtot-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
@@ -3715,7 +3723,7 @@ const MC_DEF = {ch:'#8EC5F4', p:'#3D8BE0', g:'#16457F'};   // CH, P y G por defe
 const mcParts = () => { const c = Object.assign({}, MC_DEF, S && S.macroCols || {}); return [['ch', 'CH', 4, c.ch], ['p', 'P', 4, c.p], ['g', 'G', 9, c.g]]; };
 function macroPeriods(){ // ordenadas por fecha; cada una dura hasta el día antes de la siguiente
   const ms = S.health.macros.slice().sort((x, y) => x.from.localeCompare(y.from));
-  return ms.map((m, i) => ({...m, color:m.color || macroBlue(i, ms.length), // color elegido o azules automáticos
+  return ms.map((m, i) => ({...m, color:macroBlue(i, ms.length), // siempre los azules automáticos (ya no se elige color)
     next:ms[i + 1] ? ms[i + 1].from : '', to:ms[i + 1] ? iso(addDays(parseISO(ms[i + 1].from), -1)) : ''}));
 }
 const macroKcal = m => (Number(m.ch) || 0) * 4 + (Number(m.p) || 0) * 4 + (Number(m.g) || 0) * 9;
@@ -3879,12 +3887,10 @@ function etapaCard(m, ctx){
   const razon = m.reason || m.note;
   return `<div class="et-card ${cur ? 'cur' : ''}" data-act="macroEdit" data-id="${esc(m.id)}" style="--bc:${m.color}">
     <div class="et-h"><span class="et-dot"></span>
-      <div class="et-t"><b>${fmtShort(m.from)} → ${m.to ? fmtShort(m.to) : 'hoy'}</b>
-        <small>${o.ciclo && ctx === 'nu' ? CICLO[o.ciclo.tipo].l + ' · ' : ''}${!empezada ? 'Empieza más adelante' : `${dur} día${dur === 1 ? '' : 's'}${p ? ` · ${p.days} con comidas registradas` : ''}`}${razon ? ' · ' + esc(razon) : ''}${m.alt && m.alt.dias ? `<br>📅 ${esc(altTxt(m.alt))}` : ''}</small></div>
+      <div class="et-t"><b>${fmtShort(m.from)}</b></div>
       ${cur ? '<span class="et-badge">Actual</span>' : ''}</div>
     <div class="et-body">
       <div class="et-rows">
-        <div class="et-leg"><span class="co"><i></i>Comido de media</span><span class="pl"><i></i>Planificado</span></div>
         ${fila('kcal', 'kcal', '')}${fila('ch', 'CH', ' g')}${fila('p', 'P', ' g')}${fila('g', 'G', ' g')}
       </div>
       <div class="et-bidw">${bidonMacros(m, `bd-${ctx}-${String(m.id).replace(/[^A-Za-z0-9_-]/g, '')}`)}<small>CH · P · G</small></div>
@@ -4488,7 +4494,7 @@ function nutriEtapas(){
   const btns = VIS ? '' : `<div class="et-acts">
       <button class="icon-btn et-add" data-act="macroEdit" aria-label="Nuevo plan de macros" title="Nuevo plan de macros">${ic('plus')}</button></div>`;
   const cur = ps[ps.length - 1], ck = cur ? Math.round(macroKcal(cur)) : 0;
-  return `<details class="et-plegable" id="etPleg" ${S.ui.nuEt ? 'open' : ''}><summary><span class="rm-sub">Macros: planificado y comido</span>${ck ? `<em>${fmtKcal(ck)} kcal</em>` : ''}</summary><div class="et-head et-head2">${kcalRecStrip()}${btns}</div>
+  return `<details class="et-plegable" id="etPleg" ${S.ui.nuEt ? 'open' : ''}><summary><span class="rm-sub">Macros: planificado y comido</span>${ck ? `<em>${fmtKcal(ck)} kcal</em>` : ''}</summary><div class="et-head et-head2">${btns}</div>
     ${ps.length ? `<div class="nu-swipe">${ps.map(m => etapaCard(m, 'nu')).join('<span class="et-flecha" aria-hidden="true">' + ic('chev') + '</span>')}</div>`
       : `<div class="empty" style="margin-top:4px"><b>Aún no hay plan de macros</b>Pulsa + para apuntar tus kcal, CH, P y G. Cada vez que las cambies, añade un plan nuevo con su fecha y su razón.</div>`}</details>`;
 }
@@ -4566,17 +4572,15 @@ function viewResumenNu(){
   const g = last ? nuGasto(last) : null, gsp = last ? nuGastoSparky(last) : null, bal = last ? nuBal(last) : null;
   const onReal = H.nuReal !== false, onSp = H.nuSparky !== false;
   const nTools = (onReal ? 1 : 0) + (H.nuBands && H.macros.length ? 1 : 0);
+  const mets = last ? `<div class="nu-mets"><span class="nu-m"><small>${last.d === TODAY() ? 'Hoy' : 'Último día'}</small><b>${fmtKcal(last.kcal)}<i> kcal</i></b></span>${g != null ? `<span class="nu-m" data-act="gastoInfo" role="button" title="Cómo sale tu gasto real"><small>Gasto real ⓘ</small><b>${fmtKcal(g)}</b></span>` : ''}${bal != null ? `<span class="nu-m ${clsObj(bal, last.d, 100)}"><small>Balance</small><b>${fmtBal(bal)}</b></span>` : ''}${gsp != null ? `<span class="nu-m aux"><small>Sparky</small><b>${fmtKcal(gsp)}</b></span>` : ''}</div>`
+    : `<p class="hint" style="margin:0 0 8px">Aún no hay datos de nutrición. ${AND ? 'Conecta tu cuenta de Sparky en el ? de arriba.' : 'Crea el atajo de Sparky (se explica en el ? de arriba) y pulsa «Pegar».'}</p>`;
   return `
-    <div class="hl-hero ax-hero nu-hero">
-      ${last ? `<div class="ax-main"><div class="ax-k">${last.d === TODAY() ? 'Hoy, de momento' : 'Último día · ' + fmtShort(last.d)}</div><div class="hl-big">${fmtKcal(last.kcal)} <small>kcal</small></div><div class="ax-sub">${pcg(last)}</div></div>
-      <div class="nu-chips">${g != null ? `<span class="nu-gchip" data-act="gastoInfo" role="button" title="Cómo sale tu gasto real"><small>Gasto real ⓘ</small><b>${fmtKcal(g)}</b></span>` : ''}${bal != null ? `<span class="${clsObj(bal, last.d, 100)}"><small>Balance</small><b>${fmtBal(bal)}</b></span>` : ''}${gsp != null ? `<span class="aux"><small>Sparky</small><b>${fmtKcal(gsp)}</b></span>` : ''}</div>`
-      : `<div class="ax-main"><div class="hl-big">— <small>kcal</small></div><div class="ax-sub">Aún no hay datos de nutrición. ${AND ? 'Conecta tu cuenta de Sparky en el ? de arriba.' : 'Crea el atajo de Sparky (se explica en el ? de arriba) y pulsa «Pegar».'}</div></div>`}
-    </div>
     <div class="pills" style="padding-top:12px">${[['7', 'Últimos 7 días'], ['30', 'Últimos 30 días'], ['90', 'Últimos 90 días'], ['custom', 'Personalizado']].map(([k, l]) => `<button class="pill ${(H.nutriRange || '30') === k ? 'on' : ''}" data-act="nutriRange" data-v="${k}">${l}</button>`).join('')}</div>
     ${H.nutriRange === 'custom' ? `<div class="hl-custom"><label>Desde<input type="date" id="nuFrom" value="${esc(H.nutriFrom || a)}" max="${TODAY()}"></label><label>Hasta<input type="date" id="nuTo" value="${esc(H.nutriTo || b)}" max="${TODAY()}"></label></div>` : ''}
     <div class="hl-card">
       <div class="hl-card-h"><b>Ingesta y gasto</b><span class="muted small">${fmtShort(a)} – ${fmtShort(b)}</span>
         <button class="btn ghost sm hl-tools-btn" data-act="nutriTools" aria-label="Filtros de la gráfica">${ic('sliders')}${nTools ? `<b>${nTools}</b>` : ''}</button></div>
+      ${mets}
       ${nutriChart(list, a, b)}
     </div>
     ${nutriSemanaCard()}
@@ -5011,22 +5015,12 @@ function coMediaSemana(fin){
    (sin hoy) de kcal, CH, P y G frente a la media de sus objetivos. Barras: lo comido; la marca, el objetivo (al 80 % del ancho). */
 function nutriSemanaCard(){
   const w = coMediaSemana();
-  if (!w) return `<div class="ci-card" style="--bc:#2F80ED"><div class="ci-h"><span class="et-dot"></span><div class="ci-t"><small>Últimos 7 días</small><b>Media de macros</b></div></div><p class="ci-nota">Aún no hay días con comidas en la última semana.</p></div>`;
+  const cab = `<div class="co-zh"><b>ÚLTIMOS 7 DÍAS</b><small>${w ? w.n + '/7' : 0}</small>${w ? `<span class="muted small co-zr">${fmtShort(w.a)} – ${fmtShort(w.b)}</span>` : ''}</div>`;
+  if (!w) return cab + '<div class="empty" style="margin-top:4px"><b>Sin comidas</b>Aún no hay días con comidas en la última semana.</div>';
   const colM = Object.fromEntries(mcParts().map(([k, l, f, c]) => [k, c])), o = w.obj;
-  const filas = [['kcal', 'Kcal', '', '#2F80ED'], ['c', 'CH', ' g', colM.ch], ['p', 'P', ' g', colM.p], ['g', 'G', ' g', colM.g]].map(([k, l, u, col]) => {
-    const v = w.com[k], ob = o ? o[k] : 0, an = ob ? Math.min(100, v / ob * 80) : Math.min(100, v ? 80 : 0);
-    return `<div><span>${l}</span><i class="ci-obj-i">${ob ? '<u></u>' : ''}<em style="width:${an.toFixed(1)}%;background:${col}"></em></i><b>${fmtKcal(v)}<small>${ob ? ' / ' + fmtKcal(ob) : ''}${u}</small></b></div>`; }).join('');
-  const tile = (k, l) => { if (!o || !o[k]) return `<div class="et-tile off"><small>${l}</small><b>–</b><em>sin objetivo</em></div>`;
-    const pc = w.com[k] / o[k] * 100, d = w.com[k] - o[k], cls = coDentro(w.com.kcal, o.kcal) ? 'ok' : k === 'kcal' ? 'mw' : '';
-    return `<div class="et-tile ${cls}"><small>${l}</small><b>${Math.round(pc)} %</b><em>${d >= 0 ? '+' : '−'}${fmtKcal(Math.abs(d))}${k === 'kcal' ? ' kcal' : ' g'}/día</em></div>`; };
-  return `<div class="ci-card" style="--bc:#2F80ED">
-    <div class="ci-h"><span class="et-dot"></span>
-      <div class="ci-t"><small>Últimos 7 días · ${fmtShort(w.a)} – ${fmtShort(w.b)}</small><b>Media de macros</b></div>
-      <span class="ci-obj">${w.n} de 7 días</span></div>
-    <div class="ci-cmp ci-mac">${filas}<small>media diaria de lo comido · la marca es tu objetivo medio (cada día con su etapa y su día de la semana)</small></div>
-    <div class="et-tiles ci-tiles">${tile('kcal', 'Kcal')}${tile('p', 'Proteína')}${tile('c', 'Carbohidratos')}</div>
-    ${coMicSemHTML(w)}
-  </div>`;
+  const fila = ([k, l, u, col]) => { const v = w.com[k], ob = o ? o[k] : 0, pc = ob ? v / ob * 100 : null;
+    return `<div class="co-s7r"><span>${l}</span><i class="co-mbar"><em style="width:${pc != null ? Math.min(100, pc).toFixed(0) : (v ? 100 : 0)}%;background:${col}"></em></i><b>${fmtKcal(v)}<small>${ob ? ' / ' + fmtKcal(ob) : ''}${u}</small></b><span class="co-s7p ${pc != null && Math.abs(pc - 100) <= 5 ? 'ok' : ''}">${pc != null ? Math.round(pc) + ' %' : ''}</span></div>`; };
+  return cab + `<div class="co-s7">${[['kcal', 'Kcal', '', '#2F80ED'], ['c', 'CH', ' g', colM.ch], ['p', 'P', ' g', colM.p], ['g', 'G', ' g', colM.g]].map(fila).join('')}${coMicSemHTML(w)}</div>`;
 }
 function coMediaSemanaHTML(){
   const w = coMediaSemana(); if (!w) return '';
@@ -5576,22 +5570,25 @@ function coSemEditar(id){
 let coMxT = null;
 const coMxRender = () => { clearTimeout(coMxT); coMxT = setTimeout(render, 400); };
 function coMxObj(mid){ return etapaObj(macroPeriods().find(x => x.id === mid) || etapaDe(TODAY())); }
+/* Los repartos se guardan en % del día (así se ajustan solos si cambian las macros del plan) pero aquí se escriben y se ven en gramos. */
+function coMxPlan(){ // las macros del plan de macros que se está editando (lo escrito en el formulario) o, si no, las de su etapa
+  const f = document.querySelector('#sheet form'), box = document.querySelector('.co-mx');
+  const n = nm => { const el = f && f.querySelector('[name="' + nm + '"]'); return el ? numES(String(el.value).replace(/\./g, '')) || 0 : 0; };
+  if (f && f.querySelector('[name="ch"]')){ const c = n('ch'), p = n('p'), g = n('g'); return {kcal:n('kcal') || (c * 4 + p * 4 + g * 9), c, p, g}; }
+  return coMxObj(box ? box.dataset.m : '') || {kcal:0, p:0, c:0, g:0};
+}
+const coMxGr = (t, k, o) => { const v = (numES((t.rep || {})[k]) || 0) * (o[k] || 0) / 100; return v ? fmtQ(Math.round(v * 10) / 10) : ''; };
 function coMxSuma(){
-  const l = S.comida.tomas, s = k => l.reduce((a, t) => a + (numES((t.rep || {})[k]) || 0), 0);
-  return [['p', 'P'], ['c', 'CH'], ['g', 'G']].map(([k, n]) => { const v = Math.round(s(k) * 10) / 10; return `<span class="${Math.abs(v - 100) < .6 ? 'ok' : 'off'}">${n} ${fmtNum(v)} %</span>`; }).join('');
+  const l = S.comida.tomas, o = coMxPlan(), s = k => l.reduce((a, t) => a + (numES((t.rep || {})[k]) || 0), 0) * (o[k] || 0) / 100;
+  return [['p', 'P'], ['c', 'CH'], ['g', 'G']].map(([k, n]) => { const v = Math.round(s(k) * 10) / 10, ob = o[k] || 0; return `<span class="${ob && Math.abs(v - ob) <= Math.max(1, ob * .015) ? 'ok' : 'off'}">${n} ${fmtNum(v)}${ob ? ' / ' + fmtNum(ob) : ''} g</span>`; }).join('');
 }
 function coMxHTML(mid){
-  const C = S.comida, o = coMxObj(mid), ids = (C.etCarp || {})[mid] || [], pin = (i, k, n, t) => `<label><span>${n}</span><input class="co-q" inputmode="decimal" enterkeyhint="done" data-mx="${k}" data-i="${i}" value="${fmtQ((t.rep || {})[k])}" placeholder="0" aria-label="% de ${n} en ${esc(t.n)}"></label>`;
-  const carp = mid ? `<p class="muted small" style="margin:2px 2px 6px">Las que salen al elegir toma durante este plan de macros. Ninguna marcada: salen todas. Las tomas sin carpeta salen siempre.</p>
-      <div class="co-cpe-l">${coCarps().map(c => `<button type="button" class="co-fj ${ids.includes(c.id) ? 'on' : ''}" data-act="coMxCarp" data-et="${mid}" data-id="${c.id}" aria-pressed="${ids.includes(c.id)}">${ids.includes(c.id) ? '✓ ' : ''}${esc(c.n)}</button>`).join('') || '<span class="muted small">Aún no tienes carpetas: crea la primera aquí abajo.</span>'}</div>`
-    : '<p class="muted small" style="margin:2px 2px 6px">Guarda el plan de macros y vuelve a abrirlo para elegir sus carpetas.</p>';
+  const C = S.comida, o = coMxPlan(), ids = (C.etCarp || {})[mid] || [], pin = (i, k, n, t) => `<label><span>${n}</span><input class="co-q" inputmode="decimal" enterkeyhint="done" data-mx="${k}" data-i="${i}" value="${coMxGr(t, k, o)}" placeholder="0" aria-label="Gramos de ${n} en ${esc(t.n)}"><i>g</i></label>`;
+  const carp = mid ? `<div class="co-cpe-l">${coCarps().map(c => `<button type="button" class="co-fj ${ids.includes(c.id) ? 'on' : ''}" data-act="coMxCarp" data-et="${mid}" data-id="${c.id}" aria-pressed="${ids.includes(c.id)}">${ids.includes(c.id) ? '✓ ' : ''}${esc(c.n)}</button>`).join('') || '<span class="muted small">Sin carpetas (créalas con el + de Tomas)</span>'}</div>`
+    : '<span class="muted small">Guarda el plan y ábrelo para elegir sus carpetas</span>';
   return `<div class="co-sec"><span>Carpetas de tomas</span></div>${carp}
-    <details class="co-otras co-mxd"><summary><span>Crear, renombrar o borrar carpetas</span></summary><div class="co-mxd-b">
-      ${coCarps().map(c => { const n = C.planes.filter(p => p.carp === c.id).length; return `<div class="co-cp"><input value="${esc(c.n)}" data-cocarp="${c.id}" aria-label="Nombre de la carpeta"><small>${n} toma${n === 1 ? '' : 's'}</small><button type="button" class="co-x" data-act="coCarpQuitar" data-id="${c.id}" aria-label="Borrar carpeta">${ic('x')}</button></div>`; }).join('')}
-      <div class="co-cp"><input id="coMxNc" placeholder="Nueva carpeta" autocomplete="off"><button type="button" class="btn sm" data-act="coMxCarpAdd">${ic('plus')}</button></div></div></details>
     <div class="co-sec"><span>Horas y reparto de macros</span></div>
-    <p class="muted small" style="margin:2px 2px 6px">Hora habitual de cada toma y qué % de P, CH y G del día lleva. Los gramos salen de este plan de macros.</p>
-    <div class="co-mxl">${C.tomas.map((t, i) => `<div class="co-mxr" style="--tc:${coTomaCol(t)}"><div class="co-mxh"><i class="co-gd"></i><input class="co-mxn" value="${esc(t.n)}" data-mx="n" data-i="${i}" aria-label="Nombre de la toma"><input type="time" class="co-mxt" value="${esc(t.hora || '')}" data-mx="hora" data-i="${i}" aria-label="Hora habitual de ${esc(t.n)}"><button type="button" class="co-x" data-act="coMxQuitar" data-i="${i}" aria-label="Quitar toma">${ic('x')}</button></div>
+    <div class="co-mxl">${C.tomas.map((t, i) => `<div class="co-mxr" style="--tc:${coTomaCol(t)}"><div class="co-mxh"><i class="co-gd"></i><input class="co-mxn" value="${esc(t.n)}" data-mx="n" data-i="${i}" aria-label="Nombre de la toma"><label class="co-hora co-mxho ${t.hora ? 'on' : ''}" aria-label="Hora de ${esc(t.n)}">${ic('clock')}<span>${t.hora || 'Hora'}</span><input type="time" value="${esc(t.hora || '')}" data-mx="hora" data-i="${i}"></label><button type="button" class="co-x" data-act="coMxQuitar" data-i="${i}" aria-label="Quitar toma">${ic('x')}</button></div>
       <div class="co-rep">${pin(i, 'p', 'P', t)}${pin(i, 'c', 'CH', t)}${pin(i, 'g', 'G', t)}</div><small class="co-rep-g" id="coMxG${i}">${coRepG(t, o)}</small></div>`).join('')}</div>
     <div class="co-rep-sum"><span class="muted small">Suma del día</span><span id="coMxSum">${coMxSuma()}</span></div>
     <div class="row-btns" style="margin-top:8px"><button type="button" class="btn ghost sm" data-act="coMxToma">${ic('plus')} Toma</button><button type="button" class="btn ghost sm" data-act="coMxIgual">Repartir a partes iguales</button></div>`;
@@ -5600,14 +5597,22 @@ function coMxRepintar(){ const b = document.querySelector('.co-mx'); if (b) b.in
 function coMacExtra(m){ // se añade al formulario del plan de macros, antes de «Guardar»
   const form = document.querySelector('#sheet form'), pie = form && form.querySelector('.sheet-f'); if (!pie) return;
   const b = document.createElement('div'); b.className = 'co-mx'; b.dataset.m = m ? m.id : ''; b.innerHTML = coMxHTML(m ? m.id : ''); pie.before(b);
+  const alt = ['altDias', 'altCh', 'altP', 'altG'].map(k => form.querySelector(`[data-k="${k}"]`)).filter(Boolean);   // «macros distintas» va al final del todo
+  if (alt.length){ const w = document.createElement('div'); w.className = 'fields co-alt'; alt.forEach(x => w.appendChild(x)); pie.before(w); }
 }
+function coMxRefrescar(){ // al cambiar las macros del plan, los gramos de cada toma se recalculan
+  const o = coMxPlan(); S.comida.tomas.forEach((t, i) => { ['p', 'c', 'g'].forEach(k => { const el = document.querySelector('.co-mx [data-mx="' + k + '"][data-i="' + i + '"]'); if (el && document.activeElement !== el) el.value = coMxGr(t, k, o); });
+    const g = $('#coMxG' + i); if (g) g.textContent = coRepG(t, o); }); const s = $('#coMxSum'); if (s) s.innerHTML = coMxSuma(); }
 document.addEventListener('input', e => {
-  const el = e.target, k = el.dataset && el.dataset.mx; if (k == null) return;
+  const el = e.target;
+  if (el.name && ['ch', 'p', 'g', 'kcal'].includes(el.name) && el.closest('#sheet form') && document.querySelector('.co-mx')){ coMxRefrescar(); return; }
+  const k = el.dataset && el.dataset.mx; if (k == null) return;
   const t = S.comida.tomas[+el.dataset.i]; if (!t) return;
-  if (k === 'n') t.n = el.value; else if (k === 'hora'){ if (/^\d\d:\d\d$/.test(el.value)) t.hora = el.value; else delete t.hora; }
-  else t.rep = Object.assign({}, t.rep, {[k]:numES(el.value) || 0});
-  coTocar(); const box = document.querySelector('.co-mx'), o = coMxObj(box ? box.dataset.m : '');
-  const g = $('#coMxG' + el.dataset.i); if (g) g.textContent = coRepG(t, o); const s = $('#coMxSum'); if (s) s.innerHTML = coMxSuma(); coMxRender();
+  const box = document.querySelector('.co-mx'), o = coMxPlan();
+  if (k === 'n') t.n = el.value;
+  else if (k === 'hora'){ if (/^\d\d:\d\d$/.test(el.value)) t.hora = el.value; else delete t.hora; const lab = el.parentNode; lab.querySelector('span').textContent = t.hora || 'Hora'; lab.classList.toggle('on', !!t.hora); }
+  else { const gr = numES(el.value) || 0; t.rep = Object.assign({}, t.rep, {[k]:o[k] > 0 ? Math.round(gr / o[k] * 10000) / 100 : 0}); }
+  coTocar(); const g = $('#coMxG' + el.dataset.i); if (g) g.textContent = coRepG(t, o); const s = $('#coMxSum'); if (s) s.innerHTML = coMxSuma(); coMxRender();
 });
 /* Tomas del día y su reparto: % de la proteína, los hidratos y la grasa del día que va a cada toma, con los gramos de la
    etapa elegida al lado y la suma de cada macro (verde al llegar al 100 %). */
@@ -12021,24 +12026,21 @@ const actions = {
     const base = m || macroPeriods().pop() || {};
     const num = v => { const n = parseFloat(String(v).replace(',', '.')); return isNaN(n) ? 0 : Math.round(n); };
     openForm({title:m ? 'Plan de macros' : 'Nuevo plan de macros',
-      note:'Rigen desde la fecha de cambio hasta el siguiente cambio. Si dejas las kcal vacías, se calculan: CH×4 + P×4 + G×9.<br>El objetivo (volumen, mantenimiento o definición) y su ritmo son los del ciclo en el que empieza la etapa: se fijan en Métricas → Objetivo.',
       values:{altDias:(base.alt && base.alt.dias) || '', altCh:base.alt ? base.alt.ch : '', altP:base.alt ? base.alt.p : '', altG:base.alt ? base.alt.g : '', color:m ? m.color || '' : '', from:m ? m.from : TODAY(), kcal:m ? m.kcal || '' : '', ch:base.ch || '', p:base.p || '', g:base.g || '', reason:m ? m.reason || m.note || '' : '', ritmo:ritmoKcal() != null ? String(ritmoKcal()).replace('.', ',') : ''},
       fields:[{key:'from', label:'Fecha de inicio', type:'date', required:true, half:true}, {key:'kcal', label:'Kcal (opcional)', type:'text', half:true, placeholder:'auto'},
         {key:'ch', label:'CH (g)', type:'text', third:true, placeholder:'250'}, {key:'p', label:'P (g)', type:'text', third:true, placeholder:'180'},
         {key:'g', label:'G (g)', type:'text', third:true, placeholder:'70'},
-        {key:'altDias', label:'Otras macros algunos días de la semana', type:'select', options:ALT_DIAS.map(([v, l]) => ({v, l}))},
-        {key:'altCh', label:'CH esos días (g)', type:'text', third:true, placeholder:'300'}, {key:'altP', label:'P esos días (g)', type:'text', third:true, placeholder:'180'},
-        {key:'altG', label:'G esos días (g)', type:'text', third:true, placeholder:'80'},
         {key:'ritmo', label:'Ritmo deseado para calcular las kcal (% del peso al mes)', type:'text', placeholder:'0,75'},
         {key:'recom', label:'Kcal recomendadas', type:'info', calc:v => kcalRecomHTML(numES(v.ritmo), true)},
         {key:'reason', label:'Razón de subida', type:'textarea', placeholder:'p. ej. El peso no sube: +20 g de CH'},
-        {key:'color', label:'Color de la etapa · si no eliges ninguno, azules automáticos', type:'color'}],
+        {key:'altDias', label:'Otras macros algunos días de la semana', type:'select', options:ALT_DIAS.map(([v, l]) => ({v, l}))},
+        {key:'altCh', label:'CH esos días (g)', type:'text', third:true, placeholder:'300'}, {key:'altP', label:'P esos días (g)', type:'text', third:true, placeholder:'180'},
+        {key:'altG', label:'G esos días (g)', type:'text', third:true, placeholder:'80'}],
       preview: v => { const x = {ch:num(v.ch), p:num(v.p), g:num(v.g)}; const k = num(String(v.kcal).replace(/\./g, '')) || macroKcal(x);
         return `<div class="pv-card"><div class="pv-tag">Macros desde ${v.from ? fmtShort(v.from) : '—'}</div><div style="font-size:24px;font-weight:800;margin:2px 0 6px">${fmtNum(k)} kcal</div>${macroBar(x)}<div class="muted small" style="margin-top:6px">CH ${x.ch} g · P ${x.p} g · G ${x.g} g</div></div>`; },
       onSave: v => {
         const x = {from:v.from, ch:num(v.ch), p:num(v.p), g:num(v.g), reason:v.reason};
-        if (v.color) x.color = v.color;
-        delete x.obj; if (m){ delete m.obj; delete m.rateMin; delete m.rateMax; }
+        delete x.color; delete x.obj; if (m){ delete m.color; delete m.obj; delete m.rateMin; delete m.rateMax; }
         if (numES(v.ritmo) != null) S.health.kcalRate = String(numES(v.ritmo)).replace('.', ',');
         x.kcal = num(String(v.kcal).replace(/\./g, '')) || macroKcal(x);
         if (v.altDias && (num(v.altCh) || num(v.altP) || num(v.altG))){ x.alt = {dias:v.altDias, ch:num(v.altCh), p:num(v.altP), g:num(v.altG)}; x.alt.kcal = macroKcal(x.alt); }
