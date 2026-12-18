@@ -2112,6 +2112,15 @@ body.kb-on .co-pk-ay{display:none}
 .co-selit.on .dn-chk{background:#2F80ED;border-color:#2F80ED;color:#fff}
 .co-selit .co-n small{display:block;color:var(--muted);font-size:12px}
 .co-pie{margin-top:14px}
+.co-zon{padding:8px 4px 6px;margin-top:12px} .co-zon .co-pleg-g{grid-template-columns:repeat(4,1fr)} .co-zon .co-cuad{width:100%;max-width:74px;gap:4px} .co-zon .co-cuad>span{width:46px;height:46px;border-radius:14px} .co-zon .co-cuad>span>svg{width:25px;height:25px}
+.co-zh{display:flex;align-items:center;gap:8px;margin:16px 2px 8px} .co-zh b{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--muted)} .co-zh small{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.co-add{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:10px;border:1px solid var(--line);color:var(--muted);background:none} .co-add svg{width:17px;height:17px} .co-add:active{color:var(--brand);border-color:var(--brand)}
+.co-semc{display:flex;align-items:flex-start;gap:10px;position:relative;padding:12px 40px 12px 14px;margin-top:0}
+.co-semc-n{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px} .co-semc-n small{font-size:11.5px;color:var(--muted)} .co-semc-n b{font-size:16px;line-height:1.25}
+.co-semc-m{display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:1px;flex:none} .co-semc-m b{font-size:17px;font-variant-numeric:tabular-nums} .co-semc-m b em{font-style:normal;font-size:11px;font-weight:600;color:var(--muted)} .co-semc-m span{font-size:11.5px;color:var(--text);font-variant-numeric:tabular-nums} .co-semc-m small{font-size:10.5px;color:var(--muted)}
+.co-semc-e{position:absolute;top:6px;right:6px;width:30px;height:30px;display:grid;place-items:center;color:var(--muted)} .co-semc-e svg{width:16px;height:16px}
+.co-otras{margin-top:14px;border:1px solid var(--line);border-radius:14px;overflow:hidden} .co-otras>summary{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer;list-style:none} .co-otras>summary::-webkit-details-marker{display:none} .co-otras .hl-list{border-top:1px solid var(--line)}
+.sheet.co-vacia{display:none}
 .co-row .i{width:16px;height:16px;color:var(--muted);flex-shrink:0}
 .co-row .et-badge{--bc:var(--brand);margin-left:6px;vertical-align:2px}
 .co-lin{display:flex;flex-wrap:wrap;gap:4px 10px;font-variant-numeric:tabular-nums}
@@ -5127,10 +5136,6 @@ function viewPlanes(){
   const zona = ['semana', 'planes', 'comidas', 'alimentos'].includes(S.ui.coPl) ? S.ui.coPl : 'planes';
   const row = (act, id, b, s, r = '', k = '', n = '') => `<button class="hl-row co-row" data-act="${act}" data-id="${id}"${n ? ` data-n="${esc(n.toLowerCase())}"` : ''}>${k === 'a' || k === 'r' ? coSprId(k, id) : k ? coK(k) : ''}<div><b>${b}</b><small>${s}</small></div>${r}${ic('chev')}</button>`;
   const lista = (l, vacio) => l.length ? `<div class="hl-list">${l.join('')}</div>` : `<div class="empty" style="margin-top:4px">${vacio}</div>`;
-  const prox = Array.from({length:7}, (_, i) => iso(addDays(parseISO(hoy), i))).map(d => {
-    const t = coPrevisto(d), o = etapaObj(etapaDe(d), d), np = C.tomas.filter(x => coPlanDe(d, x.id).plan || (C.diario[d] || {})[x.id]).length;
-    return `<button class="hl-row co-row" data-act="coIrDia" data-d="${d}"><div><b class="cap">${d === hoy ? 'Hoy' : fmtLong(d)}</b><small>${np ? coLinea(t, o) : 'nada planificado'}</small></div><span class="muted small">${np}/${C.tomas.length}</span>${ic('chev')}</button>`;
-  });
   const sems = C.semanas.slice().sort((x, y) => y.desde.localeCompare(x.desde)).map(w => {
     const ds = [1, 2, 3, 4, 5, 6, 7].map(n => coTotal(C.tomas.flatMap(t => ((coPlan(((w.dias || {})[n] || {})[t.id]) || {}).items || []))).kcal);
     const med = ds.reduce((s, v) => s + v, 0) / 7;
@@ -5148,24 +5153,47 @@ function viewPlanes(){
   const recs = C.recetas.map(r => row('coRecEditar', r.id, esc(r.n || 'Comida sin nombre'), `${r.items.length} alimento${r.items.length === 1 ? '' : 's'} · ${fmtQ(r.rac || 1)} rac. · por ración ${coMacTxt(coSum(CZ(), coTotal(r.items), 1 / (numES(r.rac) || 1)))}`, '', 'r', r.n || ''));
   const alis = C.alimentos.slice().sort((x, y) => x.n.localeCompare(y.n, 'es')).map(a => row('coAliEditar', a.id, esc(a.n), `por ${fmtQ(numES(a.base) || (a.u === 'ud' ? 1 : 100))} ${coU(a)} · ${coMacTxt({kcal:coKcalAli(a), p:numES(a.p) || 0, c:numES(a.c) || 0, g:numES(a.g) || 0})}`, '', 'a', a.n));
   const Z = {
-    semana:['s', 'Semana', C.semanas.length, 'Plan semanal', 'coSemEditar', 'Reparte tus planes por día y toma. Queda activo desde su fecha y cada día del Diario sale ya planificado.'],
-    planes:['p', 'Planes', C.planes.length, 'Plan de comida', 'coPlanEditar', 'Una opción completa para una toma (p. ej. «Desayuno de avena»). Ten 3–5 por toma que encajen en su reparto y cada día solo eliges.'],
-    comidas:['r', 'Comidas', C.recetas.length, 'Comida', 'coRecEditar', 'Una preparación con varios alimentos (p. ej. «Tortilla de avena») para añadirla de una vez a un plan o al Diario.'],
-    alimentos:['a', 'Alimentos', C.alimentos.length, 'Alimento', 'coAliEditar', 'Cada ingrediente con sus macros por 100 g, 100 ml o por unidad. Es la base de todo lo demás.']};
-  const [k, , , nuevo, act, expl] = Z[zona];
-  const tabs = `<div class="co-zonas">${Object.entries(Z).map(([z, [kk, n, c]]) => `<button class="co-zona ${z === zona ? 'on' : ''}" data-act="coPl" data-v="${z}">${coK(kk, 'sm')}<b>${n}</b><small>${c}</small></button>`).join('')}</div>`;
-  const cab = `<div class="co-area">${coK(k, 'lg')}<div><b>${Z[zona][1]}</b><small>${expl}</small></div></div>
-    <button class="btn co-nuevo" data-act="${act}" ${zona === 'planes' ? 'data-v="nuevo"' : ''}>${ic('plus')} Nuevo ${nuevo.toLowerCase()}</button>`;
+    semana:['Plan semanal', C.semanas.length, 'Nuevo plan semanal', 'coSemEditar'],
+    planes:['Tomas', C.planes.length, 'Nueva toma', 'coPlanEditar'],
+    comidas:['Recetas', C.recetas.length, 'Nueva receta', 'coRecEditar'],
+    alimentos:['Alimentos', C.alimentos.length, 'Nuevo alimento', 'coAliEditar']};
+  const [nom, cnt, tit, act] = Z[zona];
+  const tabs = `<div class="co-pleg co-zon"><div class="co-pleg-g">${Object.entries(Z).map(([z, [n]]) => { const on = z === zona; return `<button type="button" class="co-cuad ${on ? 'abierta' : ''}" data-act="coPl" data-v="${z}" aria-label="${n}">
+      <span>${coZonaIc(z)}${on ? '<svg class="co-giro" viewBox="0 0 58 58" aria-hidden="true"><rect x="1.500" y="1.500" width="55" height="55" rx="15"/></svg>' : ''}</span><small>${n}</small></button>`; }).join('')}</div></div>`;
+  const cab = `<div class="co-zh"><b>${nom.toUpperCase()}</b><small>${cnt}</small><button type="button" class="co-add" data-act="${act}" ${zona === 'planes' ? 'data-v="nuevo"' : ''} aria-label="${tit}" title="${tit}">${ic('plus')}</button></div>`;
   const busca = id => `<input class="co-busca" id="coBuscaL" placeholder="Buscar ${id}…" autocomplete="off">`;
   let cuerpo;
-  if (zona === 'semana') cuerpo = `${lista(sems, '<b>Sin planes semanales</b>Primero crea planes de comida; luego repártelos aquí por día y toma.')}
-    <div class="co-grp"><b>Próximos 7 días</b><small>toca uno para abrirlo en el Diario</small></div><div class="hl-list">${prox.join('')}</div>
-    <div class="row-btns co-pie"><button class="btn ghost sm" data-act="coTomas">${ic('edit')} Tomas: horas y reparto de macros</button>${coSemana(TODAY()) ? `<button class="btn ghost sm" data-act="coSemEditar" data-id="${coSemana(TODAY()).id}">${ic('cal')} Semana «${esc(coSemana(TODAY()).n || 'sin nombre')}»</button>` : ''}</div>`;
-  else if (zona === 'planes') cuerpo = (planes || `<div class="empty" style="margin-top:4px"><b>Sin planes de comida</b>Crea el primero: elige su toma y añade alimentos o comidas.</div>`)
-    + `<div class="row-btns co-pie"><button class="btn ghost sm" data-act="coCarpetas">📁 Carpetas y qué sale con cada plan de macros</button><button class="btn ghost sm" data-act="coTomas">${ic('edit')} Tomas: horas y reparto de macros: ${C.tomas.map(t => esc(t.n)).join(' · ')}</button></div>`;
-  else if (zona === 'comidas') cuerpo = (recs.length > 6 ? busca('comida') : '') + `<div class="co-lst">${lista(recs, '<b>Sin comidas</b>Agrupa alimentos que sueles tomar juntos.')}</div>`;
+  if (zona === 'semana') cuerpo = coSemanaVista(wAct, sems, oHoy);
+  else if (zona === 'planes') cuerpo = (planes || `<div class="empty" style="margin-top:4px"><b>Sin tomas</b>Crea la primera con el +: elige su toma y añade alimentos o recetas.</div>`)
+    + `<div class="row-btns co-pie"><button class="btn ghost sm" data-act="coCarpetas">📁 Carpetas y qué sale con cada plan de macros</button><button class="btn ghost sm" data-act="coTomas">${ic('edit')} Horas y reparto de macros: ${C.tomas.map(t => esc(t.n)).join(' · ')}</button></div>`;
+  else if (zona === 'comidas') cuerpo = (recs.length > 6 ? busca('receta') : '') + `<div class="co-lst">${lista(recs, '<b>Sin recetas</b>Agrupa alimentos que sueles tomar juntos.')}</div>`;
   else cuerpo = (alis.length > 6 ? busca('alimento') : '') + `<div class="co-lst">${lista(alis, '<b>Sin alimentos</b>Crea tus alimentos con los datos de la etiqueta.')}</div>`;
   return tabs + cab + cuerpo;
+}
+const CO_ZIC = {
+  semana:['#6C8CFF', '<rect x="3.500" y="5" width="17" height="15" rx="3"/><path d="M3.500 10h17M8 3v4M16 3v4"/><path d="M8 14h2M12 14h2M8 17h2M12 17h2"/>'],
+  planes:['#3FBF7F', '<circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4.500"/>'],
+  comidas:['#F06C8B', '<path d="M7 14.500a4 4 0 0 1-.5-7.900 4.500 4.500 0 0 1 8.600-.9 4 4 0 0 1 2.400 7.400V19a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1z"/><path d="M7.500 16.500h9"/>'],
+  alimentos:['#F2A93B', '<path d="M12 8c-1.500-1.800-6-1.400-6 3.600 0 3.800 2.400 7.400 4.300 7.400.8 0 1-.4 1.700-.4s.9.4 1.700.4c1.900 0 4.300-3.600 4.300-7.400 0-5-4.500-5.400-6-3.600z"/><path d="M12 8c0-2 .8-3.500 2.500-4.500"/>']};
+const coZonaIc = z => { const [c, p] = CO_ZIC[z]; return `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`; };
+/* PLAN SEMANAL: tarjeta del plan activo (con la media diaria), los 7 días con sus tomas (se edita aquí mismo) y, plegados, los demás planes */
+function coSemMedia(w){
+  const C = S.comida, ds = [1, 2, 3, 4, 5, 6, 7].map(n => coTotal(C.tomas.flatMap(t => ((coPlan(((w.dias || {})[n] || {})[t.id]) || {}).items || []))));
+  const m = k => ds.reduce((s, x) => s + (x[k] || 0), 0) / 7; return {kcal:m('kcal'), p:m('p'), c:m('c'), g:m('g')};
+}
+function coSemanaVista(w, sems, oHoy){
+  const C = S.comida, otras = C.semanas.filter(x => x !== w);
+  const fila = x => { const m = coSemMedia(x); return `<button class="hl-row co-row" data-act="coSemEditar" data-id="${x.id}"><div><b>${esc(x.n || 'Semana sin nombre')}</b><small>${fmtShort(x.desde)} → ${x.hasta ? fmtShort(x.hasta) : 'sin fin'} · ${fmtKcal(m.kcal)} kcal/día de media</small></div>${ic('chev')}</button>`; };
+  const resto = C.semanas.length ? `<details class="co-otras" ${w ? '' : 'open'}><summary><span>${w ? 'Otros planes semanales' : 'Planes semanales'}</span><small>${otras.length}</small></summary><div class="hl-list">${(w ? otras : C.semanas).slice().sort((x, y) => y.desde.localeCompare(x.desde)).map(fila).join('') || '<p class="hint">No hay más.</p>'}</div></details>` : '';
+  if (!w) return `<div class="empty" style="margin-top:4px"><b>Sin plan semanal activo</b>${C.semanas.length ? 'Ninguno cubre hoy: revisa las fechas de los que tienes.' : 'Crea el primero con el +: reparte tus tomas por día de la semana.'}</div>` + resto;
+  const dia = S.ui.coSemV >= 1 && S.ui.coSemV <= 7 ? S.ui.coSemV : diaSem(TODAY()), m = coSemMedia(w), tot = coTotal(C.tomas.flatMap(x => ((coPlan(((w.dias || {})[dia] || {})[x.id]) || {}).items || [])));
+  return `<div class="hl-card co-semc"><div class="co-semc-n"><small>Plan activo</small><b>${esc(w.n || 'Semana sin nombre')}</b><small>${fmtShort(w.desde)} → ${w.hasta ? fmtShort(w.hasta) : 'sin fin'}</small></div>
+      <div class="co-semc-m"><b>${fmtKcal(m.kcal)} <em>kcal</em></b><span>CH ${fmtNum(m.c)} · P ${fmtNum(m.p)} · G ${fmtNum(m.g)}</span><small>media al día</small></div>
+      <button type="button" class="co-semc-e" data-act="coSemEditar" data-id="${w.id}" aria-label="Editar nombre y fechas">${ic('edit')}</button></div>
+    <div class="co-dias" role="tablist" aria-label="Día de la semana">${[1, 2, 3, 4, 5, 6, 7].map(n => `<button type="button" role="tab" class="co-dtab ${n === dia ? 'on' : ''}" data-act="coSemV" data-v="${n}" aria-label="${DSEM[n]}" aria-selected="${n === dia}"><b>${['', 'L', 'M', 'X', 'J', 'V', 'S', 'D'][n]}</b><span>${C.tomas.map(x => `<i class="${((w.dias || {})[n] || {})[x.id] ? 'on' : ''}"></i>`).join('')}</span></button>`).join('')}</div>
+    <div class="co-sem-d"><div class="co-sem-h"><b>${DSEM[dia]}</b><span>${coLinea(tot, oHoy)}</span><button class="co-copy" data-act="coSemCopiarW" data-v="${dia}" title="Copiar este día al resto">Copiar a todos</button></div>
+      <div class="co-sem-g">${C.tomas.map(x => coSemHueco(dia, x, w, 'coSemHuecoW')).join('')}</div></div>
+    ${resto}`;
 }
 
 /* ---- Hojas: elegir alimento / comida / plan, editores ---- */
@@ -5178,7 +5206,7 @@ const coCab = t => `<div class="sheet-h"><h2>${t}</h2><button type="button" clas
 let coPick = null, coEd = null;
 function coPicker(dest){
   coPick = dest; const solo = dest.dest === 'ed' && coEd && coEd.tipo === 'receta';
-  const tabs = solo ? [['a', 'Alimentos']] : [['a', 'Alimentos'], ['r', 'Comidas'], ['p', 'Planes']];
+  const tabs = solo ? [['a', 'Alimentos']] : [['a', 'Alimentos'], ['r', 'Recetas'], ['p', 'Tomas']];
   const tab = tabs.some(x => x[0] === dest.tab) ? dest.tab : 'a', C = S.comida;
   const cnt = {a:C.alimentos.length, r:C.recetas.length, p:C.planes.length};
   const l = tab === 'a' ? C.alimentos.slice().sort((x, y) => x.n.localeCompare(y.n, 'es')).map(a => ({id:a.id, n:a.n, s:`por ${fmtQ(numES(a.base) || (a.u === 'ud' ? 1 : 100))} ${coU(a)} · ${coMacTxt({kcal:coKcalAli(a), p:numES(a.p) || 0, c:numES(a.c) || 0, g:numES(a.g) || 0})}`}))
@@ -5246,7 +5274,7 @@ function coEdTot(){
     <p class="muted small" style="margin:6px 0 0">Calcula los gramos de lo que está en «Se ajusta». Lo que no quieras que toque, ponlo en «Fijo». Después puedes retocar cualquier cantidad a mano.</p>` : ''}
     <p class="muted small" style="margin:6px 0 0">Encaja si las kcal y la proteína están a ±10 % del reparto de la toma; hidratos y grasas pueden moverse algo más.</p></div>`;
   return `<div class="co-edtot"><div class="co-sec"><span>Total del plan</span></div><div class="co-edtot-h"><b>${coMacTxt(t)}</b>${coEtapas(coEd.et)}</div>${coBarras({prev:t, obj:coEtObj(), modo:'plan'})}
-    ${tm ? `<p class="muted small" style="margin:6px 0 0">Pon el reparto de ${esc(tm.n)} (Biblioteca → Planes → Tomas y reparto) para ver si este plan encaja.</p>` : ''}</div>`;
+    ${tm ? `<p class="muted small" style="margin:6px 0 0">Pon el reparto de ${esc(tm.n)} (Biblioteca → Tomas → Horas y reparto) para ver si este plan encaja.</p>` : ''}</div>`;
 }
 /* Fila de cantidad del editor: nombre y quitar arriba; abajo − cantidad + y sus macros. La cantidad se selecciona entera al tocarla. */
 const coPaso = it => it.k === 'r' ? .5 : (x => x && x.u === 'ud' ? 1 : (numES(it.q) || 0) < 30 ? 5 : 10)(coAli(it.id));
@@ -5293,8 +5321,8 @@ function coSemDia(n){
 }
 /* Cada día es una tarjeta con un hueco por toma: discontinuo si está vacío; si no, el plato entero. Se elige en un panel
    encima del editor (no sustituye la hoja: cerrarlo no pierde lo que llevas) y puede ponerse a varios días a la vez. */
-function coSemHueco(n, t){
-  const p = coPlan(((coEd.obj.dias || {})[n] || {})[t.id]), at = `type="button" data-act="coSemHueco" data-v="${n}" data-t="${t.id}"`;
+function coSemHueco(n, t, w, act){
+  const p = coPlan((((w || coEd.obj).dias || {})[n] || {})[t.id]), at = `type="button" data-act="${act || 'coSemHueco'}" data-v="${n}" data-t="${t.id}"`;
   const hd = `<span class="co-hu-hd">${coTomaIc(t)}<small class="co-hu-t">${esc(t.n)}</small>${t.hora ? `<em>${esc(t.hora)}</em>` : ''}</span>`, tc = CO_TIC[coTomaTipo(t)][0];
   if (!p) return `<button ${at} class="co-hu vacio" style="--tc:${tc}">${hd}<span class="co-hu-add">${ic('plus')} Elegir plan</span></button>`;
   return `<button ${at} class="co-hu" style="--tc:${tc}">${hd}<b>${esc(p.n || 'Plan sin nombre')}</b>
@@ -5308,7 +5336,7 @@ function paintCoSem(){
       <div class="field half"><label for="coEdDesde">Activo desde</label><input type="date" id="coEdDesde" value="${esc(o.desde || '')}"></div>
       <div class="field half"><label for="coEdHasta">Hasta (opcional)</label><input type="date" id="coEdHasta" value="${esc(o.hasta || '')}"></div></div>
     <div class="co-sem-et"><span class="muted small">Comparar con</span>${coEtapas(E.et)}</div>
-    ${C.planes.length ? '' : '<p class="hint">Primero crea planes de comida (Biblioteca → Planes) para repartirlos aquí.</p>'}
+    ${C.planes.length ? '' : '<p class="hint">Primero crea planes de comida (Biblioteca → Tomas) para repartirlos aquí.</p>'}
     <div class="co-dias" role="tablist" aria-label="Día de la semana">${[1, 2, 3, 4, 5, 6, 7].map(n => `<button type="button" role="tab" class="co-dtab ${n === dia ? 'on' : ''}" data-act="coSemVer" data-v="${n}" aria-label="${DSEM[n]}" aria-selected="${n === dia}"><b>${['', 'L', 'M', 'X', 'J', 'V', 'S', 'D'][n]}</b><span>${C.tomas.map(x => `<i class="${((o.dias || {})[n] || {})[x.id] ? 'on' : ''}"></i>`).join('')}</span></button>`).join('')}</div>
     ${[dia].map(n => `<div class="co-sem-d"><div class="co-sem-h"><b>${DSEM[n]}</b><span id="coSemT${n}">${coSemDia(n)}</span><button class="co-copy" data-act="coSemCopiar" data-v="${n}" title="Copiar este día al resto">Copiar a todos</button></div>
       <div class="co-sem-g">${C.tomas.map(t => coSemHueco(n, t)).join('')}</div></div>`).join('')}
@@ -5729,15 +5757,24 @@ const COMIDA_ACTS = {
     if (!confirm(`¿Sustituir los alimentos de «${p.n || 'Plan'}» por los de esta toma?`)) return;
     p.items = JSON.parse(JSON.stringify(its)); if (!p.toma) p.toma = t; coTocar(); closeSheet(); render(); toast(`Plan «${p.n || 'Plan'}» actualizado`); },
   coRepIgual(){ const l = coEd.obj, n = l.length, v = Math.round(1000 / n) / 10; l.forEach(t => { t.rep = {p:v, c:v, g:v}; }); paintCoTomas(); },
+  coSemV(el){ S.ui.coSemV = +el.dataset.v; render(); },
+  coSemHuecoW(el){ // un hueco del plan semanal activo, editado aquí mismo (sin hoja de edición)
+    const w = coSemana(TODAY()); if (!w) return;
+    coEd = {tipo:'semana', id:w.id, obj:w, et:(etapaDe(TODAY()) || {}).id || '', inline:true, pon:{n:+el.dataset.v, t:el.dataset.t, dias:[+el.dataset.v]}};
+    coHoja('', 'co-vacia'); coSemPanel();
+  },
+  coSemCopiarW(el){ const w = coSemana(TODAY()); if (!w) return; if (!confirm('¿Copiar ' + DSEM[el.dataset.v].toLowerCase() + ' a toda la semana? Los demás días se sustituyen.')) return;
+    const src = (w.dias || {})[el.dataset.v] || {}; w.dias = {}; for (let n = 1; n <= 7; n++) w.dias[n] = {...src}; coTocar(); render(); toast('Copiado a toda la semana'); },
   coSemHueco(el){ coEdLeer(); coEd.pon = {n:+el.dataset.v, t:el.dataset.t, dias:[+el.dataset.v]}; coSemPanel(); },
   coSemDiaOn(el){ const P = coEd.pon, n = +el.dataset.v; P.dias = P.dias.includes(n) ? P.dias.filter(x => x !== n) : [...P.dias, n]; coSemPanel(); },
   coSemVer(el){ coEdLeer(); coEd.dia = +el.dataset.v; const sc = (document.querySelector('#sheet .sheet') || {}).scrollTop; paintCoSem(); const s2 = document.querySelector('#sheet .sheet'); if (s2 && sc) s2.scrollTop = sc; },
-  coSemVolver(){ const p = $('#coSemP'); if (p) p.remove(); if (coEd) delete coEd.pon; },
+  coSemVolver(){ const p = $('#coSemP'); if (p) p.remove(); if (coEd && coEd.inline){ coEd = null; closeSheet(); return; } if (coEd) delete coEd.pon; },
   coSemPon(el){
     const P = coEd.pon, o = coEd.obj, id = el.dataset.id;
     if (!P.dias.length){ toast('Marca al menos un día'); return; }
     o.dias = o.dias || {};
     P.dias.forEach(n => { o.dias[n] = o.dias[n] || {}; if (id) o.dias[n][P.t] = id; else delete o.dias[n][P.t]; });
+    if (coEd.inline){ coTocar(); coEd = null; const p = $('#coSemP'); if (p) p.remove(); closeSheet(); render(); return; }
     delete coEd.pon;
     const sc = (document.querySelector('#sheet .sheet') || {}).scrollTop; paintCoSem();
     const s2 = document.querySelector('#sheet .sheet'); if (s2){ s2.style.animation = 'none'; s2.scrollTop = sc || 0; }
