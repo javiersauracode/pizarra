@@ -1823,27 +1823,28 @@ body.kb-on .co-pk-ay{display:none}
 .co-nav .dv-switch{margin-left:auto}
 .px{display:block;image-rendering:pixelated}
 .px-dia{display:flex;align-items:baseline;gap:8px;margin:12px 2px 0;font-size:13px;color:var(--muted)} .px-dia b{color:var(--text);font-size:15px}
-.px-tomas{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px;margin-top:10px}
-.px-toma{border:2px solid #2e2538;border-radius:16px;background:#fbf7ef;color:#2e2538;box-shadow:0 4px 0 #2e2538;padding:10px 12px 12px;font:12.5px/1.4 "Courier New",ui-monospace,monospace}
-.px-toma.vac{opacity:.72}
-.px-h{display:flex;align-items:center;gap:8px} .px-h b{font-size:15px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.px-h .co-badge{font-family:inherit;max-width:45%;overflow:hidden;text-overflow:ellipsis}
-.px-hr{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:700;color:#7a7186} .px-hr .i{width:13px;height:13px}
-.px-mesa{position:relative;margin:10px 0 8px;border-radius:12px;padding:6px;background:var(--pm);
-  background-image:linear-gradient(45deg,rgba(255,255,255,.35) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.35) 75%),linear-gradient(45deg,rgba(255,255,255,.35) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.35) 75%);
-  background-size:16px 16px;background-position:0 0,8px 8px;border:2px solid #2e2538}
+.px-tomas{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:10px}
+.px-toma{display:flex;flex-direction:column;gap:8px}
+.px-esc,.px-leyc{background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.px-esc{padding:10px 10px 10px} .px-leyc{padding:4px 12px}
+.px-toma.vac .px-esc{opacity:.8}
+.px-h{display:flex;align-items:center;gap:8px;padding:0 4px 8px} .px-h b{font-size:15px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.px-h .co-badge{max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.px-hr{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:700;color:var(--muted)} .px-hr .i{width:13px;height:13px}
+.px-mesa{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
 .px-plato{width:100%;height:auto}
 .px-n rect{fill:#2e2538} .px-n text{fill:#fff;font:700 4px ui-monospace,monospace}
 .px-mas{position:absolute;right:8px;bottom:6px;background:#2e2538;color:#fff;border-radius:6px;padding:1px 6px;font-size:11px;font-weight:700}
-.px-ley{display:grid;gap:4px}
-.px-li{display:flex;align-items:center;gap:8px;min-width:0}
-.px-li span{display:flex;flex-direction:column;min-width:0} .px-li b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .px-li small{color:#7a7186}
-.px-num{flex-shrink:0;width:18px;height:18px;border-radius:4px;background:#2e2538;color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:11px}
-.px-mini{width:28px;height:28px;flex-shrink:0}
-.px-rec{display:flex;justify-content:space-between;gap:8px;margin-top:4px;padding-top:6px;border-top:2px dashed rgba(46,37,56,.25);font-weight:700} .px-rec small{color:#7a7186;font-weight:400}
-.px-recl{display:grid;gap:4px;padding-left:10px;border-left:3px solid rgba(46,37,56,.18)}
-.px-tot{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:8px;padding-top:8px;border-top:2px solid #2e2538} .px-tot span{color:#7a7186}
-.px-vacio{margin:0;color:#7a7186}
+.px-ley{display:grid}
+.px-li{display:flex;align-items:center;gap:10px;min-width:0;padding:9px 0;border-bottom:1px solid var(--line)} .px-li:last-child{border-bottom:0}
+.px-num{flex-shrink:0;width:20px;height:20px;border-radius:7px;background:var(--surface2);color:var(--muted);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:11px}
+.px-ico{flex-shrink:0;width:36px;height:36px;border-radius:10px;background:var(--surface2);display:grid;place-items:center} .px-mini{width:28px;height:28px}
+.px-nm{display:flex;flex-direction:column;min-width:0;flex:1} .px-nm b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .px-nm small{color:var(--muted);font-size:12px}
+.px-li em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.px-rec{display:flex;justify-content:space-between;gap:8px;padding:10px 0 2px;font-size:13px;font-weight:800} .px-rec small{color:var(--muted);font-weight:600}
+.px-recl{display:grid;padding-left:10px;border-left:2px solid var(--line)}
+.px-tot{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:10px 0 11px;border-top:1px solid var(--line)} .px-tot b{font-size:15px} .px-tot span{color:var(--muted);font-size:12.5px}
+.px-vacio{margin:8px 0;color:var(--muted);font-size:13px}
 /* Health → Fotos */
 .ft-pills{padding:12px 0 0} .ft-pills small{margin-left:6px;opacity:.6}
 .ft-hero{margin-top:16px;padding:26px 20px;border-radius:20px;background:var(--surface);border:1px solid var(--line);text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
@@ -4924,8 +4925,8 @@ function coTomaCard(d, t, D, obj){
 }
 
 /* ---------- Visualizador de comidas en pixel art (16-12-2026) ----------
-   Diario → interruptor «lista | plato»: cada toma del día se dibuja como un plato en pixel art, con un sprite por
-   alimento (las comidas se abren en sus alimentos) y una leyenda numerada con cantidad y kcal.
+   Diario → interruptor «lista | plato»: cada toma del día se dibuja como un plato real sobre un mantel, con un sprite
+   por alimento (las comidas se abren en sus alimentos); la leyenda numerada va en una tarjeta aparte, al estilo de Axis.
    Los sprites son formas simples (elipses y rectángulos) rasterizadas a una rejilla de 14×14 con contorno y luz y
    sombra automáticos, así todos comparten estilo. El tipo de sprite sale del nombre del alimento (PX_SP);
    lo que no se reconoce es una bola de un color propio de su nombre. Las bebidas van en un vaso junto al plato. */
@@ -4978,24 +4979,152 @@ function pxRaster(shapes, W = 14, H = 14){
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (!g[y][x] && (F(x - 1, y) || F(x + 1, y) || F(x, y - 1) || F(x, y + 1))) o[y][x] = PX_INK; // contorno
   return o;
 }
+/* ---- Sprites a mano del visualizador pixel art (18-12-2026) ----
+   Cada alimento tiene su dibujo de 14×14 en texto: una letra = un color (PX_PAL) y «.» = transparente. Casi todos se
+   escriben solo con la mitad izquierda (7 columnas) y se reflejan, para que salgan simétricos. El contorno se añade solo,
+   con un tono oscuro del color vecino, y el sprite queda en 16×16. Las comidas sin dibujo propio usan las formas
+   sencillas de PX_SP (más abajo) y, si tampoco, una bola con color propio. */
+const PX_PAL = {w:'#fbfaf6', W:'#d6d2c6', y:'#f4c93e', Y:'#c8932a', l:'#fbe88f', o:'#f08a2c', O:'#b95a18', r:'#db4539', R:'#9c2a2c',
+  p:'#f3a3ab', P:'#d8707c', g:'#5fba5c', G:'#2f7d3a', h:'#a9da72', b:'#4c7bd9', B:'#2e4a9c', c:'#c4e3f4', C:'#8fc3e6',
+  n:'#a9693a', N:'#6b3f22', t:'#d9a962', T:'#f1dcaa', u:'#8a5530', k:'#3b3550', s:'#9aa3b2', S:'#d2d7e0', m:'#f7edd2', e:'#7b4b8b', E:'#4f2d5c'};
+const pxMir = rows => rows.map(r => { r = r.padEnd(7, '.').slice(0, 7); return r + r.split('').reverse().join(''); });
+const pxBowl = (cont, a, A, q) => { const rows = pxMir(cont.concat(['.aaaaaa', '.aqaaaa', '..aqaaa', '..aaaaa', '...aaaA', '....AAA'])); const m = {a, A, q};
+  return {rows:rows.concat(['..............']), p:m}; };
+const pxSauce = (c, d, l) => { const b = pxBowl(['.......', '...zzzz', '..zjjzz', '.zjzzzz', '.zzzzzz', '.zzzzzx', '.zzzzxx'], '#f4f1ea', '#bfb9aa', '#ffffff'); Object.assign(b.p, {z:c, x:d, j:l}); return b; };
+const pxGlass = (l, d, h) => ({p:{z:l, x:d, j:h}, beb:1, rows:pxMir(['.......', '.SSSSSS', '.Sccccc', '.Sccccc', '.Szzzzz', '.Szjzzz', '.Szjzzz', '.Szzzzz', '.Szzzzx', '..Szzzx', '..SSSSS', '..sssss', '.......', '.......'])});
+const PX_ART = {
+  avena: pxBowl(['.......', '...tTtT', '.tTtuTt', '.tTtTtT', '.tTuTtT', '.tTtTtT', '.tttttt'], '#4c7bd9', '#2e4a9c', '#8fb2f2'),
+  arroz: pxBowl(['.......', '...wwww', '..wwWww', '.wwwwwW', '.wWwwww', '.wwwWww', '.wwwwww'], '#d9594c', '#9c2a2c', '#f08a7e'),
+  lenteja: pxBowl(['.......', '...OnuO', '..nOnuO', '.OunOnu', '.nOnuOn', '.uOnOnu', '.nnnnnn'], '#5fa4a0', '#2f6b68', '#9fd2cf'),
+  garbanzo: pxBowl(['.......', '...tTtt', '..tTtTt', '.tTttTt', '.ttTtTt', '.tTtttT', '.tttttt'], '#d9a24a', '#9c6a1c', '#f1cf8c'),
+  couscous: pxBowl(['.......', '...yyyl', '..yyylY', '.yylyyy', '.yyyYyl', '.lyyyyy', '.yyyyyy'], '#7a4a8a', '#4f2d5c', '#b189c2'),
+  ensaladilla: pxBowl(['.......', '...mmgm', '..mmomm', '.mgmmmo', '.mmmgmm', '.omWmmg', '.mmmmmm'], '#5aa05a', '#2f6b3a', '#a6d6a0'),
+  cottage: pxBowl(['.......', '...wWww', '..wwwWw', '.WwwwwW', '.wwWwww', '.wwwwWw', '.wwwwww'], '#7fb7d9', '#3f78a0', '#bfe0f2'),
+  pure: pxBowl(['.......', '...lyll', '..lyyly', '..yllyl', '.lyyyyl', '.yllyyy', '.yyyyyy'], '#d9a24a', '#9c6a1c', '#f1cf8c'),
+  salsaRoja: pxSauce('#d9453a', '#9c2a2c', '#f08a7e'),
+  salsaQueso: pxSauce('#f0a52b', '#b9741a', '#fbd070'),
+  salsaTrufa: pxSauce('#4a3426', '#2a1c14', '#7a5a44'),
+  salsaGuac: pxSauce('#7cc05a', '#3f7d2a', '#b7e08c'),
+  yogur: {p:{}, rows:pxMir(['.......', '.bbbbbb', '.bBbbbb', '.wwwwww', '.wcwwww', '.wcwwww', '.wwwwww', '..wwwww', '..wwwww', '..wwwwW', '...WWWW', '.......', '.......', '.......']).slice(0, 14)},
+  cacahuete: {p:{}, rows:pxMir(['.......', '..NNNNN', '..NuNNN', '..nnnnn', '.ntttttt'.slice(0, 7), '.nTtttt', '.nTtttt', '.nttNNN', '.nttNNN'.slice(0, 7), '.nttttt', '.nnnnnn', '..nnnnn', '.......', '.......'])},
+  miel: {p:{}, rows:pxMir(['.......', '....NNN', '...NuuN', '..YYYYY', '.YlYYYY', '.YlYYYY', '.YYYYYY', '.YYYoYY', '.YYYYYY', '.YYYYYY', '..YYYYo', '..OOOOO', '.......', '.......'])},
+  sobres: {p:{}, rows:['..............', '..wwwww.wwwww..', '..wSSSw.wSSSw..', '..wpppw.wpppw..', '..wpwpw.wpwpw..', '..wpppw.wpppw..', '..wpppw.wpppw..', '..wSSSw.wSSSw..', '..wwwww.wwwww..', '..............', '..............', '..............', '..............', '..............'].map(r => r.padEnd(14, '.').slice(0, 14))},
+  whey: {p:{}, rows:pxMir(['.......', '..kkkkk', '.kSSSSS', '.kkkkkk', '.bbbbbb', '.bwwwww', '.bwBBBB', '.bwBwww', '.bwwwww', '.bbbbbb', '.bbbbbb', '..BBBBB', '.......', '.......'])},
+  cacao: pxBowl(['.......', '...NuNN', '..NNNuN', '.NuNNNN', '.NNNNNN', '.NNuNNN', '.NNNNNN'], '#e8e2d2', '#b6ad96', '#ffffff'),
+  cookie: {p:{}, rows:pxMir(['.......', '...tttt', '..ttttT', '.ttNtTT', '.tTtttt', '.ttttNt', '.tNtttt', '.tttTtt', '.ttttNT', '..tttTt', '...ttnn', '.......', '.......', '.......'])},
+  bavena: pxGlass('#8a5530', '#5a3418', '#b98355'),
+  leche: pxGlass('#fbfaf6', '#d6d2c6', '#ffffff'),
+  agua: pxGlass('#6fb7f0', '#3f86c9', '#bfe3fb'),
+  zumo: pxGlass('#f59e2b', '#c26a12', '#fbd070'),
+  cafe: {p:{}, beb:1, rows:['..............', '..............', '....ss..ss....', '.....ss..s....', '.wwwwwwwwww...', '.wNNNNNNNNwww.', '.wNuNNNNNNw.w.', '.wNNNNNNNNw.w.', '.wwwwwwwwwwww.', '..wwwwwwwwww..', '...wWWWWWWw...', '..SSSSSSSSSS..', '..............', '..............'].map(r => r.padEnd(14, '.').slice(0, 14))},
+  batido: {p:{}, beb:1, rows:pxMir(['.......', '..kkkkk', '..kSSSS', '..kkkkk', '.bbbbbb', '.bcbbbb', '.bcbbbb', '.bbbbbb', '.bbbBBB', '.bbbBBB', '.bbbbbb', '..bbbbb', '..BBBBB', '.......'])},
+  huevo: {p:{}, rows:['..............', '....wwwwww....', '..wwwwwwwwww..', '.wwwwwyyywwww.', '.wwwwyyllywww.', '.wwwwyyyyywww.', '.wwwwwyyywwww.', '.WwwwwwwwwwwW.', '..WwwwwwwwwW..', '...WWwwwwWW...', '.....WWWW.....', '..............', '..............', '..............'].map(r => r.padEnd(14, '.').slice(0, 14))},
+  pechuga: {p:{}, rows:['..............', '.....tttt.....', '...ttTTTtttt..', '..ttTTTtttttt.', '.ttTTtOttttOtt', '.ttTtttOtttOtt', '.ttttttOttOttn', '.nttttttOtOtnn', '..nnttttttnnn.', '...nnnnnnnnn..', '..............', '..............', '..............', '..............'].map(r => r.padEnd(14, '.').slice(0, 14))},
+  trucha: {p:{}, rows:['..............', '..............', '....ssssss....', '..ssSSSSSsss.s', '.ssSSSSSSsssss', 'ssSkSSpppppsss', '.ssSSSpppsssss', '..ssSSSSSsss.s', '....ssssss....', '..............', '..............', '..............', '..............', '..............'].map(r => r.padEnd(14, '.').slice(0, 14))},
+  panga: {p:{}, rows:['..............', '..............', '...wwwwwwww...', '..wWwwwwwwww..', '.wwwWwwwwwwww.', '.wwwwwwWwwwww.', '.wwwwwwwwWwww.', '.wWwwwwwwwwww.', '..wwwwwWwwww..', '...WWWWWWWW...', '....lyyyyl....', '...lyYllYyl...', '....lyyyyl....', '..............'].map(r => r.padEnd(14, '.').slice(0, 14))},
+  jamonpavo: {p:{}, rows:pxMir(['.......', '...ppPP', '..ppwpP', '.pppppp', '.pwppPp', '.ppppPP', '.ppPppP', '.pppPpP', '..ppPPP', '...PPPP', '.......', '.......', '.......', '.......'])},
+  mozzarella: {p:{}, rows:pxMir(['.......', '...wwww', '..wwwww', '.wwwwWW', '.wwwwww', '.wwwwww', '.wwwwWw', '.wwwWww', '..wWwww', '...WWWW', '.......', '....ggg', '...gGg.', '.......'].map((r, i) => i >= 10 ? '.......' : r))},
+  queso: {p:{}, rows:['..............', '..............', '.........yyl..', '......yyyyllyy', '...yyyylyyyyyY', '.yyyyyyyyyyyYY', '.yYYYYYYYYYYYY', '.yyyoyyyyyyyyY', '.yyyyyyyyoyyyY', '.yyyyyyyyyyyYY', '..YYYYYYYYYYY.', '..............', '..............', '..............'].map(r => r.padEnd(14, '.').slice(0, 14))},
+  quesopolvo: {p:{}, rows:pxMir(['.......', '.......', '.......', '.....oo', '....ooo', '...ooxo', '..oooxo', '.ooxooo', '.oooooo', '.OOOOOO', '.......', '.......', '.......', '.......'].map(r => r.replace(/x/g, 'y')))},
+  patata: {p:{}, rows:['..............', '....ttttt.....', '..tttTTtttt...', '.ttTTtttttttt.', '.ttTtuttttttt.', '.tttttttutttt.', '.ttttttttttTt.', '.ttutttttttt..', '..tttttttttt..', '...nttttnnn...', '..............', '..............', '..............', '..............'].map(r => r.padEnd(14, '.').slice(0, 14))},
+  noquis: {p:{}, rows:['..............', '...mmmm.......', '..mTmmmm..mmm.', '.mTmmmmWm.mmmm', '.mmmWmWmWmmWmm', '.mmmmmmmmmmmmW', '..WmmWmmmWWWW.', '...WWWWWWW....', '.....mmmmm....', '....mmTmmmm...', '...mmmmmmmWm..', '....WWWWWW....', '..............', '..............'].map(r => r.padEnd(14, '.').slice(0, 14))},
+  datiles: {p:{}, rows:['..............', '...NNNN.......', '..NuuNNN..NNN.', '.NuNNNNNNNuNNN', '.NNNNNNNNNNNNN', '..NNNNN.NNNNN.', '.....NNNNNN...', '...NNNNuNNNNN.', '..NuNNNNNNNNN.', '..NNNNNNNNNN..', '...NNNNNNNN...', '..............', '..............', '..............'].map(r => r.padEnd(14, '.').slice(0, 14))},
+  tortitas: {p:{}, rows:pxMir(['.......', '..tttTT', '.tTtttt', '.tttntT', '.nnnnnn', '.tTtttt', '.tttutt', '.nnnnnn', '.tTtttt', '.ttttnT', '.nnnnnn', '.......', '.......', '.......'])},
+  tortilla: {p:{}, rows:pxMir(['.......', '...TTTT', '..TTTTT', '.TTtTTT', '.TTTTtT', '.TtTTTT', '.TTTTTT', '.TTtTTT', '..TTTtT', '...TTTT', '.......', '.......', '.......', '.......'])},
+  pan: {p:{}, rows:pxMir(['..nnnnn', '.nnTTTT', '.nTTTTT', '.nTTTTT', '.nTTTtT', '.nTTTTT', '.nTtTTT', '.nTTTTT', '.nTTTTt', '.nTTTTT', '.nnnnnn', '.......', '.......', '.......'])},
+  picatostes: {p:{}, rows:['..............', '....yyy.......', '...yTTyy..yy..', '..yTTyyYyyTTy.', '..yyyyYYyyTyy.', '...YYYY.yyyyY.', '..yy.....YYY..', '.yTTyy.yyy....', '.yTyyYyyTTy...', '..yyYYYyyyY...', '...YYY.YYY....', '..............', '..............', '..............'].map(r => r.padEnd(14, '.').slice(0, 14))},
+  harina: {p:{}, rows:pxMir(['..wwwww', '..wWwWw', '...wwww', '..tttt.', '.tttttt'.slice(0, 7), '.tTTTTT', '.tTkkkk', '.tTkwwk'.slice(0, 7), '.tTTTTT', '.tttttt', '.nnnnnn', '.......', '.......', '.......'].map((r, i) => i === 3 ? '..nnnnn' : i === 4 ? '.tttttt' : r))},
+  pepinillo: {p:{}, rows:['..............', '..............', '..ggg..ggg.gg.', '.ghggG.hggGhgG', '.hgggG.hgggggG', '.hggGG.ggghGgG', '.ggggG.hgggggG', '.hgggG.ggGggGG', '.gggGG.ggggGG.', '.ggGG..gGGG...', '..GG....GG....', '..............', '..............', '..............'].map(r => r.padEnd(14, '.').slice(0, 14))},
+  cebolla: {p:{}, rows:pxMir(['......g', '.....gg', '....ttt', '...tTtt', '..tTtnt', '.ttTttt', '.tTtttn', '.ttTtnt', '.ttTtnt', '..ttTtn', '...tttn', '....nnn', '.......', '.......'])},
+  calabaza: {p:{}, rows:pxMir(['.....gg', '....GGg', '..oooOO', '.ooooOo', '.oooOoo', '.ooOooo', '.ooOooo', '.ooOooo', '.oooOoo', '.ooooOo', '..oooOO', '...OOOO', '.......', '.......'])},
+  brocoli: {p:{}, rows:pxMir(['..ggggg', '.gGggGg', '.ggggGg', '.gGgggg', '.gggGgg', '..ggggg', '...hhgg', '....hhh', '....hhh', '....hhh', '....hhh', '.......', '.......', '.......'].map((r, i) => i >= 6 ? ['...ggGg', '....hhh', '....hhh', '....hHh'.slice(0, 7), '....hhh', '....hhh', '.......', '.......'][i - 6] : r))},
+  pimiento: {p:{}, rows:pxMir(['....ggg', '....gGg', '..rrrGr', '.rrRrrr', '.rwrrrr', '.rwrrrR', '.rrrrRr', '.rrrrRr', '.rrrrRR', '..rrrRR', '..rrrRR', '...RRRR', '.......', '.......'])},
+  tomate: {p:{}, rows:pxMir(['.......', '...Gg.g', '..ggGgg', '.rrrgrr', '.rwrrrr', '.rwrrrr', '.rrrrrr', '.rrrrrR', '.rrrrRR', '..rrRRR', '...RRRR', '.......', '.......', '.......'])},
+  aguacate: {p:{}, rows:pxMir(['....GGG', '...GGGG', '..GGhhh', '..GhhHh'.slice(0, 7), '.GGhhhh', '.GhhhHy', '.GhhyyN', '.GhyyNu', '.GhhyNN', '..GhhyN', '..GGhhh', '...GGGG', '.......', '.......'])},
+  platano: {p:{}, rows:['..............', '.........NN...', '........yyNy..', '.......yylyy..', '......yyllyy..', '.....yyllyyY..', '....yyylyyyY..', '..yyyyyyyyYY..', '.yyyyyyyyYY...', '.yyyyyYYYY....', '..yYYYYY......', '..............', '..............', '..............'].map(r => r.padEnd(14, '.').slice(0, 14))}
+};
+const PX_MAP = [ // [nombre normalizado, clave del dibujo]
+  [/whey|proteina|isolate/, 'whey'], [/batido|shake/, 'batido'], [/cacao|cola cao|nesquik/, 'cacao'],
+  [/bebida (de )?(avena|soja|almendra|arroz|vegetal)|horchata/, 'bavena'], [/leche|kefir liquido/, 'leche'], [/\bagua\b/, 'agua'],
+  [/cafe|\bte\b|infusion|cortado|capuchino/, 'cafe'], [/zumo|jugo/, 'zumo'],
+  [/galleta|cookie|bizcocho|magdalena/, 'cookie'], [/miel|sirope|mermelada/, 'miel'], [/edulcorante|sacarina|stevia|sucralosa|azucar/, 'sobres'],
+  [/copos de|avena|cereal|granola|muesli|porridge/, 'avena'], [/arroz|\brice\b/, 'arroz'], [/couscous|cuscus/, 'couscous'], [/lenteja/, 'lenteja'], [/garbanzo|alubia|judion|frijol|legumbre/, 'garbanzo'],
+  [/cebolla|puerro/, 'cebolla'], [/mozzarella|burrata/, 'mozzarella'], [/cottage|requeson|queso fresco/, 'cottage'], [/queso en polvo|parmesano rallado/, 'quesopolvo'], [/queso/, 'queso'],
+  [/tomate frito|salsa de tomate|ketchup/, 'salsaRoja'], [/salsa de queso/, 'salsaQueso'], [/trufa/, 'salsaTrufa'], [/guacamole/, 'salsaGuac'], [/salsa/, 'salsaRoja'],
+  [/yogur|skyr|natillas|cuajada/, 'yogur'], [/cacahuete|mantequilla de/, 'cacahuete'], [/noqui/, 'noquis'], [/datil|higo seco|pasas/, 'datiles'],
+  [/tortitas/, 'tortitas'], [/tortilla de trigo|wrap|tortilla mini|tortilla mexicana/, 'tortilla'], [/picatoste|crouton/, 'picatostes'],
+  [/ensaladilla/, 'ensaladilla'], [/pure/, 'pure'], [/patata|boniato|batata/, 'patata'], [/harina|maizena|levadura/, 'harina'], [/pepinillo|encurtido|pepino/, 'pepinillo'],
+  [/jamon de pavo|pechuga de pavo en lonchas|fiambre/, 'jamonpavo'],
+  [/huevo|clara/, 'huevo'], [/pollo|pechuga|pavo|contramuslo/, 'pechuga'], [/trucha|salmon/, 'trucha'], [/panga|merluza|bacalao|pescado|lubina|dorada/, 'panga'],
+  [/brocoli|coliflor/, 'brocoli'], [/calabaza|calabacin/, 'calabaza'], [/pimiento/, 'pimiento'], [/tomate/, 'tomate'], [/aguacate/, 'aguacate'], [/platano|banana/, 'platano'],
+  [/\bpan\b|tostada|biscote|bocadillo|baguette/, 'pan']
+];
+
+/* ---- Motor del visualizador: sprites → rejilla → SVG, plato y mesa ---- */
+function pxCol(sp, ch){ return sp.p && sp.p[ch] || PX_PAL[ch] || null; }
+function pxOutline(g){ // añade 1 px de margen y un contorno oscuro (tono del color vecino)
+  const H = g.length + 2, W = g[0].length + 2, o = Array.from({length:H}, () => Array(W).fill(null));
+  g.forEach((r, y) => r.forEach((c, x) => { o[y + 1][x + 1] = c; }));
+  const F = (x, y) => y >= 0 && y < H && x >= 0 && x < W && o[y][x];
+  const out = o.map(r => r.slice());
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (!o[y][x]){ const n = F(x - 1, y) || F(x + 1, y) || F(x, y - 1) || F(x, y + 1); if (n) out[y][x] = slSh(n, .42); }
+  return out;
+}
 const pxCache = new Map();
-function pxSprite(nombre){ // {k, beb, g:rejilla 14×14}
-  const t = normTxt(nombre), s = PX_SP.find(x => x[0].test(t));
-  const key = s ? s[1] : 'x-' + t;
-  if (!pxCache.has(key)){
-    let shapes; if (s) shapes = s[3];
-    else { let h = 0; for (const ch of t) h = (h * 31 + ch.charCodeAt(0)) % 360; const c = pxHex(h, 55, 60);
-      shapes = [['e', 7, 7.6, 5, 4.6, c], ['e', 5.4, 5.8, 1.5, 1, slSh(c, 1.35), 'in'], ['e', 9, 9.6, 1.4, .9, slSh(c, .82), 'in']]; }
-    pxCache.set(key, {k:key, beb:s ? s[2] : 0, g:pxRaster(shapes)});
-  }
+function pxSprite(nombre){ // {k, beb, g}
+  const t = normTxt(nombre), m = PX_MAP.find(x => x[0].test(t));
+  let key = m ? m[1] : null, art = key ? PX_ART[key] : null;
+  if (!art){ const s = PX_SP.find(x => x[0].test(t)); key = s ? s[1] : 'x-' + t;
+    if (!pxCache.has(key)){ let shapes; if (s) shapes = s[3];
+      else { let h = 0; for (const ch of t) h = (h * 31 + ch.charCodeAt(0)) % 360; const c = pxHex(h, 55, 60);
+        shapes = [['e', 7, 7.6, 5, 4.6, c], ['e', 5.4, 5.8, 1.5, 1, slSh(c, 1.35), 'in'], ['e', 9, 9.6, 1.4, .9, slSh(c, .82), 'in']]; }
+      const g = pxRaster(shapes); pxCache.set(key, {k:key, beb:s ? s[2] : 0, g:pxRecorta(g)}); }
+    return pxCache.get(key); }
+  if (!pxCache.has(key)){ const g = art.rows.map(r => r.padEnd(14, '.').slice(0, 14).split('').map(ch => ch === '.' ? null : pxCol(art, ch)));
+    pxCache.set(key, {k:key, beb:art.beb || 0, g:pxOutline(g)}); }
   return pxCache.get(key);
 }
-function pxSvg(g, extra = '', cls = ''){ // rejilla → SVG (cada tramo horizontal de un color es un rect)
+function pxRecorta(g){ const H = g.length, W = g[0].length; return g; } // las formas sencillas ya traen su contorno de 14×14
+function pxSvg(g, extra = '', cls = ''){
   const H = g.length, W = g[0].length; let s = '';
   for (let y = 0; y < H; y++){ let x = 0; while (x < W){ const c = g[y][x]; if (!c){ x++; continue; } let e = x + 1; while (e < W && g[y][e] === c) e++;
     s += `<rect x="${x}" y="${y}" width="${e - x}" height="1.02" fill="${c}"/>`; x = e; } }
   return `<svg class="px ${cls}" viewBox="0 0 ${W} ${H}" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${s}${extra}</svg>`;
 }
+/* La mesa: mantel de cuadros, plato de porcelana con sombra, tenedor y cuchillo. 90×58. */
+const PX_W = 92, PX_H = 54, PX_CX = 38, PX_CY = 29;
+function pxEl(g, W, H, shapes){ shapes.forEach(([t, a, b, c, d, col]) => { for (let y = 0; y < H; y++) for (let x = 0; x < W; x++){ const px = x + .5, py = y + .5;
+  if (t === 'e' ? ((px - a) / c) ** 2 + ((py - b) / d) ** 2 <= 1 : px >= a && px < a + c && py >= b && py < b + d) g[y][x] = col; } }); }
+const pxMesaCache = new Map();
+function pxMesa(c1, c2){
+  const key = c1 + c2; if (pxMesaCache.has(key)) return pxMesaCache.get(key);
+  const g = Array.from({length:PX_H}, (_, y) => Array.from({length:PX_W}, (_, x) => ((x >> 2) + (y >> 2)) & 1 ? c2 : c1));
+  const sombra = slSh(c1, .72);
+  pxEl(g, PX_W, PX_H, [['e', PX_CX + 2, PX_CY + 3, 27, 17, sombra]]);                                         // sombra del plato
+  pxEl(g, PX_W, PX_H, [['r', 5, 9, 2, 32, sombra], ['r', 69, 10, 2, 30, sombra]]);                           // sombra de los cubiertos
+  pxEl(g, PX_W, PX_H, [['e', PX_CX, PX_CY, 27, 17, '#aeb6c6'], ['e', PX_CX, PX_CY - .6, 26, 16.4, '#f6f7fb'], ['e', PX_CX, PX_CY - .2, 21.5, 12.6, '#dfe5ef'],
+    ['e', PX_CX + .6, PX_CY + .6, 20.6, 11.8, '#edf0f6'], ['e', PX_CX, PX_CY + 1, 19.2, 10.6, '#f9fafc']]);          // plato: borde, ala, fondo
+  pxEl(g, PX_W, PX_H, [['e', PX_CX - 14, PX_CY - 11, 5, 1.3, '#ffffff']]);                                      // brillo del borde
+  pxEl(g, PX_W, PX_H, [['r', 3, 6, 1, 7, '#c5ccd9'], ['r', 5, 6, 1, 7, '#c5ccd9'], ['r', 7, 6, 1, 7, '#c5ccd9'], ['r', 2, 12, 7, 3, '#d9dfe9'], ['r', 4, 15, 3, 26, '#d9dfe9'], ['r', 4, 15, 1, 26, '#f4f6fa'],
+    ['r', 66, 9, 4, 20, '#e6ebf3'], ['r', 66, 9, 1, 20, '#ffffff'], ['r', 69, 11, 1, 18, '#b9c1d0'], ['r', 66, 29, 4, 13, '#b9c1d0'], ['r', 66, 29, 1, 13, '#dfe5ef']]);
+  pxMesaCache.set(key, g); return g;
+}
+const PX_MESAS = [['#f3d9a8', '#e8c88c'], ['#cfe8da', '#b9dbc8'], ['#d9ddf6', '#c5cbee'], ['#f6d5e0', '#eebfd0'], ['#fbe8a8', '#f3d98a'], ['#d5edf6', '#bfe0ee']];
+function pxPlato(lista, i){ // lista: [{n, num}] en el orden de la leyenda → SVG de la mesa con sus sprites y números
+  const g = pxMesa(...PX_MESAS[i % PX_MESAS.length]).map(r => r.slice()), comida = [], beb = [];
+  lista.forEach(x => { const sp = pxSprite(x.n); (sp.beb ? beb : comida).push({...x, sp}); });
+  const enPlato = comida.slice(0, 6), lado = beb.concat(comida.slice(6)), vis = lado.slice(0, 3), s = 16, cx = PX_CX, cy = PX_CY + .5, n = enPlato.length;
+  const pos = n === 1 ? [[0, 0]] : n === 2 ? [[-8, 1], [8, 1]] : n === 3 ? [[-9, -3], [9, -3], [0, 5]] : n === 4 ? [[-9, -4], [9, -4], [-6, 5], [7, 5]]
+    : n === 5 ? [[-11, -4], [0, -6], [11, -4], [-6, 5], [6, 5]] : [[-12, -4], [0, -6], [12, -4], [-12, 5], [0, 6], [12, 5]];
+  const pl = enPlato.map((x, k) => ({...x, x:Math.round(cx + pos[k][0] - s / 2), y:Math.round(cy + pos[k][1] - s / 2)}));
+  vis.forEach((x, k) => pl.push({...x, x:74, y:1 + k * 17}));
+  pl.slice().sort((a, b) => (a.y + a.sp.g.length) - (b.y + b.sp.g.length)).forEach(p => p.sp.g.forEach((r, y) => r.forEach((c, x) => { const X = p.x + x, Y = p.y + y; if (c && X >= 0 && X < PX_W && Y >= 0 && Y < PX_H) g[Y][X] = c; })));
+  const nums = pl.map(p => { const w = p.sp.g[0].length; return `<g class="px-n"><rect x="${p.x + w - 5}" y="${p.y + w - 4}" width="5" height="5" rx="1"/><text x="${p.x + w - 2.5}" y="${p.y + w - .4}" text-anchor="middle">${p.num}</text></g>`; }).join('');
+  const mas = lado.length - vis.length;
+  return `<div class="px-mesa">${pxSvg(g, nums, 'px-plato')}${mas > 0 ? `<span class="px-mas">+${mas}</span>` : ''}</div>`;
+}
+
+
 function pxGrupos(items){ // [{rec?, q?, l:[{k:'a', id, q}]}]: las comidas se abren en sus alimentos (a su número de raciones)
   const out = [];
   (items || []).forEach(it => {
@@ -5005,33 +5134,21 @@ function pxGrupos(items){ // [{rec?, q?, l:[{k:'a', id, q}]}]: las comidas se ab
   });
   return out;
 }
-const PX_W = 64, PX_H = 40, PX_PLATO = pxRaster([['e', 25, 21, 23, 15, '#d9dee8'], ['e', 25, 20.4, 18, 11.4, '#f7f8fb', 'in']], PX_W, PX_H);
-function pxPlato(lista, mesa){ // lista: [{n, num}] en orden de la leyenda → SVG del plato con sus sprites y números
-  const g = PX_PLATO.map(r => r.slice()), comida = [], beb = [];
-  lista.forEach(x => { const sp = pxSprite(x.n); (sp.beb && beb.length < 2 ? beb : comida).push({...x, sp}); });
-  const vis = comida.slice(0, 9), n = vis.length, cx = 25, cy = 20.4;
-  const pos = n === 1 ? [[0, 0]] : n === 2 ? [[-7, 0], [7, 0]] : n === 3 ? [[-7, -4], [7, -4], [0, 5]] : n === 4 ? [[-7, -5], [7, -5], [-7, 5], [7, 5]]
-    : Array.from({length:n}, (_, i) => { if (i === n - 1 && n > 5) return [0, 0]; const m = n > 5 ? n - 1 : n, a = -Math.PI / 2 + i / m * Math.PI * 2; return [Math.cos(a) * 11.5, Math.sin(a) * 6.5]; });
-  const pl = vis.map((x, i) => ({...x, x:Math.round(cx + pos[i][0] - 7), y:Math.round(cy + pos[i][1] - 7)}));
-  beb.forEach((x, i) => pl.push({...x, x:49, y:beb.length === 1 ? 13 : 5 + i * 15}));
-  pl.slice().sort((a, b) => a.y - b.y).forEach(p => p.sp.g.forEach((r, y) => r.forEach((c, x) => { const X = p.x + x, Y = p.y + y; if (c && X >= 0 && X < PX_W && Y >= 0 && Y < PX_H) g[Y][X] = c; })));
-  const nums = pl.map(p => `<g class="px-n"><rect x="${p.x + .5}" y="${p.y + .5}" width="5" height="5" rx="1"/><text x="${p.x + 3}" y="${p.y + 4.4}" text-anchor="middle">${p.num}</text></g>`).join('');
-  return `<div class="px-mesa" style="--pm:${mesa}">${pxSvg(g, nums, 'px-plato')}${comida.length > 9 ? `<span class="px-mas">+${comida.length - 9}</span>` : ''}</div>`;
-}
-const PX_MESA = ['#F6D7A7', '#CDE7D8', '#D8DCF6', '#F6D3DF', '#FBE7A6', '#D3ECF6'];
 function pxTomaCard(d, t, D, i){
   const reg = D[t.id], {plan} = coPlanDe(d, t.id), items = reg || (plan ? plan.items : []), est = reg ? 'reg' : plan ? 'pl' : 'vac';
   const grupos = pxGrupos(items); let num = 0; const lista = [];
   const ley = grupos.map(gr => {
     const filas = gr.l.map(x => { const a = coAli(x.id), n = a ? a.n : '(borrado)', m = coMacrosItem(x); num++; lista.push({n, num});
-      return `<div class="px-li"><i class="px-num">${num}</i>${pxSvg(pxSprite(n).g, '', 'px-mini')}<span><b>${esc(n)}</b><small>${fmtQ(Math.round(x.q * 10) / 10)} ${coU(a)} · ${fmtNum(m.kcal)} kcal</small></span></div>`; }).join('');
-    return gr.rec ? `<div class="px-rec"><span>🍳 ${esc(gr.rec)}</span><small>${fmtQ(gr.q)} rac.</small></div><div class="px-recl">${filas}</div>` : filas; }).join('');
+      return `<div class="px-li"><i class="px-num">${num}</i><span class="px-ico">${pxSvg(pxSprite(n).g, '', 'px-mini')}</span><span class="px-nm"><b>${esc(n)}</b><small>${fmtQ(Math.round(x.q * 10) / 10)} ${coU(a)}</small></span><em>${fmtNum(m.kcal)} kcal</em></div>`; }).join('');
+    return gr.rec ? `<div class="px-rec"><span>${esc(gr.rec)}</span><small>${fmtQ(gr.q)} rac.</small></div><div class="px-recl">${filas}</div>` : filas; }).join('');
   const tot = coTotal(items), hr = coHoraDe(d, t.id);
   return `<div class="px-toma ${est}">
-    <div class="px-h"><b>${esc(t.n)}</b>${hr.h ? `<span class="px-hr">${ic('clock')}${hr.h}</span>` : ''}<span class="co-badge ${est}">${reg ? '✓ Apuntado' : plan ? esc(plan.n || 'Planificado') : 'Vacío'}</span></div>
-    ${pxPlato(lista, PX_MESA[i % PX_MESA.length])}
-    ${num ? `<div class="px-ley">${ley}</div><div class="px-tot"><b>${fmtNum(tot.kcal)} kcal</b><span>P ${fmtNum(tot.p)} g · CH ${fmtNum(tot.c)} g · G ${fmtNum(tot.g)} g</span></div>`
-      : `<p class="px-vacio">Plato vacío: elige un plan o apunta lo comido en la vista de lista.</p>`}
+    <div class="px-esc">
+      <div class="px-h"><b>${esc(t.n)}</b>${hr.h ? `<span class="px-hr">${ic('clock')}${hr.h}</span>` : ''}<span class="co-badge ${est}">${reg ? '✓ Apuntado' : plan ? esc(plan.n || 'Planificado') : 'Vacío'}</span></div>
+      ${pxPlato(lista, i)}
+    </div>
+    <div class="px-leyc">${num ? `<div class="px-ley">${ley}</div><div class="px-tot"><b>${fmtNum(tot.kcal)} kcal</b><span>P ${fmtNum(tot.p)} · CH ${fmtNum(tot.c)} · G ${fmtNum(tot.g)} g</span></div>`
+      : `<p class="px-vacio">Plato vacío: elige un plan o apunta lo comido en la vista de lista.</p>`}</div>
   </div>`;
 }
 function viewDiarioPixel(d){
