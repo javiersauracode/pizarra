@@ -1083,6 +1083,14 @@ b.ok,.hl-d.ok{color:var(--ok)} b.off,.hl-d.off{color:var(--off)}
 /* Nutrición: cabecera de las tarjetas de macros con «colores» y «+» */
 .et-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 8px}
 .et-head .rm-sub{margin:0}
+.et-plegable{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0 0 4px;overflow:hidden}
+.et-plegable > summary{list-style:none;display:flex;align-items:center;gap:10px;padding:13px 14px;cursor:pointer}
+.et-plegable > summary::-webkit-details-marker{display:none}
+.et-plegable > summary em{margin-left:auto;font-style:normal;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.et-plegable > summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .2s;margin-right:3px}
+.et-plegable[open] > summary::after{transform:rotate(-135deg)}
+.et-plegable .et-head2{margin:0 14px 8px;display:flex;gap:8px} .et-plegable .et-head2 .kc-rec{margin:0;flex:1}
+.et-plegable .nu-swipe{margin:0;padding:0 10px 6px;scroll-padding:0 10px}
 .et-acts{display:flex;gap:6px}
 .et-acts .icon-btn{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--surface)}
 .et-add{color:#fff;background:var(--brand)!important;border-color:transparent!important;box-shadow:0 4px 14px color-mix(in srgb,var(--brand) 35%,transparent)}
@@ -1339,8 +1347,17 @@ b.ok,.hl-d.ok{color:var(--ok)} b.off,.hl-d.off{color:var(--off)}
 .tb-help{position:relative;color:var(--muted);width:38px;height:38px}
 .tb-help .i{width:21px;height:21px}
 .tb-help.pend::after{content:"";position:absolute;top:8px;right:7px;width:8px;height:8px;border-radius:50%;background:var(--off);box-shadow:0 0 0 2px var(--bg)}
-.hp-body{display:flex;flex-direction:column;gap:18px;padding-bottom:8px}
-.hp-sec .rm-sub{margin:0 0 8px}
+.hp-body{display:flex;flex-direction:column;gap:12px;padding-bottom:8px}
+.hp-sec{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0 14px}
+.hp-sec > summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0;padding:13px 0;cursor:pointer}
+.hp-sec > summary::-webkit-details-marker{display:none}
+.hp-sec > summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .2s;margin-right:3px}
+.hp-sec[open] > summary::after{transform:rotate(-135deg)}
+.hp-sec[open] > :last-child{padding-bottom:14px}
+.hp-grp{font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:6px 2px -8px}
+.hp-map{background:color-mix(in srgb,var(--brand) 9%,var(--surface));border:1px solid color-mix(in srgb,var(--brand) 28%,var(--line));border-radius:14px;padding:12px 14px}
+.hp-map .rm-sub{margin:0 0 6px}
+.hp-map p{margin:0 0 5px;font-size:13.5px;line-height:1.4;color:var(--muted)} .hp-map p b{color:var(--text)}
 .hp-sec .hint{padding-left:0;margin:0}
 .hp-sec .note{margin-top:0}
 .note b{display:inline;font-size:inherit;margin:0} .note > b:first-child{display:block;font-size:15px;margin-bottom:2px}
@@ -4420,11 +4437,12 @@ function nutriEtapas(){
   const ps = macroPeriods();
   const btns = VIS ? '' : `<div class="et-acts">
       <button class="icon-btn et-add" data-act="macroEdit" aria-label="Nuevo plan de macros" title="Nuevo plan de macros">${ic('plus')}</button></div>`;
-  return `<div class="et-head"><div class="rm-sub">Macros: planificado y comido</div>${btns}</div>
-    ${kcalRecStrip()}
+  const cur = ps[ps.length - 1], ck = cur ? Math.round(macroKcal(cur)) : 0;
+  return `<details class="et-plegable" id="etPleg" ${S.ui.nuEt ? 'open' : ''}><summary><span class="rm-sub">Macros: planificado y comido</span>${ck ? `<em>${fmtKcal(ck)} kcal</em>` : ''}</summary><div class="et-head et-head2">${kcalRecStrip()}${btns}</div>
     ${ps.length ? `<div class="nu-swipe">${ps.map(m => etapaCard(m, 'nu')).join('<span class="et-flecha" aria-hidden="true">' + ic('chev') + '</span>')}</div>`
-      : `<div class="empty" style="margin-top:4px"><b>Aún no hay plan de macros</b>Pulsa + para apuntar tus kcal, CH, P y G. Cada vez que las cambies, añade un plan nuevo con su fecha y su razón.</div>`}`;
+      : `<div class="empty" style="margin-top:4px"><b>Aún no hay plan de macros</b>Pulsa + para apuntar tus kcal, CH, P y G. Cada vez que las cambies, añade un plan nuevo con su fecha y su razón.</div>`}</details>`;
 }
+document.addEventListener('toggle', e => { const d = e.target; if (!d || d.id !== 'etPleg') return; S.ui.nuEt = d.open; if (d.open){ const sw = d.querySelector('.nu-swipe'), c = sw && sw.querySelector('.et-card.cur'); if (sw) sw.scrollLeft = c ? c.getBoundingClientRect().left - sw.getBoundingClientRect().left + sw.scrollLeft - parseFloat(getComputedStyle(sw).paddingLeft) : sw.scrollWidth; } }, true);
 function paintNutriTools(open){
   const sh = $('#sheet'), H = S.health;
   if (!open && !(sh.classList.contains('open') && sh.querySelector('.nu-tools'))) return;
@@ -6995,27 +7013,36 @@ function healthHelpPendiente(){
   return false;
 }
 function healthHelpBody(){
-  const t = hlTabAyuda(), sec = (h, b) => `<div class="hp-sec"><div class="rm-sub">${h}</div>${b}</div>`;
+  const t = hlTabAyuda(), sec = (h, b) => `<details class="hp-sec"><summary class="rm-sub">${h}</summary>${b}</details>`,
+    grp = x => `<div class="hp-grp">${x}</div>`,
+    MAPA = {
+      metricas:['Qué hay en esta pestaña', [['Último peso','tu última pesada y cómo ha cambiado en 30 días.'],['Tu semana','la puntuación de la semana pasada; tócala para ver el detalle.'],['Día a día / Media semanal','la gráfica de tu peso y sus cifras (media, cambio, mínimo, máximo).'],['Historial y medidas','todas las pesadas y tus medidas corporales.']]],
+      nutricion:['Qué hay en esta pestaña', [['Resumen','cómo va el ciclo: ingesta y gasto, media de macros y etapas.'],['Diario','el día que eliges: lo comido, lo previsto y tus 4 tomas.'],['Biblioteca','planes de comida, recetas, alimentos, horas de las tomas y semana tipo.']]],
+      fuerza:['Qué hay en esta pestaña', [['Esta semana','tus entrenos y el botón Empezar.'],['Historial','cada entreno que has hecho.'],['Rutinas y plan semanal','qué entrenas cada día.'],['Récords','tu mejor 1RM y mejor peso por ejercicio.']]],
+      pasos:['Qué hay en esta pestaña', [['Media diaria','tus pasos medios del periodo.'],['Pasos día a día','la gráfica; elige 30, 90 días o un rango.'],['Historial','cada día con sus pasos.']]]
+    },
+    mapa = k => { const m = MAPA[k]; return m ? `<div class="hp-map"><div class="rm-sub">${m[0]}</div>${m[1].map(([a, b]) => `<p><b>${a}</b> ${b}</p>`).join('')}</div>` : ''; };
   const colores = sec('Cómo leer los colores', `<p class="hint">Azul: la estructura y los datos sin valoración. <b class="ok">Verde</b>: los datos de la gráfica y lo que va hacia tu objetivo (subir en volumen, bajar en definición, quedarte en tu rango en mantenimiento). <b class="off">Amarillo</b>: objetivos, tendencias, datos auxiliares y lo que va en contra del objetivo. Los colores de cada línea de la gráfica están en su botón de filtros.</p>`);
   const importar = VIS ? '' : sec('Importar', `<p class="hint"><b>Pegar</b> (arriba a la derecha) lee lo que tengas copiado y lo importa directamente. El botón de al lado abre la hoja para elegir un archivo o pegar el texto a mano.</p>`);
-  if (t === 'pasos') return (VIS ? '' : sec('De dónde salen los pasos', AND ? stepsAndroidNote() : stepsIphoneNote()))
+  if (t === 'pasos') return mapa(t) + grp('Datos') + (VIS ? '' : sec('De dónde salen los pasos', AND ? stepsAndroidNote() : stepsIphoneNote()))
     + importar
-    + sec('La gráfica', '<p class="hint">Las barras en azul más intenso son los días por encima de tu media; la línea amarilla discontinua es la media del periodo.</p>');
-  if (t === 'fuerza') return sec('Registrar un entreno', '<p class="hint">Pulsa <b>Empezar</b>: se abre la rutina del día (según tu plan semanal) con tus pesos de la última vez. Marca cada serie con ✓ y arranca el descanso; toca el número de la serie para marcarla como calentamiento (C), que no cuenta para récords ni volumen. Puedes minimizar el entreno y seguir luego, incluso en otro dispositivo.</p>')
+    + grp('Cómo leerlo') + sec('La gráfica', '<p class="hint">Las barras en azul más intenso son los días por encima de tu media; la línea amarilla discontinua es la media del periodo.</p>');
+  if (t === 'fuerza') return mapa(t) + grp('Cómo funciona') + sec('Registrar un entreno', '<p class="hint">Pulsa <b>Empezar</b>: se abre la rutina del día (según tu plan semanal) con tus pesos de la última vez. Marca cada serie con ✓ y arranca el descanso; toca el número de la serie para marcarla como calentamiento (C), que no cuenta para récords ni volumen. Puedes minimizar el entreno y seguir luego, incluso en otro dispositivo.</p>')
     + sec('Progresión', '<p class="hint">Si en una rutina pones un rango de repeticiones (p. ej. 8-10) y la última vez hiciste todas las series al tope, Axis te propone subir el peso (progresión doble). En la barra te dice qué discos poner a cada lado.</p>')
     + sec('Las tarjetas', '<p class="hint"><b>1RM estimado</b>: lo máximo que levantarías una vez, calculado con tu mejor serie de 1 a 12 repeticiones (fórmula de Epley). Verde si ha subido en 4 semanas. <b>Series por músculo</b>: series de trabajo de la semana; cada ejercicio cuenta entera para su músculo principal y media para los secundarios; la franja es tu objetivo. <b>Equilibrio</b>: relaciones entre tus levantamientos frente a referencias orientativas, con el eslabón más débil. <b>Tu año</b>: un cuadro por día entrenado.</p>')
     + sec('Importar de openGym', '<p class="hint">En openGym: Ajustes → Data &amp; backup → Spreadsheet (CSV). Aquí, <b>Pegar</b> o el botón de importar. También sirven los CSV de Strong, Hevy o FitNotes. Los ejercicios se reconocen por su nombre o su número de openGym; los que no, se crean como propios. La primera vez crea también tus rutinas (la última versión de cada una), el plan semanal según los días en que sueles hacerlas y tus ejercicios clave. Las notas que dejaste en un ejercicio salen en amarillo la siguiente vez que lo haces.</p>');
-  if (t === 'nutricion') return (VIS ? '' : sec('De dónde salen los datos', AND ? sparkyAndroidNote() : sparkyIphoneNote()))
+  if (t === 'nutricion') return mapa(t) + grp('Datos') + (VIS ? '' : sec('De dónde salen los datos', AND ? sparkyAndroidNote() : sparkyIphoneNote()))
     + importar
+    + grp('Reglas y cálculos') + sec('Cuándo cuenta un día como cumplido', '<p class="hint">Solo mandan las <b>kcal</b>: si las del día quedan dentro del ±5 % de tu objetivo, el día cuenta como cumplido y los 4 números (kcal, P, CH y G) salen en verde. Proteína, hidratos y grasas se muestran como referencia pero no deciden. Los días cumplidos salen en verde en el calendario del Diario. Una toma o un plan «encaja» si sus kcal están cerca de lo que le toca (±10 %, mínimo 40 kcal).</p>')
     + sec('Planes de macros', `<p class="hint">Pulsa + junto a las tarjetas para añadir un plan nuevo y toca una tarjeta para editarla, cambiar su color o borrarla. ${"Toca una etapa para editarla o cambiar su color. «Peso a 30 días»: cuánto habría cambiado tu peso en 30 días si se hubiera mantenido el ritmo de esa etapa; en verde si va hacia el objetivo de su ciclo (subir en volumen, bajar en definición, quedarse en su rango en mantenimiento) y en amarillo si no. El gasto real y el balance salen de lo comido (Sparky) y de tus pesadas."}</p>`)
     + sec('Kcal recomendadas', '<p class="hint">Tu gasto real más lo que hace falta para que el peso cambie al ritmo que elijas (7.700 kcal ≈ 1 kg). Toca la línea de «Kcal recomendadas» para cambiar el ritmo; al crear un plan de macros, el botón «Usar estas kcal» las pone en el plan.</p>')
     + sec('¿Cómo se calcula el gasto?', "<p class=\"hint\"><b>Gasto real (por tu peso):</b> lo que comes de media menos lo que cambia tu peso, pasado a kcal (7.700 kcal ≈ 1 kg). El cambio de peso es la pendiente de la recta que mejor encaja con todas tus pesadas de las 4 semanas anteriores a cada día: una pesada suelta con agua o sal apenas lo mueve. Hace falta comer registrado 3 de cada 4 días y 6 pesadas (alguna en la primera y en la última semana). Solo cuentan días cerrados: hoy usa el gasto de ayer, porque la comida va a medias y la pesada de la mañana movería la cifra. Además, cada día se suaviza con los anteriores, así que cambia poco a poco (unas decenas de kcal) y un cambio real se nota en 1–2 semanas: es la cifra para decidir si subir o bajar macros. El balance se calcula con este gasto.</p>")
     + sec('La gráfica', '<p class="hint">Azul oscuro con un punto verde: días a ±5 % de las kcal planificadas en tu etapa de macros. Azul claro: días fuera de ese margen. Las etapas de macros de debajo se deslizan a izquierda o derecha.</p>')
     + colores;
-  return (VIS ? '' : sec('Conexión con RENPHO', AND ? healthAndroidNote() : `<div class="note ${weights().some(w => w.src === 'renpho') ? 'on' : ''}" style="margin-top:0"><b>La báscula se conecta desde la app Android</b>
+  return mapa(t) + grp('Datos') + (VIS ? '' : sec('Conexión con RENPHO', AND ? healthAndroidNote() : `<div class="note ${weights().some(w => w.src === 'renpho') ? 'on' : ''}" style="margin-top:0"><b>La báscula se conecta desde la app Android</b>
       Las pesadas pasan de RENPHO Health a Health Connect y Axis las lee y las guarda en tu Nextcloud. Para traer el histórico, importa un CSV de RENPHO con el botón de importar de arriba.</div>`))
     + importar
-    + sec('Tu semana', '<p class="hint">Cada lunes, la puntuación de la semana anterior (0–100) con lo que depende de ti: comidas registradas, días dentro del plan (±5 %), pesadas, días sobre tu media de pasos y que el peso vaya hacia tu objetivo. Con 70 o más, la semana suma a tu racha. Tócala para ver el detalle y las semanas anteriores.</p>')
+    + grp('Cómo funciona') + sec('Tu semana', '<p class="hint">Cada lunes, la puntuación de la semana anterior (0–100) con lo que depende de ti: comidas registradas, días dentro del plan (±5 %), pesadas, días sobre tu media de pasos y que el peso vaya hacia tu objetivo. Con 70 o más, la semana suma a tu racha. Tócala para ver el detalle y las semanas anteriores.</p>')
     + sec('Medidas corporales', '<p class="hint">Cada 2–4 semanas, siempre en las mismas condiciones y en los mismos puntos (con tus referencias de brazo y muslo), 2 o 3 tomas por sitio. Los cambios de menos de 0,3 cm se consideran ruido. En la hoja de medidas está el protocolo completo.</p>')
     + sec('El resumen', '<p class="hint">Último peso y cuánto ha cambiado en los últimos 30 días (desde el día con pesada más cercano a hace 30 días). Al fondo, tu peso de esos 30 días.</p>')
     + colores;
