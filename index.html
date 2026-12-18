@@ -2808,6 +2808,7 @@ function ensureDefaults(d){
   if (!Array.isArray(d.dinero.reparto.estr)) d.dinero.reparto.estr = [];
   if (d.dinero.reparto.aho && d.dinero.reparto.aho.modo !== 'resto' && (d.dinero.reparto.aho.v === '' || d.dinero.reparto.aho.v == null)) d.dinero.reparto.aho = {modo:'resto', v:''}; // ahorro sin cifra = lo que sobra
   if (!Array.isArray(d.comida.tomas) || !d.comida.tomas.length) d.comida.tomas = TOMAS_DEF.map((n, i) => ({id:'t' + (i + 1), n}));
+  coMicroRelleno(d.comida);
   if (!d.health.tab) d.health.tab = 'metricas';
   if (!Array.isArray(d.library)){ // Mis hojas: empieza con las hojas que ya usan los proyectos
     d.library = (d.projects || []).filter(p => p.roadmap).map(p => ({id:p.roadmap.data.id, title:p.roadmap.data.title, data:JSON.parse(JSON.stringify(p.roadmap.data)), updated:Date.now()}));
@@ -4666,6 +4667,49 @@ const CO_MIN = [['ca', 'Calcio', 'mg'], ['fe', 'Hierro', 'mg'], ['mg', 'Magnesio
 const coMiFmt = v => fmtQ(v >= 100 ? Math.round(v) : Math.round(v * 10) / 10);
 const coMicAb = new Set();   // secciones de micronutrientes que el usuario ha desplegado en esta sesión
 document.addEventListener('toggle', e => { const d = e.target; if (d && d.classList && d.classList.contains('co-mic') && d.dataset.k){ if (d.open) coMicAb.add(d.dataset.k); else coMicAb.delete(d.dataset.k); } }, true);
+/* Micronutrientes de partida (18-12-2026): valores típicos (BEDCA / USDA) por 100 g o 100 ml —o por unidad si se marca 1— de los alimentos
+   comunes. Se aplican una sola vez a los alimentos sin datos (S.comida.mic) y solo a los que se reconocen por el nombre; los de marca o raros se dejan vacíos. */
+function coMicTabla(){ return [
+  [/^copos de avena|^avena molida/, 0, 'vE 1.5,vK 2,b1 .76,b2 .14,b3 1,b5 1.1,b6 .12,b7 20,b9 56,ca 54,fe 4.7,mg 177,fos 523,k 429,na 2,zn 4,cu .6,mn 4.9,se 29'],
+  [/^cacao desgrasado/, 0, 'vE .1,vK 2.5,b1 .08,b2 .24,b3 2.2,b5 .3,b6 .1,b9 32,ca 128,fe 13.9,mg 499,fos 734,k 1524,na 21,zn 6.8,cu 3.8,mn 3.8,se 14'],
+  [/^miel$/, 0, 'vC .5,b2 .04,b3 .12,b5 .07,b6 .02,b9 2,ca 6,fe .4,mg 2,fos 4,k 52,na 4,zn .2,cu .04,mn .08,se .8'],
+  [/^arroz/, 0, 'vE .1,vK .1,b1 .07,b2 .05,b3 1.6,b5 1,b6 .16,b9 8,ca 28,fe .8,mg 25,fos 115,k 115,na 5,zn 1.1,cu .22,mn 1.1,se 15'],
+  [/^leche semidesnatada/, 0, 'vA 20,vE .05,vK .2,b1 .04,b2 .18,b3 .1,b5 .36,b6 .04,b7 2,b9 5,b12 .45,vC 1,ca 120,fe .03,mg 11,fos 93,k 150,na 45,zn .4,cu .01,se 2,yo 15'],
+  [/^banana|^platano/, 0, 'vA 3,vC 8.7,vE .1,vK .5,b1 .03,b2 .07,b3 .67,b5 .33,b6 .37,b9 20,ca 5,fe .26,mg 27,fos 22,k 358,na 1,zn .15,cu .08,mn .27,se 1'],
+  [/^lenteja pardina/, 0, 'vA 2,vC 4.5,vE .5,vK 5,b1 .87,b2 .21,b3 2.6,b5 2.1,b6 .54,b9 479,ca 35,fe 6.5,mg 47,fos 281,k 677,na 6,zn 3.3,cu .75,mn 1.3,se 8'],
+  [/^cebolla/, 0, 'vC 7.4,vK .4,b1 .05,b2 .03,b3 .12,b5 .12,b6 .12,b9 19,ca 23,fe .2,mg 10,fos 29,k 146,na 4,zn .17,cu .04,mn .13,se .5'],
+  [/^mozzarella/, 0, 'vA 170,b2 .3,b6 .04,b9 7,b12 2.3,ca 700,fe .2,mg 20,fos 450,k 76,na 600,zn 3,se 17'],
+  [/^couscous/, 0, 'vE .1,vK .2,b1 .16,b2 .08,b3 3.8,b5 .6,b6 .1,b9 15,ca 24,fe 1.1,mg 44,fos 170,k 166,na 10,zn .8,cu .14,mn .4,se 44'],
+  [/^tomate frito/, 0, 'vA 25,vC 6,vE 1.2,vK 5,b1 .04,b2 .04,b3 1,b6 .1,b9 10,ca 15,fe .7,mg 15,fos 30,k 300,zn .2,cu .1,mn .15,se 1'],
+  [/^yogur griego light/, 1, 'vA 5,b2 .2,b5 .5,b9 10,b12 .6,ca 140,fe .1,mg 14,fos 130,k 200,na 50,zn .7,se 5,yo 25'],
+  [/^crema de cacahuete/, 0, 'vE 9,b1 .4,b2 .1,b3 13,b5 1.1,b6 .4,b9 80,ca 45,fe 1.9,mg 168,fos 335,k 650,zn 2.9,cu .6,mn 1.7,se 4'],
+  [/^lenteja \(bote\)/, 0, 'vC 1.5,vE .1,vK 1.7,b1 .17,b2 .07,b3 1.1,b5 .6,b6 .18,b9 180,ca 19,fe 3.3,mg 36,fos 180,k 370,zn 1.3,cu .25,mn .5,se 3'],
+  [/^datiles/, 0, 'vA 7,vK 2.7,b1 .05,b2 .06,b3 1.6,b5 .8,b6 .25,b9 15,vE .05,ca 64,fe .9,mg 54,fos 62,k 696,na 1,zn .44,cu .36,mn .3,se 3'],
+  [/^patata$/, 0, 'vC 19.7,vK 2,b1 .08,b2 .03,b3 1.1,b5 .3,b6 .3,b9 16,vE .01,ca 12,fe .8,mg 23,fos 57,k 421,na 6,zn .3,cu .11,mn .15,se .3'],
+  [/^huevo/, 1, 'vA 95,vD 1.1,vE .8,vK .2,b1 .04,b2 .28,b3 .1,b5 1,b6 .1,b7 12,b9 31,b12 .7,ca 31,fe 1.1,mg 7,fos 124,k 80,na 80,zn .8,se 18,yo 30'],
+  [/^pechuga de pollo/, 0, 'vA 6,vE .2,vK .3,b1 .07,b2 .1,b3 10.5,b5 .95,b6 .6,b9 4,b12 .3,ca 5,fe .4,mg 28,fos 220,k 330,na 50,zn .8,cu .04,mn .02,se 17'],
+  [/^jamon de pavo/, 0, 'b1 .06,b2 .15,b3 6,b6 .4,b12 .4,fe .6,mg 22,fos 250,k 300,na 700,zn 1.2,se 20'],
+  [/^harina de trigo/, 0, 'vE .06,vK .3,b1 .12,b2 .04,b3 1.25,b5 .44,b6 .04,b9 26,ca 15,fe 1.2,mg 22,fos 108,k 107,na 2,zn .7,cu .14,mn .7,se 34'],
+  [/^brocoli/, 0, 'vA 31,vC 89,vE .8,vK 102,b1 .07,b2 .12,b3 .64,b5 .57,b6 .18,b9 63,ca 47,fe .73,mg 21,fos 66,k 316,na 33,zn .41,cu .05,mn .21,se 2.5'],
+  [/^calabaza/, 0, 'vA 426,vC 9,vE .44,vK 1.1,b1 .05,b2 .11,b3 .6,b5 .3,b6 .06,b9 16,ca 21,fe .8,mg 12,fos 44,k 340,na 1,zn .32,cu .13,mn .12,se .3'],
+  [/^trucha/, 0, 'vA 20,vD 16,vE 2.8,vK .1,b1 .35,b2 .1,b3 5.4,b5 1.9,b6 .3,b9 10,b12 4.3,ca 86,fe .3,mg 27,fos 270,k 480,na 52,zn .5,cu .07,mn .02,se 13'],
+  [/^queso cottage/, 0, 'vA 37,b2 .17,b3 .1,b5 .5,b6 .05,b9 12,b12 .4,ca 83,fe .1,mg 8,fos 159,k 104,na 364,zn .4,cu .03,se 10'],
+  [/^pimiento$/, 0, 'vA 70,vC 110,vE 1.5,vK 7,b1 .05,b2 .05,b3 .8,b5 .3,b6 .3,b9 25,ca 8,fe .6,mg 12,fos 28,k 200,na 3,zn .2,cu .08,mn .15,se .3'],
+  [/^aguacate/, 0, 'vA 7,vC 10,vE 2.1,vK 21,b1 .07,b2 .13,b3 1.7,b5 1.4,b6 .26,b9 81,ca 12,fe .55,mg 29,fos 52,k 485,na 7,zn .64,cu .19,mn .14,se .4'],
+  [/^tomate \(fruta\)/, 0, 'vA 42,vC 14,vE .54,vK 7.9,b1 .04,b2 .02,b3 .59,b5 .09,b6 .08,b9 15,ca 10,fe .27,mg 11,fos 24,k 237,na 5,zn .17,cu .06,mn .11'],
+  [/^garbanzos/, 0, 'vC 1.3,vE .35,vK 4,b1 .12,b2 .06,b3 .5,b5 .3,b6 .14,b9 172,ca 49,fe 2.9,mg 48,fos 168,k 291,zn 1.5,cu .35,mn .85,se 4']
+]; }
+function coMicroRelleno(C){
+  if (C.mic || !(C.alimentos || []).length) return;
+  const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim(), tab = coMicTabla(); let n = 0;
+  C.alimentos.forEach(a => {
+    if (a.mi) return;
+    const e = tab.find(x => x[0].test(norm(a.n))); if (!e) return;
+    const base = Number(a.base) || coBaseDef(a.u); if (e[1] ? !(coDisc(a.u) && base === 1) : (coDisc(a.u) || base !== 100)) return;
+    const mi = {}; e[2].split(',').forEach(p => { const [k, v] = p.split(' '); mi[k] = Number(v); }); a.mi = mi; n++;
+  });
+  C.mic = 1; if (n) C.v = (C.v || 0) + 1;
+}
 function coMicHTML(tot, key){ // vitaminas y minerales de un total: plegado por defecto
   const m = (tot && tot.m) || {}, fila = l => l.filter(([k]) => m[k] > 0).map(([k, n, u]) => `<span class="co-mi"><b>${n}</b>${coMiFmt(m[k])} ${u}</span>`).join('');
   const v = fila(CO_VIT), mi = fila(CO_MIN);
