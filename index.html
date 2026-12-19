@@ -2669,6 +2669,7 @@ button.co-fecha{display:block;width:auto;font-family:inherit;color:var(--text);c
 .dn-fbar .dn-mbad{position:absolute;top:1px;left:50%;margin-left:6px;font-size:9px;padding:0 4px;min-width:14px;text-align:center}
 .dn-fbar .dn-cics svg,.dn-fbar svg{display:block}
 body:has(.dn-fbar) .fab{bottom:calc(86px + env(safe-area-inset-bottom))} body:has(.dn-fbar) #dnLista{padding-bottom:96px}
+.dn-mov{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .dn-pcs{display:flex;flex-direction:column;gap:6px}
 .dn-pc{border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden} .dn-pc.sobre{background:color-mix(in srgb,#E5675B 6%,var(--surface))}
 .dn-pc>summary{display:flex;align-items:center;gap:10px;padding:8px 12px 8px 8px;list-style:none;cursor:pointer} .dn-pc>summary::-webkit-details-marker{display:none}
@@ -5141,6 +5142,15 @@ document.addEventListener('pointerdown', e => {
   coLP = {x:e.clientX, y:e.clientY, t:setTimeout(() => { coLP = null; coLPfin = Date.now(); coSelOn = true; coSelDest = false; coSelSet.clear(); coSelSet.add(it.dataset.sk);
     if (navigator.vibrate) navigator.vibrate(15); render(); }, 450)};
 });
+/* Movimientos: modo selección con pulsación larga sobre un movimiento o tocando su icono (izquierda) */
+const dnSelEntrar = id => { dnSelOn = true; dnSelSet.clear(); dnSelSet.add(id); if (navigator.vibrate) navigator.vibrate(15); render(); };
+document.addEventListener('pointerdown', e => {
+  if (dnSelOn || !e.target.closest) return; const b = e.target.closest('.dn-mov[data-id]'); if (!b) return;
+  coLP = {x:e.clientX, y:e.clientY, t:setTimeout(() => { coLP = null; coLPfin = Date.now(); dnSelEntrar(b.dataset.id); }, 450)};
+});
+document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('.dn-mov')) e.preventDefault(); });
+document.addEventListener('click', e => { if (dnSelOn || !e.target.closest) return; const b = e.target.closest('.dn-mov[data-id]'); if (!b || b.dataset.act !== 'dnMovEditar') return;
+  const ic0 = b.firstElementChild; if (ic0 && ic0.contains(e.target)){ e.stopPropagation(); e.preventDefault(); dnSelEntrar(b.dataset.id); } }, true);
 document.addEventListener('pointermove', e => { if (coLP && Math.hypot(e.clientX - coLP.x, e.clientY - coLP.y) > 9) coLPno(); });
 ['pointerup', 'pointercancel'].forEach(t => document.addEventListener(t, () => { coLPno(); if (coLPfin) coLPfin = Date.now(); }));
 document.addEventListener('click', e => { if (coLPfin && Date.now() - coLPfin < 400){ coLPfin = 0; e.stopPropagation(); e.preventDefault(); } }, true);
@@ -7030,7 +7040,7 @@ function viewDnMovs(){
       <button class="icon-btn" data-act="dnMes" data-v="1" aria-label="${anio ? 'Año' : 'Mes'} siguiente">${ic('chev')}</button></div>
     <div class="dn-navper">${dnPerSeg()}</div>
     <div class="dn-res"><span><small>Ingresos</small><b class="ok">${fmtEur(M.ing)}</b></span><span><small>Gastos</small><b>${fmtEur(M.gas)}</b></span><span><small>Balance</small><b class="${M.ing - M.gas >= 0 ? 'ok' : 'off'}">${fmtEur(M.ing - M.gas, true)}</b></span></div>
-    <div class="dn-busca-w"><input class="co-busca" id="dnBusca" placeholder="Buscar en nota, categoría o cuenta…" value="${esc(S.ui.dnBusca || '')}" autocomplete="off"><button class="btn sm dn-selb" data-act="dnSel">${DN_SELIC} ${dnSelOn ? 'Listo' : 'Seleccionar'}</button></div>
+    <div class="dn-busca-w"><input class="co-busca" id="dnBusca" placeholder="Buscar en nota, categoría o cuenta…" value="${esc(S.ui.dnBusca || '')}" autocomplete="off"></div>
     ${dnSelOn ? `<div class="dn-selbar"><div class="dn-selinfo"><b id="dnSelN">${dnSelSet.size} seleccionado${dnSelSet.size === 1 ? '' : 's'}</b><span id="dnSelSum">${dnSelResumen()}</span></div><div class="dn-selbar-b"><button class="dn-sb" data-act="dnSelTodo" aria-label="Seleccionar o quitar todos" title="Todos">${DN_BAR.todos}</button><button class="dn-sb" data-act="dnSelCatHoja" aria-label="Cambiar categoría" title="Categoría">${DN_BAR.cat}</button><span class="dn-selmas"><button class="dn-sb" data-act="dnSelMas" aria-label="Más acciones" title="Más">${ic('more')}</button><div class="co-pop dn-selpop" id="dnSelPop" hidden><button type="button" data-act="dnSelPend" data-v="0">${ic('check')} Marcar cobrado / pagado</button><button type="button" data-act="dnSelPend" data-v="1">${ic('clock')} Dejar pendiente</button><button type="button" data-act="dnRemSel">${ic('list')} Meter en una remesa</button></div></span><button class="dn-sb danger" data-act="dnSelBorrar" aria-label="Borrar los seleccionados" title="Borrar">${ic('trash')}</button><button class="dn-sb cerrar" data-act="dnSel" aria-label="Salir de la selección" title="Listo">${ic('x')}</button></div></div>` : ''}
     <div id="dnLista">${dnListaHTML()}</div>
     ${dnSelOn ? '' : `<div class="dn-fbar" role="toolbar" aria-label="Filtros de movimientos">
