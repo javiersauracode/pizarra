@@ -2600,11 +2600,8 @@ button.co-fecha{display:block;width:auto;font-family:inherit;color:var(--text);c
 .dn-visor .icon-btn{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;color:#fff}
 
 /* ---- Finanzas con el estilo de Diario y Biblioteca (19-12-2026) ---- */
-@keyframes dnAnts{to{background-position:12px 0,-12px 100%,0 12px,100% -12px}}
 .dn-ants{position:relative;--ac:#F2C94C}
-.dn-ants::after{content:'';position:absolute;inset:3px;border-radius:inherit;pointer-events:none;opacity:.9;
-  background:linear-gradient(90deg,var(--ac) 50%,transparent 0) 0 0/12px 1.5px repeat-x,linear-gradient(90deg,var(--ac) 50%,transparent 0) 0 100%/12px 1.5px repeat-x,linear-gradient(0deg,var(--ac) 50%,transparent 0) 0 0/1.5px 12px repeat-y,linear-gradient(0deg,var(--ac) 50%,transparent 0) 100% 0/1.5px 12px repeat-y;
-  animation:dnAnts 1.1s linear infinite}
+.dn-ants::after{content:'';position:absolute;inset:3px;border-radius:inherit;pointer-events:none}
 .dn-pre.sobre{--ac:#E5675B}
 .dc-ban.dn-ants{--ac:rgba(255,255,255,.85)} .dc-ban{border-radius:16px;padding:12px 14px;box-shadow:none}
 .dn-meta{border-radius:14px;padding:10px 12px;background:var(--surface);border:1px solid var(--line)} .dn-meta>span{font-size:18px}
@@ -2630,7 +2627,7 @@ button.co-fecha{display:block;width:auto;font-family:inherit;color:var(--text);c
 .dn-movs{border-radius:14px}
 .dn-mov{padding:8px 12px;gap:10px} .dn-mov .dn-ico{flex-basis:32px;width:32px;height:32px;font-size:16px;border-radius:10px}
 .dn-mov.sel{position:relative;--ac:#F2C94C;background:color-mix(in srgb,#F2C94C 7%,transparent)}
-.dn-mov.sel::after{content:'';position:absolute;inset:3px;border-radius:10px;pointer-events:none;opacity:.9;background:linear-gradient(90deg,var(--ac) 50%,transparent 0) 0 0/12px 1.5px repeat-x,linear-gradient(90deg,var(--ac) 50%,transparent 0) 0 100%/12px 1.5px repeat-x,linear-gradient(0deg,var(--ac) 50%,transparent 0) 0 0/1.5px 12px repeat-y,linear-gradient(0deg,var(--ac) 50%,transparent 0) 100% 0/1.5px 12px repeat-y;animation:dnAnts 1.1s linear infinite}
+.dn-mov.sel{position:relative} .dn-mov.sel::after{content:'';position:absolute;inset:3px;border-radius:10px;pointer-events:none}
 .dn-fctas button:not(.on){border-style:dashed}
 .dn-recbtn{border-style:dashed;background:none}
 /* presupuesto y ahorro */
@@ -2670,6 +2667,14 @@ button.co-fecha{display:block;width:auto;font-family:inherit;color:var(--text);c
 .dn-fbar .dn-cics svg,.dn-fbar svg{display:block}
 body:has(.dn-fbar) .fab{bottom:calc(86px + env(safe-area-inset-bottom))} body:has(.dn-fbar) #dnLista{padding-bottom:96px}
 .dn-mov{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+/* Reborde dorado: un solo anillo continuo con un destello que gira siempre hacia el mismo lado; al mantener pulsado se dibuja de 0° a 360° */
+@property --dna{syntax:'<angle>';inherits:false;initial-value:0deg}
+@property --dnp{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes dnSpin{to{--dna:360deg}}
+@keyframes dnCarga{from{--dnp:0deg}to{--dnp:360deg}}
+.dn-ants::after,.dn-mov.sel::after,.dn-mov.cargando::after{padding:1.8px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.dn-ants::after,.dn-mov.sel::after{background:conic-gradient(from var(--dna),var(--ac) 0deg,color-mix(in srgb,var(--ac) 14%,transparent) 130deg,color-mix(in srgb,var(--ac) 14%,transparent) 360deg);animation:dnSpin 2.8s linear infinite}
+.dn-mov.cargando{position:relative} .dn-mov.cargando::after{content:'';position:absolute;inset:3px;border-radius:10px;pointer-events:none;--ac:#F2C94C;background:conic-gradient(from 0deg,var(--ac) var(--dnp),transparent var(--dnp));animation:dnCarga .33s linear forwards}
 .dn-pcs{display:flex;flex-direction:column;gap:6px}
 .dn-pc{border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden} .dn-pc.sobre{background:color-mix(in srgb,#E5675B 6%,var(--surface))}
 .dn-pc>summary{display:flex;align-items:center;gap:10px;padding:8px 12px 8px 8px;list-style:none;cursor:pointer} .dn-pc>summary::-webkit-details-marker{display:none}
@@ -5135,7 +5140,7 @@ function coLinea(t, o){ // resumen de un día en una línea: si las kcal caen de
 let coSelOn = false, coSelDest = false; const coSelSet = new Set();
 /* Dejar pulsado un alimento, comida o plan de una toma entra en modo selección con eso marcado. Lo planificado se marca entero (clave «toma|plan»). */
 let coLP = null, coLPfin = 0;
-const coLPno = () => { if (coLP){ clearTimeout(coLP.t); coLP = null; } };
+const coLPno = () => { if (coLP){ clearTimeout(coLP.t); clearTimeout(coLP.t2); if (coLP.el) coLP.el.classList.remove('cargando'); coLP = null; } };
 document.addEventListener('pointerdown', e => {
   coLPno(); if (coSelOn || !e.target.closest) return;
   const it = e.target.closest('.co-it[data-sk]'); if (!it || e.target.closest('input,.co-x')) return;
@@ -5146,7 +5151,7 @@ document.addEventListener('pointerdown', e => {
 const dnSelEntrar = id => { dnSelOn = true; dnSelSet.clear(); dnSelSet.add(id); if (navigator.vibrate) navigator.vibrate(15); render(); };
 document.addEventListener('pointerdown', e => {
   if (dnSelOn || !e.target.closest) return; const b = e.target.closest('.dn-mov[data-id]'); if (!b) return;
-  coLP = {x:e.clientX, y:e.clientY, t:setTimeout(() => { coLP = null; coLPfin = Date.now(); dnSelEntrar(b.dataset.id); }, 450)};
+  coLP = {x:e.clientX, y:e.clientY, el:b, t2:setTimeout(() => { if (coLP) b.classList.add('cargando'); }, 120), t:setTimeout(() => { coLP = null; coLPfin = Date.now(); dnSelEntrar(b.dataset.id); }, 450)};
 });
 document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('.dn-mov')) e.preventDefault(); });
 document.addEventListener('click', e => { if (dnSelOn || !e.target.closest) return; const b = e.target.closest('.dn-mov[data-id]'); if (!b || b.dataset.act !== 'dnMovEditar') return;
