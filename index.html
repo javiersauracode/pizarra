@@ -7136,9 +7136,8 @@ function viewDnPresu(){
       ${asig > 0 || M.gas > 0 ? dnPresuGraf(ym, asig, M) : '<div class="empty"><b>Sin presupuesto</b>Pon cuánto quieres gastar al mes en cada categoría y aquí verás lo que llevas.</div>'}</div>`;
   return `<div class="co-nav"><button class="icon-btn" data-act="dnMes" data-v="-1" aria-label="Mes anterior">${ic('left')}</button><b class="cap dn-mes">${dnMesTxt(ym)}</b><button class="icon-btn" data-act="dnMes" data-v="1" aria-label="Mes siguiente">${ic('chev')}</button></div>
     ${resumen}
-    <div class="co-zh"><b>POR CATEGORÍA</b><small>${filas.length + (sin ? 1 : 0)}</small>${(() => { const v = (D.presuH || []).filter(x => x.desde <= ym).pop(); return v ? `<span class="muted small co-zr">desde ${dnMesTxt(v.desde)}</span>` : ''; })()}<button type="button" class="co-add" data-act="dnPresuEditar" aria-label="Editar presupuesto" title="Editar presupuesto">${ic('edit')}</button></div>
+    <div class="co-zh"><b>POR CATEGORÍA</b><small>${filas.length + (sin ? 1 : 0)}</small><button type="button" class="co-add" data-act="dnPresuEditar" aria-label="Editar presupuesto" title="Editar presupuesto">${ic('edit')}</button></div>
     ${filas.length || sin ? `<div class="dn-ptiles">${filas.map(tile).join('')}${sin ? tile({c:{cat1:1, n:'Sin categoría', ico:'📦', color:'#6B7280'}, p:0, g:sin}) : ''}</div>` : ''}
-    ${dnCta(dnPresuOrig()) ? `<p class="muted small" style="margin:10px 2px 0">Se reparte desde ${esc(dnCta(dnPresuOrig()).n)} a las cuentas de cada categoría.</p>` : ''}
     <div class="row-btns" style="margin-top:14px"><button class="dn-dash" data-act="dnCierre">🗓️ Cierre de mes</button></div>`;
 }
 /* Hucha: un cerdito que se llena (monedas doradas con su ola) hasta el objetivo. Se mece, parpadea y, al tocarlo, le cae una moneda. */
@@ -11108,7 +11107,7 @@ function render(){
   paintHealthHelp();
   $('#view').dataset.v = S.ui.view; // permite anchos distintos por vista
   document.body.classList.toggle('v-sala', S.ui.view === 'sala');
-  $('#fab').style.display = VIS || S.ui.view === 'health' || S.ui.view === 'sala' || S.ui.view === 'ajustes' &&!['perfiles', 'hojas'].includes(S.ui.setTab) ? 'none' : ''; // el + solo donde crea algo
+  $('#fab').style.display = VIS || (S.ui.view === 'dinero' && S.ui.dnTab === 'presu') || S.ui.view === 'health' || S.ui.view === 'sala' || S.ui.view === 'ajustes' &&!['perfiles', 'hojas'].includes(S.ui.setTab) ? 'none' : ''; // el + solo donde crea algo
   $('#view').innerHTML = avisosBanner() + html;
   plTrasRender();
   document.querySelectorAll('.fz-map').forEach(m => { m.scrollLeft = m.scrollWidth; });
