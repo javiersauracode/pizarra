@@ -5199,11 +5199,11 @@ function coMicSemana(a, b){ // media diaria de micronutrientes de los días con 
   return {m, n};
 }
 function coMicSemHTML(w){ const s = coMicSemana(w.a, w.b); return coMicBloque(s.m, s.n, 'sem', s.n + ' de 7 días con datos', 'Media diaria frente a tu mínimo. Solo cuentan los alimentos con micronutrientes rellenados.'); }
-function coMicPlanHTML(w){ // micronutrientes de un plan semanal: media diaria de los días que tienen comidas repartidas
+function coMicPlanHTML(w, key){ // micronutrientes de un plan semanal: media diaria de los días que tienen comidas repartidas
   const C = S.comida, tot = CZ(); let n = 0;
   [1, 2, 3, 4, 5, 6, 7].forEach(d => { const x = coTotal(C.tomas.flatMap(o => ((coPlan(((w.dias || {})[d] || {})[o.id]) || {}).items || []))); if (x.kcal > 0){ coSum(tot, {kcal:0, p:0, c:0, g:0, m:x.m}); n++; } });
   const m = {}; if (n) Object.keys(tot.m || {}).forEach(k => { m[k] = tot.m[k] / n; });
-  return coMicBloque(m, n, 'pl' + w.id, n + ' de 7 días con comidas', 'Media diaria de este plan frente a tu mínimo. Solo cuentan los alimentos con micronutrientes rellenados.');
+  return coMicBloque(m, n, key || 'pl' + w.id, n + ' de 7 días con comidas', 'Media diaria de este plan frente a tu mínimo. Solo cuentan los alimentos con micronutrientes rellenados.');
 }
 function coMicBloque(M, n, key, sub, ayuda){
   const s = {m:M, n}; if (!s.n) return '';
@@ -5765,6 +5765,7 @@ function paintCoSem(){
     <div class="co-dias" role="tablist" aria-label="Día de la semana">${[1, 2, 3, 4, 5, 6, 7].map(n => `<button type="button" role="tab" class="co-dtab ${n === dia ? 'on' : ''}" data-act="coSemVer" data-v="${n}" aria-label="${DSEM[n]}" aria-selected="${n === dia}"><b>${['', 'L', 'M', 'X', 'J', 'V', 'S', 'D'][n]}</b><span>${C.tomas.map(x => `<i class="${((o.dias || {})[n] || {})[x.id] ? 'on' : ''}"></i>`).join('')}</span></button>`).join('')}</div>
     ${[dia].map(n => `<div class="co-sem-d"><div class="co-sem-h"><b>${DSEM[n]}</b><span id="coSemT${n}">${coSemDia(n)}</span><button class="co-copy" data-act="coSemCopiar" data-v="${n}" title="Copiar este día al resto">Copiar a todos</button></div>
       <div class="co-sem-g">${C.tomas.map(t => coSemHueco(n, t)).join('')}</div></div>`).join('')}
+    ${coMicPlanHTML(o, 'ple')}
     <div class="sheet-f">${E.id ? '<button type="button" class="btn ghost danger" data-act="coEdBorrar">Eliminar</button>' : '<span></span>'}<div class="row-btns" style="margin:0">${E.id ? '<button class="btn ghost" data-act="coEdDup">Duplicar</button>' : ''}<button class="btn" data-act="coEdGuardar">Guardar</button></div></div>`, 'co-ed');
 }
 function coSemPanel(){
