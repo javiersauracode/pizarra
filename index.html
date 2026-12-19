@@ -2653,6 +2653,13 @@ button.co-fecha{display:block;width:auto;font-family:inherit;color:var(--text);c
 .dn-gleg{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:11px;color:var(--muted)} .dn-gleg i{display:inline-block;width:14px;height:0;border-top:2.500px solid #4FA0FF;margin-right:5px;vertical-align:3px} .dn-gleg i.p{border-top:2px dashed #F2C94C} .dn-gleg i.i{border-top:1.500px dotted var(--muted)} .dn-gleg i.y{border-top:2.500px dotted #4FA0FF}
 .dn-gw{position:relative;touch-action:pan-y;-webkit-user-select:none;user-select:none} .dn-gcur line{stroke:var(--text);stroke-width:1;stroke-dasharray:3 3;opacity:.5} .dn-gcur circle{fill:#4FA0FF;stroke:var(--surface);stroke-width:2} .dn-gtip{left:0;top:0;transition:transform .08s,opacity .15s} .dn-gtip.show{opacity:1}
 .dn-pc-aho .dn-pc-s{display:flex;align-items:center;gap:10px;padding:8px 12px 8px 8px} .dn-pc-aho{border-style:dashed}
+.dn-ptiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:4px 2px}
+.dn-pt{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px 5px;border:0;border-radius:12px;background:none;color:var(--text);font:inherit;text-align:center;min-width:0} .dn-pt:active{background:var(--surface2)}
+.dn-pt .dn-ring{width:52px;height:52px} .dn-pt b{font-size:11.5px;line-height:1.15;max-width:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word} .dn-pt small{font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums} .dn-pt small.off{color:#E5675B} .dn-pt.aho{opacity:.9}
+.dn-frow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 2px}
+.dn-mas{display:inline-flex;align-items:center;gap:4px;position:relative} .dn-mbad{font-style:normal;font-size:10px;font-weight:800;background:#E5675B;color:#fff;border-radius:9px;padding:1px 5px}
+.dn-maspop{top:calc(100% + 6px);bottom:auto;left:0;right:auto;min-width:210px}
+.dn-catf{flex:0 1 190px;min-width:0;font-size:16px;height:36px;border-radius:12px;border:1px dashed var(--line);background:var(--surface);color:var(--text);padding:0 10px} .dn-catf.on{border-style:solid;border-color:#4FA0FF;color:#4FA0FF}
 .dn-pcs{display:flex;flex-direction:column;gap:6px}
 .dn-pc{border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden} .dn-pc.sobre{background:color-mix(in srgb,#E5675B 6%,var(--surface))}
 .dn-pc>summary{display:flex;align-items:center;gap:10px;padding:8px 12px 8px 8px;list-style:none;cursor:pointer} .dn-pc>summary::-webkit-details-marker{display:none}
@@ -4974,6 +4981,8 @@ function coCarpHoja(){
 }
 document.addEventListener('toggle', e => { const d = e.target; if (!d || !d.classList || !d.classList.contains('dn-pc')) return; const A = S.ui.dnPcAb = {...(S.ui.dnPcAb || {})}; if (d.open) A[d.dataset.id] = 1; else delete A[d.dataset.id]; }, true);
 document.addEventListener('change', e => { if (e.target.name === 'dnCol'){ const b = $('#dnCics'); if (b) b.style.setProperty('--c', e.target.value); } });
+document.addEventListener('change', e => { if (e.target.id === 'dnCatF'){ S.ui.dnCatF = e.target.value; e.target.classList.toggle('on', !!e.target.value); const l = $('#dnLista'); if (l) l.innerHTML = dnListaHTML(); } });
+document.addEventListener('click', e => { const m = $('#dnMasPop'); if (m && !m.hidden && !e.target.closest('[data-act=dnMasMenu]')) m.hidden = true; });
 document.addEventListener('click', e => { const q = $('#dnSelPop'); if (q && !q.hidden && !e.target.closest('[data-act=dnSelMas]')) q.hidden = true; });
 document.addEventListener('click', e => { const p = $('#coPop'); if (p && !p.hidden && !e.target.closest('#coPop') && !e.target.closest('[data-act=coMasTomas]')) p.hidden = true;
   document.querySelectorAll('.co-etp:not([hidden])').forEach(q => { if (!q.parentNode.contains(e.target)) q.hidden = true; }); });
@@ -7005,7 +7014,7 @@ function dnFilaMov(m){
   return `<button class="dn-mov ${m.pend ? 'pend' : ''} ${sel ? 'sel' : ''}" data-act="${dnSelOn ? 'dnSelTog' : 'dnMovEditar'}" data-id="${m.id}">${dnSelOn ? `<span class="dn-chk">${ic('check')}</span>` : ''}${ico}<div><b>${m.rec ? '<span class="dn-recm" title="Recurrente">🔁</span>' : ''}${tit}</b><small>${m.pend ? `<em class="dn-pend-t">⏳ ${m.tipo === 'ingreso' ? 'pendiente de cobro' : 'pendiente de pago'}</em> · ` : ''}${sub}${sub2}${(m.adj || []).length ? ` · 📎 ${m.adj.length}` : ''}</small>${cob}</div><b class="dn-imp ${m.tipo}">${tr ? fmtEur(m.imp) : fmtEur(v, true)}</b></button>`;
 }
 function viewDnMovs(){
-  const D = dnD(), anio = dnPer() === 'anio', pre = dnPre(), fl = dnFilCtas(), pf = !!S.ui.dnPendF, M = dnPerDatos(pre), np = D.movs.filter(m => m.pend && m.f && m.f.startsWith(pre)).length;
+  const D = dnD(), anio = dnPer() === 'anio', pre = dnPre(), fl = dnFilCtas(), pf = !!S.ui.dnPendF, M = dnPerDatos(pre), cf = S.ui.dnCatF || '', np = D.movs.filter(m => m.pend && m.f && m.f.startsWith(pre)).length;
   const ctasF = D.cuentas.filter(c => !c.arch || fl.includes(c.id));
   return `<div class="co-nav dn-nav"><button class="icon-btn" data-act="dnMes" data-v="-1" aria-label="${anio ? 'Año' : 'Mes'} anterior">${ic('left')}</button>
       <b class="cap dn-mes">${anio ? pre : dnMesTxt(pre)}</b>
@@ -7013,18 +7022,18 @@ function viewDnMovs(){
     <div class="dn-navper">${dnPerSeg()}</div>
     <div class="dn-res"><span><small>Ingresos</small><b class="ok">${fmtEur(M.ing)}</b></span><span><small>Gastos</small><b>${fmtEur(M.gas)}</b></span><span><small>Balance</small><b class="${M.ing - M.gas >= 0 ? 'ok' : 'off'}">${fmtEur(M.ing - M.gas, true)}</b></span></div>
     ${ctasF.length > 1 ? `<div class="dn-fctas" role="group" aria-label="Cuentas"><button class="${fl.length ? '' : 'on'}" data-act="dnFiltro" data-id="">Todas las cuentas</button>${ctasF.map(c => `<button class="${fl.includes(c.id) ? 'on' : ''}" style="--c:${c.color || '#2F80ED'}" data-act="dnFiltro" data-id="${c.id}" aria-pressed="${fl.includes(c.id)}"><i></i>${dnCatSvg(c)} ${esc(c.n)}</button>`).join('')}</div>` : ''}
-    <div class="pills dn-fcta"><button class="pill ${!pf ? 'on' : ''}" data-act="dnPendF" data-v="0">Todos</button>${np || pf ? `<button class="pill ${pf ? 'on' : ''}" data-act="dnPendF" data-v="1">⏳ Pendientes (${np})</button>` : ''}${D.remesas.length ? `<button class="pill" data-act="dnRemesas">📦 Remesas${D.remesas.filter(r => !r.fc).length ? ` (${D.remesas.filter(r => !r.fc).length})` : ''}</button>` : ''}</div>
+    <div class="dn-frow"><span class="dn-selmas">${pf ? `<button class="btn sm dn-mas on" data-act="dnPendF" data-v="0">⏳ Pendientes ✕</button>` : `<button class="btn ghost sm dn-mas" data-act="dnMasMenu" aria-label="Pendientes, remesas y recurrentes">${ic('more')} Más${np ? `<i class="dn-mbad">${np}</i>` : ''}</button>`}<div class="co-pop dn-maspop" id="dnMasPop" hidden><button type="button" data-act="dnPendF" data-v="1">⏳ Pendientes (${np})</button>${D.remesas.length ? `<button type="button" data-act="dnRemesas">📦 Remesas${D.remesas.filter(r => !r.fc).length ? ` (${D.remesas.filter(r => !r.fc).length})` : ''}</button>` : ''}<button type="button" data-act="dnRecLista">🔁 Pagos recurrentes</button></div></span>
+      <select id="dnCatF" class="dn-catf ${cf ? 'on' : ''}" aria-label="Filtrar por categoría"><option value="">Todas las categorías</option><optgroup label="Gastos">${D.cats.filter(c => c.tipo === 'gasto').map(c => `<option value="${c.id}" ${cf === c.id ? 'selected' : ''}>${esc(c.n)}</option>`).join('')}</optgroup><optgroup label="Ingresos">${D.cats.filter(c => c.tipo === 'ingreso').map(c => `<option value="${c.id}" ${cf === c.id ? 'selected' : ''}>${esc(c.n)}</option>`).join('')}</optgroup><option value="_" ${cf === '_' ? 'selected' : ''}>Sin categoría</option></select></div>
     <div class="dn-busca-w"><input class="co-busca" id="dnBusca" placeholder="Buscar en nota, categoría o cuenta…" value="${esc(S.ui.dnBusca || '')}" autocomplete="off"><button class="btn sm dn-selb" data-act="dnSel">${DN_SELIC} ${dnSelOn ? 'Listo' : 'Seleccionar'}</button></div>
-    ${dnSelOn ? '' : `<button class="dn-recbtn" data-act="dnRecLista">🔁 <b>Pagos recurrentes</b><small>${(D.recur || []).filter(dnRecProx).length ? (D.recur || []).filter(dnRecProx).length + ' activos · fijos al mes ' + fmtEur0(dnRecMes()) : 'Configura tus pagos e ingresos fijos'}</small>${ic('chev')}</button>`}
     ${dnSelOn ? `<div class="dn-selbar"><div class="dn-selinfo"><b id="dnSelN">${dnSelSet.size} seleccionado${dnSelSet.size === 1 ? '' : 's'}</b><span id="dnSelSum">${dnSelResumen()}</span></div><div class="dn-selbar-b"><button class="dn-sb" data-act="dnSelTodo" aria-label="Seleccionar o quitar todos" title="Todos">${DN_BAR.todos}</button><button class="dn-sb" data-act="dnSelCatHoja" aria-label="Cambiar categoría" title="Categoría">${DN_BAR.cat}</button><span class="dn-selmas"><button class="dn-sb" data-act="dnSelMas" aria-label="Más acciones" title="Más">${ic('more')}</button><div class="co-pop dn-selpop" id="dnSelPop" hidden><button type="button" data-act="dnSelPend" data-v="0">${ic('check')} Marcar cobrado / pagado</button><button type="button" data-act="dnSelPend" data-v="1">${ic('clock')} Dejar pendiente</button><button type="button" data-act="dnRemSel">${ic('list')} Meter en una remesa</button></div></span><button class="dn-sb danger" data-act="dnSelBorrar" aria-label="Borrar los seleccionados" title="Borrar">${ic('trash')}</button><button class="dn-sb cerrar" data-act="dnSel" aria-label="Salir de la selección" title="Listo">${ic('x')}</button></div></div>` : ''}
     <div id="dnLista">${dnListaHTML()}</div>`;
 }
 function dnListaHTML(){
-  const D = dnD(), anio = dnPer() === 'anio', pre = dnPre(), fl = dnFilCtas(), pf = !!S.ui.dnPendF, q = (S.ui.dnBusca || '').trim().toLowerCase();
+  const D = dnD(), anio = dnPer() === 'anio', pre = dnPre(), fl = dnFilCtas(), pf = !!S.ui.dnPendF, q = (S.ui.dnBusca || '').trim().toLowerCase(), cf = S.ui.dnCatF || '';
   // La lista va por la fecha apuntada (a la que pertenece cada movimiento); los totales del año, por la fecha de cobro o pago
   const gf = fl.flatMap(id => dnGrupo(id)), deCta = m => !fl.length || gf.includes(m.cta) || gf.includes(m.dest);
-  if (anio && !q && !pf && !dnSelOn){ const lc = D.movs.filter(m => dnF(m) && dnF(m).startsWith(pre) && deCta(m)); dnVis = lc.map(m => m.id); return dnAnioHTML(lc, pre, fl.length > 0); }
-  let l = D.movs.filter(m => m.f && m.f.startsWith(pre) && (!pf || m.pend) && deCta(m));
+  if (anio && !q && !pf && !cf && !dnSelOn){ const lc = D.movs.filter(m => dnF(m) && dnF(m).startsWith(pre) && deCta(m)); dnVis = lc.map(m => m.id); return dnAnioHTML(lc, pre, fl.length > 0); }
+  let l = D.movs.filter(m => m.f && m.f.startsWith(pre) && (!pf || m.pend) && deCta(m) && (!cf || (m.tipo !== 'trans' && (cf === '_' ? !m.cat : m.cat === cf))));
   if (q) l = l.filter(m => [m.nota, (dnCat(m.cat) || {}).n, (dnCta(m.cta) || {}).n, (dnCta(m.dest) || {}).n].some(s => (s || '').toLowerCase().includes(q)));
   l.sort((a, b) => b.f.localeCompare(a.f) || (b.ts || 0) - (a.ts || 0));
   dnVis = l.map(m => m.id);
@@ -7102,6 +7111,7 @@ function dnPresuGraf(ym, asig, M){
   return `<div class="dn-gw" data-ym="${ym}" data-pts="${esc(JSON.stringify(pts))}"><svg class="dn-graf" viewBox="0 0 ${W} ${H}" role="img" aria-label="Gasto acumulado del mes frente al límite"><defs><linearGradient id="dnGa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".32"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
     ${g0}${idl}${lim}${hoyL}${area ? `<path d="${area}" fill="url(#dnGa)"/>` : ''}${dia > 0 ? `<path d="${linea}" fill="none" stroke="${col}" stroke-width="2.600" stroke-linejoin="round" stroke-linecap="round"/>` : ''}${pro}${punto}${marcas}<g class="dn-gcur" style="display:none"><line y1="${pt - 4}" y2="${Y(0).toFixed(1)}"/><circle r="4.500"/></g></svg><div class="hl-tip dn-gtip"></div></div>`;
 }
+let dnPcDetFn = null;
 function viewDnPresu(){
   const D = dnD(), ym = dnYM(), r = dnReparto(ym), M = r.M, hoyYM = TODAY().slice(0, 7), actual = ym === hoyYM, pasado = ym < hoyYM;
   const P = dnPresu(ym), cats = D.cats.filter(c => c.tipo === 'gasto'), asig = cats.filter(c => !c.aho).reduce((s, c) => s + dnPV(P[c.id]), 0);
@@ -7109,25 +7119,25 @@ function viewDnPresu(){
   const filas = cats.map(c => ({c, p:dnPV(P[c.id]), g:M.cat.get(c.id) || 0})).filter(x => x.p || x.g).sort((a, b) => b.p - a.p || b.g - a.g);
   const sin = M.cat.get('') || 0;
   const movsDe = id => (M.movs || []).filter(m => m.tipo === 'gasto' && (m.cat || '') === id && dnSuma(dnCta(m.cta)) && !dnNeto(dnCta(m.cta))).sort((a, b) => dnF(b).localeCompare(dnF(a)));
-  const ab = S.ui.dnPcAb || {};
-  const tarjetaAho = x => `<div class="dn-pc dn-pc-aho" style="--c:${x.c.color || '#2F80ED'}"><div class="dn-pc-s">${dnAnillo(1, 1, x.c.color || '#2F80ED', '🐷')}<span class="dn-pc-n"><b>${esc(x.c.n)}</b><small>Reservado para ahorro</small></span><span class="dn-pc-r">${fmtEur0(x.p)}<small>al mes</small></span></div></div>`;
-  const tarjeta = x => { if (x.c.aho) return tarjetaAho(x); const id = x.c.id || '', over = x.p > 0 && x.g > x.p + .005, col = x.c.color || '#2F80ED', resta = x.p - x.g, ml = movsDe(id), media = dia > 0 ? x.g / dia : 0;
-    const proy = actual && dia > 0 && x.p > 0 ? x.g / dia * N : null, porDia = actual && x.p > 0 && resta > 0 && quedan > 0 ? resta / quedan : null;
-    const cx = id && dnPCtxt(P[id]);
-    return `<details class="dn-pc ${over ? 'sobre dn-ants' : ''}" data-id="${id || '_'}" style="--c:${col}" ${ab[id || '_'] ? 'open' : ''}><summary>${dnAnillo(x.g, x.p, col)}<span class="dn-pc-n"><b>${esc(x.c.n)}</b><small>${fmtEur0(x.g)}${x.p ? ' de ' + fmtEur0(x.p) : ' · sin presupuesto'}</small></span><span class="dn-pc-r ${over ? 'off' : ''}">${x.p ? (over ? '+' + fmtEur0(-resta) : fmtEur0(resta)) : ''}<small>${x.p ? (over ? 'pasado' : 'quedan') : ''}</small></span><span class="dn-pc-ch">${ic('chev')}</span></summary>
-      <div class="dn-pc-b">
+  const tile = x => { const id = x.c.id || '', over = x.p > 0 && x.g > x.p + .005, col = x.c.color || '#2F80ED', resta = x.p - x.g;
+    if (x.c.aho) return `<div class="dn-pt aho" style="--c:${col}">${dnAnillo(1, 1, col, '🐷')}<b>${esc(x.c.n)}</b><small>${fmtEur0(x.p)} ahorro</small></div>`;
+    return `<button type="button" class="dn-pt ${over ? 'sobre' : ''}" data-act="dnPcDet" data-id="${id || '_'}" style="--c:${col}">${dnAnillo(x.g, x.p, col)}<b>${esc(x.c.n)}</b><small class="${over ? 'off' : ''}">${x.p ? (over ? '+' + fmtEur0(-resta) : fmtEur0(resta) + ' quedan') : fmtEur0(x.g)}</small></button>`; };
+  const detalle = x => { const id = x.c.id || '', over = x.p > 0 && x.g > x.p + .005, resta = x.p - x.g, ml = movsDe(id), media = dia > 0 ? x.g / dia : 0;
+    const proy = actual && dia > 0 && x.p > 0 ? x.g / dia * N : null, porDia = actual && x.p > 0 && resta > 0 && quedan > 0 ? resta / quedan : null, cx = id && dnPCtxt(P[id]);
+    return `<div class="dn-pc-b" style="--c:${x.c.color || '#2F80ED'};border:0;padding:0">
         <div class="dn-pc-m"><span><small>Gastado</small><b>${fmtEur(x.g)}</b></span><span><small>Asignado</small><b>${x.p ? fmtEur(x.p) : '–'}</b></span><span><small>${over ? 'Te has pasado' : 'Queda'}</small><b class="${over ? 'off' : x.p ? 'ok' : ''}">${x.p ? fmtEur(Math.abs(resta)) : '–'}</b></span></div>
         ${cx ? `<small class="dn-pe-cs">${cx}</small>` : ''}
         <div class="dn-pc-d">${dia > 0 ? `<span>Media: <b>${fmtEur(media)}</b> al día</span>` : ''}${proy != null ? `<span class="${proy > x.p ? 'off' : ''}">Al ritmo actual: <b>${fmtEur0(proy)}</b> a fin de mes</span>` : ''}${porDia != null ? `<span>Puedes gastar <b>${fmtEur(porDia)}</b> al día lo que queda de mes</span>` : ''}</div>
         ${ml.length ? `<div class="dn-pc-l">${ml.slice(0, 4).map(m => `<button type="button" data-act="dnMovEditar" data-id="${m.id}"><span>${fmtShort(dnF(m))}</span><em>${esc(m.nota || x.c.n)}</em><b>−${dnNum(m.imp)} €</b></button>`).join('')}</div>` : '<small class="muted">Sin gastos este mes</small>'}
         ${ml.length ? `<button type="button" class="dn-dash" data-act="dnPcVer" data-id="${id}" data-n="${esc(x.c.n)}">${ic('list')} Ver ${ml.length > 4 ? 'los ' + ml.length : 'en'} movimientos</button>` : ''}
-      </div></details>`; };
+      </div>`; };
+  dnPcDetFn = key => { const x = filas.concat(sin ? [{c:{cat1:1, id:'', n:'Sin categoría', ico:'📦', color:'#6B7280'}, p:0, g:sin}] : []).find(y => (y.c.id || '_') === key); if (!x) return; coHoja(coCab(x.c.n) + detalle(x), 'co-ed dn-sheet'); };
   const resumen = `<div class="hl-card dn-pgraf"><div class="dn-pg-m"><span><small>Asignado</small><b>${asig > 0 ? fmtEur0(asig) : '–'}</b></span><span><small>Gastado</small><b>${fmtEur0(M.gas)}</b></span><span><small>${asig > 0 && M.gas > asig ? 'Te has pasado' : 'Queda'}</small><b class="${asig > 0 ? (M.gas <= asig ? 'ok' : 'off') : ''}">${asig > 0 ? fmtEur0(Math.abs(asig - M.gas)) : '–'}</b></span></div>
       ${asig > 0 || M.gas > 0 ? dnPresuGraf(ym, asig, M) : '<div class="empty"><b>Sin presupuesto</b>Pon cuánto quieres gastar al mes en cada categoría y aquí verás lo que llevas.</div>'}</div>`;
   return `<div class="co-nav"><button class="icon-btn" data-act="dnMes" data-v="-1" aria-label="Mes anterior">${ic('left')}</button><b class="cap dn-mes">${dnMesTxt(ym)}</b><button class="icon-btn" data-act="dnMes" data-v="1" aria-label="Mes siguiente">${ic('chev')}</button></div>
     ${resumen}
     <div class="co-zh"><b>POR CATEGORÍA</b><small>${filas.length + (sin ? 1 : 0)}</small>${(() => { const v = (D.presuH || []).filter(x => x.desde <= ym).pop(); return v ? `<span class="muted small co-zr">desde ${dnMesTxt(v.desde)}</span>` : ''; })()}<button type="button" class="co-add" data-act="dnPresuEditar" aria-label="Editar presupuesto" title="Editar presupuesto">${ic('edit')}</button></div>
-    ${filas.length || sin ? `<div class="dn-pcs">${filas.map(tarjeta).join('')}${sin ? tarjeta({c:{cat1:1, n:'Sin categoría', ico:'📦', color:'#6B7280'}, p:0, g:sin}) : ''}</div>` : ''}
+    ${filas.length || sin ? `<div class="dn-ptiles">${filas.map(tile).join('')}${sin ? tile({c:{cat1:1, n:'Sin categoría', ico:'📦', color:'#6B7280'}, p:0, g:sin}) : ''}</div>` : ''}
     ${dnCta(dnPresuOrig()) ? `<p class="muted small" style="margin:10px 2px 0">Se reparte desde ${esc(dnCta(dnPresuOrig()).n)} a las cuentas de cada categoría.</p>` : ''}
     <div class="row-btns" style="margin-top:14px"><button class="dn-dash" data-act="dnCierre">🗓️ Cierre de mes</button></div>`;
 }
@@ -7493,7 +7503,9 @@ const DINERO_ACTS = {
     D.remesas = D.remesas.filter(r => r.id !== id); D.movs.forEach(m => { if (m.rem === id) delete m.rem; }); dnTocar(); render(); dnRemesasHoja(); },
   dnRemNombre(el){ const r = dnRem(el.dataset.id), n = prompt('Nombre de la remesa', r ? r.n : ''); if (!r || n == null) return; r.n = n.trim() || r.n; dnTocar(); render(); dnRemHoja(r.id); },
   dnPendF(el){ S.ui.dnPendF = el && el.dataset.v != null ? el.dataset.v === '1' : !S.ui.dnPendF; dnSelSet.clear(); render(); },
-  dnPcVer(el){ S.ui.dnPer = 'mes'; S.ui.dnBusca = el.dataset.n || ''; S.ui.dnTab = 'movs'; render(); scrollTo(0, 0); },
+  dnPcDet(el){ if (dnPcDetFn) dnPcDetFn(el.dataset.id); },
+  dnPcVer(el){ closeSheet(); S.ui.dnPer = 'mes'; S.ui.dnBusca = el.dataset.n || ''; S.ui.dnTab = 'movs'; render(); scrollTo(0, 0); },
+  dnMasMenu(){ const p = $('#dnMasPop'); if (p) p.hidden = !p.hidden; },
   dnSelMas(){ const p = $('#dnSelPop'); if (p) p.hidden = !p.hidden; },
   dnSel(){ dnSelOn = !dnSelOn; dnSelSet.clear(); render(); },
   dnSelTog(el){ const id = el.dataset.id; if (dnSelSet.has(id)) dnSelSet.delete(id); else dnSelSet.add(id); el.classList.toggle('sel', dnSelSet.has(id));
