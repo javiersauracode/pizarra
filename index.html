@@ -2643,6 +2643,11 @@ button.co-fecha{display:block;width:auto;font-family:inherit;color:var(--text);c
 .dn-inv{border-radius:14px;border-style:dashed;background:var(--surface)}
 .dn-logros span{border:1px solid var(--line);background:var(--surface2)}
 .dn-meses{border-radius:14px}
+.dn-ico-l{color:var(--c);background:color-mix(in srgb,var(--c) 15%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 38%,transparent)} .dn-ico-l svg{width:58%;height:58%}
+.dn-catb span svg{width:24px;height:24px;color:var(--c)} .dn-sug span svg{width:14px;height:14px;vertical-align:-2px}
+.dn-cics{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px} .dn-cics label{position:relative;cursor:pointer} .dn-cics input{position:absolute;opacity:0;pointer-events:none}
+.dn-cics span{display:grid;place-items:center;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--surface2);color:var(--c)} .dn-cics span svg{width:23px;height:23px}
+.dn-cics input:checked+span{border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 18%,var(--surface2))}
 .dn-selb{gap:6px} .dn-selb svg{width:16px;height:16px}
 .dn-selbar{position:fixed;left:12px;right:12px;top:auto;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;flex-wrap:nowrap;margin:0;padding:8px 8px 8px 12px;border-radius:16px;background:var(--surface);border:1px solid color-mix(in srgb,var(--brand) 45%,var(--line));box-shadow:0 10px 30px rgba(0,0,0,.45)}
 .dn-selbar-b{flex-wrap:nowrap;gap:4px;flex:none}
@@ -4943,6 +4948,7 @@ function coCarpHoja(){
     ${E.map(m => { const ids = (C.etCarp || {})[m.id] || []; return `<div class="co-cpe"><b>Desde ${fmtShort(m.from)} · ${fmtKcal(Number(m.kcal) || macroKcal(m))} kcal${m.id === (etapaDe(TODAY()) || {}).id ? ' <span class="et-badge">Actual</span>' : ''}</b>
       <div class="co-cpe-l">${coCarps().map(c => `<button type="button" class="co-fj ${ids.includes(c.id) ? 'on' : ''}" data-act="coCarpEt" data-et="${m.id}" data-id="${c.id}" aria-pressed="${ids.includes(c.id)}">${ids.includes(c.id) ? '✓ ' : ''}${esc(c.n)}</button>`).join('')}</div></div>`; }).join('') || '<p class="hint">Aún no tienes planes de macros.</p>'}` : ''}`, 'co-ed');
 }
+document.addEventListener('change', e => { if (e.target.name === 'dnCol'){ const b = $('#dnCics'); if (b) b.style.setProperty('--c', e.target.value); } });
 document.addEventListener('click', e => { const q = $('#dnSelPop'); if (q && !q.hidden && !e.target.closest('[data-act=dnSelMas]')) q.hidden = true; });
 document.addEventListener('click', e => { const p = $('#coPop'); if (p && !p.hidden && !e.target.closest('#coPop') && !e.target.closest('[data-act=coMasTomas]')) p.hidden = true;
   document.querySelectorAll('.co-etp:not([hidden])').forEach(q => { if (!q.parentNode.contains(e.target)) q.hidden = true; }); });
@@ -6310,7 +6316,60 @@ const fmtEur0 = v => v == null || isNaN(v) ? '–' : (v < 0 ? '−' : '') + Math
 const dnYM = () => S.ui.dnMes || TODAY().slice(0, 7);
 const dnMesTxt = ym => parseISO(ym + '-01').toLocaleDateString('es-ES', {month:'long', year:'numeric'});
 const dnMesMas = (ym, n) => { const d = parseISO(ym + '-01'); d.setMonth(d.getMonth() + n); return iso(d).slice(0, 7); };
-const dnIco = (x, cls = '') => `<span class="dn-ico ${cls}" style="--c:${(x && x.color) || '#6B7280'}">${(x && x.ico) || '•'}</span>`;
+/* Iconos de las categorías (19-12-2026): de línea, como los de Diario y Biblioteca, y del color de cada categoría.
+   c.ic = clave de DN_IC; las categorías antiguas con emoji (c.ico) se traducen con DN_EMO2IC y, si no, por su nombre. c.ico guarda siempre un emoji parecido para los sitios de solo texto. */
+const DN_IC = {tarjeta:["💳", "Tarjeta", '<rect x="3" y="5.500" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h3"/>'],
+  banco:["🏦", "Banco", '<path d="M3 10 12 4l9 6M5 10v8M9.500 10v8M14.500 10v8M19 10v8M3 20h18"/>'],
+  dinero:["💶", "Dinero", '<rect x="3" y="6.500" width="18" height="11" rx="2.500"/><circle cx="12" cy="12" r="2.600"/><path d="M6.500 12h.01M17.500 12h.01"/>'],
+  hucha:["🐷", "Ahorro", '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.700 3.100 3 7 3s7-1.300 7-3V6M5 12v6c0 1.700 3.100 3 7 3s7-1.300 7-3v-6"/>'],
+  inversion:["📈", "Inversión", '<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>'],
+  monedas:["🪙", "Monedas", '<circle cx="12" cy="12" r="8.500"/><path d="M14.500 9.200c-.6-.7-1.500-1-2.500-1-1.400 0-2.500.7-2.500 1.800 0 2.500 5 1.300 5 3.800 0 1.100-1.100 1.800-2.500 1.800-1.100 0-2-.4-2.600-1.100M12 6.500V8M12 16v1.500"/>'],
+  trabajo:["💼", "Trabajo", '<rect x="3" y="7" width="18" height="13" rx="2.500"/><path d="M8.500 7V5.500A1.500 1.500 0 0 1 10 4h4a1.500 1.500 0 0 1 1.500 1.500V7M3 13h18"/>'],
+  compra:["🛒", "Compra", '<circle cx="9" cy="20" r="1.400"/><circle cx="17" cy="20" r="1.400"/><path d="M3 4h2.400l2.200 11h10.200l2-8H6.200"/>'],
+  comida:["🍽️", "Comida", '<circle cx="13.500" cy="12" r="7.500"/><circle cx="13.500" cy="12" r="4"/><path d="M3 3v5a1.500 1.500 0 0 0 3 0V3M4.500 9.500V21"/>'],
+  cafe:["☕", "Café", '<path d="M5 10h11v3.500a5.500 5.500 0 0 1-11 0z"/><path d="M16 11h1.500a2.500 2.500 0 0 1 0 5H15.700M4 21h13M8 7c-1-1.300 1-2.200 0-3.600M12 7c-1-1.300 1-2.200 0-3.600"/>'],
+  bar:["🍺", "Bar", '<path d="M6 8h9v11a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zM15 10h2.500a1.500 1.500 0 0 1 1.500 1.500v3a1.500 1.500 0 0 1-1.500 1.500H15M6 8c0-2 1.500-3 3-3s1.500 1 3 1 3-1 3 2"/>'],
+  coche:["🚗", "Coche", '<path d="M5 16v-5l2-4.500a1.500 1.500 0 0 1 1.400-.9h7.200a1.500 1.500 0 0 1 1.400.9L19 11v5M3.500 16h17v2.500h-17zM7.500 13.500h.01M16.500 13.500h.01"/>'],
+  gasolina:["⛽", "Gasolina", '<path d="M5 20V5a1.500 1.500 0 0 1 1.500-1.500h6A1.500 1.500 0 0 1 14 5v15M4 20h11M14 9h2.500a1.500 1.500 0 0 1 1.500 1.500v6a1.500 1.500 0 0 0 3 0V8l-3-3M7.500 7h4"/>'],
+  bus:["🚌", "Transporte", '<rect x="4" y="4" width="16" height="13" rx="3"/><path d="M4 11h16M7 17v3M17 17v3M8 14h.01M16 14h.01"/>'],
+  avion:["✈️", "Viaje", '<path d="M21 15.500 13.500 11V5.500a1.500 1.500 0 0 0-3 0V11L3 15.500V18l7.500-2v3L9 20.500V22l3-1 3 1v-1.500L13.500 19v-3L21 18z"/>'],
+  casa:["🏠", "Casa", '<path d="M3 11 12 4l9 7M5.500 9.500V20h13V9.500M10 20v-5.500h4V20"/>'],
+  luz:["💡", "Suministros", '<path d="M13 3 5 13.500h6L10 21l8-10.500h-6z"/>'],
+  herramienta:["🔧", "Reparación", '<path d="M14.700 6.300a4 4 0 0 0 4.900 4.900L12 18.800a2 2 0 0 1-2.800-2.800l7.600-7.600"/><path d="M14.700 6.300 17 4l3 .5.500 3-2.300 2.300"/>'],
+  fiesta:["🎉", "Ocio", '<path d="M4 20 8 9l7 7zM12 6.500 13 4M16 9l2.500-1M15 12.500l3.500.5"/>'],
+  cine:["🎬", "Cine", '<rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="M7 5v14M17 5v14M3 9.500h4M3 14.500h4M17 9.500h4M17 14.500h4"/>'],
+  juegos:["🎮", "Juegos", '<rect x="2.500" y="7.500" width="19" height="10" rx="5"/><path d="M7 10.500v4M5 12.500h4M15.500 11h.01M18 13.500h.01"/>'],
+  salud:["💊", "Salud", '<path d="M10.500 20.500a4.950 4.950 0 0 1-7-7l9.500-9.500a4.950 4.950 0 0 1 7 7zM8.500 8.500l7 7"/>'],
+  gym:["🏋️", "Gimnasio", '<path d="M7.500 12h9M4.500 8.500v7M7.500 6.500v11M16.500 6.500v11M19.500 8.500v7M2.500 10.500v3M21.500 10.500v3"/>'],
+  deporte:["⚽", "Deporte", '<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.500 5.500c3 2.500 3 10.500 0 13M18.500 5.500c-3 2.500-3 10.500 0 13"/>'],
+  meta:["🏁", "Meta", '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'],
+  ropa:["👕", "Ropa", '<path d="M8 3.500 3 6.500l2 4 2-1V20h10V9.500l2 1 2-4-5-3a4 4 0 0 1-8 0z"/>'],
+  cuidado:["💇", "Cuidado", '<circle cx="6" cy="6.500" r="2.500"/><circle cx="6" cy="17.500" r="2.500"/><path d="M8 8 20 18M8 16 20 6"/>'],
+  movil:["📱", "Móvil", '<rect x="7" y="2.500" width="10" height="19" rx="2.500"/><path d="M11 18.500h2"/>'],
+  pc:["💻", "Tecnología", '<rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2.500 19.500h19"/>'],
+  libros:["📚", "Libros", '<path d="M4 19.500V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0 0 4h13v-4"/>'],
+  educacion:["🎓", "Estudios", '<path d="M2.500 9 12 4l9.500 5L12 14zM6.500 11.500V16c0 1.200 2.500 2.500 5.500 2.500s5.500-1.300 5.500-2.500v-4.500M21.500 9v5"/>'],
+  regalo:["🎁", "Regalo", '<rect x="3.500" y="9" width="17" height="11" rx="1.500"/><path d="M12 9v11M3.500 13h17M12 9C9 9 7.500 7.500 8 6s3-1 4 3zm0 0c3 0 4.500-1.500 4-3s-3-1-4 3z"/>'],
+  corazon:["❤️", "Corazón", '<path d="M12 20s-8-4.800-8-10.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8 2.500C20 15.200 12 20 12 20z"/>'],
+  mascota:["🐶", "Mascota", '<circle cx="7" cy="10" r="1.800"/><circle cx="11" cy="6.500" r="1.800"/><circle cx="16" cy="7.500" r="1.800"/><circle cx="18.500" cy="12" r="1.800"/><path d="M8 17c0-3 2.500-5 4.500-5s4.500 2 4.500 5c0 2-2 2.500-4.500 2.500S8 19 8 17z"/>'],
+  bebe:["👶", "Bebé", '<circle cx="12" cy="12" r="8.500"/><path d="M9 10h.01M15 10h.01M9.500 14.500a3.500 3.500 0 0 0 5 0M12 3.500c1.500-1 3 0 2.500 1.500"/>'],
+  recibo:["🧾", "Recibo", '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>'],
+  musica:["🎵", "Música", '<path d="M9 18V5l11-2v13"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/>'],
+  wifi:["📶", "Internet", '<path d="M2.500 9a14 14 0 0 1 19 0M5.500 12.500a9.500 9.500 0 0 1 13 0M8.500 16a5 5 0 0 1 7 0M12 19.500h.01"/>'],
+  seguro:["🛡️", "Seguro", '<path d="M12 3 4.500 6v5.500c0 4.500 3.200 8 7.500 9.500 4.300-1.500 7.500-5 7.500-9.500V6z"/>'],
+  viaje:["📍", "Lugar", '<path d="M12 21s-7-6-7-11.500a7 7 0 0 1 14 0C19 15 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>'],
+  repetir:["🔁", "Recurrente", '<path d="M17 3.500 20.500 7 17 10.500M3.500 11V9.500A2.500 2.500 0 0 1 6 7h14M7 20.500 3.500 17 7 13.500M20.500 13v1.500A2.500 2.500 0 0 1 18 17H4"/>'],
+  ingreso:["➕", "Ingreso", '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>'],
+  etiqueta:["🏷️", "Etiqueta", '<path d="M20.500 13.300 13.300 20.500a2 2 0 0 1-2.800 0L3 13V3h10l7.500 7.500a2 2 0 0 1 0 2.800z"/><circle cx="7.500" cy="7.500" r="1.200"/>'],
+  paquete:["📦", "Otros", '<path d="M3.500 7.500 12 3l8.500 4.500v9L12 21l-8.500-4.500zM3.500 7.500 12 12l8.500-4.500M12 12v9"/>']};
+const DN_EMO2IC = {...Object.fromEntries(Object.entries(DN_IC).map(([k, v]) => [v[0], k])), '💰':'dinero', '🏍':'coche', '🍕':'comida', '🏷':'etiqueta', '✈':'avion', '🛡':'seguro', '❤':'corazon', '🏋':'gym'};
+const DN_IC_NOM = [[/gym|gimnas|fitness/, 'gym'], [/deport|futbol|padel/, 'deporte'], [/ikan|academy|curso|estud|educ|escuela|univers/, 'educacion'], [/ocio|fiesta|salir|copas/, 'fiesta'], [/super|compra|tienda|mercad/, 'compra'], [/comida|restaur|comer|cena|menu/, 'comida'], [/cafe/, 'cafe'], [/hucha|ahorro/, 'hucha'], [/invers|bolsa|cripto/, 'inversion'], [/coche|auto|parking|peaje/, 'coche'], [/gasolin|combust/, 'gasolina'], [/transp|bus|metro|tren|taxi/, 'bus'], [/viaje|vacac|hotel|vuelo/, 'avion'], [/alquil|casa|hogar|hipotec|vivienda/, 'casa'], [/luz|agua|gas|electric|suminis/, 'luz'], [/movil|telef|tarifa/, 'movil'], [/internet|wifi|fibra/, 'wifi'], [/salud|medic|farmac|dentist|medico/, 'salud'], [/ropa|zapat/, 'ropa'], [/regalo/, 'regalo'], [/mascota|perro|gato|veterin/, 'mascota'], [/sueldo|nomina|salario|trabajo|ingreso/, 'trabajo'], [/seguro/, 'seguro'], [/suscrip|netflix|spotify|stream/, 'repetir'], [/cine|pelicula/, 'cine'], [/juego|gaming|steam/, 'juegos'], [/libro|lectura/, 'libros'], [/musica/, 'musica']];
+const dnCatKey = c => { if (!c) return 'etiqueta'; if (c.ic && DN_IC[c.ic]) return c.ic; const e = DN_EMO2IC[c.ico] || DN_EMO2IC[String(c.ico || '').replace(/\uFE0F/g, '')];
+  if (e && !(e === 'paquete' && c.n)) return e; const n = normTxt(c.n || ''), h = DN_IC_NOM.find(([r]) => r.test(n)); return h ? h[1] : e || 'etiqueta'; };
+const dnCatSvg = c => `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${DN_IC[dnCatKey(c)][2]}</svg>`;
+const dnIco = (x, cls = '') => x && (x.tipo === 'gasto' || x.tipo === 'ingreso' || x.cat1)
+  ? `<span class="dn-ico dn-ico-l ${cls}" style="--c:${x.color || '#6B7280'}">${dnCatSvg(x)}</span>`
+  : `<span class="dn-ico ${cls}" style="--c:${(x && x.color) || '#6B7280'}">${(x && x.ico) || '•'}</span>`;
 /* Subcuentas (particiones): cuenta.padre = id de otra cuenta. Su saldo se ve sumado en el de la cuenta madre; en el total cuenta una vez.
    «No suma» de la madre vale también para sus partes. Un solo nivel. */
 const dnMadre = c => c && c.padre ? S.dinero.cuentas.find(x => x.id === c.padre && !x.padre) || null : null;
@@ -6381,7 +6440,7 @@ function dnSugerencias(q, tipo){
 function dnSugPintar(){
   const el = $('#dnSug'), ta = $('#dnNota'); if (!el || !ta || !dnEd) return;
   const l = dnSugerencias(ta.value, dnEd.obj.tipo);
-  el.innerHTML = l.map((x, i) => { const c = dnCat(x.cat); return `<button type="button" class="dn-sug" data-act="dnSugUsar" data-v="${i}">${c ? `<span>${c.ico || '•'}</span>` : ''}<b>${esc(x.n)}</b><small>${fmtEur0(x.imp)}${x.c > 1 ? ' · ' + x.c + ' veces' : ''}</small></button>`; }).join('');
+  el.innerHTML = l.map((x, i) => { const c = dnCat(x.cat); return `<button type="button" class="dn-sug" data-act="dnSugUsar" data-v="${i}">${c ? `<span>${dnCatSvg(c)}</span>` : ''}<b>${esc(x.n)}</b><small>${fmtEur0(x.imp)}${x.c > 1 ? ' · ' + x.c + ' veces' : ''}</small></button>`; }).join('');
   el._l = l;
 }
 /* Cuentas de ingresos: las marcadas; si no hay ninguna, todas las que suman */
@@ -6760,7 +6819,7 @@ const DN_SEM = g => g == null ? 'sin' : g <= .9 ? 'ok' : g <= 1 ? 'amb' : 'off';
 function dnCiRep(){
   const D = S.dinero, C = dnCi, ym = C.ym, P = dnPresu(ym), M = dnMesDatos(ym), mes = y => parseISO(y + '-01').toLocaleDateString('es-ES', {month:'long'});
   const l = D.cats.map(c => ({c, a:dnPV(P[c.id]), g:dnRed(M.cat.get(c.id) || 0)})).filter(x => x.a > 0 || x.g > 0);
-  if (M.cat.get('')) l.push({c:{n:'Sin categoría', ico:'📦', color:'#6B7280'}, a:0, g:dnRed(M.cat.get(''))});
+  if (M.cat.get('')) l.push({c:{cat1:1, n:'Sin categoría', ico:'📦', color:'#6B7280'}, a:0, g:dnRed(M.cat.get(''))});
   l.forEach(x => { x.r = x.a > 0 ? x.g / x.a : null; x.s = DN_SEM(x.r); });
   const ord = {off:0, amb:1, sin:2, ok:3}; l.sort((x, y) => ord[x.s] - ord[y.s] || (y.r || 0) - (x.r || 0));
   const nOff = l.filter(x => x.s === 'off').length;
@@ -6913,7 +6972,7 @@ function dnSelResumen(){
 const dnSelSet = new Set();
 function dnFilaMov(m){
   const c = dnCat(m.cat), o = dnCta(m.cta), d = dnCta(m.dest), tr = m.tipo === 'trans', sel = dnSelOn && dnSelSet.has(m.id);
-  const ico = tr ? `<span class="dn-ico" style="--c:#2F80ED">⇄</span>` : dnIco(c || {ico:m.tipo === 'ingreso' ? '➕' : '📦', color:'#6B7280'});
+  const ico = tr ? `<span class="dn-ico" style="--c:#2F80ED">⇄</span>` : dnIco(c || {cat1:1, ico:m.tipo === 'ingreso' ? '➕' : '📦', color:'#6B7280'});
   const tit = esc(m.nota || (tr ? 'Transferencia' : c ? c.n : 'Sin categoría'));
   const sub = tr ? `${esc(o ? o.n : '?')} → ${esc(d ? d.n : '?')}` : `${c && m.nota ? esc(c.n) + ' · ' : ''}${esc(o ? o.n : 'Sin cuenta')}`;
   const v = m.tipo === 'gasto' ? -m.imp : m.imp, rm = m.rem && dnRem(m.rem);
@@ -6959,7 +7018,7 @@ function dnAnioHTML(l, y, fc){
   const mx = Math.max(1, ...ms.map(m => Math.max(m.ing, m.gas))), hoy = TODAY().slice(0, 7);
   const porCat = tipo => { const t = new Map(); l.filter(cuenta).map(ef).filter(e => e.t === tipo).forEach(e => t.set(e.k, (t.get(e.k) || 0) + e.v)); return [...t].map(([k, v]) => [k, dnRed(v)]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]); };
   const bloque = (tipo, tit) => { const c = porCat(tipo), tot = c.reduce((s, x) => s + x[1], 0); if (!c.length) return '';
-    return `<div class="co-zh"><b>${tit.toUpperCase()}</b><span class="muted small co-zr">${fmtEur0(tot)}</span></div><div class="dn-pres">${c.map(([id, v]) => { const cn = id.startsWith('neto:') && dnCta(id.slice(5)), k = cn ? {n:cn.n + ' (neto)', ico:cn.ico || '🏦', color:cn.color || '#2F80ED'} : dnCat(id) || {n:'Sin categoría', ico:tipo === 'ingreso' ? '➕' : '📦', color:'#6B7280'};
+    return `<div class="co-zh"><b>${tit.toUpperCase()}</b><span class="muted small co-zr">${fmtEur0(tot)}</span></div><div class="dn-pres">${c.map(([id, v]) => { const cn = id.startsWith('neto:') && dnCta(id.slice(5)), k = cn ? {n:cn.n + ' (neto)', ico:cn.ico || '🏦', color:cn.color || '#2F80ED'} : dnCat(id) || {cat1:1, n:'Sin categoría', ico:tipo === 'ingreso' ? '➕' : '📦', color:'#6B7280'};
       return `<div class="dn-pre"><div class="dn-pre-h">${dnIco(k)}<b>${esc(k.n)}</b><span>${fmtEur0(v)} · ${Math.round(v / tot * 100)} %</span></div><i class="dn-bar"><em style="width:${(v / c[0][1] * 100).toFixed(1)}%;--c:${k.color || '#2F80ED'}"></em></i>${tipo === 'gasto' ? `<small>${fmtEur0(v / (y === hoy.slice(0, 4) ? +hoy.slice(5) : 12))} al mes de media</small>` : ''}</div>`; }).join('')}</div>`; };
   return `<div class="co-zh"><b>MES A MES</b></div>
     <div class="dn-meses">${ms.map(m => `<button class="dn-mrow ${m.ym === hoy ? 'hoy' : ''} ${m.ym > hoy ? 'fut' : ''}" data-act="dnIrMes" data-v="${m.ym}"><span class="cap">${parseISO(m.ym + '-01').toLocaleDateString('es-ES', {month:'short'}).replace('.', '')}</span>
@@ -6972,7 +7031,7 @@ function dnSelCatHoja(){
   const D = dnD(), sel = D.movs.filter(m => dnSelSet.has(m.id) && m.tipo !== 'trans'), tipos = ['gasto', 'ingreso'].filter(t => sel.some(m => m.tipo === t));
   if (!sel.length){ toast(dnSelSet.size ? 'Las transferencias no llevan categoría' : 'Selecciona algún movimiento'); return; }
   coHoja(`${coCab('Cambiar categoría')}<p class="muted small" style="margin:-4px 0 10px">${sel.length} movimiento${sel.length === 1 ? '' : 's'}. ${tipos.length > 1 ? 'Hay gastos e ingresos: cada categoría se pone solo en los de su tipo.' : ''}</p>
-    ${tipos.map(t => `<div class="dn-lbl">${t === 'gasto' ? 'Gastos' : 'Ingresos'} (${sel.filter(m => m.tipo === t).length})</div><div class="dn-cats">${D.cats.filter(c => c.tipo === t).map(c => `<button class="dn-catb" data-act="dnSelCat" data-id="${c.id}" style="--c:${c.color || '#6B7280'}"><span>${c.ico || '•'}</span><small>${esc(c.n)}</small></button>`).join('')}</div>`).join('')}`, 'dn-sheet');
+    ${tipos.map(t => `<div class="dn-lbl">${t === 'gasto' ? 'Gastos' : 'Ingresos'} (${sel.filter(m => m.tipo === t).length})</div><div class="dn-cats">${D.cats.filter(c => c.tipo === t).map(c => `<button class="dn-catb" data-act="dnSelCat" data-id="${c.id}" style="--c:${c.color || '#6B7280'}"><span>${dnCatSvg(c)}</span><small>${esc(c.n)}</small></button>`).join('')}</div>`).join('')}`, 'dn-sheet');
 }
 function viewDnPresu(){
   const D = dnD(), ym = dnYM(), r = dnReparto(ym), M = r.M;
@@ -6986,7 +7045,7 @@ function viewDnPresu(){
     ${asig ? `<div class="hl-card dn-flujo"><div class="dn-flujo-l"><span><small>Asignado</small><b>${fmtEur0(asig)}</b></span><span><small>Gastado</small><b>${fmtEur0(M.gas)}</b></span><span><small>${M.gas <= asig ? 'Queda' : 'Te has pasado'}</small><b class="${M.gas <= asig ? 'ok' : 'off'}">${fmtEur0(Math.abs(asig - M.gas))}</b></span></div>
       <div class="dn-pbar"><em class="g" style="width:${Math.min(100, M.gas / Math.max(asig, M.gas) * 100).toFixed(1)}%"></em>${M.gas > asig ? `<em class="x" style="width:${((M.gas - asig) / M.gas * 100).toFixed(1)}%"></em>` : ''}</div></div>` : ''}
     <div class="co-zh"><b>POR CATEGORÍA</b><small>${filas.length}</small>${(() => { const v = (D.presuH || []).filter(x => x.desde <= ym).pop(); return v ? `<span class="muted small co-zr">desde ${dnMesTxt(v.desde)}</span>` : ''; })()}<button type="button" class="co-add" data-act="dnPresuEditar" aria-label="Editar presupuesto" title="Editar presupuesto">${ic('edit')}</button></div>
-    ${filas.length || sin ? `<div class="dn-pres">${filas.map(barra).join('')}${sin ? barra({c:{n:'Sin categoría', ico:'📦', color:'#6B7280'}, p:0, g:sin}) : ''}</div>` : '<div class="empty"><b>Sin presupuesto</b>Pon cuánto quieres gastar al mes en cada categoría y aquí verás lo que llevas.</div>'}
+    ${filas.length || sin ? `<div class="dn-pres">${filas.map(barra).join('')}${sin ? barra({c:{cat1:1, n:'Sin categoría', ico:'📦', color:'#6B7280'}, p:0, g:sin}) : ''}</div>` : '<div class="empty"><b>Sin presupuesto</b>Pon cuánto quieres gastar al mes en cada categoría y aquí verás lo que llevas.</div>'}
     ${dnCta(dnPresuOrig()) ? `<p class="muted small" style="margin:10px 2px 0">Se reparte desde ${esc(dnCta(dnPresuOrig()).n)} a las cuentas de cada categoría.</p>` : ''}
     <div class="row-btns" style="margin-top:14px"><button class="dn-dash" data-act="dnCierre">🗓️ Cierre de mes</button></div>`;
 }
@@ -7074,7 +7133,7 @@ function dnMovHoja(){
     ${tr ? '' : `<label class="check dn-pendc"><input type="checkbox" id="dnPend" ${o.pend ? 'checked' : ''}> ${o.tipo === 'ingreso' ? 'Pendiente de cobro' : 'Pendiente de pago'} <small>· no suma en el saldo ni en los totales hasta que lo marques</small></label>
       <div class="fields dn-fcw" ${o.pend || !(o.fc || E.eraPend) ? 'hidden' : ''}><div class="field"><label for="dnFc">${o.tipo === 'ingreso' ? 'Cobrado el' : 'Pagado el'} <small class="muted">· la fecha que cuenta</small></label><input type="date" id="dnFc" value="${esc(o.fc || (E.eraPend ? TODAY() : o.f) || TODAY())}"></div></div>
       ${o.rem && dnRem(o.rem) ? `<div class="dn-recinfo">📦 En la remesa «${esc(dnRem(o.rem).n)}»${dnRem(o.rem).fc ? ` · ${dnRemTxt(dnRem(o.rem)).p} el ${fmtShort(dnRem(o.rem).fc)}` : ' · pendiente'}<button type="button" class="btn ghost sm" data-act="dnRemVer" data-id="${o.rem}">Ver remesa</button></div>` : ''}`}
-    ${tr ? '' : `<div class="dn-lbl">Categoría</div><div class="dn-cats">${cats.map(c => `<button class="dn-catb ${o.cat === c.id ? 'on' : ''}" data-act="dnCatSel" data-id="${c.id}" style="--c:${c.color || '#6B7280'}"><span>${c.ico || '•'}</span><small>${esc(c.n)}</small></button>`).join('')}<button class="dn-catb nueva" data-act="dnCatEditar" data-v="mov"><span>＋</span><small>Nueva</small></button></div>`}
+    ${tr ? '' : `<div class="dn-lbl">Categoría</div><div class="dn-cats">${cats.map(c => `<button class="dn-catb ${o.cat === c.id ? 'on' : ''}" data-act="dnCatSel" data-id="${c.id}" style="--c:${c.color || '#6B7280'}"><span>${dnCatSvg(c)}</span><small>${esc(c.n)}</small></button>`).join('')}<button class="dn-catb nueva" data-act="dnCatEditar" data-v="mov"><span>＋</span><small>Nueva</small></button></div>`}
     <div class="fields"><div class="field"><label for="dnNota">Concepto</label><textarea id="dnNota" rows="2" autocomplete="off" placeholder="${tr ? 'p. ej. Ahorro de diciembre' : o.tipo === 'ingreso' ? 'p. ej. Nómina de diciembre' : 'p. ej. Compra semanal'}">${esc(o.nota || '')}</textarea></div></div>
     <div class="dn-sugs" id="dnSug"></div>
     ${o.rec && dnRec(o.rec) ? `<div class="dn-recinfo">🔁 Parte de un pago recurrente (${DN_CADA[dnRec(o.rec).cada].toLowerCase()})<button type="button" class="btn ghost sm" data-act="dnRecEditar" data-id="${o.rec}">Editar la regla</button></div>`
@@ -7114,7 +7173,7 @@ function dnRecMes(){ // lo que suman al mes los gastos recurrentes activos (sema
 function dnRecHoja(){
   const D = dnD(), l = (D.recur || []).slice().sort((a, b) => (dnRecProx(a) || '9') .localeCompare(dnRecProx(b) || '9'));
   const fila = r => { const c = dnCat(r.cat), p = dnRecProx(r), o = dnCta(r.cta), d = dnCta(r.dest);
-    return `<button class="hl-row co-row ${p ? '' : 'dn-rec-off'}" data-act="dnRecEditar" data-id="${r.id}">${r.tipo === 'trans' ? '<span class="dn-ico" style="--c:#2F80ED">⇄</span>' : dnIco(c || {ico:'🔁', color:'#6B7280'})}<div><b>${esc(r.nota || (c ? c.n : r.tipo === 'trans' ? 'Transferencia' : 'Sin concepto'))}</b><small>${DN_CADA[r.cada]} · ${r.tipo === 'trans' ? `${esc(o ? o.n : '?')} → ${esc(d ? d.n : '?')}` : esc(o ? o.n : '?')} · ${p ? 'próximo ' + fmtShort(p) : 'terminado'}</small></div><b class="dn-imp ${r.tipo}">${r.tipo === 'gasto' ? '−' : r.tipo === 'ingreso' ? '+' : ''}${fmtEur(r.imp)}</b></button>`; };
+    return `<button class="hl-row co-row ${p ? '' : 'dn-rec-off'}" data-act="dnRecEditar" data-id="${r.id}">${r.tipo === 'trans' ? '<span class="dn-ico" style="--c:#2F80ED">⇄</span>' : dnIco(c || {cat1:1, ico:'🔁', color:'#6B7280'})}<div><b>${esc(r.nota || (c ? c.n : r.tipo === 'trans' ? 'Transferencia' : 'Sin concepto'))}</b><small>${DN_CADA[r.cada]} · ${r.tipo === 'trans' ? `${esc(o ? o.n : '?')} → ${esc(d ? d.n : '?')}` : esc(o ? o.n : '?')} · ${p ? 'próximo ' + fmtShort(p) : 'terminado'}</small></div><b class="dn-imp ${r.tipo}">${r.tipo === 'gasto' ? '−' : r.tipo === 'ingreso' ? '+' : ''}${fmtEur(r.imp)}</b></button>`; };
   coHoja(`${coCab('🔁 Pagos recurrentes')}<p class="muted small" style="margin:-4px 0 10px">Se apuntan solos el día que toca al abrir FINANZAS. Para crear uno, apunta un movimiento y elige «Repetir».${dnRecMes() ? ` Tus gastos fijos suman <b>${fmtEur0(dnRecMes())}</b> al mes.` : ''}</p>
     ${l.length ? `<div class="hl-list">${l.map(fila).join('')}</div>` : '<div class="empty"><b>Sin pagos recurrentes</b>Alquiler, gimnasio, suscripciones, nómina… apúntalos una vez y elige cada cuánto se repiten.</div>'}
     <div class="row-btns" style="margin-top:12px"><button class="btn sm" data-act="dnRecNuevo">${ic('plus')} Nuevo pago recurrente</button></div>`, 'dn-sheet');
@@ -7179,7 +7238,7 @@ function dnRemHoja(id){
   const l = D.movs.filter(m => m.rem === id).sort((a, b) => a.f.localeCompare(b.f)), T = dnRemTxt(r), tot = dnRemTot(id);
   coHoja(`${coCab('📦 ' + esc(r.n))}
     <div class="dn-remh ${r.fc ? 'ok' : ''}"><b class="${tot >= 0 ? 'ok' : ''}">${fmtEur(tot, true)}</b><small>${l.length} movimiento${l.length === 1 ? '' : 's'} · ${r.fc ? `✓ ${T.p} el ${fmtShort(r.fc)}` : '⏳ pendiente'}</small></div>
-    <div class="hl-list" style="margin-top:10px">${l.map(m => { const c = dnCat(m.cat); return `<div class="dn-remm"><button class="dn-remm-b" data-act="dnMovEditar" data-id="${m.id}">${dnIco(c || {ico:'•', color:'#6B7280'})}<div><b>${esc(m.nota || (c ? c.n : 'Sin concepto'))}</b><small>apuntado ${fmtShort(m.f)}${m.fc ? ' · cuenta el ' + fmtShort(m.fc) : m.pend ? ' · pendiente' : ''}</small></div><b class="dn-imp ${m.tipo}">${fmtEur(m.tipo === 'gasto' ? -m.imp : m.imp, true)}</b></button><button class="co-x" data-act="dnRemQuitar" data-id="${m.id}" aria-label="Sacar de la remesa">${ic('x')}</button></div>`; }).join('') || '<p class="hint">Sin movimientos.</p>'}</div>
+    <div class="hl-list" style="margin-top:10px">${l.map(m => { const c = dnCat(m.cat); return `<div class="dn-remm"><button class="dn-remm-b" data-act="dnMovEditar" data-id="${m.id}">${dnIco(c || {cat1:1, ico:'📦', color:'#6B7280'})}<div><b>${esc(m.nota || (c ? c.n : 'Sin concepto'))}</b><small>apuntado ${fmtShort(m.f)}${m.fc ? ' · cuenta el ' + fmtShort(m.fc) : m.pend ? ' · pendiente' : ''}</small></div><b class="dn-imp ${m.tipo}">${fmtEur(m.tipo === 'gasto' ? -m.imp : m.imp, true)}</b></button><button class="co-x" data-act="dnRemQuitar" data-id="${m.id}" aria-label="Sacar de la remesa">${ic('x')}</button></div>`; }).join('') || '<p class="hint">Sin movimientos.</p>'}</div>
     <div class="row-btns" style="margin-top:12px;flex-wrap:wrap">${r.fc ? `<button class="btn ghost sm" data-act="dnRemCobrar" data-id="${r.id}">Cambiar fecha</button><button class="btn ghost sm" data-act="dnRemDeshacer" data-id="${r.id}">Volver a pendiente</button>` : `<button class="btn sm dn-apartar" data-act="dnRemCobrar" data-id="${r.id}">✓ ${T.b}</button>`}<button class="btn ghost sm" data-act="dnRemNombre" data-id="${r.id}">Renombrar</button></div>
     <div class="sheet-f"><button type="button" class="btn ghost danger" data-act="dnRemBorrar" data-id="${r.id}">Deshacer remesa</button><button class="btn ghost" data-act="dnRemesas">Todas las remesas</button></div>`, 'dn-sheet');
 }
@@ -7196,8 +7255,8 @@ function dnCatHoja(id, volver){
   coHoja(`${coCab(c ? 'Editar categoría' : 'Nueva categoría')}
     <div class="fields"><div class="field half"><label for="dnKn">Nombre</label><input id="dnKn" value="${esc(o.n)}" placeholder="p. ej. Gimnasio" autocomplete="off"></div>
       <div class="field half"><label for="dnKt">Tipo</label><select id="dnKt"><option value="gasto" ${o.tipo === 'gasto' ? 'selected' : ''}>Gasto</option><option value="ingreso" ${o.tipo === 'ingreso' ? 'selected' : ''}>Ingreso</option></select></div></div>
-    <div class="dn-lbl">Icono</div><div class="dn-emojis">${DN_EMOJI.map(e => `<label><input type="radio" name="dnIco" value="${e}" ${e === o.ico ? 'checked' : ''}><span>${e}</span></label>`).join('')}</div>
-    <div class="fields" style="margin-top:12px">${fieldHTML({key:'dnCol', type:'color', label:'Color'}, o.color)}</div>
+    <div class="fields" style="margin-top:4px">${fieldHTML({key:'dnCol', type:'color', label:'Color', open:true}, o.color)}</div>
+    <div class="dn-lbl">Icono</div><div class="dn-cics" id="dnCics" style="--c:${o.color || '#2F80ED'}">${Object.entries(DN_IC).map(([k, v]) => `<label title="${v[1]}"><input type="radio" name="dnCic" value="${k}" ${k === dnCatKey(o) ? 'checked' : ''}><span>${dnCatSvg({ic:k})}</span></label>`).join('')}</div>
     <div class="sheet-f">${c ? `<button type="button" class="btn ghost danger" data-act="dnCatBorrar" data-id="${c.id}">Eliminar</button>` : '<span></span>'}<button class="btn" data-act="dnCatGuardar" data-id="${c ? c.id : ''}" data-v="${volver || ''}">Guardar</button></div>`, 'co-ed dn-sheet');
 }
 function dnCatsHoja(){
@@ -7432,7 +7491,7 @@ const DINERO_ACTS = {
   dnCatGuardar(el){
     const D = dnD(), id = el.dataset.id, n = ($('#dnKn').value || '').trim();
     if (!n){ toast('Ponle un nombre'); $('#dnKn').focus(); return; }
-    const x = {n, tipo:$('#dnKt').value, ico:(document.querySelector('input[name="dnIco"]:checked') || {}).value || '📦', color:(document.querySelector('input[name="dnCol"]:checked') || {}).value || '#2F80ED'};
+    const x = {n, tipo:$('#dnKt').value, color:(document.querySelector('input[name="dnCol"]:checked') || {}).value || '#2F80ED'}; x.ic = (document.querySelector('input[name="dnCic"]:checked') || {}).value || 'etiqueta'; x.ico = DN_IC[x.ic][0];
     let nid = id; if (id) Object.assign(dnCat(id), x); else { nid = 'k' + uid(); D.cats.push({id:nid, ...x}); }
     dnTocar(); toast('Categoría guardada');
     if (el.dataset.v === 'mov' && dnEd){ if (x.tipo === dnEd.obj.tipo) dnEd.obj.cat = nid; dnMovHoja(); } else dnCatsHoja();
@@ -10965,7 +11024,7 @@ function fieldHTML(f, val){
     case 'color': {
       const quick = COLORS.includes(val);
       inp = `<div class="swatches">${COLORS.map(c => `<label class="sw" style="--c:${c}"><input type="radio" name="${f.key}" value="${c}" ${c === val ? 'checked' : ''}><span></span></label>`).join('')}</div>
-        <details class="cgrid" ${val && !quick ? 'open' : ''}><summary>${ic('chev')}Más colores</summary>
+        <details class="cgrid" ${f.open || (val && !quick) ? 'open' : ''}><summary>${ic('chev')}Más colores</summary>
           <div class="cgrid-g">${COLOR_GRID.map(c => `<label class="sq" style="--c:${c}" title="${c}"><input type="radio" name="${f.key}" value="${c}" ${!quick && c === val ? 'checked' : ''}><span></span></label>`).join('')}</div>
         </details>`;
       break;
