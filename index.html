@@ -2664,6 +2664,11 @@ button.co-fecha{display:block;width:auto;font-family:inherit;color:var(--text);c
 .dn-fwrap{flex-wrap:wrap!important;overflow:visible!important;margin:0!important;padding:0!important;gap:5px!important} .dn-fwrap button{flex:0 1 auto!important;min-width:0;max-width:48%;font-size:12px!important;padding:5px 9px!important} .dn-fwrap button span{overflow:hidden;text-overflow:ellipsis}
 .dn-filtros .dn-catf{flex:none;width:100%}
 .dn-fbtns{display:flex;flex-wrap:wrap;gap:6px} .dn-fbtns button{flex:1 1 auto;padding:8px 10px;border-radius:12px;border:1px dashed var(--line);background:none;color:var(--text);font:inherit;font-size:13px} .dn-fbtns button.on{border-style:solid;border-color:#4FA0FF;color:#4FA0FF}
+.dn-fbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;display:flex;gap:2px;padding:6px;border-radius:18px;background:var(--surface);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.dn-fbar button{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px 4px;border:0;border-radius:12px;background:none;color:var(--muted);font:inherit} .dn-fbar button svg{width:20px;height:20px} .dn-fbar button small{font-size:10px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .dn-fbar button.on{color:#4FA0FF;background:color-mix(in srgb,#4FA0FF 14%,transparent)} .dn-fbar button:active{transform:scale(.95)}
+.dn-fbar .dn-mbad{position:absolute;top:1px;left:50%;margin-left:6px;font-size:9px;padding:0 4px;min-width:14px;text-align:center}
+.dn-fbar .dn-cics svg,.dn-fbar svg{display:block}
+body:has(.dn-fbar) .fab{bottom:calc(86px + env(safe-area-inset-bottom))} body:has(.dn-fbar) #dnLista{padding-bottom:96px}
 .dn-pcs{display:flex;flex-direction:column;gap:6px}
 .dn-pc{border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden} .dn-pc.sobre{background:color-mix(in srgb,#E5675B 6%,var(--surface))}
 .dn-pc>summary{display:flex;align-items:center;gap:10px;padding:8px 12px 8px 8px;list-style:none;cursor:pointer} .dn-pc>summary::-webkit-details-marker{display:none}
@@ -7028,10 +7033,21 @@ function viewDnMovs(){
     <div class="dn-busca-w"><input class="co-busca" id="dnBusca" placeholder="Buscar en nota, categoría o cuenta…" value="${esc(S.ui.dnBusca || '')}" autocomplete="off"><button class="btn sm dn-selb" data-act="dnSel">${DN_SELIC} ${dnSelOn ? 'Listo' : 'Seleccionar'}</button></div>
     ${dnSelOn ? `<div class="dn-selbar"><div class="dn-selinfo"><b id="dnSelN">${dnSelSet.size} seleccionado${dnSelSet.size === 1 ? '' : 's'}</b><span id="dnSelSum">${dnSelResumen()}</span></div><div class="dn-selbar-b"><button class="dn-sb" data-act="dnSelTodo" aria-label="Seleccionar o quitar todos" title="Todos">${DN_BAR.todos}</button><button class="dn-sb" data-act="dnSelCatHoja" aria-label="Cambiar categoría" title="Categoría">${DN_BAR.cat}</button><span class="dn-selmas"><button class="dn-sb" data-act="dnSelMas" aria-label="Más acciones" title="Más">${ic('more')}</button><div class="co-pop dn-selpop" id="dnSelPop" hidden><button type="button" data-act="dnSelPend" data-v="0">${ic('check')} Marcar cobrado / pagado</button><button type="button" data-act="dnSelPend" data-v="1">${ic('clock')} Dejar pendiente</button><button type="button" data-act="dnRemSel">${ic('list')} Meter en una remesa</button></div></span><button class="dn-sb danger" data-act="dnSelBorrar" aria-label="Borrar los seleccionados" title="Borrar">${ic('trash')}</button><button class="dn-sb cerrar" data-act="dnSel" aria-label="Salir de la selección" title="Listo">${ic('x')}</button></div></div>` : ''}
     <div id="dnLista">${dnListaHTML()}</div>
-    ${dnSelOn ? '' : `<div class="dn-filtros"><div class="co-zh"><b>FILTRAR</b></div>
-      ${ctasF.length > 1 ? `<div class="dn-fctas dn-fwrap" role="group" aria-label="Cuentas"><button class="${fl.length ? '' : 'on'}" data-act="dnFiltro" data-id="">Todas</button>${ctasF.map(c => `<button class="${fl.includes(c.id) ? 'on' : ''}" style="--c:${c.color || '#2F80ED'}" data-act="dnFiltro" data-id="${c.id}" aria-pressed="${fl.includes(c.id)}"><i></i>${dnCatSvg(c)} <span>${esc(c.n)}</span></button>`).join('')}</div>` : ''}
-      <select id="dnCatF" class="dn-catf ${cf ? 'on' : ''}" aria-label="Filtrar por categoría"><option value="">Todas las categorías</option><optgroup label="Gastos">${D.cats.filter(c => c.tipo === 'gasto').map(c => `<option value="${c.id}" ${cf === c.id ? 'selected' : ''}>${esc(c.n)}</option>`).join('')}</optgroup><optgroup label="Ingresos">${D.cats.filter(c => c.tipo === 'ingreso').map(c => `<option value="${c.id}" ${cf === c.id ? 'selected' : ''}>${esc(c.n)}</option>`).join('')}</optgroup><option value="_" ${cf === '_' ? 'selected' : ''}>Sin categoría</option></select>
-      <div class="dn-fbtns"><button type="button" class="${pf ? 'on' : ''}" data-act="dnPendF" data-v="${pf ? 0 : 1}">⏳ Pendientes${np ? ' (' + np + ')' : ''}</button>${D.remesas.length ? `<button type="button" data-act="dnRemesas">📦 Remesas${D.remesas.filter(r => !r.fc).length ? ' (' + D.remesas.filter(r => !r.fc).length + ')' : ''}</button>` : ''}<button type="button" data-act="dnRecLista">🔁 Recurrentes</button></div></div>`}`;
+    ${dnSelOn ? '' : `<div class="dn-fbar" role="toolbar" aria-label="Filtros de movimientos">
+      <button type="button" class="${fl.length ? 'on' : ''}" data-act="dnFiltroHoja" aria-label="Cuentas">${dnCatSvg({ic:'tarjeta'})}<small>${fl.length ? (fl.length === 1 ? esc((dnCta(fl[0]) || {}).n || 'Cuenta') : fl.length + ' cuentas') : 'Cuentas'}</small></button>
+      <button type="button" class="${cf ? 'on' : ''}" data-act="dnCatFHoja" aria-label="Categorías">${dnCatSvg({ic:'etiqueta'})}<small>${cf ? esc(cf === '_' ? 'Sin categoría' : (dnCat(cf) || {}).n || 'Categoría') : 'Categoría'}</small></button>
+      <button type="button" class="${pf ? 'on' : ''}" data-act="dnPendF" data-v="${pf ? 0 : 1}" aria-label="Pendientes">${np ? `<i class="dn-mbad">${np}</i>` : ''}${ic('clock')}<small>Pendientes</small></button>
+      ${D.remesas.length ? `<button type="button" data-act="dnRemesas" aria-label="Remesas">${D.remesas.filter(r => !r.fc).length ? `<i class="dn-mbad">${D.remesas.filter(r => !r.fc).length}</i>` : ''}${ic('layers')}<small>Remesas</small></button>` : ''}
+      <button type="button" data-act="dnRecLista" aria-label="Pagos recurrentes">${ic('refresh')}<small>Recurrentes</small></button></div>`}`;
+}
+function dnFiltroHoja(){
+  const D = dnD(), fl = dnFilCtas();
+  coHoja(`${coCab('Cuentas')}<div class="dn-fctas dn-fwrap" id="dnFhC"><button class="${fl.length ? '' : 'on'}" data-act="dnFiltroH" data-id="">Todas</button>${D.cuentas.filter(c => !c.arch || fl.includes(c.id)).map(c => `<button class="${fl.includes(c.id) ? 'on' : ''}" style="--c:${c.color || '#2F80ED'}" data-act="dnFiltroH" data-id="${c.id}"><i></i>${dnCatSvg(c)} <span>${esc(c.n)}</span></button>`).join('')}</div>
+    <div class="sheet-f"><span></span><button class="btn" data-act="closeSheet">Listo</button></div>`, 'co-ed dn-sheet');
+}
+function dnCatFHoja(){
+  const D = dnD(), cf = S.ui.dnCatF || '', g = (t, tit) => `<div class="dn-lbl">${tit}</div><div class="dn-cats">${D.cats.filter(c => c.tipo === t).map(c => `<button class="dn-catb ${cf === c.id ? 'on' : ''}" data-act="dnCatFSet" data-id="${c.id}" style="--c:${c.color || '#6B7280'}"><span>${dnCatSvg(c)}</span><small>${esc(c.n)}</small></button>`).join('')}</div>`;
+  coHoja(`${coCab('Categoría')}<div class="fields"><button class="btn ghost sm" data-act="dnCatFSet" data-id="">Todas las categorías</button> <button class="btn ghost sm" data-act="dnCatFSet" data-id="_">Sin categoría</button></div>${g('gasto', 'Gastos')}${g('ingreso', 'Ingresos')}`, 'co-ed dn-sheet');
 }
 function dnListaHTML(){
   const D = dnD(), anio = dnPer() === 'anio', pre = dnPre(), fl = dnFilCtas(), pf = !!S.ui.dnPendF, q = (S.ui.dnBusca || '').trim().toLowerCase(), cf = S.ui.dnCatF || '';
@@ -7509,6 +7525,10 @@ const DINERO_ACTS = {
   dnPendF(el){ S.ui.dnPendF = el && el.dataset.v != null ? el.dataset.v === '1' : !S.ui.dnPendF; dnSelSet.clear(); render(); },
   dnPcDet(el){ if (dnPcDetFn) dnPcDetFn(el.dataset.id); },
   dnPcVer(el){ closeSheet(); S.ui.dnPer = 'mes'; S.ui.dnBusca = el.dataset.n || ''; S.ui.dnTab = 'movs'; render(); scrollTo(0, 0); },
+  dnFiltroHoja(){ dnFiltroHoja(); },
+  dnCatFHoja(){ dnCatFHoja(); },
+  dnFiltroH(el){ const id = el.dataset.id || '', l = dnFilCtas(); delete S.ui.dnCta; S.ui.dnCtas = !id ? [] : l.includes(id) ? l.filter(x => x !== id) : [...l, id]; dnSelSet.clear(); const on = dnFilCtas(); document.querySelectorAll('#dnFhC button').forEach(b => b.classList.toggle('on', b.dataset.id ? on.includes(b.dataset.id) : !on.length)); render(); },
+  dnCatFSet(el){ S.ui.dnCatF = el.dataset.id || ''; closeSheet(); render(); },
   dnMasMenu(){ const p = $('#dnMasPop'); if (p) p.hidden = !p.hidden; },
   dnSelMas(){ const p = $('#dnSelPop'); if (p) p.hidden = !p.hidden; },
   dnSel(){ dnSelOn = !dnSelOn; dnSelSet.clear(); render(); },
