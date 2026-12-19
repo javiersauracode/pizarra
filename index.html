@@ -6083,6 +6083,14 @@ const COMIDA_ACTS = {
     if (hecho && tk){ salaMarcar(tk); salaLog(`${b.n} completó «${tk.title}» · ${slHM(b.ini)}–${slHM(fin)}`); b.tid = ''; } else salaLog(`${b.n} termina · ${slHM(b.ini)}–${slHM(fin)}${nota ? ' · ' + nota : ''}`);
     Object.assign(b, {est:'libre', ini:0, dur:0, avisado:false}); save(); closeSheet(); render(); toast(min ? `${slH(min)} sumados a ${pj ? pj.name : 'la semana'}` : 'Terminado sin tiempo'); },
   salaFinNo(el){ const b = salaBicho(el.dataset.id); if (!b) return; salaLog(`${b.n} termina (sin contar el tiempo)`); Object.assign(b, {est:'libre', ini:0, dur:0, avisado:false}); save(); closeSheet(); render(); },
+  salaEstancia(el){ const z = el.dataset.z, hoy = TODAY(); let tt = '', cuerpo = '', btn = '', v = '';
+    if (z === 'cocina' || z === 'comedor'){ let kc = 0, kp = 0; try { const c = coComido(hoy); kc = c && c.kcal ? Math.round(c.kcal) : 0; kp = Math.round(planDia(hoy) || 0); } catch (e) {} tt = z === 'cocina' ? 'Cocina' : 'Comedor'; cuerpo = `<b>${kc}</b> kcal comidas hoy${kp ? ` de <b>${kp}</b> planificadas` : ''}.`; btn = 'Abrir Nutrición'; v = 'health'; }
+    else if (z === 'gym'){ tt = 'Gimnasio'; cuerpo = 'Tus entrenos, tu peso y tus medidas están en Health.'; btn = 'Abrir Health'; v = 'health'; }
+    else if (z === 'despacho'){ tt = 'Oficina'; let q = ''; if (S.dinero && S.dinero.cuentas && S.dinero.cuentas.length){ const A = dnAhoP(hoy.slice(0, 7)); q = A.asig > 0 ? `Quedan <b>${fmtEur0(A.asig - A.gas)}</b> del presupuesto de este mes.` : `Saldo total <b>${fmtEur0(dnTotal())}</b>.`; } cuerpo = q || 'Tus finanzas.'; btn = 'Abrir Finanzas'; v = 'dinero'; }
+    else { const s = salaSueno(); tt = 'Dormitorio'; cuerpo = `Se acuestan a las <b>${s.d}</b> y se levantan a las <b>${s.w}</b>.`; btn = 'Cambiar horario'; }
+    coHoja(`${coCab(tt)}<p style="margin:2px 2px 6px;font-size:15px">${cuerpo}</p><div class="sheet-f"><span></span><button class="btn" ${v ? `data-act="salaIr" data-v="${v}"` : 'data-act="salaSueno"'}>${btn}</button></div>`, 'co-ed sl-sheet'); },
+  salaEdif(el){ const d = salaProyDatos(30).find(x => x.p.id === el.dataset.id); if (!d) return; const pc = d.pr.total ? Math.round(d.pr.done / d.pr.total * 100) : 0;
+    coHoja(`${coCab(esc(d.p.name))}<div class="sl-hnum"><div class="v"><b>${pc} %</b><small>avance</small></div><div><b>${d.pend}</b><small>pendientes</small></div><div><b>${d.atras}</b><small>atrasadas</small></div></div><p class="small" style="margin:10px 2px">${d.min ? slH(d.min) + ' en 30 días' : 'Sin sesiones en 30 días'}${d.prox ? ' · próxima ' + fmtShort(d.prox) : ''}${d.hayCats && d.min >= 30 ? ' · ' + fmtEur0(d.net / (d.min / 60)) + '/h' : ''}</p><div class="sheet-f"><span></span><button class="btn" data-act="openProject" data-id="${d.p.id}">Abrir proyecto</button></div>`, 'co-ed sl-sheet'); },
   salaIr(el){ if (el.dataset.v) { S.ui.view = el.dataset.v; closeNav && closeNav(); render(); scrollTo(0, 0); } },
   salaIrDin(){ S.ui.view = 'dinero'; S.ui.dnTab = 'presu'; render(); scrollTo(0, 0); },
   salaPendCobro(){ S.ui.view = 'dinero'; S.ui.dnTab = 'movs'; S.ui.dnPendF = true; render(); scrollTo(0, 0); },
@@ -10097,8 +10105,9 @@ function salaEscena(B){
   [[X0, 0, '#2e8a9a'], [0, 5, TEAL], [5, 10, '#d9646a'], [10, 15, '#4f7fb5']].forEach(([a, b, c]) => { s += slQY(a, b, 0, 0, H, c) + slQY(a, b, 0, 0, .7, slSh(c, .72), '') + slQY(a, b, 0, .7, .8, blanco, ''); });
   s += slPoly([P(X0 - .3, -.3, H), P(15, -.3, H), P(15, 0, H), P(X0, 0, H), P(X0, D, H), P(X0 - .3, D, H)], blanco)
      + slPoly([P(X0 - .3, D, H), P(X0, D, H), P(X0, D, 0), P(X0 - .3, D, 0)], '#d9d2c4') + slPoly([P(15, -.3, H), P(15, 0, H), P(15, 0, 0), P(15, -.3, 0)], '#cfc7b8');
-  const letrero = (x, t, col = '#ffffff') => { const [tx, ty] = P(x, .05, 2.78); s += `<text transform="matrix(1 .5 0 1 ${tx.toFixed(1)} ${ty.toFixed(1)})" font-size="10" font-weight="900" font-family="ui-rounded,'SF Pro Rounded','Arial Rounded MT Bold',system-ui,sans-serif" letter-spacing="1.3" fill="${col}">${t}</text>`; };
-  letrero(X0 + 1.4, 'DORMITORIO'); letrero(1.2, 'COCINA'); letrero(6.1, 'COMEDOR'); letrero(10.9, 'OFICINA');
+  const letrero = (x, t, col = '#ffffff', z = '') => { const [tx, ty] = P(x, .05, 2.78); s += `<text ${z ? `data-act="salaEstancia" data-z="${z}" role="button" stroke="transparent" stroke-width="7" style="pointer-events:all;cursor:pointer" ` : ''}transform="matrix(1 .5 0 1 ${tx.toFixed(1)} ${ty.toFixed(1)})" font-size="10" font-weight="900" font-family="ui-rounded,'SF Pro Rounded','Arial Rounded MT Bold',system-ui,sans-serif" letter-spacing="1.3" fill="${col}">${t}</text>`; };
+  letrero(X0 + 1.4, 'DORMITORIO', '#ffffff', 'dorm'); letrero(1.2, 'COCINA', '#ffffff', 'cocina'); letrero(6.1, 'COMEDOR', '#ffffff', 'comedor'); letrero(10.9, 'OFICINA', '#ffffff', 'despacho');
+  { const [gx, gy] = P(9.2, 10.55, .03); s += `<text data-act="salaEstancia" data-z="gym" role="button" stroke="transparent" stroke-width="7" style="pointer-events:all;cursor:pointer" transform="matrix(1 .5 -1 .5 ${gx.toFixed(1)} ${gy.toFixed(1)})" font-size="9" font-weight="900" font-family="ui-rounded,'SF Pro Rounded',system-ui,sans-serif" letter-spacing="1.3" fill="rgba(255,255,255,.85)">GIMNASIO</text>`; }
   [X0 + .4, X0 + 5.7].forEach(x => { s += slQY(x, x + .9, .02, 1.3, 2.35, blanco) + slQY(x + .08, x + .82, .03, 1.38, 2.27, '#bfe6f2', ''); });
   const planta = (x, y) => add(x + y + .45, slBox(x, y, 0, .42, .42, .42, '#f4f4f1') + slBox(x + .17, y + .17, .42, .08, .08, .4, '#6b4a2f') + slBox(x - .04, y - .04, .75, .5, .5, .34, '#3f9a4c') + slBox(x + .06, y + .06, 1.09, .3, .3, .3, '#57b85a'));
   const silla = (x, y, yaw, sea) => {
@@ -10265,6 +10274,14 @@ function salaEscena(B){
   pon(19.5, RZ + 9, slBox(19.2, RZ + 8.7, 0, .6, .6, .7, '#aab3c5') + slBox(19.35, RZ + 8.85, .7, .3, .3, .5, '#9fd4ff'));
   /* caseta azul al final del camino */
   pon(-9.5, -22.5, slBox(-9.5, -22.5, 0, 5, 3.6, 1.7, ['#3b64b8', '#2f55a3', '#25437f']) + slBox(-9.2, -22.2, 1.7, 4.4, 3, .06, '#b7c6de') + slQY(-7.6, -6.6, -18.895, 0, 1.2, '#1b2d55', ''));
+  /* proyectos como edificios: la altura es el avance, el color es el del proyecto, la bandera roja avisa de atrasos */
+  { const PD = salaProyDatos(30).filter(x => x.pend || x.min).sort((a, b) => (b.activo - a.activo) || b.min - a.min).slice(0, 5);
+    PD.forEach((d, i) => { const x = -6 + i * 2.9, y = -10, pc = d.pr.total ? d.pr.done / d.pr.total : 0, h = 1 + pc * 2.6, col = d.p.color || pColor(d.p.profileId);
+      let g = slFlat(x - .25, y - .25, x + 2.45, y + 2.05, .005, '#7d8aa3', '') + slBox(x, y, 0, 2.2, 1.8, h, col) + slBox(x - .1, y - .1, h, 2.4, 2, .16, slSh(col, .6));
+      for (let k = 0; k < 3; k++) for (let r = 0; r < Math.max(1, Math.floor(h / .75)); r++) g += slQY(x + .3 + k * .62, x + .75 + k * .62, y + 1.8, .35 + r * .7, .7 + r * .7, 'rgba(255,244,190,.85)', '');
+      if (d.riesgo !== 'ok') g += slBox(x + 2.0, y + .1, h + .16, .06, .06, 1.1, '#3f2d28') + slBox(x + 1.5, y + .1, h + 1.0, .5, .06, .3, d.riesgo === 'alto' ? '#E5675B' : '#F2C94C');
+      const [tx, ty] = P(x + .25, y + 1.8, .08); g += `<text transform="matrix(1 .5 0 1 ${tx.toFixed(1)} ${ty.toFixed(1)})" font-size="5.5" font-weight="900" font-family="system-ui,sans-serif" fill="#fff" stroke="rgba(0,0,0,.35)" stroke-width=".6" paint-order="stroke">${Math.round(pc * 100)} %</text>`;
+      pon(x + 1.1, y + .9, `<g data-act="salaEdif" data-id="${d.p.id}" role="button" aria-label="${esc(d.p.name)}" style="cursor:pointer">${g}</g>`); }); }
   /* embarcadero con barcas */
   { const [x, y] = ac(9, 58); let g = slBox(x, y, .1, 1.5, 9, .25, ['#8a4f45', '#6d3c35', '#56302b']) + slBox(x - 3.5, y + 6.2, .1, 8.5, 1.4, .25, ['#8a4f45', '#6d3c35', '#56302b']);
     [[-3.2, 4.4], [2.3, 4.5], [-2.6, 8]].forEach(([dx, dy]) => { g += slBox(x + dx, y + dy, .05, 2.3, .95, .42, ['#3a4160', '#2a3049', '#1f2438']) + slBox(x + dx + .7, y + dy + .1, .47, .9, .75, .35, '#4f7fd0'); });
@@ -10273,6 +10290,7 @@ function salaEscena(B){
   const libre = (x, y) => { const c = x + y; if (c < cLago + 6 || c > cRio - 6) return false;
     if (x > X0 - 1.5 && x < W + 1.2 && y > -1.6 && y < RZ + .8) return false;
     if (y > RY - 1.2 && y < RZ + 1) return false;
+    if (x > -7 && x < 9.5 && y > -11.5 && y < -7.2) return false;
     if (x > PX0 - 1 && x < PX1 + 1 && y > PY0 - 1 && y < PY1 + 1) return false;
     if ([[19.5, RZ + 9, 3], [10.5, -10.5, 2.8], [16, -15.5, 3.2], [5.5, -14.5, 2.3], [-7, -20.7, 4.2]].some(([px, py, r]) => Math.hypot(x - px, y - py) < r)) return false;
     return true; };
