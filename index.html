@@ -7556,10 +7556,12 @@ const DINERO_ACTS = {
   dnMasMenu(){ const p = $('#dnMasPop'); if (p) p.hidden = !p.hidden; },
   dnSelMas(){ const p = $('#dnSelPop'); if (p) p.hidden = !p.hidden; },
   dnSel(){ dnSelOn = !dnSelOn; dnSelSet.clear(); render(); },
-  dnSelTog(el){ const id = el.dataset.id; if (dnSelSet.has(id)) dnSelSet.delete(id); else dnSelSet.add(id); el.classList.toggle('sel', dnSelSet.has(id));
+  dnSelTog(el){ const id = el.dataset.id; if (dnSelSet.has(id)) dnSelSet.delete(id); else dnSelSet.add(id);
+    if (!dnSelSet.size){ dnSelOn = false; render(); return; } // al quitar el último, se sale del modo selección
+    const on = dnSelSet.has(id); el.classList.toggle('sel', on); const sv = el.querySelector(':scope > .dn-asv'); if (on && !sv) el.insertAdjacentHTML('afterbegin', DN_ANTS); else if (!on && sv) sv.remove();
     const n = $('#dnSelN'); if (n) n.textContent = dnSelSet.size + ' seleccionado' + (dnSelSet.size === 1 ? '' : 's');
     const s = $('#dnSelSum'); if (s) s.innerHTML = dnSelResumen(); },
-  dnSelTodo(){ const todos = dnVis.length && dnVis.every(id => dnSelSet.has(id)); if (todos) dnVis.forEach(id => dnSelSet.delete(id)); else dnVis.forEach(id => dnSelSet.add(id)); render(); },
+  dnSelTodo(){ const todos = dnVis.length && dnVis.every(id => dnSelSet.has(id)); if (todos) dnVis.forEach(id => dnSelSet.delete(id)); else dnVis.forEach(id => dnSelSet.add(id)); if (!dnSelSet.size) dnSelOn = false; render(); },
   dnSelCatHoja(){ dnSelCatHoja(); },
   dnSelCat(el){ const k = dnCat(el.dataset.id); if (!k) return; let n = 0, otro = 0;
     dnD().movs.forEach(m => { if (!dnSelSet.has(m.id) || m.tipo === 'trans') return; if (m.tipo === k.tipo){ m.cat = k.id; n++; } else otro++; });
