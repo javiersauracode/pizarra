@@ -7065,9 +7065,20 @@ function dnAnillo(g, p, col){
 /* Gráfica del mes: días completos en horizontal, gasto acumulado hasta hoy, ritmo ideal, proyección y el límite del presupuesto */
 function dnPresuGraf(ym, asig, M){
   const [y, mo] = ym.split('-').map(Number), N = new Date(y, mo, 0).getDate(), hoy = TODAY(), actual = ym === hoy.slice(0, 7), dia = ym < hoy.slice(0, 7) ? N : actual ? +hoy.slice(8, 10) : 0;
-  const por = new Array(N + 1).fill(0);
-  (M.movs || []).forEach(m => { if (m.tipo !== 'gasto') return; const c = dnCta(m.cta); if (!dnSuma(c) || dnNeto(c)) return; const d = +dnF(m).slice(8, 10); if (d >= 1 && d <= N) por[d] += m.imp; });
-  const cum = [0]; for (let d = 1; d <= N; d++) cum[d] = cum[d - 1] + por[d];
+  const por = new Array(N + 1).fill(0), rep = new Array(N + 1).fill(0), pros = new Map();
+  /* Pagos recurrentes «prorrateables» (r.pro): solo en esta gráfica su importe se reparte por días (mes: entre los días de su mes; semana: 7 días desde el pago; año: entre los días del año).
+     Los movimientos no cambian: siguen siendo un único pago en su fecha y cuentan enteros en el gastado y en las categorías. */
+  const RP = (S.dinero.recur || []).filter(r => r.pro && r.tipo === 'gasto'), rp = id => RP.find(r => r.id === id);
+  const addDia = (d, v, r) => { if (d < 1 || d > N) return; rep[d] += v; const p = pros.get(r.id) || {n:r.nota || 'Pago recurrente', v:0}; p.v += v; pros.set(r.id, p); };
+  const reparte = (m, r) => { const fch = dnF(m); if (!fch) return;
+    if (r.cada === 'mes'){ if (fch.slice(0, 7) === ym) for (let d = 1; d <= N; d++) addDia(d, m.imp / N, r); }
+    else if (r.cada === 'semana'){ for (let k = 0; k < 7; k++){ const x = iso(addDays(parseISO(fch), k)); if (x.startsWith(ym)) addDia(+x.slice(8, 10), m.imp / 7, r); } }
+    else if (r.cada === 'anio'){ if (fch.slice(0, 4) === String(y)){ const dy = (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0 ? 366 : 365; for (let d = 1; d <= N; d++) addDia(d, m.imp / dy, r); } } };
+  (M.movs || []).forEach(m => { if (m.tipo !== 'gasto') return; const c = dnCta(m.cta); if (!dnSuma(c) || dnNeto(c)) return;
+    const r = m.rec && rp(m.rec); if (r){ reparte(m, r); return; }
+    const d = +dnF(m).slice(8, 10); if (d >= 1 && d <= N) por[d] += m.imp; });
+  if (actual) RP.filter(r => r.cada === 'mes').forEach(r => { const px = dnRecProx(r); if (px && px.startsWith(ym) && !(M.movs || []).some(m => m.rec === r.id)) reparte({imp:r.imp, f:px}, r); }); // su pago de este mes aún no ha llegado: ya se reparte
+  const cum = [0]; for (let d = 1; d <= N; d++) cum[d] = cum[d - 1] + por[d] + rep[d];
   const gas = cum[dia] || 0, proj = actual && dia > 0 && gas > 0 ? gas / dia * N : null, ideal = asig > 0 ? asig * dia / N : 0;
   const W = 340, H = 156, pl = 8, pr = 8, pt = 22, pb = 22, pw = W - pl - pr, ph = H - pt - pb, mx = Math.max(asig, gas, proj || 0, 1) * 1.06;
   const X = d => pl + d / N * pw, Y = v => pt + ph - v / mx * ph, col = gas > asig && asig > 0 ? '#E5675B' : '#4FA0FF';
@@ -7081,7 +7092,9 @@ function dnPresuGraf(ym, asig, M){
   const punto = dia > 0 ? `<circle cx="${X(dia).toFixed(1)}" cy="${Y(gas).toFixed(1)}" r="4" fill="${col}" stroke="var(--surface)" stroke-width="2"/><text x="${Math.min(W - pr, Math.max(pl + 20, X(dia))).toFixed(1)}" y="${Math.max(11, Y(gas) - 9).toFixed(1)}" text-anchor="${X(dia) > W - 60 ? 'end' : 'middle'}" class="dn-gt dn-gv" style="fill:${col}">${fmtEur0(gas)}</text>` : '';
   const g0 = `<line x1="${pl}" x2="${W - pr}" y1="${Y(0).toFixed(1)}" y2="${Y(0).toFixed(1)}" class="dn-gbase"/>`;
   let nota = '';
+  const lp = [...pros.values()].filter(p => p.v > .005).map(p => `${esc(p.n)} ${fmtEur0(p.v)}`).join(' · ');
   if (asig > 0 && actual && dia > 0){ const d = gas - ideal; nota = `<span class="${d > 0 ? 'off' : 'ok'}">${d > 0 ? 'Vas ' + fmtEur0(d) + ' por encima del ritmo' : 'Vas ' + fmtEur0(-d) + ' por debajo del ritmo'}</span>${proj != null ? `<span class="${proj > asig ? 'off' : ''}">Al ritmo actual acabarás en ${fmtEur0(proj)}</span>` : ''}`; }
+  if (lp) nota += `<span>Repartido por días en la gráfica: ${lp}</span>`;
   return `<svg class="dn-graf" viewBox="0 0 ${W} ${H}" role="img" aria-label="Gasto acumulado del mes frente al límite"><defs><linearGradient id="dnGa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".32"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
     ${g0}${idl}${lim}${hoyL}${area ? `<path d="${area}" fill="url(#dnGa)"/>` : ''}${dia > 0 ? `<path d="${linea}" fill="none" stroke="${col}" stroke-width="2.600" stroke-linejoin="round" stroke-linecap="round"/>` : ''}${pro}${punto}${marcas}</svg>
     ${nota ? `<div class="dn-gnota">${nota}</div>` : ''}<div class="dn-gleg"><span><i class="l"></i>Gastado</span>${asig > 0 ? '<span><i class="p"></i>Límite</span><span><i class="i"></i>Ritmo ideal</span>' : ''}${proj != null ? '<span><i class="y"></i>Proyección</span>' : ''}</div>`;
@@ -7251,6 +7264,7 @@ function dnRecEdHoja(id){
       <div class="field half"><label for="dnRc">Se repite</label><select id="dnRc">${Object.entries(DN_CADA).map(([k, l]) => `<option value="${k}" ${r.cada === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
       ${r.tipo === 'trans' ? '' : `<div class="field half"><label for="dnRcat">Categoría</label><select id="dnRcat"><option value="">Sin categoría</option>${D.cats.filter(c => c.tipo === r.tipo).map(c => `<option value="${c.id}" ${r.cat === c.id ? 'selected' : ''}>${c.ico || ''} ${esc(c.n)}</option>`).join('')}</select></div>`}
       <div class="field half"><label for="dnRh">Hasta (opcional)</label><input type="date" id="dnRh" value="${esc(r.hasta || '')}"></div></div>
+    ${r.tipo === 'gasto' ? `<label class="check" style="margin-top:12px"><input type="checkbox" id="dnRpro" ${r.pro ? 'checked' : ''}> Prorrateable: se reparte por días en la gráfica del presupuesto</label><p class="muted small" style="margin:2px 2px 0 26px">Solo cambia la gráfica. Los movimientos siguen siendo un único pago en su fecha y cuentan entero en el gastado y en las categorías.</p>` : ''}
     <p class="muted small" style="margin:8px 2px 0">Empezó el ${fmtShort(r.desde)} · ${dnRecProx(r) ? 'próximo: ' + fmtShort(dnRecProx(r)) : 'ya no se repite'}</p>
     <div class="sheet-f"><button type="button" class="btn ghost danger" data-act="dnRecBorrar" data-id="${r.id}">Eliminar</button><div class="row-btns" style="margin:0">${dnRecProx(r) ? `<button class="btn ghost" data-act="dnRecParar" data-id="${r.id}">Dejar de repetir</button>` : ''}<button class="btn" data-act="dnRecGuardar" data-id="${r.id}">Guardar</button></div></div>`, 'co-ed dn-sheet');
 }
@@ -7447,6 +7461,7 @@ const DINERO_ACTS = {
     const imp = dnParse($('#dnRi').value); if (!(imp > 0)){ toast('Falta el importe'); return; }
     Object.assign(r, {imp:dnRed(imp), nota:($('#dnRn').value || '').trim(), cada:$('#dnRc').value, hasta:$('#dnRh').value || ''});
     const c = $('#dnRcat'); if (c) r.cat = c.value;
+    const pr = $('#dnRpro'); if (pr){ if (pr.checked) r.pro = true; else delete r.pro; }
     dnTocar(); dnRecHoja(); render(); toast('Pago recurrente guardado: vale para los próximos');
   },
   dnRecParar(el){ const r = dnRec(el.dataset.id); if (!r) return; r.hasta = r.ult || TODAY(); dnTocar(); dnRecHoja(); render(); toast('Ya no se repetirá'); },
