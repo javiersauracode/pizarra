@@ -5198,14 +5198,21 @@ function coMicSemana(a, b){ // media diaria de micronutrientes de los días con 
   const m = {}; if (n) Object.keys(tot.m || {}).forEach(k => { m[k] = tot.m[k] / n; });
   return {m, n};
 }
-function coMicSemHTML(w){
-  const s = coMicSemana(w.a, w.b); if (!s.n) return '';
+function coMicSemHTML(w){ const s = coMicSemana(w.a, w.b); return coMicBloque(s.m, s.n, 'sem', s.n + ' de 7 días con datos', 'Media diaria frente a tu mínimo. Solo cuentan los alimentos con micronutrientes rellenados.'); }
+function coMicPlanHTML(w){ // micronutrientes de un plan semanal: media diaria de los días que tienen comidas repartidas
+  const C = S.comida, tot = CZ(); let n = 0;
+  [1, 2, 3, 4, 5, 6, 7].forEach(d => { const x = coTotal(C.tomas.flatMap(o => ((coPlan(((w.dias || {})[d] || {})[o.id]) || {}).items || []))); if (x.kcal > 0){ coSum(tot, {kcal:0, p:0, c:0, g:0, m:x.m}); n++; } });
+  const m = {}; if (n) Object.keys(tot.m || {}).forEach(k => { m[k] = tot.m[k] / n; });
+  return coMicBloque(m, n, 'pl' + w.id, n + ' de 7 días con comidas', 'Media diaria de este plan frente a tu mínimo. Solo cuentan los alimentos con micronutrientes rellenados.');
+}
+function coMicBloque(M, n, key, sub, ayuda){
+  const s = {m:M, n}; if (!s.n) return '';
   const fila = ([k, nm, u]) => { const mn = coMinMi(k), v = s.m[k] || 0; if (!mn && !v) return '';
     const pc = mn ? v / mn * 100 : 0;
     return `<div class="co-mrow"><span>${nm}</span><i class="co-mbar">${mn ? `<em class="${pc >= 100 ? 'ok' : pc >= 60 ? 'mid' : 'bajo'}" style="width:${Math.min(100, pc).toFixed(0)}%"></em>` : ''}</i><b>${coMiFmt(v)}<small>${mn ? ' / ' + coMiFmt(mn) : ''} ${u}</small></b></div>`; };
   const v = CO_VIT.map(fila).join(''), mi = CO_MIN.map(fila).join('');
-  return `<details class="co-mic" data-k="sem"${coMicAb.has('sem') ? ' open' : ''}><summary>Vitaminas y minerales <small>${s.n} de 7 días con datos</small></summary>
-    <div class="co-mm-h"><span class="muted small">Media diaria frente a tu mínimo. Solo cuentan los alimentos con micronutrientes rellenados.</span><button type="button" class="btn ghost sm" data-act="coMicMin">${ic('edit')} Mínimos</button></div>
+  return `<details class="co-mic" data-k="${key}"${coMicAb.has(key) ? ' open' : ''}><summary>Vitaminas y minerales <small>${sub}</small></summary>
+    <div class="co-mm-h"><span class="muted small">${ayuda}</span><button type="button" class="btn ghost sm" data-act="coMicMin">${ic('edit')} Mínimos</button></div>
     ${v ? `<div class="co-mih">Vitaminas</div>${v}` : ''}${mi ? `<div class="co-mih">Minerales</div>${mi}` : ''}</details>`;
 }
 function coMicMinHoja(){
@@ -5597,13 +5604,14 @@ function coSemMedia(w){
 }
 function coSemanaVista(w, sems, oHoy){
   const C = S.comida, otras = C.semanas.filter(x => x !== w);
-  const fila = x => { const m = coSemMedia(x); return `<div class="co-rowa"><button class="hl-row co-row" data-act="coSemEditar" data-id="${x.id}"><div><b>${esc(x.n || 'Semana sin nombre')}</b><small>${x.hasta && x.hasta < TODAY() ? 'Terminó el ' + fmtShort(x.hasta) : 'Sin activar'} · ${fmtKcal(m.kcal)} kcal/día de media</small></div>${ic('chev')}</button><button type="button" class="btn sm co-act" data-act="coSemActivar" data-id="${x.id}">Activar</button></div>`; };
+  const fila = x => { const m = coSemMedia(x); return `<div class="co-rowx"><div class="co-rowa"><button class="hl-row co-row" data-act="coSemEditar" data-id="${x.id}"><div><b>${esc(x.n || 'Semana sin nombre')}</b><small>${x.hasta && x.hasta < TODAY() ? 'Terminó el ' + fmtShort(x.hasta) : 'Sin activar'} · ${fmtKcal(m.kcal)} kcal/día de media</small></div>${ic('chev')}</button><button type="button" class="btn sm co-act" data-act="coSemActivar" data-id="${x.id}">Activar</button></div>${coMicPlanHTML(x)}</div>`; };
   const resto = C.semanas.length ? `<details class="co-otras" ${w ? '' : 'open'}><summary><span>${w ? 'Otros planes semanales' : 'Planes semanales'}</span><small>${otras.length}</small></summary><div class="hl-list">${(w ? otras : C.semanas).slice().sort((x, y) => (y.desde || '').localeCompare(x.desde || '')).map(fila).join('') || '<p class="hint">No hay más.</p>'}</div></details>` : '';
   if (!w) return `<div class="empty" style="margin-top:4px"><b>Sin plan semanal activo</b>${C.semanas.length ? 'Ninguno está activo: pulsa «Activar» en uno de abajo.' : 'Crea el primero con el +: reparte tus tomas por día de la semana.'}</div>` + resto;
   const dia = S.ui.coSemV >= 1 && S.ui.coSemV <= 7 ? S.ui.coSemV : diaSem(TODAY()), m = coSemMedia(w), tot = coTotal(C.tomas.flatMap(x => ((coPlan(((w.dias || {})[dia] || {})[x.id]) || {}).items || [])));
   return `<div class="hl-card co-semc"><div class="co-semc-n"><small>Plan activo</small><b>${esc(w.n || 'Semana sin nombre')}</b></div>
       <div class="co-semc-m"><b>${fmtKcal(m.kcal)} <em>kcal</em></b><span>CH ${fmtNum(m.c)} · P ${fmtNum(m.p)} · G ${fmtNum(m.g)}</span><small>media al día</small></div>
       <button type="button" class="co-semc-e" data-act="coSemEditar" data-id="${w.id}" aria-label="Editar plan semanal">${ic('edit')}</button></div>
+    ${coMicPlanHTML(w)}
     <div class="co-dias" role="tablist" aria-label="Día de la semana">${[1, 2, 3, 4, 5, 6, 7].map(n => `<button type="button" role="tab" class="co-dtab ${n === dia ? 'on' : ''}" data-act="coSemV" data-v="${n}" aria-label="${DSEM[n]}" aria-selected="${n === dia}"><b>${['', 'L', 'M', 'X', 'J', 'V', 'S', 'D'][n]}</b><span>${C.tomas.map(x => `<i class="${((w.dias || {})[n] || {})[x.id] ? 'on' : ''}"></i>`).join('')}</span></button>`).join('')}</div>
     <div class="co-sem-d"><div class="co-sem-h"><b>${DSEM[dia]}</b><span>${coLinea(tot, oHoy)}</span><button class="co-copy" data-act="coSemCopiarW" data-v="${dia}" title="Copiar este día al resto">Copiar a todos</button></div>
       <div class="co-sem-g">${C.tomas.map(x => coSemHueco(dia, x, w, 'coSemHuecoW')).join('')}</div></div>
