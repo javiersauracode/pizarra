@@ -2121,6 +2121,8 @@ body.kb-on .co-pk-ay{display:none}
 .co-al{display:flex;align-items:center;gap:10px;padding:7px 8px 7px 10px;border:1px solid var(--line);border-left:3px solid var(--line);border-radius:12px;background:var(--surface)} .co-al.ok{border-left-color:#3FBF7F} .co-al.falta{border-left-color:#F2A93B}
 .co-aln{flex:1;min-width:0;line-height:1.2} .co-aln b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:13.5px;overflow:hidden;line-height:1.15} .co-aln small{display:block;font-size:11.5px;color:var(--muted)} .co-aln em{font-style:normal;font-weight:700} .co-aln em.ok{color:var(--ok,#3FBF7F)} .co-aln em.falta{color:#F2A93B}
 .co-eur{display:inline-flex;margin-top:3px;padding:1px 9px;border-radius:999px;border:1px dashed var(--line);background:none;color:var(--muted);font-size:11px;font-weight:600;font-family:inherit;min-height:0} .co-eur.on{border-style:solid;color:var(--text)}
+.co-eurb{font-weight:800;font-size:17px;margin-left:0!important} .co-zr{margin-left:auto}
+.co-eur0{display:block;width:100%;margin:0 0 8px;padding:9px 12px;border-radius:12px;border:1px dashed var(--line);background:none;color:var(--muted);font-weight:600;font-size:13px;font-family:inherit;text-align:left} .co-eur0.on{border-style:solid;color:var(--text);border-color:color-mix(in srgb,var(--brand) 50%,var(--line))}
 .co-pkl{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 4px}
 .co-eurd{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:8px 0 0;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:13px} .co-eurd>span{display:inline-flex;align-items:center;gap:5px;color:var(--muted);font-size:12px;font-weight:600} .co-eurd>span .i{width:14px;height:14px} .co-eurd b{font-size:15px;font-variant-numeric:tabular-nums;margin-left:auto} .co-eurd small{flex-basis:100%;font-size:11px;color:var(--muted)} .co-eurd small.off,.co-s7e small.off{color:#F2A93B} .co-eurs{margin:0 0 8px}
 .co-s7e{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:6px;padding-top:8px;border-top:1px solid var(--line);font-size:13px} .co-s7e>span{display:inline-flex;align-items:center;gap:5px;color:var(--muted);font-size:12px;font-weight:600} .co-s7e>span .i{width:14px;height:14px} .co-s7e b{margin-left:auto;font-variant-numeric:tabular-nums} .co-s7e small{flex-basis:100%;font-size:11px}
@@ -4546,7 +4548,7 @@ const coPrecioU = a => { const pr = numES(a.pr), pk = numES(a.pk); return pr > 0
 function coCosteItems(items, prof = 0){ // {e: euros, sin: cuántos alimentos no tienen precio}
   let e = 0, sin = 0; if (prof > 3) return {e, sin};
   (items || []).forEach(it => { if (!it) return; const q = numES(it.q) || 0;
-    if (it.k === 'a'){ const a = coAli(it.id), u = a ? coPrecioU(a) : 0; if (u) e += q * u; else if (q) sin++; }
+    if (it.k === 'a'){ const a = coAli(it.id), u = a ? coPrecioU(a) : 0; if (u) e += q * u; else if (q && !(a && a.pr0)) sin++; }
     else if (it.k === 'r'){ const r = coRec(it.id); if (!r) return; const x = coCosteItems(r.items, prof + 1); e += x.e * q / (numES(r.rac) || 1); if (x.sin) sin++; } });
   return {e, sin};
 }
@@ -4555,8 +4557,10 @@ function coCosteDia(d, prev){ // lo comido ese día y, con prev, lo planificado 
   C.tomas.forEach(tm => { const reg = (C.diario[d] || {})[tm.id], its = reg || (prev ? (coPlanDe(d, tm.id).plan || {}).items || [] : []); if (its.length) n++; const x = coCosteItems(its); e += x.e; sin += x.sin; });
   return {e, sin, n};
 }
+const coSemAct = () => isoWeekStart(TODAY());
+const coPrPend = a => !a.pr0 && !coPrecioU(a) ? 'sin' : a.rv && a.prw !== coSemAct() ? 'rev' : ''; // por qué sale en la lista de «€»
 const coHayPrecios = () => S.comida.alimentos.some(a => coPrecioU(a) > 0);
-function coCompraEur(a, falta){ const pk = numES(a.pk) || 0, pr = numES(a.pr) || 0; if (!(pk > 0 && pr > 0 && falta > 0)) return null; const n = Math.ceil(falta / pk - 1e-9); return {n, e:n * pr}; }
+function coCompraEur(a, falta){ const pk = numES(a.pk) || 0, pr = numES(a.pr) || 0; if (a.pr0 || !(pk > 0 && pr > 0 && falta > 0)) return null; const n = Math.ceil(falta / pk - 1e-9); return {n, e:n * pr}; }
 function coCosteLinea(d){
   if (!coHayPrecios()) return '';
   const c = coCosteDia(d, false), p = coCosteDia(d, true), sin = Math.max(c.sin, p.sin);
@@ -4569,31 +4573,42 @@ function coS7Eur(w){
 function coPrecioHoja(id, v){
   const a = coAli(id); if (!a) return; coPrSel = v ? v.pk : numES(a.pk) || 0; const ops = coPkOps(a);
   coHoja(`${coCab('Precio · ' + esc(a.n))}
+    <button type="button" class="co-eur0 ${a.pr0 ? 'on' : ''}" data-act="coPrCero" data-id="${a.id}">${a.pr0 ? '✓ ' : ''}Cuesta 0 € (no se cuenta, p. ej. el agua)</button>
     <div class="fields"><div class="field"><label for="coPrP">Precio del envase (€)</label><input id="coPrP" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="2,49" value="${esc(v ? v.pr : a.pr ? fmtQ(a.pr) : '')}"></div></div>
     <div class="co-sec"><span>Tamaño del envase en el súper</span></div>
     <div class="co-pkl">${ops.map(k => `<button type="button" class="co-fj ${coPrSel === k ? 'on' : ''}" data-act="coPkElige" data-v="${k}">${coPkTxt(a, k)}</button>`).join('')}</div>
     <div class="fields"><div class="field"><label for="coPkC">Otro tamaño (en ${coU(a)})</label><input id="coPkC" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="p. ej. 450" value="${coPrSel && !ops.includes(coPrSel) ? fmtQ(coPrSel) : ''}"></div></div>
-    <div class="sheet-f">${coPrecioU(a) ? `<button type="button" class="btn ghost danger" data-act="coPrQuitar" data-id="${a.id}">Quitar precio</button>` : '<span></span>'}<button type="button" class="btn" data-act="coPrGuardar" data-id="${a.id}">Guardar</button></div>`, 'co-ed');
+    <label class="check" style="margin-top:6px"><input type="checkbox" id="coPrRv" ${a.rv ? 'checked' : ''}> Revisar este precio cada semana (varía)</label>
+    <div class="sheet-f">${coPrecioU(a) || a.pr0 ? `<button type="button" class="btn ghost danger" data-act="coPrQuitar" data-id="${a.id}">Quitar precio</button>` : '<span></span>'}<button type="button" class="btn" data-act="coPrGuardar" data-id="${a.id}">Guardar</button></div>`, 'co-ed');
 }
 let coPrSel = 0;
 function coAlFila(a, need, stock, modo){
   const falta = Math.max(0, coAlRed(a, need - stock)), cubre = need > 0 && falta === 0;
   const q = `<div class="co-alq"><button type="button" class="co-st" data-act="coAlPaso" data-id="${a.id}" data-v="-1" aria-label="Menos">−</button><input class="co-q" inputmode="decimal" enterkeyhint="done" data-al="${a.id}" value="${stock ? fmtQ(stock) : ''}" placeholder="${coU(a)}" aria-label="En el almacén: ${esc(a.n)}"><span class="co-u">${coU(a)}</span><button type="button" class="co-st" data-act="coAlPaso" data-id="${a.id}" data-v="1" aria-label="Más">+</button></div>`;
   const sub = need > 0 ? `Necesitas ${fmtQ(coAlRed(a, need))} ${coU(a)}${cubre ? ' · <em class="ok">cubierto</em>' : ' · <em class="falta">faltan ' + fmtQ(falta) + '</em>'}` : 'No lo usas la próxima semana';
-  return `<div class="co-al ${need > 0 ? (cubre ? 'ok' : 'falta') : ''}">${coSprId('a', a.id)}<div class="co-aln"><b>${esc(a.n)}</b><small>${sub}</small><button type="button" class="co-eur ${coPrecioU(a) ? 'on' : ''}" data-act="coPrecio" data-id="${a.id}">${coPrecioU(a) ? fmtEur(numES(a.pr)) + ' · ' + coPkTxt(a) : '€ Precio y envase'}</button></div>${q}</div>`;
+  return `<div class="co-al ${need > 0 ? (cubre ? 'ok' : 'falta') : ''}">${coSprId('a', a.id)}<div class="co-aln"><b>${esc(a.n)}</b><small>${sub}</small><button type="button" class="co-eur ${coPrecioU(a) || a.pr0 ? 'on' : ''}" data-act="coPrecio" data-id="${a.id}">${a.pr0 ? '0 € · no cuenta' : coPrecioU(a) ? fmtEur(numES(a.pr)) + ' · ' + coPkTxt(a) : '€ Precio y envase'}</button></div>${q}</div>`;
 }
 function viewAlmacen(){
-  const C = S.comida, st = C.stock = C.stock || {}, {a, b} = coSemSig(), need = coNecesidad(a, b), cart = !!S.ui.alCart;
+  const C = S.comida, st = C.stock = C.stock || {}, {a, b} = coSemSig(), need = coNecesidad(a, b), cart = !!S.ui.alCart, eur = !cart && !!S.ui.alEur, nEur = C.alimentos.filter(x => coPrPend(x)).length;
   const alis = C.alimentos.slice().sort((x, y) => x.n.localeCompare(y.n, 'es'));
   const usados = alis.filter(x => need[x.id] > 0), otros = alis.filter(x => !(need[x.id] > 0));
   const comprar = usados.map(x => ({a:x, need:need[x.id], stock:st[x.id] || 0})).map(x => ({...x, falta:Math.max(0, coAlRed(x.a, x.need - x.stock))}));
   const faltan = comprar.filter(x => x.falta > 0), tienes = comprar.filter(x => !x.falta);
   const rango = `${fmtShort(a)} – ${fmtShort(b)}`;
-  const cab = `<div class="co-zh"><b>${cart ? 'COMPRA' : 'ALMACÉN'}</b><small>${cart ? faltan.length : alis.length}</small><span class="muted small co-zr">${rango}</span><button type="button" class="co-add co-cartb ${cart ? 'on' : ''}" data-act="alCart" aria-label="${cart ? 'Volver al almacén' : 'Lista de la compra'}" aria-pressed="${cart}" title="Lista de la compra">${cart ? ic('x') : CO_CART}${!cart && faltan.length ? `<i class="co-bad">${faltan.length}</i>` : ''}</button></div>`;
+  const cab = `<div class="co-zh"><b>${cart ? 'COMPRA' : eur ? 'PRECIOS' : 'ALMACÉN'}</b><small>${cart ? faltan.length : eur ? nEur : alis.length}</small><span class="muted small co-zr">${rango}</span><button type="button" class="co-add co-cartb co-eurb ${eur ? 'on' : ''}" data-act="alEur" aria-label="${eur ? 'Volver al almacén' : 'Precios por revisar'}" aria-pressed="${eur}" title="Precios por revisar">${eur ? ic('x') : '€'}${!eur && nEur ? `<i class="co-bad">${nEur}</i>` : ''}</button><button type="button" class="co-add co-cartb ${cart ? 'on' : ''}" data-act="alCart" aria-label="${cart ? 'Volver al almacén' : 'Lista de la compra'}" aria-pressed="${cart}" title="Lista de la compra">${cart ? ic('x') : CO_CART}${!cart && faltan.length ? `<i class="co-bad">${faltan.length}</i>` : ''}</button></div>`;
   if (!alis.length) return cab + '<div class="empty"><b>Aún no hay alimentos</b>Crea tus alimentos en la Biblioteca y aquí apuntarás lo que te queda.</div>';
+  if (eur){
+    const sem = coSemAct(), pend = alis.filter(x => coPrPend(x)).sort((x, y) => (need[y.id] > 0) - (need[x.id] > 0)), grat = alis.filter(x => x.pr0), ok = alis.filter(x => !coPrPend(x) && !x.pr0 && coPrecioU(x));
+    const fila = x => { const r = coPrPend(x), sub = r === 'sin' ? 'Sin precio todavía' : `Revisar esta semana · antes ${fmtEur(numES(x.pr))} · ${coPkTxt(x)}`;
+      return `<div class="co-al ${r === 'sin' ? 'falta' : ''}">${coSprId('a', x.id)}<div class="co-aln"><b>${esc(x.n)}</b><small>${sub}${need[x.id] > 0 ? ' · lo usas la próxima semana' : ''}</small></div><div class="co-alc">${r === 'sin' ? `<button type="button" class="co-eur" data-act="coPrCero" data-id="${x.id}" title="Cuesta 0 €">0 €</button>` : `<button type="button" class="co-ib" data-act="coPrOk" data-id="${x.id}" aria-label="El precio sigue igual" title="Sigue igual">${ic('check')}</button>`}<button type="button" class="co-eur on" data-act="coPrecio" data-id="${x.id}">€ Precio</button></div></div>`; };
+    const fil2 = x => `<div class="co-al">${coSprId('a', x.id)}<div class="co-aln"><b>${esc(x.n)}</b><small>${x.pr0 ? '0 € · no cuenta' : fmtEur(numES(x.pr)) + ' · ' + coPkTxt(x) + (x.rv ? ' · se revisa cada semana' : '')}</small></div><button type="button" class="co-eur on" data-act="coPrecio" data-id="${x.id}">€ Precio</button></div>`;
+    return cab + (pend.length ? `<div class="co-allst">${pend.map(fila).join('')}</div>` : '<div class="empty"><b>Todo al día</b>Todos los alimentos tienen precio y los que revisas cada semana ya están confirmados.</div>')
+      + (ok.length ? `<details class="co-otras"><summary><span>Con precio</span><small>${ok.length}</small></summary><div class="co-allst" style="padding:8px">${ok.map(fil2).join('')}</div></details>` : '')
+      + (grat.length ? `<details class="co-otras"><summary><span>Cuestan 0 €</span><small>${grat.length}</small></summary><div class="co-allst" style="padding:8px">${grat.map(fil2).join('')}</div></details>` : '');
+  }
   if (cart){
     const fila = x => `<div class="co-al ${x.falta ? 'falta' : 'ok'}">${coSprId('a', x.a.id)}<div class="co-aln"><b>${esc(x.a.n)}</b><small>Necesitas ${fmtQ(coAlRed(x.a, x.need))} · tienes ${fmtQ(x.stock)} ${coU(x.a)}${(() => { const c = coCompraEur(x.a, x.falta); return c ? ` · <em>${c.n} × ${coPkTxt(x.a)} = ${fmtEur(c.e)}</em>` : ''; })()}</small></div>${x.falta ? `<div class="co-alc"><b>${fmtQ(x.falta)}<small> ${coU(x.a)}</small></b><button type="button" class="co-ib" data-act="coAlComprado" data-id="${x.a.id}" aria-label="Comprado: lo apunto en el almacén" title="Comprado">${ic('check')}</button></div>` : `<span class="co-alok">${ic('check')}</span>`}</div>`;
-    return cab + (usados.length ? (faltan.length ? `<div class="co-allst">${faltan.map(fila).join('')}</div>${(() => { let e = 0, sin = 0; faltan.forEach(x => { const c = coCompraEur(x.a, x.falta); if (c) e += c.e; else sin++; }); return e || sin ? `<div class="co-eurd"><span>${ic('wallet')} Total estimado</span><b>${fmtEur(e)}</b>${sin ? `<small class="off">${sin} sin precio</small>` : ''}</div>` : ''; })()}<div class="row-btns" style="margin-top:10px"><button type="button" class="btn ghost sm" data-act="coAlCopiar">Copiar lista</button><button type="button" class="btn ghost sm" data-act="coAlTodo">Todo comprado</button></div>` : '<div class="empty"><b>Nada que comprar</b>Con lo que hay en el almacén cubres la próxima semana.</div>')
+    return cab + (usados.length ? (faltan.length ? `<div class="co-allst">${faltan.map(fila).join('')}</div>${(() => { let e = 0, sin = 0; faltan.forEach(x => { const c = coCompraEur(x.a, x.falta); if (c) e += c.e; else if (!x.a.pr0) sin++; }); return e || sin ? `<div class="co-eurd"><span>${ic('wallet')} Total estimado</span><b>${fmtEur(e)}</b>${sin ? `<small class="off">${sin} sin precio</small>` : ''}</div>` : ''; })()}<div class="row-btns" style="margin-top:10px"><button type="button" class="btn ghost sm" data-act="coAlCopiar">Copiar lista</button><button type="button" class="btn ghost sm" data-act="coAlTodo">Todo comprado</button></div>` : '<div class="empty"><b>Nada que comprar</b>Con lo que hay en el almacén cubres la próxima semana.</div>')
       + (tienes.length ? `<details class="co-otras"><summary><span>Ya lo tienes</span><small>${tienes.length}</small></summary><div class="co-allst" style="padding:8px">${tienes.map(fila).join('')}</div></details>` : '')
       : '<div class="empty"><b>Sin comidas planificadas</b>Reparte planes en tu plan semanal para que salga la compra de ${rango}.</div>'.replace('${rango}', rango));
   }
@@ -5794,14 +5809,17 @@ document.addEventListener('change', e => {
 });
 const COMIDA_ACTS = {
   nuSub(el){ S.ui.nuSub = el.dataset.v; render(); },
-  alCart(){ S.ui.alCart = !S.ui.alCart; render(); },
+  alCart(){ S.ui.alCart = !S.ui.alCart; S.ui.alEur = false; render(); },
   alPaso(){},
   coPrecio(el){ coPrecioHoja(el.dataset.id); },
   coPkElige(el){ coPrSel = +el.dataset.v; document.querySelectorAll('.co-pkl .co-fj').forEach(x => x.classList.toggle('on', x === el)); const c = $('#coPkC'); if (c) c.value = ''; },
   coPrGuardar(el){ const a = coAli(el.dataset.id); if (!a) return; const pr = numES(($('#coPrP') || {}).value), cu = numES(($('#coPkC') || {}).value), pk = cu > 0 ? cu : coPrSel;
     if (!(pr > 0)){ toast('Pon el precio del envase'); return; } if (!(pk > 0)){ toast('Elige el tamaño del envase'); return; }
-    a.pr = pr; a.pk = pk; coTocar(); closeSheet(); render(); toast(`${a.n}: ${fmtEur(pr)} · ${coPkTxt(a)}`); },
-  coPrQuitar(el){ const a = coAli(el.dataset.id); if (!a) return; delete a.pr; delete a.pk; coTocar(); closeSheet(); render(); toast('Precio quitado'); },
+    a.pr = pr; a.pk = pk; delete a.pr0; a.rv = !!($('#coPrRv') || {}).checked || undefined; if (!a.rv) delete a.rv; a.prw = coSemAct(); coTocar(); closeSheet(); render(); toast(`${a.n}: ${fmtEur(pr)} · ${coPkTxt(a)}`); },
+  coPrQuitar(el){ const a = coAli(el.dataset.id); if (!a) return; delete a.pr; delete a.pk; delete a.pr0; delete a.prw; coTocar(); closeSheet(); render(); toast('Precio quitado'); },
+  coPrCero(el){ const a = coAli(el.dataset.id); if (!a) return; if (a.pr0) delete a.pr0; else { a.pr0 = 1; delete a.pr; delete a.pk; delete a.rv; } coTocar(); closeSheet(); render(); toast(a.pr0 ? a.n + ': cuesta 0 €, no se cuenta' : 'Vuelve a contar'); },
+  coPrOk(el){ const a = coAli(el.dataset.id); if (!a) return; a.prw = coSemAct(); coTocar(); render(); },
+  alEur(){ S.ui.alEur = !S.ui.alEur; S.ui.alCart = false; render(); },
   coAlPaso(el){ const C = S.comida, st = C.stock = C.stock || {}, a = coAli(el.dataset.id); if (!a) return; const v = Math.max(0, Math.round(((st[a.id] || 0) + coAlPaso(a) * +el.dataset.v) * 100) / 100);
     if (v) st[a.id] = v; else delete st[a.id]; coTocar(); const inp = el.parentNode.querySelector('input'); if (inp) inp.value = v ? fmtQ(v) : ''; clearTimeout(coAlT); coAlT = setTimeout(render, 500); },
   coAlComprado(el){ const C = S.comida, st = C.stock = C.stock || {}, {a, b} = coSemSig(), need = coNecesidad(a, b), x = coAli(el.dataset.id); if (!x) return;
