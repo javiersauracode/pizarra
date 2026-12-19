@@ -7076,6 +7076,7 @@ function dnPresuGraf(ym, asig, M){
     else if (r.cada === 'anio'){ if (fch.slice(0, 4) === String(y)){ const dy = (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0 ? 366 : 365; for (let d = 1; d <= N; d++) addDia(d, m.imp / dy, r); } } };
   (M.movs || []).forEach(m => { if (m.tipo !== 'gasto') return; const c = dnCta(m.cta); if (!dnSuma(c) || dnNeto(c)) return;
     const r = m.rec && rp(m.rec); if (r){ reparte(m, r); return; }
+    if (m.pro){ reparte(m, {id:m.id, cada:'mes', nota:m.nota || 'Pago prorrateado'}); return; } // un movimiento suelto marcado «Pago prorrateado»: se reparte entre los días de su mes
     const d = +dnF(m).slice(8, 10); if (d >= 1 && d <= N) por[d] += m.imp; });
   if (actual) RP.filter(r => r.cada === 'mes').forEach(r => { const px = dnRecProx(r); if (px && px.startsWith(ym) && !(M.movs || []).some(m => m.rec === r.id)) reparte({imp:r.imp, f:px}, r); }); // su pago de este mes aún no ha llegado: ya se reparte
   const cum = [0]; for (let d = 1; d <= N; d++) cum[d] = cum[d - 1] + por[d] + rep[d];
@@ -7211,6 +7212,7 @@ function dnMovHoja(){
     ${tr ? '' : `<label class="check dn-pendc"><input type="checkbox" id="dnPend" ${o.pend ? 'checked' : ''}> ${o.tipo === 'ingreso' ? 'Pendiente de cobro' : 'Pendiente de pago'} <small>· no suma en el saldo ni en los totales hasta que lo marques</small></label>
       <div class="fields dn-fcw" ${o.pend || !(o.fc || E.eraPend) ? 'hidden' : ''}><div class="field"><label for="dnFc">${o.tipo === 'ingreso' ? 'Cobrado el' : 'Pagado el'} <small class="muted">· la fecha que cuenta</small></label><input type="date" id="dnFc" value="${esc(o.fc || (E.eraPend ? TODAY() : o.f) || TODAY())}"></div></div>
       ${o.rem && dnRem(o.rem) ? `<div class="dn-recinfo">📦 En la remesa «${esc(dnRem(o.rem).n)}»${dnRem(o.rem).fc ? ` · ${dnRemTxt(dnRem(o.rem)).p} el ${fmtShort(dnRem(o.rem).fc)}` : ' · pendiente'}<button type="button" class="btn ghost sm" data-act="dnRemVer" data-id="${o.rem}">Ver remesa</button></div>` : ''}`}
+    ${o.tipo === 'gasto' ? `<label class="check dn-pendc"><input type="checkbox" id="dnPro" ${o.pro ? 'checked' : ''}> Pago prorrateado</label>` : ''}
     ${tr ? '' : `<div class="dn-lbl">Categoría</div><div class="dn-cats">${cats.map(c => `<button class="dn-catb ${o.cat === c.id ? 'on' : ''}" data-act="dnCatSel" data-id="${c.id}" style="--c:${c.color || '#6B7280'}"><span>${dnCatSvg(c)}</span><small>${esc(c.n)}</small></button>`).join('')}<button class="dn-catb nueva" data-act="dnCatEditar" data-v="mov"><span>＋</span><small>Nueva</small></button></div>`}
     <div class="fields"><div class="field"><label for="dnNota">Concepto</label><textarea id="dnNota" rows="2" autocomplete="off" placeholder="${tr ? 'p. ej. Ahorro de diciembre' : o.tipo === 'ingreso' ? 'p. ej. Nómina de diciembre' : 'p. ej. Compra semanal'}">${esc(o.nota || '')}</textarea></div></div>
     <div class="dn-sugs" id="dnSug"></div>
@@ -7233,6 +7235,7 @@ function dnMovLeer(){
   if (v('dnF') != null) o.f = v('dnF');
   if (v('dnNota') != null) o.nota = v('dnNota').trim();
   if (v('dnRep') != null) dnEd.rep = v('dnRep');
+  const pr = $('#dnPro'); if (pr && o.tipo === 'gasto'){ if (pr.checked) o.pro = true; else delete o.pro; } else if (o.tipo !== 'gasto') delete o.pro;
   const p = $('#dnPend'); if (p){ if (p.checked){ o.pend = true; delete o.fc; } else delete o.pend; }
   const fc = $('#dnFc'); if (fc && !(p && p.checked) && !fc.closest('[hidden]')){ if (fc.value && fc.value !== o.f) o.fc = fc.value; else delete o.fc; }
 }
