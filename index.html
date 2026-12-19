@@ -1907,6 +1907,17 @@ body.kb-on .co-pk-ay{display:none}
 .sl-cgn{margin:8px 2px 0;font-size:12px;color:#E5675B}
 .sl-cierre{border-style:dashed;color:var(--text);font-weight:600} .sl-cierre.ok{color:#55bf5a;border-color:#55bf5a}
 .sl-cf-r{display:flex;align-items:center;gap:6px;padding:8px 0;border-top:1px solid var(--line)} .sl-cf-r div{flex:1;min-width:0} .sl-cf-r b{display:block;font-size:14px} .sl-cf-r small{color:var(--muted);font-size:12px}
+.sl-rg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px} .sl-rc{display:flex;flex-direction:column;padding:8px 9px;border-radius:12px;border:1px solid var(--line);background:var(--surface);line-height:1.2} .sl-rc i{font-style:normal;font-size:15px} .sl-rc small{font-size:11px;color:var(--muted)} .sl-rc b{font-size:17px;font-variant-numeric:tabular-nums} .sl-rc span{font-size:10.5px;color:var(--muted)} .sl-rc.warn b{color:#F2C94C} .sl-rc.over b{color:#E5675B}
+.sl-es{display:grid;grid-template-columns:1fr 1fr;gap:6px} .sl-eb{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:9px 10px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;text-align:left} .sl-eb i{font-style:normal;font-size:18px} .sl-eb b{font-size:13.5px} .sl-eb small{font-size:11.5px;color:var(--muted)}
+.sl-pe{padding:8px 0;border-top:1px solid var(--line)} .sl-pe:first-of-type{border-top:0} .sl-pe-h{display:flex;align-items:center;gap:6px} .sl-pe-h b{flex:1;font-size:13.5px;color:var(--pc)} .sl-pe-h span{font-size:12px;color:var(--muted)} .sl-pe small{font-size:11.5px;color:var(--muted)} .sl-pe .off{color:#E5675B} .rg{font-style:normal;font-size:10px;font-weight:800;padding:1px 6px;border-radius:8px} .rg.alto{background:#E5675B;color:#fff} .rg.medio{background:#F2C94C;color:#222}
+.sl-pe .sl-bar{margin:4px 0} .sl-pe .sl-bar em{background:var(--pc)}
+.sl-capw{margin:0 0 6px} .sl-rts{display:flex;flex-direction:column} .sl-rt{display:grid;grid-template-columns:1fr auto;gap:0 8px;padding:8px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--text);font:inherit;text-align:left} .sl-rt b{font-size:13.5px} .sl-rt small{grid-column:1;font-size:11.5px;color:var(--muted)} .sl-rt span{grid-row:1/3;grid-column:2;align-self:center;font-weight:800;font-size:15px} .sl-rt .ok{color:#55bf5a} .sl-rt .off{color:#E5675B}
+.sl-nota{display:block;margin-top:6px;color:var(--muted);font-size:11.5px}
+.sl-rbtn{display:flex;gap:8px;margin:12px 0} .sl-rbtn .btn{flex:1}
+.sl-att .sl-ar{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--line)} .sl-att .sl-ar span{font-size:16px} .sl-att .sl-ar b{flex:1;font-size:13px;font-weight:600} .sl-att.ok p{color:#55bf5a;margin:0}
+.sl-tp-d{padding:6px 0;border-top:1px solid var(--line)} .sl-tp-d b{display:block;text-transform:capitalize;font-size:13px} .sl-tp-d span{display:block;font-size:12px;color:var(--muted)}
+.sl-rv-t{display:flex;flex-wrap:wrap;gap:6px} .sl-rv-t span{padding:4px 9px;border-radius:999px;border:1px solid var(--line);font-size:12px}
+.sl-lista-m{padding:12px 14px 90px} .sl-lm-h{display:flex;align-items:center;gap:8px;margin-bottom:10px} .sl-lm-h .seg{flex:1;min-width:0;overflow-x:auto} .sl-lm-h .seg button{padding:7px 9px;font-size:13px}
 .sl-sueno{display:block;width:100%;margin:10px 0 2px;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:12.5px;text-align:center} .sl-sueno b{color:var(--text)}
 .po-n{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;margin-left:4px;border-radius:9px;background:var(--brand);color:#fff;font-size:11px;font-style:normal;font-weight:800}
 .hor{--ph-h:clamp(250px,40dvh,400px)}
@@ -6072,6 +6083,25 @@ const COMIDA_ACTS = {
     if (hecho && tk){ salaMarcar(tk); salaLog(`${b.n} completó «${tk.title}» · ${slHM(b.ini)}–${slHM(fin)}`); b.tid = ''; } else salaLog(`${b.n} termina · ${slHM(b.ini)}–${slHM(fin)}${nota ? ' · ' + nota : ''}`);
     Object.assign(b, {est:'libre', ini:0, dur:0, avisado:false}); save(); closeSheet(); render(); toast(min ? `${slH(min)} sumados a ${pj ? pj.name : 'la semana'}` : 'Terminado sin tiempo'); },
   salaFinNo(el){ const b = salaBicho(el.dataset.id); if (!b) return; salaLog(`${b.n} termina (sin contar el tiempo)`); Object.assign(b, {est:'libre', ini:0, dur:0, avisado:false}); save(); closeSheet(); render(); },
+  salaIr(el){ if (el.dataset.v) { S.ui.view = el.dataset.v; closeNav && closeNav(); render(); scrollTo(0, 0); } },
+  salaIrDin(){ S.ui.view = 'dinero'; S.ui.dnTab = 'presu'; render(); scrollTo(0, 0); },
+  salaPendCobro(){ S.ui.view = 'dinero'; S.ui.dnTab = 'movs'; S.ui.dnPendF = true; render(); scrollTo(0, 0); },
+  salaMaxEd(){ coHoja(`${coCab('Límite de proyectos activos')}<p class="muted small" style="margin:-4px 2px 10px">Cuántos proyectos puedes llevar a la vez sin dispersarte. Te aviso si te pasas.</p><div class="fields"><div class="field"><label for="slMx">Proyectos a la vez</label><input id="slMx" inputmode="numeric" enterkeyhint="done" value="${salaMaxAct()}"></div></div><div class="sheet-f"><span></span><button class="btn" data-act="salaMaxOk">Guardar</button></div>`, 'co-ed sl-sheet'); },
+  salaMaxOk(){ const v = Math.round(dnParse($('#slMx').value)); if (!(v >= 1 && v <= 30)){ toast('Pon un número entre 1 y 30'); return; } salaD().maxAct = v; save(); closeSheet(); render(); },
+  salaRentHoja(el){ salaRentHoja(el.dataset.id); },
+  salaRentOk(el){ const ids = [...document.querySelectorAll('.slRc:checked')].map(x => x.value), D = salaD(); if (!D.pcat) D.pcat = {}; D.pcat[el.dataset.id] = ids; save(); closeSheet(); render(); },
+  salaTipoHoja(){ salaTipoHoja(); },
+  salaTipoGuardar(){ const D = salaD(), hoy = TODAY(), out = [];
+    for (let i = 0; i < 7; i++){ const d = iso(addDays(parseISO(hoy), i)); D.bichos.forEach(b => (b.cola || []).forEach(q => { if (iso(new Date(q.at)) !== d) return;
+      out.push({dow:parseISO(d).getDay(), bid:b.id, bn:b.n, a:plMinDe(d, q.at), z:plMinDe(d, q.fin), pid:q.pid || '', tt:q.tid && task(q.tid) ? task(q.tid).title : ''}); })); }
+    if (!out.length){ toast('No hay nada programado en los próximos 7 días'); return; } D.tipo = out; save(); salaTipoHoja(); toast(`Semana tipo guardada (${out.length} bloques)`); },
+  salaTipoAplicar(){ const D = salaD(), hoy = TODAY(); let ok = 0, no = 0;
+    for (let i = 0; i < 7; i++){ const d = iso(addDays(parseISO(hoy), i)), dow = parseISO(d).getDay();
+      (D.tipo || []).filter(q => q.dow === dow).forEach(q => { const b = salaBicho(q.bid); if (!b){ no++; return; } const r = salaProgramarEn(b, q.pid, null, plT(d, q.a), plT(d, q.z)); if (r.err) no++; else ok++; }); }
+    save(); closeSheet(); render(); toast(ok ? `Semana tipo aplicada: ${ok} bloque${ok === 1 ? '' : 's'}${no ? ` (${no} no cabían o ya pasaron)` : ''}` : 'No se pudo aplicar: todo ocupado o ya pasado'); },
+  salaRevHoja(){ salaRevHoja(); },
+  salaRevOk(el){ const D = salaD(); if (!D.rev) D.rev = {}; D.rev[el.dataset.id] = {ts:Date.now(), nota:($('#slRv').value || '').trim()}; save(); closeSheet(); render(); toast('Revisión guardada'); },
+  salaJuego(){ const D = salaD(); D.sinJuego = !D.sinJuego; S.ui.slTab = D.sinJuego ? 'panel' : 'sala'; save(); render(); scrollTo(0, 0); },
   salaCapEd(){ coHoja(`${coCab('Horas productivas al día')}<p class="muted small" style="margin:-4px 2px 10px">Cuántas horas reales de trabajo te caben en un día. La carga de la semana se compara con esto.</p><div class="fields"><div class="field"><label for="slCap">Horas al día</label><input id="slCap" inputmode="decimal" enterkeyhint="done" value="${String(salaCap()).replace('.', ',')}"></div></div><div class="sheet-f"><span></span><button class="btn" data-act="salaCapOk">Guardar</button></div>`, 'co-ed sl-sheet'); },
   salaCapOk(){ const v = dnParse($('#slCap').value); if (!(v > 0 && v <= 16)){ toast('Pon entre 1 y 16 horas'); return; } salaD().cap = v; save(); closeSheet(); render(); },
   salaCargaDia(el){ S.ui.slTab = 'plan'; S.ui.plModo = 'dia'; S.ui.plDia = el.dataset.v; render(); },
@@ -6090,7 +6120,7 @@ const COMIDA_ACTS = {
   poSel(el){ S.ui.poSel = S.ui.poSel === el.dataset.id ? '' : el.dataset.id; render(); },
   poA(el){ if (!S.ui.poSel){ toast('Elige antes la tarea (o arrástrala hasta aquí)'); return; } poUbicar(S.ui.poSel, el.dataset.pid, el.dataset.fase); },
   poEditar(el){ const t = task(el.dataset.id); if (t) taskForm(t); },
-  salaTab(el){ S.ui.slTab = el.dataset.v; slLista = false; slWinSc = 0; if (el.dataset.v === 'plan') plPonDef(); render(); scrollTo(0, 0); },
+  salaTab(el){ S.ui.slTab = salaD().sinJuego && el.dataset.v === 'sala' ? 'panel' : el.dataset.v; slLista = false; slWinSc = 0; if (el.dataset.v === 'plan') plPonDef(); render(); scrollTo(0, 0); },
   salaLista(){ slLista = !slLista; render(); },
   salaFoco(el){ slLista = false; slVuela(4); slFoco = el.dataset.id; slSigue = true; render(); },
   plModo(el){ S.ui.plModo = el.dataset.v; render(); },
@@ -10301,6 +10331,96 @@ function slTarjeta(b){ // la ficha al tocar un MINION: cabecera azul, lo que hac
       </div>
       <div class="sl-con-b">${pri}<button class="sl-btn" data-act="salaVer" data-id="${b.id}" data-v="ed"><span class="sl-info">i</span> Detalles</button></div></div>`;
 }
+/* ===== Sala de mando · Recursos, atención, semana tipo, revisión semanal y modo sin juego (19-12-2026, ver PLAN-SALA-DE-MANDO.md) ===== */
+const slNorm = s => (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]/g, ' ').trim();
+const salaMaxAct = () => { const n = +(salaD().maxAct); return n >= 1 && n <= 30 ? Math.round(n) : 5; };
+function salaCatsProy(pid){ // categorías de dinero ligadas a un proyecto: las que elige el usuario o, si no, las que se llaman parecido
+  const D = salaD(), man = (D.pcat || {})[pid]; if (Array.isArray(man)) return {ids:man, auto:false};
+  const p = project(pid); if (!p) return {ids:[], auto:true}; const n = slNorm(p.name), w = n.split(' ').filter(x => x.length >= 4);
+  const ids = (S.dinero && S.dinero.cats || []).filter(c => { const cn = slNorm(c.n); return cn && (n.includes(cn) || cn.includes(n) || w.some(x => cn.split(' ').includes(x))); }).map(c => c.id);
+  return {ids, auto:true};
+}
+function salaProyDatos(dias = 30){
+  const D = salaD(), desde = Date.now() - dias * 86400000, hoy = TODAY(), d0 = iso(new Date(desde));
+  return S.projects.map(p => { const pend = salaPend(p.id), pr = progress(p.id), ses = (D.ses || []).filter(s => s.pid === p.id && s.tipo !== 'espera' && s.ini >= desde), min = ses.reduce((s, x) => s + x.min, 0);
+    const atras = pend.filter(x => x.due && x.due < hoy).length, prox = pend.filter(x => x.due && x.due >= hoy).map(x => x.due).sort()[0] || '';
+    const L = salaCatsProy(p.id), movs = (S.dinero && S.dinero.movs || []).filter(m => !m.pend && L.ids.includes(m.cat) && m.f >= d0 && m.f <= hoy && (m.tipo === 'ingreso' || m.tipo === 'gasto'));
+    const net = dnRed(movs.reduce((s, m) => s + (m.tipo === 'ingreso' ? m.imp : -m.imp), 0));
+    const activo = pend.length > 0 && (min > 0 || pend.some(x => x.due));
+    return {p, pend:pend.length, pr, min, atras, prox, net, hayCats:L.ids.length > 0, auto:L.auto, activo, riesgo:atras > 0 ? (atras >= 3 ? 'alto' : 'medio') : 'ok'}; });
+}
+function viewSalaRec(){
+  const hoy = TODAY(), cap = salaCap() * 60, sem = Array.from({length:7}, (_, i) => plMin(plDe(iso(addDays(parseISO(hoy), i))))).reduce((a, b) => a + b, 0), libre = Math.max(0, cap * 7 - sem);
+  const ym = hoy.slice(0, 7), A = S.dinero && S.dinero.cuentas && S.dinero.cuentas.length ? dnAhoP(ym) : null, sd = salaSueno();
+  const sue = (() => { const a = +sd.d.slice(0, 2) * 60 + +sd.d.slice(3), b = +sd.w.slice(0, 2) * 60 + +sd.w.slice(3); return ((b - a + 1440) % 1440) / 60; })();
+  let kc = null, kp = null; try { const c = coComido(hoy); kc = c && c.kcal ? Math.round(c.kcal) : 0; kp = planDia(hoy); } catch (e) {}
+  const tarj = (ico, t, v, s, cls = '') => `<div class="sl-rc ${cls}"><i>${ico}</i><small>${t}</small><b>${v}</b><span>${s}</span></div>`;
+  const P = salaProyDatos(30), act = P.filter(x => x.activo), mx = salaMaxAct();
+  const rmax = x => x.riesgo === 'alto' ? '<em class="rg alto">Riesgo alto</em>' : x.riesgo === 'medio' ? '<em class="rg medio">Atrasos</em>' : '';
+  const proy = P.filter(x => x.pend || x.min).sort((a, b) => (b.activo - a.activo) || b.min - a.min).map(x => { const pc = x.pr.total ? Math.round(x.pr.done / x.pr.total * 100) : 0, col = x.p.color || pColor(x.p.profileId);
+    return `<div class="sl-pe" style="--pc:${col}"><div class="sl-pe-h"><b>${esc(x.p.name)}</b>${rmax(x)}<span>${pc} %</span></div><div class="sl-bar"><em style="width:${pc}%"></em></div><small>${x.pend} pendientes${x.atras ? ` · <b class="off">${x.atras} atrasadas</b>` : ''}${x.prox ? ' · próxima ' + fmtShort(x.prox) : ''}${x.min ? ' · ' + slH(x.min) + ' en 30 días' : ''}</small></div>`; }).join('');
+  const rent = P.filter(x => x.min >= 30).sort((a, b) => b.min - a.min).map(x => { const h = x.min / 60, eh = x.hayCats ? x.net / h : null;
+    return `<button type="button" class="sl-rt" data-act="salaRentHoja" data-id="${x.p.id}"><b>${esc(x.p.name)}</b><small>${slH(x.min)} · ${x.hayCats ? fmtEur0(x.net) : 'sin dinero ligado'}</small><span class="${eh == null ? '' : eh >= 0 ? 'ok' : 'off'}">${eh == null ? 'Ligar' : fmtEur0(eh) + '/h'}</span></button>`; }).join('');
+  const con = (S.sala && S.sala.ses || []).filter(s => s.plan > 0 && s.min > 0 && s.tipo !== 'espera'), pl = con.reduce((s, x) => s + x.plan, 0), re = con.reduce((s, x) => s + x.min, 0), ratio = pl ? re / pl : null;
+  const est = ratio == null ? 'Aún no hay datos: se irán sumando con cada sesión que termines.' : `Con ${con.length} sesiones: sueles tardar un <b class="${ratio > 1.1 ? 'off' : 'ok'}">${Math.round(Math.abs(ratio - 1) * 100)} % ${ratio >= 1 ? 'más' : 'menos'}</b> de lo que planificas${ratio > 1.1 ? '. Planifica ' + Math.round(ratio * 100 - 100) + ' % más de tiempo.' : '.'}`;
+  const sec = (tt, n, html, cls = '') => `<div class="sl-hsec ${cls}"><h3>${tt}${n != null ? ` <em>${n}</em>` : ''}</h3>${html}</div>`;
+  const go = (v, ex) => `data-act="salaIr" data-v="${v}" ${ex || ''}`;
+  const est4 = `<div class="sl-es">
+    <button type="button" class="sl-eb" ${go('health')}><i>🍳</i><b>Cocina</b><small>${kp ? `${kc} / ${Math.round(kp)} kcal hoy` : kc != null ? kc + ' kcal hoy' : 'Nutrición'}</small></button>
+    <button type="button" class="sl-eb" ${go('health')}><i>🏋️</i><b>Gimnasio</b><small>Entrenos y peso</small></button>
+    <button type="button" class="sl-eb" ${go('dinero')}><i>💼</i><b>Despacho</b><small>${A ? (A.asig > 0 ? `Quedan ${fmtEur0(A.asig - A.gas)} del mes` : 'Finanzas') : 'Finanzas'}</small></button>
+    <button type="button" class="sl-eb" data-act="salaSueno"><i>🛏</i><b>Dormitorio</b><small>${String(Math.round(sue * 10) / 10).replace('.', ',')} h de sueño</small></button></div>`;
+  return `<div class="sl-rg">${tarj('⏱', 'Tiempo', slH(libre), 'libres esta semana de ' + slH(cap * 7), libre < cap ? 'warn' : '')}${tarj('€', 'Dinero', A && A.asig > 0 ? fmtEur0(A.asig - A.gas) : '–', A && A.asig > 0 ? 'queda del presupuesto' : 'sin presupuesto', A && A.asig > 0 && A.gas > A.asig ? 'over' : '')}${tarj('⚡', 'Energía', String(Math.round(sue * 10) / 10).replace('.', ',') + ' h', kp ? `sueño · ${kc} / ${Math.round(kp)} kcal` : 'de sueño al día')}</div>
+    ${sec('Estancias', null, est4)}
+    ${sec('Proyectos', act.length + ' / ' + mx + ' activos', `<button type="button" class="sl-cap sl-capw" data-act="salaMaxEd">Límite ${mx} ${ic('edit')}</button>${act.length > mx ? `<p class="sl-cgn">⚠ Tienes ${act.length} proyectos activos y tu límite es ${mx}: cierra o pausa alguno antes de abrir otro.</p>` : ''}${proy || '<p>Aún no hay proyectos con tareas.</p>'}`)}
+    ${sec('Rentabilidad del tiempo', '30 días', rent ? `<div class="sl-rts">${rent}</div><small class="sl-nota">€/hora = ingresos − gastos de las categorías ligadas al proyecto ÷ horas apuntadas. Toca uno para ligar sus categorías.</small>` : '<p>Cuando apuntes sesiones en un proyecto, aquí verás cuánto rinde cada hora.</p>')}
+    ${sec('Estimado frente a real', null, `<p>${est}</p>`)}
+    <div class="sl-rbtn"><button type="button" class="btn ghost" data-act="salaRevHoja">📋 Revisión semanal</button><button type="button" class="btn ghost" data-act="salaTipoHoja">🗓 Semana tipo</button></div>`;
+}
+function salaRentHoja(pid){
+  const p = project(pid); if (!p) return; const L = salaCatsProy(pid), cats = (S.dinero && S.dinero.cats || []);
+  coHoja(`${coCab('Dinero de ' + esc(p.name))}<p class="muted small" style="margin:-4px 2px 10px">Marca las categorías de Finanzas que pertenecen a este proyecto${L.auto && L.ids.length ? ' (las he elegido por el nombre: corrígelas si hace falta)' : ''}.</p>
+    <div class="dn-cats">${cats.map(c => `<label class="dn-catb ${L.ids.includes(c.id) ? 'on' : ''}" style="--c:${c.color || '#6B7280'}"><input type="checkbox" class="slRc" value="${c.id}" ${L.ids.includes(c.id) ? 'checked' : ''} hidden><span>${dnCatSvg(c)}</span><small>${esc(c.n)}</small></label>`).join('')}</div>
+    <div class="sheet-f"><span></span><button class="btn" data-act="salaRentOk" data-id="${pid}">Guardar</button></div>`, 'co-ed dn-sheet sl-sheet');
+}
+function salaAtencionHTML(){
+  const D = salaD(), hoy = TODAY(), h = new Date().getHours(), it = [];
+  if (D.visto !== hoy){ D.vistoPrev = D.visto || ''; D.visto = hoy; save(); }
+  const atr = S.tasks.filter(t => !t.done && (t.title || '').trim() && t.due && t.due < hoy && !(t.rm && t.rm.ph)).length;
+  if (atr) it.push(['⏰', `${atr} tarea${atr === 1 ? '' : 's'} atrasada${atr === 1 ? '' : 's'}`, 'salaCierre', 'Revisar']);
+  if (S.dinero && S.dinero.movs){ const pe = S.dinero.movs.filter(m => m.pend && m.tipo === 'ingreso'), sm = dnRed(pe.reduce((s, m) => s + m.imp, 0));
+    if (pe.length) it.push(['⏳', `${fmtEur0(sm)} pendientes de cobro (${pe.length})`, 'salaPendCobro', 'Ver']);
+    const nr = D.vistoPrev ? S.dinero.movs.filter(m => m.rec && m.f > D.vistoPrev && m.f <= hoy).length : 0; if (nr) it.push(['🔁', `${nr} pago${nr === 1 ? '' : 's'} recurrente${nr === 1 ? '' : 's'} apuntado${nr === 1 ? '' : 's'} desde tu última visita`, 'salaPendCobro', 'Ver']);
+    if (S.dinero.cuentas && S.dinero.cuentas.length){ const A = dnAhoP(hoy.slice(0, 7)), dia = +hoy.slice(8, 10), N = new Date(+hoy.slice(0, 4), +hoy.slice(5, 7), 0).getDate();
+      if (A.asig > 0 && A.gas > A.asig * dia / N * 1.1 + 1) it.push(['💶', `Vas ${fmtEur0(A.gas - A.asig * dia / N)} por encima del ritmo del presupuesto`, 'salaIrDin', 'Ver']); } }
+  const carga = Array.from({length:7}, (_, i) => iso(addDays(parseISO(hoy), i))).filter(d => plMin(plDe(d)) > salaCap() * 60).length; if (carga) it.push(['📊', `${carga} día${carga === 1 ? '' : 's'} de esta semana no caben en tus ${String(salaCap()).replace('.', ',')} h`, 'salaCargaDia', 'Ver']);
+  if (h >= 20 && !(D.cierres || {})[hoy]) it.push(['🌙', 'Aún no has cerrado el día', 'salaCierre', 'Cerrar']);
+  const dow = new Date().getDay(), lun = isoWeekStart(hoy); if ((dow === 0 || dow === 1) && !(D.rev || {})[dow === 1 ? iso(addDays(parseISO(lun), -7)) : lun]) it.push(['📋', 'Toca la revisión semanal', 'salaRevHoja', 'Hacerla']);
+  if (!it.length) return `<div class="sl-hsec sl-att ok"><h3>Atención</h3><p>✓ Todo en orden: nada pide tu atención ahora.</p></div>`;
+  return `<div class="sl-hsec sl-att"><h3>Atención <em>${it.length}</em></h3>${it.map(([e, tx, a, b]) => `<div class="sl-ar"><span>${e}</span><b>${tx}</b><button type="button" class="btn ghost sm" data-act="${a}" data-v="${hoy}">${b}</button></div>`).join('')}</div>`;
+}
+function salaTipoHoja(){
+  const D = salaD(), T = D.tipo || [], DOW = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+  const l = T.length ? [1, 2, 3, 4, 5, 6, 0].map(d => { const x = T.filter(q => q.dow === d); return x.length ? `<div class="sl-tp-d"><b>${DOW[d]}</b>${x.map(q => `<span>${plHHMM(q.a)}–${plHHMM(q.z)} · ${esc(q.bn)} · ${esc((project(q.pid) || {}).name || 'Sin proyecto')}</span>`).join('')}</div>` : ''; }).join('') : '<p class="muted">Aún no hay semana tipo.</p>';
+  coHoja(`${coCab('Semana tipo')}<p class="muted small" style="margin:-4px 2px 10px">Guarda como plantilla lo que tienes programado en los próximos 7 días y aplícala cuando quieras: rellena los huecos libres de la semana sin pisar nada.</p>${l}
+    <div class="sheet-f"><button type="button" class="btn ghost" data-act="salaTipoGuardar">Guardar los próximos 7 días</button>${T.length ? '<button type="button" class="btn" data-act="salaTipoAplicar">Aplicar a esta semana</button>' : '<span></span>'}</div>`, 'co-ed sl-sheet');
+}
+function salaRevHoja(){
+  const D = salaD(), hoy = TODAY(), dow = new Date().getDay(), lun = isoWeekStart(hoy), sem = dow === 1 ? iso(addDays(parseISO(lun), -7)) : lun, a = parseISO(sem).getTime(), z = a + 7 * 86400000;
+  const ses = (D.ses || []).filter(s => s.tipo !== 'espera' && s.ini >= a && s.ini < z), min = ses.reduce((s, x) => s + x.min, 0), hechas = ses.filter(s => s.hecho).length;
+  const por = {}; ses.forEach(s => { por[s.pid] = (por[s.pid] || 0) + s.min; });
+  const top = Object.entries(por).sort((x, y) => y[1] - x[1]).slice(0, 4).map(([pid, m]) => `<span><b>${esc((project(pid) || {}).name || 'Sin proyecto')}</b> ${slH(m)}</span>`).join('');
+  const cier = Array.from({length:7}, (_, i) => iso(addDays(parseISO(sem), i))).filter(d => (D.cierres || {})[d]).length;
+  const gas = S.dinero && S.dinero.movs ? dnRed(S.dinero.movs.filter(m => !m.pend && m.tipo === 'gasto' && m.f >= sem && m.f < iso(new Date(z))).reduce((s, m) => s + m.imp, 0)) : null;
+  const prev = (D.rev || {})[sem] || {};
+  coHoja(`${coCab('Revisión semanal')}<p class="muted small" style="margin:-4px 2px 8px">Semana del ${fmtShort(sem)}</p>
+    <div class="sl-hnum"><div class="v"><b>${slH(min)}</b><small>trabajado</small></div><div><b>${hechas}</b><small>tareas cerradas</small></div><div><b>${cier}/7</b><small>días cerrados</small></div></div>
+    ${top ? `<div class="dn-lbl" style="margin-top:12px">Dónde fue el tiempo</div><div class="sl-rv-t">${top}</div>` : ''}
+    ${gas != null ? `<div class="dn-lbl" style="margin-top:12px">Dinero</div><p class="small">Gastaste ${fmtEur0(gas)} esa semana.</p>` : ''}
+    <div class="fields" style="margin-top:12px"><div class="field"><label for="slRv">¿Qué cambias la próxima semana?</label><textarea id="slRv" rows="3" placeholder="Una cosa concreta">${esc(prev.nota || '')}</textarea></div></div>
+    <div class="sheet-f"><span>${(D.tipo || []).length ? '<button type="button" class="btn ghost" data-act="salaTipoAplicar">Aplicar semana tipo</button>' : ''}</span><button class="btn" data-act="salaRevOk" data-id="${sem}">${prev.ts ? 'Guardar' : 'Hecha'}</button></div>`, 'co-ed sl-sheet');
+}
+
 /* Carga de la semana: lo planificado, en marcha y hecho de cada día frente a las horas productivas que dices tener (S.sala.cap, 6 h de serie) */
 const salaCap = () => { const c = +(salaD().cap); return c > 0 && c <= 16 ? c : 6; };
 function salaCargaHTML(){
@@ -10320,6 +10440,11 @@ function salaCierreHoja(){
     <div class="sheet-f"><span>${pend.length > 1 ? '<button type="button" class="btn ghost" data-act="salaCierreTodo">Todo a mañana</button>' : ''}</span><button class="btn" data-act="salaCierreOk">${cerr ? 'Día cerrado ✓' : 'Cerrar el día'}</button></div>`, 'co-ed sl-sheet');
 }
 const salaCierreRep = () => { const sh = $('#sheet'); sh.classList.add('re'); salaCierreHoja(); setTimeout(() => sh.classList.remove('re'), 60); render(); };
+function viewSalaLista(tab){
+  const cuerpo = tab === 'plan' ? viewSalaPlan() : tab === 'semana' ? viewSalaSemana() : tab === 'hucha' ? viewSalaHucha() : tab === 'carro' ? viewSalaCarro() : tab === 'rec' ? viewSalaRec() : viewSalaHoy();
+  const T = [['panel', 'Hoy'], ['plan', 'Plan'], ['semana', 'Horas'], ['rec', 'Recursos'], ['hucha', 'Ahorro']];
+  return `<div class="sala sl-lista-m"><div class="sl-lm-h"><div class="seg">${T.map(([k, l]) => `<button class="${tab === k ? 'on' : ''}" data-act="salaTab" data-v="${k}">${l}</button>`).join('')}</div><button type="button" class="btn ghost sm" data-act="salaJuego">🎮 Ver la sala</button></div><div class="sl-lm-b">${cuerpo}</div></div>`;
+}
 function viewSalaHoy(){ // el botón de las tres barritas: cómo va el día, de un vistazo
   const D = salaD(), B = D.bichos, hoy = TODAY(), ahora = Date.now(), L = plDe(hoy);
   const tit = x => { const t = x.tid && task(x.tid); return t ? t.title : x.tt || (project(x.pid) || {}).name || 'Sin tarea'; };
@@ -10338,17 +10463,20 @@ function viewSalaHoy(){ // el botón de las tres barritas: cómo va el día, de 
   const urgL = urg.map(({t, p}) => `<button class="sl-hrow linea" style="--pc:${p.color || pColor(p.profileId)}" data-act="plTk" data-id="${t.id}" data-pid="${p.id}"><time class="${t.due < hoy ? 'tarde' : ''}">${t.due < hoy ? 'Atrasada' : 'Hoy'}</time><div class="sl-htx"><b>${esc(t.title)}</b><small>${esc(p.name)}</small></div><span class="sl-hmas">${ic('plus')}</span></button>`).join('');
   const hechoL = hechas.slice().reverse().map(x => `<div class="sl-hrow linea" style="--pc:#55bf5a"><time>${slHM(x.at)}<i>${slHM(x.fin)}</i></time><div class="sl-htx"><b>${esc(tit(x))}</b><small>${esc(x.b.n || '')}${pn(x) ? ' · ' + esc(pn(x)) : ''}</small></div></div>`).join('');
   return `<div class="sl-hnum"><div class="v"><b>${slH(minHecho)}</b><small>trabajado</small></div><div><b>${slH(minQueda)}</b><small>por delante</small></div><div><b>${hechas.length}</b><small>${hechas.length === 1 ? 'sesión hecha' : 'sesiones hechas'}</small></div></div>
+    ${salaAtencionHTML()}
     ${salaCargaHTML()}
     ${sec('Ahora mismo', 0, ahoraL, 'Nadie está con nada ahora mismo.')}
     ${sec('Lo que queda de hoy', queda.length, quedaL, 'No queda nada programado para hoy.')}
     ${urg.length ? sec('Tocan hoy y no tienen MINION', urg.length, urgL) : ''}
     ${hechas.length ? sec('Hecho hoy', hechas.length, hechoL) : ''}
+    <button class="sl-sueno" data-act="salaJuego">${D.sinJuego ? '🎮 Ver la sala' : '📋 Modo sin juego: todo en lista'}</button>
     <button class="sl-sueno sl-cierre ${(D.cierres || {})[hoy] ? 'ok' : ''}" data-act="salaCierre">${(D.cierres || {})[hoy] ? '✓ Día cerrado' : '🌙 Cerrar el día'}</button>
     <button class="sl-sueno" data-act="salaSueno">🛏 Se acuestan a las <b>${salaSueno().d}</b> y se levantan a las <b>${salaSueno().w}</b></button>`;
 }
 function viewSala(){
   if (salaSnap()) save();
-  const tab = ['semana', 'plan', 'panel', 'hucha', 'carro'].includes(S.ui.slTab) ? S.ui.slTab : 'sala';
+  const tab = ['semana', 'plan', 'panel', 'hucha', 'carro', 'rec'].includes(S.ui.slTab) ? S.ui.slTab : 'sala';
+  if (salaD().sinJuego) return viewSalaLista(tab === 'sala' ? 'panel' : tab);
   salaCola();
   const D = salaD(), B = D.bichos, tr = B.filter(b => b.est === 'trabaja').length, hoyQ = q => iso(new Date(q.at)) === TODAY(), es = B.reduce((s, b) => s + (b.cola || []).filter(hoyQ).length, 0);
   const pids = [...new Set(B.map(b => b.pid).filter(Boolean))], pend = pids.reduce((s, p) => s + salaPend(p).length, 0);
@@ -10359,9 +10487,9 @@ function viewSala(){
   let win = '';
   if (tab !== 'sala'){
     queueMicrotask(() => { const w = $('#slWinB'); if (w) w.scrollTop = slWinSc; });
-    const cuerpo = tab === 'plan' ? viewSalaPlan() : tab === 'semana' ? viewSalaSemana() : tab === 'hucha' ? viewSalaHucha() : tab === 'carro' ? viewSalaCarro() : viewSalaHoy();
+    const cuerpo = tab === 'plan' ? viewSalaPlan() : tab === 'semana' ? viewSalaSemana() : tab === 'hucha' ? viewSalaHucha() : tab === 'carro' ? viewSalaCarro() : tab === 'rec' ? viewSalaRec() : viewSalaHoy();
     win = `<div class="sl-win t-${tab}"><div class="sl-win-b" id="slWinB" onscroll="slWinSc=this.scrollTop">
-      <div class="sl-win-h"><h2>${{plan:'Planificación', semana:'Informe horario', panel:'Hoy', hucha:'Ahorro', carro:'Carrito'}[tab]}</h2><button type="button" class="icon-btn" data-act="salaTab" data-v="sala" aria-label="Cerrar">${ic('x')}</button></div>
+      <div class="sl-win-h"><h2>${{plan:'Planificación', semana:'Informe horario', panel:'Hoy', hucha:'Ahorro', carro:'Carrito', rec:'Recursos'}[tab]}</h2><button type="button" class="icon-btn" data-act="salaTab" data-v="sala" aria-label="Cerrar">${ic('x')}</button></div>
       <div class="sala">${cuerpo}</div></div></div>`;
   }
   return `<div class="sala">
@@ -10373,7 +10501,7 @@ function viewSala(){
             return `<button type="button" class="sl-mc ${b.est === 'trabaja' ? 'on' : ''}" data-act="salaFoco" data-id="${b.id}" style="--bc:${b.color}" title="${slEstado(b)}"><span class="sl-ava">${slCara(b)}</span><span class="sl-mc-i"><b>${esc(b.n)}</b><i></i></span><span class="sl-mc-n">${SL_STAR}${v.L}</span></button>`; }).join('') || '<p>Aún no hay MINIONS.</p>'}</div>`
           : `<div class="sl-chip"><i>${ic('clock')}</i><span id="slHoraYa">${slHM(Date.now())}</span></div><div class="sl-chip"><i class="${tr ? 'on' : ''}"></i>${tr ? 'Activo' : 'En calma'}</div>`}</div>
         ${nvPill()}
-        <div class="sl-tools">${tool('salaTab', 'plan', SL_IC.plan, 'Planificación', 'azul')}${tool('salaTab', 'semana', SL_IC.horas, 'Informe horario')}${tool('salaTab', 'panel', SL_IC.lista, 'Cómo va el día')}</div>
+        <div class="sl-tools">${tool('salaTab', 'plan', SL_IC.plan, 'Planificación', 'azul')}${tool('salaTab', 'semana', SL_IC.horas, 'Informe horario')}${tool('salaTab', 'panel', SL_IC.lista, 'Cómo va el día')}${tool('salaTab', 'rec', ic('layers'), 'Recursos')}</div>
         ${foco ? `<div class="sl-foco-w">${B.length > 1 ? `<div class="sl-fles">${flecha(-1, 'MINION anterior')}${flecha(1, 'MINION siguiente')}</div>` : ''}<div class="sl-foco"><button type="button" class="sl-foco-x" data-act="salaAjustar" aria-label="Cerrar">${ic('x')}</button>${slTarjeta(foco)}</div></div>`
         : `${tool('salaTab', 'carro', SL_CART, 'Carrito: qué voy a invertir', 'azul grande sl-abi sl-abi2')}${tool('salaNuevo', '', SL_IC.nuevo, 'Nuevo MINION', 'azul grande sl-abi')}${tool('salaAjustar', '', SL_IC.ajustar, 'Ajustar al ancho', 'grande sl-abd sl-fit')}`}
       </div>
@@ -10410,7 +10538,7 @@ const salaMinReal = b => { const m = (Date.now() - (b.ini || Date.now())) / 6000
 function salaSesion(b, min, extra = {}){
   const D = salaD(); if (!Array.isArray(D.ses)) D.ses = [];
   if (!(min > 0) || (!b.pid && !b.tid) || b.est === 'libre') return null; const tk = b.tid && task(b.tid);
-  const s = {id:'s' + uid(), b:b.id, bn:b.n, pid:b.pid, tid:b.tid || '', tt:tk ? tk.title : '', tipo:b.est, ini:b.ini || Date.now(), fin:Date.now(), min:Math.round(min), hecho:false, nota:'', ...extra};
+  const s = {id:'s' + uid(), plan:b.dur ? Math.round(b.dur) : 0, b:b.id, bn:b.n, pid:b.pid, tid:b.tid || '', tt:tk ? tk.title : '', tipo:b.est, ini:b.ini || Date.now(), fin:Date.now(), min:Math.round(min), hecho:false, nota:'', ...extra};
   D.ses.push(s); if (D.ses.length > 3000) D.ses = D.ses.slice(-3000); salaSnap(); return s;
 }
 function salaParar(b){ // deja lo que está ejecutando: el tiempo hasta ahora queda apuntado y la tarea con esas horas; devuelve lo pendiente
@@ -10877,6 +11005,7 @@ function salaProgramarEn(b, pid, tk, ini, fin){ // programa en la cola del MINIO
   const cola = b.cola = Array.isArray(b.cola) ? b.cola : [];
   cola.push({id:'q' + uid(), at:ini, fin, pid, tid:tk ? tk.id : ''}); cola.sort((x, y) => x.at - y.at); if (tk) salaFechar(tk, ini, fin);
   salaLog(`${b.n} tiene programado ${slCuando(ini)}–${slHM(fin)} · ${(project(pid) || {}).name || ''}${tk ? ' / ' + tk.title : ''}`);
+  { const dd = iso(new Date(ini)), mm = plMin(plDe(dd)); if (mm > salaCap() * 60) setTimeout(() => toast(`⚠ Ese día ya lleva ${slH(mm)} y tu capacidad es ${slH(salaCap() * 60)}: no cabe todo`), 500); }
   return {deja};
 }
 function slHorasYa(b, ini, fin){ // nuevas horas de lo que está en marcha, sean cuales sean: si empieza más tarde, vuelve a quedar programado; devuelve el aviso
