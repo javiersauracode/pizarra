@@ -2178,6 +2178,7 @@ body.kb-on .co-pk-ay{display:none}
 .co-mic>summary{cursor:pointer;list-style:none;padding:9px 0;font-weight:700;font-size:13px;color:var(--text);display:flex;align-items:center;gap:8px} .co-mic>summary::-webkit-details-marker{display:none}
 .co-mic>summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid var(--brand);border-bottom:2px solid var(--brand);transform:rotate(45deg);transition:transform .2s} .co-mic[open]>summary::after{transform:rotate(-135deg)}
 .co-mic summary small{font-weight:500;color:var(--muted);font-size:11px}
+.co-mrow.sub span{padding-left:10px;color:var(--muted)} .co-mia.co-mia3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .co-mih{margin:8px 0 4px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .co-mig{display:flex;flex-wrap:wrap;gap:5px} .co-mi{padding:3px 8px;border-radius:8px;background:var(--surface);border:1px solid var(--line);font-variant-numeric:tabular-nums} .co-mi b{font-weight:600;margin-right:5px;color:var(--muted)}
 .co-mia{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 8px} .co-miin{min-width:0;scroll-margin:90px 0 40vh} .co-miin span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .co-miin{display:flex;flex-direction:column;gap:2px;font-size:11.5px;font-weight:600;color:var(--muted)} .co-miin i{font-style:normal;opacity:.7} .co-miin input{width:100%;height:36px;min-height:0;padding:4px 8px;font-size:16px;text-align:left;border-radius:9px}
@@ -4931,6 +4932,8 @@ const coDisc = u => !!u && !['g', 'mg', 'ml'].includes(u);
 const coBaseDef = u => coDisc(u) ? 1 : 100;
 /* Vitaminas y minerales (por la cantidad de referencia del alimento): [clave, nombre, unidad] */
 const CO_VIT = [['vA', 'Vitamina A', 'µg'], ['vC', 'Vitamina C', 'mg'], ['vD', 'Vitamina D', 'µg'], ['vE', 'Vitamina E', 'mg'], ['vK', 'Vitamina K', 'µg'], ['b1', 'B1 (tiamina)', 'mg'], ['b2', 'B2 (riboflavina)', 'mg'], ['b3', 'B3 (niacina)', 'mg'], ['b5', 'B5 (pantoténico)', 'mg'], ['b6', 'B6', 'mg'], ['b7', 'B7 (biotina)', 'µg'], ['b9', 'B9 (folato)', 'µg'], ['b12', 'B12', 'µg']];
+/* Fibra, azúcares y grasas (por la cantidad de referencia del alimento). Se guardan junto a los micronutrientes (a.mi). La insaturada sale sola de grasa total − saturada si no se rellena. */
+const CO_EXT = [['fi', 'Fibra', 'g'], ['az', 'Azúcares', 'g'], ['fru', 'Fructosa', 'g'], ['gs', 'Grasa saturada', 'g'], ['gi', 'Grasa insaturada', 'g']];
 const CO_MIN = [['ca', 'Calcio', 'mg'], ['fe', 'Hierro', 'mg'], ['mg', 'Magnesio', 'mg'], ['fos', 'Fósforo', 'mg'], ['k', 'Potasio', 'mg'], ['na', 'Sodio', 'mg'], ['zn', 'Zinc', 'mg'], ['cu', 'Cobre', 'mg'], ['mn', 'Manganeso', 'mg'], ['se', 'Selenio', 'µg'], ['yo', 'Yodo', 'µg']];
 const coMiFmt = v => fmtQ(v >= 100 ? Math.round(v) : Math.round(v * 10) / 10);
 const coMicAb = new Set();   // secciones de micronutrientes que el usuario ha desplegado en esta sesión
@@ -4980,8 +4983,9 @@ function coMicroRelleno(C){
 }
 function coMicHTML(tot, key){ // vitaminas y minerales de un total: plegado por defecto
   const m = (tot && tot.m) || {}, fila = l => l.filter(([k]) => m[k] > 0).map(([k, n, u]) => `<span class="co-mi"><b>${n}</b>${coMiFmt(m[k])} ${u}</span>`).join('');
-  const v = fila(CO_VIT), mi = fila(CO_MIN);
-  return `<details class="co-mic" data-k="${key}" ${coMicAb.has(key) ? 'open' : ''}><summary>Vitaminas y minerales</summary>${v || mi ? (v ? `<div class="co-mih">Vitaminas</div><div class="co-mig">${v}</div>` : '') + (mi ? `<div class="co-mih">Minerales</div><div class="co-mig">${mi}</div>` : '') : '<p class="muted small" style="margin:6px 0 0">Sin datos: se rellenan en cada alimento.</p>'}</details>`;
+  const v = fila(CO_VIT), mi = fila(CO_MIN), ex1 = fila(CO_EXT.slice(0, 2)), ex2 = fila(CO_EXT.slice(2));
+  const ex = (ex1 ? `<div class="co-mih">Fibra y azúcares</div><div class="co-mig">${ex1}</div>` : '') + (ex2 ? `<div class="co-mih">Detalle: azúcares y grasas</div><div class="co-mig">${ex2}</div>` : '');
+  return `<details class="co-mic" data-k="${key}" ${coMicAb.has(key) ? 'open' : ''}><summary>Fibra, vitaminas y minerales</summary>${ex}${v || mi ? (v ? `<div class="co-mih">Vitaminas</div><div class="co-mig">${v}</div>` : '') + (mi ? `<div class="co-mih">Minerales</div><div class="co-mig">${mi}</div>` : '') : '<p class="muted small" style="margin:6px 0 0">Sin datos: se rellenan en cada alimento.</p>'}</details>`;
 }
 const coTocar = () => { S.comida.v = (S.comida.v || 0) + 1; };
 const coAli = id => S.comida.alimentos.find(x => x.id === id);
@@ -5045,6 +5049,7 @@ function coMacrosItem0(it, prof = 0){
   if (!it || prof > 3) return CZ();
   if (it.k === 'a'){ const a = coAli(it.id); if (!a) return CZ(); const f = (numES(it.q) || 0) / (numES(a.base) || coBaseDef(a.u));
     const m = {}; for (const k in (a.mi || {})){ const v = numES(a.mi[k]); if (v) m[k] = v * f; }
+    if (m.gs && !m.gi) m.gi = Math.max(0, (numES(a.g) || 0) * f - m.gs);
     return {kcal:coKcalAli(a) * f, p:(numES(a.p) || 0) * f, c:(numES(a.c) || 0) * f, g:(numES(a.g) || 0) * f, m}; }
   if (it.k === 'r'){ const r = coRec(it.id); if (!r) return CZ(); return coSum(CZ(), coTotal(r.items, prof + 1), (numES(it.q) || 0) / (numES(r.rac) || 1)); }
   return CZ();
@@ -5190,7 +5195,7 @@ document.addEventListener('click', e => { if (coLPfin && Date.now() - coLPfin < 
 document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('.co-it[data-sk],.co-selit')) e.preventDefault(); });
 /* Media de los últimos 7 días (sin hoy, que aún no ha acabado) frente a la media de sus objetivos: lo que importa es la semana */
 /* Mínimos diarios de micronutrientes (ingestas de referencia de un adulto; sodio sin mínimo). S.comida.micMin los sustituye. */
-const CO_MIN_DEF = {vA:900, vC:90, vD:15, vE:15, vK:120, b1:1.2, b2:1.3, b3:16, b5:5, b6:1.3, b7:30, b9:400, b12:2.4, ca:1000, fe:8, mg:400, fos:700, k:3400, na:0, zn:11, cu:.9, mn:2.3, se:55, yo:150};
+const CO_MIN_DEF = {fi:30, vA:900, vC:90, vD:15, vE:15, vK:120, b1:1.2, b2:1.3, b3:16, b5:5, b6:1.3, b7:30, b9:400, b12:2.4, ca:1000, fe:8, mg:400, fos:700, k:3400, na:0, zn:11, cu:.9, mn:2.3, se:55, yo:150};
 const coMinMi = k => { const M = S.comida.micMin; return M && k in M ? Number(M[k]) || 0 : (CO_MIN_DEF[k] || 0); };
 function coMicSemana(a, b){ // media diaria de micronutrientes de los días con comidas apuntadas
   const tot = CZ(); let n = 0;
@@ -5211,14 +5216,16 @@ function coMicBloque(M, n, key, sub, ayuda){
     const pc = mn ? v / mn * 100 : 0;
     return `<div class="co-mrow"><span>${nm}</span><i class="co-mbar">${mn ? `<em class="${pc >= 100 ? 'ok' : pc >= 60 ? 'mid' : 'bajo'}" style="width:${Math.min(100, pc).toFixed(0)}%"></em>` : ''}</i><b>${coMiFmt(v)}<small>${mn ? ' / ' + coMiFmt(mn) : ''} ${u}</small></b></div>`; };
   const v = CO_VIT.map(fila).join(''), mi = CO_MIN.map(fila).join('');
-  return `<details class="co-mic" data-k="${key}"${coMicAb.has(key) ? ' open' : ''}><summary>Vitaminas y minerales <small>${sub}</small></summary>
+  const sr = ([k, nm, u], sub) => { const x = s.m[k] || 0; return x > 0 ? `<div class="co-mrow${sub ? ' sub' : ''}"><span>${sub ? '↳ ' : ''}${nm}</span><i class="co-mbar"></i><b>${coMiFmt(x)}<small> ${u}</small></b></div>` : ''; };
+  const ex = fila(CO_EXT[0]) + sr(CO_EXT[1]) + sr(CO_EXT[2], 1) + sr(CO_EXT[3]) + sr(CO_EXT[4]);
+  return `<details class="co-mic" data-k="${key}"${coMicAb.has(key) ? ' open' : ''}><summary>Fibra, vitaminas y minerales <small>${sub}</small></summary>
     <div class="co-mm-h"><span class="muted small">${ayuda}</span><button type="button" class="btn ghost sm" data-act="coMicMin">${ic('edit')} Mínimos</button></div>
-    ${v ? `<div class="co-mih">Vitaminas</div>${v}` : ''}${mi ? `<div class="co-mih">Minerales</div>${mi}` : ''}</details>`;
+    ${ex ? `<div class="co-mih">Fibra, azúcares y grasas</div>${ex}` : ''}${v ? `<div class="co-mih">Vitaminas</div>${v}` : ''}${mi ? `<div class="co-mih">Minerales</div>${mi}` : ''}</details>`;
 }
 function coMicMinHoja(){
   const c = ([k, n, u]) => `<label class="co-miin"><span>${n} <i>${u}</i></span><input inputmode="decimal" enterkeyhint="done" data-mm="${k}" value="${fmtQ(coMinMi(k))}" placeholder="0" autocomplete="off"></label>`;
   coHoja(`${coCab('Mínimos diarios')}<p class="muted small" style="margin:-4px 0 6px">Lo mínimo que quieres tomar al día de cada uno. Con 0 no se compara. Empiezan con las ingestas de referencia de un adulto.</p>
-    <div class="co-mih">Vitaminas</div><div class="co-mia">${CO_VIT.map(c).join('')}</div><div class="co-mih">Minerales</div><div class="co-mia">${CO_MIN.map(c).join('')}</div>
+    <div class="co-mih">Fibra</div><div class="co-mia">${[CO_EXT[0]].map(c).join('')}</div><div class="co-mih">Vitaminas</div><div class="co-mia">${CO_VIT.map(c).join('')}</div><div class="co-mih">Minerales</div><div class="co-mia">${CO_MIN.map(c).join('')}</div>
     <div class="sheet-f"><button type="button" class="btn ghost" data-act="coMicMinRest">Valores de referencia</button><button type="button" class="btn" data-act="coMicMinOk">Listo</button></div>`, 'co-ed');
 }
 document.addEventListener('input', e => { const el = e.target; if (!el.dataset || !el.dataset.mm) return; const M = S.comida.micMin = S.comida.micMin || Object.assign({}, CO_MIN_DEF); M[el.dataset.mm] = numES(el.value) || 0; coTocar(); });
@@ -5902,7 +5909,8 @@ function coGuardarAli(a, v){
 }
 function coMiCampos(mi){
   const c = ([k, n, u]) => `<label class="co-miin"><span>${n} <i>${u}</i></span><input inputmode="decimal" enterkeyhint="done" data-mi="${k}" value="${fmtQ((mi || {})[k])}" placeholder="—" autocomplete="off"></label>`;
-  return `<div class="co-mih">Vitaminas</div><div class="co-mia">${CO_VIT.map(c).join('')}</div><div class="co-mih">Minerales</div><div class="co-mia">${CO_MIN.map(c).join('')}</div>`;
+  const e = ([k, n, u]) => `<label class="co-miin"><span>${n} <i>${u}</i></span><input inputmode="decimal" enterkeyhint="done" data-mi="${k}" value="${fmtQ((mi || {})[k])}" placeholder="${k === 'gi' ? 'auto' : '—'}" autocomplete="off"></label>`;
+  return `<div class="co-mih">Fibra y azúcares</div><div class="co-mia">${CO_EXT.slice(0, 2).map(e).join('')}</div><div class="co-mih">Detalle: azúcares y grasas</div><div class="co-mia co-mia3">${CO_EXT.slice(2).map(e).join('')}</div><div class="co-mih">Vitaminas</div><div class="co-mia">${CO_VIT.map(c).join('')}</div><div class="co-mih">Minerales</div><div class="co-mia">${CO_MIN.map(c).join('')}</div>`;
 }
 function coAliEditar(id, desdePicker){
   const a = id ? coAli(id) : null;
@@ -5924,7 +5932,7 @@ function coAliEditar(id, desdePicker){
       coCongelar(); S.comida.alimentos = S.comida.alimentos.filter(x => x !== a); coTocar(); toast('Alimento borrado');
     } : null});
   const form = document.querySelector('#sheet form'), pie = form && form.querySelector('.sheet-f');
-  if (pie){ const d = document.createElement('details'); d.className = 'co-mic co-mic-f'; if (!a) d.open = true; d.innerHTML = `<summary>Vitaminas y minerales <small>por la cantidad de arriba · opcional</small></summary>${coMiCampos(a && a.mi)}`; pie.before(d);
+  if (pie){ const d = document.createElement('details'); d.className = 'co-mic co-mic-f'; if (!a) d.open = true; d.innerHTML = `<summary>Fibra, vitaminas y minerales <small>por la cantidad de arriba · opcional</small></summary>${coMiCampos(a && a.mi)}`; pie.before(d);
     let ant = (form.querySelector('[name=u]') || {}).value || 'g';
     form.addEventListener('change', e => { if (e.target.name !== 'u') return; const b = form.querySelector('[name=base]'); if (b && (!b.value.trim() || numES(b.value) === coBaseDef(ant))) b.value = String(coBaseDef(e.target.value)); ant = e.target.value; }); }
 }
@@ -13078,12 +13086,28 @@ document.addEventListener('change', e => {
   if (e.target.id !== 'updChannel') return;
   toast(andCall('setUpdateChannel', e.target.value.trim()) ? 'Enlace guardado' : 'Ese enlace no parece un enlace público de Nextcloud (…/s/…)');
 });
+/* Paquete de nutrición (20-12-2026): añade alimentos, recetas, planes y planes semanales a la biblioteca sin tocar nada más.
+   Los alimentos que ya existen solo reciben los datos que les faltan (los tuyos no se pisan). Lo que se añade llega sin activar. */
+function coImportPack(d){
+  const C = S.comida, norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim(); coCongelar();
+  const mapa = {}, cuenta = {nuevos:0, datos:0, rec:0, pl:0, sem:0};
+  (d.alimentos || []).forEach(a => { const x = C.alimentos.find(y => y.id === a.id) || C.alimentos.find(y => norm(y.n) === norm(a.n));
+    if (x){ mapa[a.id] = x.id; x.mi = Object.assign({}, a.mi || {}, x.mi || {}); cuenta.datos++; } else { C.alimentos.push(JSON.parse(JSON.stringify(a))); mapa[a.id] = a.id; cuenta.nuevos++; } });
+  const rid = {}, pid = {}, items = l => (l || []).map(i => Object.assign({}, i, i.k === 'a' ? {id:mapa[i.id] || i.id} : i.k === 'r' ? {id:rid[i.id] || i.id} : {}));
+  (d.carpetas || []).forEach(c => { if (!(C.carpetas || []).some(x => x.id === c.id)) (C.carpetas = C.carpetas || []).push(c); });
+  (d.recetas || []).forEach(r => { if (C.recetas.some(x => x.id === r.id)){ rid[r.id] = r.id; return; } C.recetas.push(Object.assign({}, r, {items:items(r.items)})); rid[r.id] = r.id; cuenta.rec++; });
+  (d.planes || []).forEach(p => { if (C.planes.some(x => x.id === p.id)){ pid[p.id] = p.id; return; } C.planes.push(Object.assign({}, p, {items:items(p.items)})); pid[p.id] = p.id; cuenta.pl++; });
+  (d.semanas || []).forEach(w => { if (C.semanas.some(x => x.id === w.id)) return; const dias = {}; Object.keys(w.dias || {}).forEach(k => { dias[k] = {}; Object.keys(w.dias[k]).forEach(t => { dias[k][t] = pid[w.dias[k][t]] || w.dias[k][t]; }); }); C.semanas.push(Object.assign({}, w, {dias})); cuenta.sem++; });
+  C.v = (C.v || 0) + 1; save(); render();
+  toast(`Nutrición añadida: ${cuenta.nuevos} alimentos nuevos, ${cuenta.datos} con datos nuevos, ${cuenta.pl} planes${cuenta.sem ? ' y ' + cuenta.sem + ' plan semanal (actívalo en Plan semanal)' : ''}`);
+}
 $('#importFile').addEventListener('change', e => {
   const file = e.target.files[0]; if (!file) return;
   const r = new FileReader();
   r.onload = () => {
     try {
       const d = JSON.parse(r.result);
+      if (d && d.axisPack === 'nutricion'){ coImportPack(d); e.target.value = ''; return; }
       if (!['profiles', 'contents', 'projects', 'tasks'].every(k => Array.isArray(d[k]))) throw new Error('formato');
       d.device = S.device; d.notif = S.notif; // los avisos son de este dispositivo
       S = ensureDefaults(d); render(); toast('Copia importada');
