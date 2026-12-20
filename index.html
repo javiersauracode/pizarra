@@ -3245,14 +3245,30 @@ function checkInbox(){
   if (!NC) return;
   const items = andJSON('inboxGet') || [];
   if (!items.length) return;
-  const done = [], names = [];
+  const done = [], names = [], nutri = [];
   items.sort((a, b) => (a.at || 0) - (b.at || 0)).forEach(it => {
-    try { if (it.type === 'roadmap'){ applyFromClaude(it); names.push(it.data.title || 'hoja'); } } catch (e) {}
+    try { if (it.type === 'roadmap'){ applyFromClaude(it); names.push(it.data.title || 'hoja'); } else if (it.type === 'nutricion'){ nutri.push(coAplicarPaquete(it)); } } catch (e) {}
     done.push(it.iid); // aunque falle una, no se repite en bucle
   });
+  if (nutri.length) save();
   render();
   andCall('inboxAck', JSON.stringify(done));
   if (names.length) toast(`Claude ha actualizado: ${names.join(', ')}`);
+  else if (nutri.length) toast(nutri.join(' · '));
+}
+/* Paquete de nutrición que deja en el buzón quien administra (herramientas/nutricion-ajena.mjs): cada elemento con el mismo id se sustituye, el que no existe se añade,
+   y «del» los quita. Va antes coCongelar(): lo ya apuntado en días pasados no cambia. Se aplica solo al abrir la app. */
+function coAplicarPaquete(it){
+  const C = S.comida, d = it.data || {}, res = [], nom = {alimentos:['alimento', 'alimentos'], recetas:['receta', 'recetas'], planes:['plan', 'planes'], semanas:['plan semanal', 'planes semanales'], carpetas:['carpeta', 'carpetas']};
+  coCongelar();
+  Object.keys(nom).forEach(k => { const o = d[k]; if (!o) return; const L = C[k] = C[k] || []; let a = 0, b = 0;
+    (o.set || []).forEach(x => { if (!x || !x.id) return; const i = L.findIndex(y => y.id === x.id); if (i >= 0) L[i] = x; else L.push(x); a++; });
+    (o.del || []).forEach(id => { const i = L.findIndex(y => y.id === id); if (i >= 0){ L.splice(i, 1); b++; } });
+    if (a) res.push(`${a} ${nom[k][a === 1 ? 0 : 1]}`);
+    if (b) res.push(`${b} ${nom[k][b === 1 ? 0 : 1]} quitado${b === 1 ? '' : 's'}`); });
+  if (d.etCarp) Object.assign(C.etCarp = C.etCarp || {}, d.etCarp);
+  coTocar();
+  return `${it.de || 'Tu administrador'} ha actualizado tu nutrición: ${res.join(', ') || 'sin cambios'}`;
 }
 function applyFromClaude(it){
   const d = parseRoadmapText(JSON.stringify(it.data));
@@ -9106,7 +9122,7 @@ function viewHojas(){
     }).join('') || empty('Aún no hay hojas guardadas', 'Crea una nueva o importa la que te pase Claude.')}</div>`;
 }
 /* Cuenta de Nextcloud (app Android): estado de la sincronización y qué compartes con tu administrador */
-const SHARE_OPTS = [['peso', 'Health completo (peso, pasos, macros y ajustes)'], ['macros', 'Macros'], ['habitos', 'Hábitos'], ['proyectos', 'Avance de proyectos']];
+const SHARE_OPTS = [['peso', 'Health completo (peso, pasos, macros y ajustes)'], ['macros', 'Macros'], ['habitos', 'Hábitos'], ['proyectos', 'Avance de proyectos'], ['nutricion', 'Nutrición editable: alimentos, recetas y planes (esa persona los puede cambiar)']];
 let shareBusy = false, compartidos = null, copiasNc = null;
 const fechaHora = t => new Date(t).toLocaleString('es-ES', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'});
 function syncLinea(){
