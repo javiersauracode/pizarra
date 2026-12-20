@@ -4993,13 +4993,13 @@ const coRec = id => S.comida.recetas.find(x => x.id === id);
 const coPlan = id => S.comida.planes.find(x => x.id === id);
 const coToma = id => S.comida.tomas.find(x => x.id === id);
 /* Carpetas de planes (17-12-2026): plan.carp = id de S.comida.carpetas. S.comida.etCarp = {idEtapa:[ids]} dice qué carpetas salen
-   con cada plan de macros; sin ninguna marcada salen todas. Los planes sin carpeta salen siempre. */
+   con cada plan de macros; sin ninguna marcada salen todas. Con alguna marcada, solo salen las de esas carpetas. */
 const coCarps = () => S.comida.carpetas || [];
 const coFi = () => '<svg class="co-fi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 7.500a2 2 0 0 1 2-2h3.600a2 2 0 0 1 1.600.8l1 1.400h6.300a2 2 0 0 1 2 2v7.800a2 2 0 0 1-2 2H5.500a2 2 0 0 1-2-2z"/><path d="M3.500 10.500h17"/></svg>';
 const coCarp = id => coCarps().find(x => x.id === id);
 function coCarpOk(p, etId){
   const ids = (((S.comida.etCarp || {})[etId]) || []).filter(coCarp);
-  return !ids.length || !coCarp(p.carp) || ids.includes(p.carp);
+  return !ids.length || ids.includes(p.carp);
 }
 const coTomaCol = t => CO_TIC[coTomaTipo(t)][0];
 const coTcSt = t => t ? `style="--tc:${coTomaCol(t)}"` : '';
@@ -5021,7 +5021,7 @@ function coCarpHoja(){
     <button class="co-addbig" data-act="coCarpNueva">${ic('plus')} Nueva carpeta</button>
     <p class="muted small" style="margin:8px 2px 0">Cada plan se mete en su carpeta al editarlo, en «Carpeta».</p>
     ${coCarps().length ? `<div class="co-sec co-sec-ed"><span>2 · Cuáles salen con cada plan de macros</span></div>
-    <p class="muted small" style="margin:6px 2px 4px">Marca las que quieras ver al elegir comida en ese periodo. Sin ninguna marcada salen todas, y los planes sin carpeta salen siempre.</p>
+    <p class="muted small" style="margin:6px 2px 4px">Marca las que quieras ver al elegir comida en ese periodo. Sin ninguna marcada salen todas; con alguna marcada, solo salen las tomas de esas carpetas (las que no tienen carpeta no).</p>
     ${E.map(m => { const ids = (C.etCarp || {})[m.id] || []; return `<div class="co-cpe"><b>Desde ${fmtShort(m.from)} · ${fmtKcal(Number(m.kcal) || macroKcal(m))} kcal${m.id === (etapaDe(TODAY()) || {}).id ? ' <span class="et-badge">Actual</span>' : ''}</b>
       <div class="co-cpe-l">${coCarps().map(c => `<button type="button" class="co-fj ${ids.includes(c.id) ? 'on' : ''}" data-act="coCarpEt" data-et="${m.id}" data-id="${c.id}" aria-pressed="${ids.includes(c.id)}">${ids.includes(c.id) ? '✓ ' : ''}${esc(c.n)}</button>`).join('')}</div></div>`; }).join('') || '<p class="hint">Aún no tienes planes de macros.</p>'}` : ''}`, 'co-ed');
 }
@@ -5339,7 +5339,7 @@ function coTomaCard(d, t, D, obj){
   const reg = D[t.id], {plan, de} = coPlanDe(d, t.id), items = reg || (plan ? plan.items : []), tot = coTotal(items);
   const a = `data-d="${d}" data-t="${t.id}"`, to = coTomaObj(t, obj), est = reg ? 'reg' : plan ? 'pl' : 'vac';
   // opciones: los planes de esta toma; tocar una la elige para este día
-  const ops = reg ? [] : S.comida.planes.filter(p => p.toma === t.id && coCarpOk(p, (etapaDe(d) || {}).id));
+  const ops = reg ? [] : S.comida.planes.filter(p => p.toma === t.id && (coCarpOk(p, (etapaDe(d) || {}).id) || p === plan));
   const opts = ops.length > 1 || (ops.length && !plan) ? coSec(plan ? 'Otras opciones' : 'Elige una opción', `<small>${ops.length} plan${ops.length === 1 ? '' : 'es'}</small>`) + `<div class="co-ops">${ops.map(p => { const pt = coTotal(p.items), fit = to && coEncaja(pt, to);
       return `<button class="co-op co-tc ${plan === p ? 'on' : ''} ${fit ? 'fit' : ''}" ${coTcSt(t)} data-act="coOpcion" ${a} data-id="${p.id}"><span><b>${esc(p.n || 'Plan')}</b><small>${fit ? '✓ encaja · ' : ''}${fmtNum(pt.kcal)} kcal · P ${fmtNum(pt.p)}</small></span></button>`; }).join('')}</div>` : '';
   const rows = items.map((it, i) => { const sk = t.id + '|' + (reg ? i : 'plan'); return coSelOn
