@@ -2192,6 +2192,9 @@ body.kb-on .co-pk-ay{display:none}
 .co-fi{width:1.05em;height:1.05em;vertical-align:-.15em;color:#6C8CFF;flex:none}
 .co-rowa{display:flex;align-items:center;gap:8px} .co-rowa .co-row{flex:1;min-width:0} .co-act{flex:none;height:34px;padding:0 12px}
 .co-mm-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 4px} .co-mm-h .btn{flex:none}
+.co-mclk{cursor:pointer;-webkit-tap-highlight-color:transparent} .co-mrow.co-mclk:active,.co-mi.co-mclk:active{opacity:.6}
+.co-pp{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:18px} .co-pp-bg{position:absolute;inset:0;background:rgba(0,0,0,.5)}
+.co-pp-c{position:relative;width:100%;max-width:380px;max-height:70dvh;overflow-y:auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px 12px;box-shadow:0 12px 40px rgba(0,0,0,.4)} .co-pp-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px} .co-pp-h b{font-size:16px} .co-pp .co-mrow{grid-template-columns:minmax(0,1.6fr) minmax(0,.5fr) auto}
 .co-mrow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;align-items:center;gap:8px;padding:3px 0;font-size:12.5px}
 .co-mrow>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text)} .co-mrow b{font-weight:700;font-variant-numeric:tabular-nums;color:var(--text)} .co-mrow b small{font-weight:500;color:var(--muted);font-size:11px}
 .co-mbar{height:7px;border-radius:4px;background:var(--surface);overflow:hidden;border:1px solid var(--line)} .co-mbar em{display:block;height:100%;border-radius:3px;background:var(--brand)} .co-mbar em.ok{background:var(--ok,#3FBF7F)} .co-mbar em.mid{background:#F2A93B} .co-mbar em.bajo{background:#E5675B}
@@ -4981,8 +4984,10 @@ function coMicroRelleno(C){
   });
   C.mic = 1; if (n) C.v = (C.v || 0) + 1;
 }
-function coMicHTML(tot, key){ // vitaminas y minerales de un total: plegado por defecto
-  const m = (tot && tot.m) || {}, fila = l => l.filter(([k]) => m[k] > 0).map(([k, n, u]) => `<span class="co-mi"><b>${n}</b>${coMiFmt(m[k])} ${u}</span>`).join('');
+const coMicSrc = {};   // de dónde sale cada bloque de micronutrientes: {items, n} (n = días entre los que se promedia)
+function coMicHTML(tot, key, items){ // vitaminas y minerales de un total: plegado por defecto
+  if (items) coMicSrc[key] = {items, n:1};
+  const m = (tot && tot.m) || {}, fila = l => l.filter(([k]) => m[k] > 0).map(([k, n, u]) => `<span class="co-mi ${items ? 'co-mclk' : ''}" ${items ? `data-act="coMicDet" data-k="${key}" data-m="${k}"` : ''}><b>${n}</b>${coMiFmt(m[k])} ${u}</span>`).join('');
   const v = fila(CO_VIT), mi = fila(CO_MIN), ex1 = fila(CO_EXT.slice(0, 2)), ex2 = fila(CO_EXT.slice(2));
   const ex = (ex1 ? `<div class="co-mih">Fibra y azúcares</div><div class="co-mig">${ex1}</div>` : '') + (ex2 ? `<div class="co-mih">Detalle: azúcares y grasas</div><div class="co-mig">${ex2}</div>` : '');
   return `<details class="co-mic" data-k="${key}" ${coMicAb.has(key) ? 'open' : ''}><summary>Fibra, vitaminas y minerales</summary>${ex}${v || mi ? (v ? `<div class="co-mih">Vitaminas</div><div class="co-mig">${v}</div>` : '') + (mi ? `<div class="co-mih">Minerales</div><div class="co-mig">${mi}</div>` : '') : '<p class="muted small" style="margin:6px 0 0">Sin datos: se rellenan en cada alimento.</p>'}</details>`;
@@ -5198,29 +5203,50 @@ document.addEventListener('contextmenu', e => { if (e.target.closest && e.target
 const CO_MIN_DEF = {fi:30, vA:900, vC:90, vD:15, vE:15, vK:120, b1:1.2, b2:1.3, b3:16, b5:5, b6:1.3, b7:30, b9:400, b12:2.4, ca:1000, fe:8, mg:400, fos:700, k:3400, na:0, zn:11, cu:.9, mn:2.3, se:55, yo:150};
 const coMinMi = k => { const M = S.comida.micMin; return M && k in M ? Number(M[k]) || 0 : (CO_MIN_DEF[k] || 0); };
 function coMicSemana(a, b){ // media diaria de micronutrientes de los días con comidas apuntadas
-  const tot = CZ(); let n = 0;
-  for (let d = a; d <= b; d = iso(addDays(parseISO(d), 1))){ const x = coComido(d); if (x && x.kcal > 0){ coSum(tot, {kcal:0, p:0, c:0, g:0, m:x.m}); n++; } }
+  const tot = CZ(), items = []; let n = 0;
+  for (let d = a; d <= b; d = iso(addDays(parseISO(d), 1))){ const x = coComido(d); if (x && x.kcal > 0){ coSum(tot, {kcal:0, p:0, c:0, g:0, m:x.m}); n++; Object.values(S.comida.diario[d] || {}).forEach(l => items.push(...(l || []))); } }
   const m = {}; if (n) Object.keys(tot.m || {}).forEach(k => { m[k] = tot.m[k] / n; });
-  return {m, n};
+  return {m, n, items};
 }
-function coMicSemHTML(w){ const s = coMicSemana(w.a, w.b); return coMicBloque(s.m, s.n, 'sem', s.n + ' de 7 días con datos', 'Media diaria frente a tu mínimo. Solo cuentan los alimentos con micronutrientes rellenados.'); }
+function coMicSemHTML(w){ const s = coMicSemana(w.a, w.b); return coMicBloque(s.m, s.n, 'sem', s.n + ' de 7 días con datos', 'Media diaria frente a tu mínimo. Solo cuentan los alimentos con micronutrientes rellenados. Toca uno para ver qué aporta cada alimento.', s.items); }
 function coMicPlanHTML(w, key){ // micronutrientes de un plan semanal: media diaria de los días que tienen comidas repartidas
-  const C = S.comida, tot = CZ(); let n = 0;
-  [1, 2, 3, 4, 5, 6, 7].forEach(d => { const x = coTotal(C.tomas.flatMap(o => ((coPlan(((w.dias || {})[d] || {})[o.id]) || {}).items || []))); if (x.kcal > 0){ coSum(tot, {kcal:0, p:0, c:0, g:0, m:x.m}); n++; } });
+  const C = S.comida, tot = CZ(), todos = []; let n = 0;
+  [1, 2, 3, 4, 5, 6, 7].forEach(d => { const its = C.tomas.flatMap(o => ((coPlan(((w.dias || {})[d] || {})[o.id]) || {}).items || [])), x = coTotal(its); if (x.kcal > 0){ coSum(tot, {kcal:0, p:0, c:0, g:0, m:x.m}); n++; todos.push(...its); } });
   const m = {}; if (n) Object.keys(tot.m || {}).forEach(k => { m[k] = tot.m[k] / n; });
-  return coMicBloque(m, n, key || 'pl' + w.id, n + ' de 7 días con comidas', 'Media diaria de este plan frente a tu mínimo. Solo cuentan los alimentos con micronutrientes rellenados.');
+  return coMicBloque(m, n, key || 'pl' + w.id, n + ' de 7 días con comidas', 'Media diaria de este plan frente a tu mínimo. Solo cuentan los alimentos con micronutrientes rellenados. Toca uno para ver qué aporta cada alimento.', todos);
 }
-function coMicBloque(M, n, key, sub, ayuda){
+function coMicBloque(M, n, key, sub, ayuda, items){
   const s = {m:M, n}; if (!s.n) return '';
+  if (items) coMicSrc[key] = {items, n};
+  const dt = k => items ? ` data-act="coMicDet" data-k="${key}" data-m="${k}"` : '', cl = items ? ' co-mclk' : '';
   const fila = ([k, nm, u]) => { const mn = coMinMi(k), v = s.m[k] || 0; if (!mn && !v) return '';
     const pc = mn ? v / mn * 100 : 0;
-    return `<div class="co-mrow"><span>${nm}</span><i class="co-mbar">${mn ? `<em class="${pc >= 100 ? 'ok' : pc >= 60 ? 'mid' : 'bajo'}" style="width:${Math.min(100, pc).toFixed(0)}%"></em>` : ''}</i><b>${coMiFmt(v)}<small>${mn ? ' / ' + coMiFmt(mn) : ''} ${u}</small></b></div>`; };
+    return `<div class="co-mrow${cl}"${dt(k)}><span>${nm}</span><i class="co-mbar">${mn ? `<em class="${pc >= 100 ? 'ok' : pc >= 60 ? 'mid' : 'bajo'}" style="width:${Math.min(100, pc).toFixed(0)}%"></em>` : ''}</i><b>${coMiFmt(v)}<small>${mn ? ' / ' + coMiFmt(mn) : ''} ${u}</small></b></div>`; };
   const v = CO_VIT.map(fila).join(''), mi = CO_MIN.map(fila).join('');
-  const sr = ([k, nm, u], sub) => { const x = s.m[k] || 0; return x > 0 ? `<div class="co-mrow${sub ? ' sub' : ''}"><span>${sub ? '↳ ' : ''}${nm}</span><i class="co-mbar"></i><b>${coMiFmt(x)}<small> ${u}</small></b></div>` : ''; };
+  const sr = ([k, nm, u], sub) => { const x = s.m[k] || 0; return x > 0 ? `<div class="co-mrow${sub ? ' sub' : ''}${cl}"${dt(k)}><span>${sub ? '↳ ' : ''}${nm}</span><i class="co-mbar"></i><b>${coMiFmt(x)}<small> ${u}</small></b></div>` : ''; };
   const ex = fila(CO_EXT[0]) + sr(CO_EXT[1]) + sr(CO_EXT[2], 1) + sr(CO_EXT[3]) + sr(CO_EXT[4]);
   return `<details class="co-mic" data-k="${key}"${coMicAb.has(key) ? ' open' : ''}><summary>Fibra, vitaminas y minerales <small>${sub}</small></summary>
     <div class="co-mm-h"><span class="muted small">${ayuda}</span><button type="button" class="btn ghost sm" data-act="coMicMin">${ic('edit')} Mínimos</button></div>
     ${ex ? `<div class="co-mih">Fibra, azúcares y grasas</div>${ex}` : ''}${v ? `<div class="co-mih">Vitaminas</div>${v}` : ''}${mi ? `<div class="co-mih">Minerales</div>${mi}` : ''}</details>`;
+}
+/* Al tocar un micronutriente: ventanita con lo que aporta cada alimento (las recetas se abren en sus ingredientes) */
+function coMicPorAli(items, k){
+  const acc = {};
+  const ir = (it, f, prof) => { if (!it || prof > 3) return;
+    if (it.k === 'a'){ const x = coMacrosItem0({k:'a', id:it.id, q:(numES(it.q) || 0) * f}).m[k] || 0; if (x > 0){ const a = coAli(it.id), nm = a ? a.n : coNombre(it); acc[nm] = (acc[nm] || 0) + x; } }
+    else if (it.k === 'r'){ const r = coRec(it.id); if (r) (r.items || []).forEach(j => ir(j, f * (numES(it.q) || 0) / (numES(r.rac) || 1), prof + 1)); } };
+  (items || []).forEach(it => ir(it, 1, 0));
+  return Object.entries(acc).sort((x, y) => y[1] - x[1]);
+}
+function coMicDetHoja(key, k){
+  const src = coMicSrc[key], def = [...CO_EXT, ...CO_VIT, ...CO_MIN].find(x => x[0] === k); if (!src || !def) return;
+  const n = src.n || 1, L = coMicPorAli(src.items, k).map(([nm, v]) => [nm, v / n]), tot = L.reduce((s, x) => s + x[1], 0), mn = coMinMi(k), u = def[2];
+  const prev = document.getElementById('coMicPop'); if (prev) prev.remove();
+  const el = document.createElement('div'); el.id = 'coMicPop'; el.className = 'co-pp';
+  el.innerHTML = `<div class="co-pp-bg" data-act="coMicCerrar"></div><div class="co-pp-c" role="dialog" aria-label="${def[1]} por alimento"><div class="co-pp-h"><b>${def[1]}</b><button type="button" class="icon-btn" data-act="coMicCerrar" aria-label="Cerrar">${ic('x')}</button></div>
+    <p class="muted small" style="margin:0 0 8px">${coMiFmt(tot)} ${u}${n > 1 ? ' al día de media' : ''}${mn ? ` · ${(tot / mn * 100).toFixed(0)} % de tu mínimo (${coMiFmt(mn)} ${u})` : ''}</p>
+    ${L.length ? L.map(([nm, v]) => `<div class="co-mrow"><span>${esc(nm)}</span><i class="co-mbar"><em class="ok" style="width:${Math.max(3, v / L[0][1] * 100).toFixed(0)}%"></em></i><b>${coMiFmt(v)}<small> ${u} · ${(v / tot * 100).toFixed(0)} %</small></b></div>`).join('') : '<p class="muted small">Ningún alimento de aquí tiene este dato rellenado.</p>'}</div>`;
+  document.body.appendChild(el);
 }
 function coMicMinHoja(){
   const c = ([k, n, u]) => `<label class="co-miin"><span>${n} <i>${u}</i></span><input inputmode="decimal" enterkeyhint="done" data-mm="${k}" value="${fmtQ(coMinMi(k))}" placeholder="0" autocomplete="off"></label>`;
@@ -5358,7 +5384,7 @@ function coTomaCard(d, t, D, obj){
   return `<div class="co-toma ${est}" ${coTcSt(t)}>
     <div class="co-th" ${coSelOn ? '' : `data-act="coPlegar" ${a} title="Plegar"`}><div class="co-th-t"><b>${esc(t.n)}</b><button class="co-hora ${hr.h ? 'on' : ''}" data-act="coHora" ${a} aria-label="Hora de ${esc(t.n)}">${ic('clock')}${hr.h ? hr.h + (hr.de === 'dia' ? ' <small>este día</small>' : '') : 'Hora'}</button></div>${badge}</div>
     ${items.length || to ? `<div class="co-tm-m">${items.length ? `<span>${to ? coLineaT(tot, to) : coMacTxt(tot)}</span>` : ''}${to ? `<small>Objetivo: ${coObjTxt(to)}</small>` : ''}</div>` : ''}
-    ${items.length ? coMicHTML(tot, 'd' + d + t.id) : ''}
+    ${items.length ? coMicHTML(tot, 'd' + d + t.id, items) : ''}
     ${opts}
     ${rows ? itsSec + `<div class="co-its">${rows}</div>` : ''}
     <div class="co-tf">${pie}</div></div>`;
@@ -5701,15 +5727,15 @@ function coCuadrar(items, obj){ // cambia los q de items; devuelve cuántos alim
 }
 function coEdTot(){
   const o = coEd.obj, t = coTotal(o.items);
-  if (coEd.tipo === 'receta'){ const r = numES(o.rac) || 1; return `<div class="co-edtot"><div class="co-sec"><span>Total de la comida</span></div><b>Total</b> ${coMacTxt(t)}<br><b>Por ración</b> ${coMacTxt(coSum(CZ(), t, 1 / r))}${coMicHTML(t, 'ed')}</div>`; }
+  if (coEd.tipo === 'receta'){ const r = numES(o.rac) || 1; return `<div class="co-edtot"><div class="co-sec"><span>Total de la comida</span></div><b>Total</b> ${coMacTxt(t)}<br><b>Por ración</b> ${coMacTxt(coSum(CZ(), t, 1 / r))}${coMicHTML(t, 'ed', o.items)}</div>`; }
   const tm = coToma(o.toma), to = coTomaObj(tm, coEtObj());
   if (to) return `<div class="co-edtot"><div class="co-sec"><span>Total del plan</span></div><div class="co-edtot-h"><b>${coEncaja(t, to) ? `<em class="co-fit">✓ Encaja en ${esc(tm.n)}</em>` : `<em class="co-nofit">Aún no encaja en ${esc(tm.n)}</em>`}</b>${coEtapas(coEd.et)}</div>
     ${coBarras({prev:t, obj:to, modo:'toma'})}
     ${o.items.length ? `<div class="co-cua"><button type="button" class="btn" data-act="coEdCuadrar">⚖︎ Cuadrar macros</button>${coEd.antes ? '<button type="button" class="btn ghost" data-act="coEdDeshacer">Deshacer</button>' : ''}</div>
     <p class="muted small" style="margin:6px 0 0">Calcula los gramos de lo que está en «Se ajusta». Lo que no quieras que toque, ponlo en «Fijo». Después puedes retocar cualquier cantidad a mano.</p>` : ''}
-    <p class="muted small" style="margin:6px 0 0">Encaja si las kcal y la proteína están a ±10 % del reparto de la toma; hidratos y grasas pueden moverse algo más.</p>${coMicHTML(t, 'ed')}</div>`;
+    <p class="muted small" style="margin:6px 0 0">Encaja si las kcal y la proteína están a ±10 % del reparto de la toma; hidratos y grasas pueden moverse algo más.</p>${coMicHTML(t, 'ed', o.items)}</div>`;
   return `<div class="co-edtot"><div class="co-sec"><span>Total del plan</span></div><div class="co-edtot-h"><b>${coMacTxt(t)}</b>${coEtapas(coEd.et)}</div>${coBarras({prev:t, obj:coEtObj(), modo:'plan'})}
-    ${tm ? `<p class="muted small" style="margin:6px 0 0">Pon el reparto de ${esc(tm.n)} (en tu plan de macros, «Horas y reparto») para ver si este plan encaja.</p>` : ''}${coMicHTML(t, 'ed')}</div>`;
+    ${tm ? `<p class="muted small" style="margin:6px 0 0">Pon el reparto de ${esc(tm.n)} (en tu plan de macros, «Horas y reparto») para ver si este plan encaja.</p>` : ''}${coMicHTML(t, 'ed', o.items)}</div>`;
 }
 /* Fila de cantidad del editor: nombre y quitar arriba; abajo − cantidad + y sus macros. La cantidad se selecciona entera al tocarla. */
 const coPaso = it => it.k === 'r' ? .5 : (x => coDisc(x && x.u) ? 1 : (numES(it.q) || 0) < 30 ? 5 : 10)(coAli(it.id));
@@ -6289,6 +6315,8 @@ const COMIDA_ACTS = {
   coCarpetas(){ coCarpHoja(); },
   coMasTomas(){ const p = $('#coPop'); if (p) p.hidden = !p.hidden; },
   coMicMin(){ coMicMinHoja(); },
+  coMicDet(el){ coMicDetHoja(el.dataset.k, el.dataset.m); },
+  coMicCerrar(){ const p = document.getElementById('coMicPop'); if (p) p.remove(); },
   coMicMinRest(){ delete S.comida.micMin; coTocar(); coMicMinHoja(); },
   coMicMinOk(){ closeSheet(); render(); },
   coEtAbrir(el){ const p = el.parentNode.querySelector('.co-etp'); if (p) p.hidden = !p.hidden; },
