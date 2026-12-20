@@ -2917,7 +2917,9 @@ const NAV_DEFS = {
   proyectos:{l:'PROYECTOS', i:'route'},
   sala:{l:'SALA DE MANDO', i:'mando'},
 };
-const navOn = k => (S.navCfg.find(x => x.k === k) || {on:true}).on;
+/* En la app Android no está la Sala de mando (decisión del 20-12-2026): no se toca navCfg, que se sincroniza con el iPhone; solo se oculta */
+const navOn = k => !(k === 'sala' && window.PizarraAndroid) && (S.navCfg.find(x => x.k === k) || {on:true}).on;
+const navLista = () => (S.navCfg || []).filter(x => !(x.k === 'sala' && window.PizarraAndroid));
 
 /* ---------- State ---------- */
 const defaultUI = () => ({
@@ -3230,7 +3232,7 @@ window.pizarraBack = () => { // botón atrás de Android: cierra lo abierto ante
   if (!S) return false;
   if ($('#sheet').classList.contains('open')){ closeSheet(); return true; }
   if (document.body.classList.contains('nav-open')){ closeNav(); return true; }
-  const first = (S.navCfg || []).find(x => x.on && x.k !== 'proyectos');
+  const first = (S.navCfg || []).find(x => navOn(x.k) && x.k !== 'proyectos');
   if (first && S.ui.view !== first.k){ S.ui.view = first.k; render(); scrollTo(0, 0); return true; }
   return false;
 };
@@ -3341,7 +3343,7 @@ function sideHTML(){
   };
   return `
     <div class="brand"><span class="logo ax"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="axSide" gradientUnits="userSpaceOnUse" x1="14" y1="10" x2="86" y2="90"><stop offset="0" stop-color="#7CF7FF"/><stop offset=".38" stop-color="#3D8BFF"/><stop offset=".7" stop-color="#B7A6FF"/><stop offset="1" stop-color="#58E6FF"/></linearGradient></defs><path d="M22 80 L50 22 L78 80" stroke="url(#axSide)" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 9 V91" stroke="#E8FDFF" stroke-width="5" fill="none" stroke-linecap="round"/></svg></span><div><b>axis</b></div></div>
-    ${S.navCfg.filter(x => x.on).map(x => item[x.k]()).join('')}
+    ${S.navCfg.filter(x => navOn(x.k)).map(x => item[x.k]()).join('')}
     <button class="side-gear ${S.ui.view === 'ajustes' ? 'on' : ''}" data-act="go" data-v="ajustes" aria-label="Configuración" title="Configuración">${ic('gear')}</button>`;
 }
 
@@ -8983,10 +8985,10 @@ function parseWeightCSV(txt){
 function viewBarra(){
   return `<div class="sec-h"><h1>Barra</h1></div>
     <p class="muted">Elige qué apartados salen en la barra lateral y en qué orden. Lo que ocultes sigue guardado; solo deja de verse.</p>
-    <div class="ncard">${S.navCfg.map((x, i) => `<div class="navcfg ${x.on ? '' : 'off'}">
+    <div class="ncard">${navLista().map((x, i) => `<div class="navcfg ${x.on ? '' : 'off'}">
       <span class="navcfg-ic">${ic(NAV_DEFS[x.k].i)}</span><b>${NAV_DEFS[x.k].l}</b>
       <button class="icon-btn" data-act="navMove" data-k="${x.k}" data-n="-1" aria-label="Subir" ${i ? '' : 'disabled'}>${ic('up')}</button>
-      <button class="icon-btn" data-act="navMove" data-k="${x.k}" data-n="1" aria-label="Bajar" ${i < S.navCfg.length - 1 ? '' : 'disabled'}>${ic('down')}</button>
+      <button class="icon-btn" data-act="navMove" data-k="${x.k}" data-n="1" aria-label="Bajar" ${i < navLista().length - 1 ? '' : 'disabled'}>${ic('down')}</button>
       <input type="checkbox" class="switch" data-act="navToggle" data-k="${x.k}" ${x.on ? 'checked' : ''} aria-label="Mostrar ${NAV_DEFS[x.k].l}">
     </div>`).join('')}</div>
     <div class="rm-sub" style="margin-top:24px">Pestañas de Health</div>
@@ -11357,7 +11359,7 @@ function render(){
   recGenerar(); // sesiones de las tareas que se repiten
   // si el apartado abierto se ha ocultado en la barra, abre el primero visible
   if (NAV_DEFS[S.ui.view] && !navOn(S.ui.view)){
-    const f = S.navCfg.find(x => x.on && x.k !== 'proyectos');
+    const f = S.navCfg.find(x => navOn(x.k) && x.k !== 'proyectos');
     if (f) S.ui.view = f.k; else if (S.projects[0]){ S.ui.view = 'proyecto'; S.ui.projectId = S.projects[0].id; } else S.ui.view = 'ajustes';
   }
   $('#side').innerHTML = conMios(sideHTML);
@@ -12067,7 +12069,7 @@ const REC_IR = [['', 'Solo avisar'], ['plan', 'Planificar el día (Sala de mando
 const recordToca = (r, d) => !!r.on && /^\d\d:\d\d$/.test(r.h || '') && (!(r.dias || []).length || r.dias.map(Number).includes(parseISO(d).getDay()));
 let avKey = '';
 function avisosDe(){ const L = S.recordatorios; if (!Array.isArray(L) || VIS) return []; const hoy = TODAY(), hm = slHM(Date.now()), V = S.ui.recVisto || {};
-  return L.filter(r => recordToca(r, hoy) && r.h <= hm && V[r.id] !== hoy); }
+  return L.filter(r => recordToca(r, hoy) && r.h <= hm && V[r.id] !== hoy && !(window.PizarraAndroid && ['plan', 'planSem', 'sala'].includes(r.ir))); } // sin Sala de mando en Android
 function avisosBanner(){
   const l = avisosDe(); avKey = l.map(r => r.id).join(','); if (!l.length) return '';
   return `<div class="av-ban">${l.map(r => `<div class="av-it"><span class="av-i">${ic('bell')}</span><div><small>${esc(r.h)} · Recordatorio</small><b>${esc(r.t)}</b></div><div class="av-b">${r.ir && (r.ir === 'plan' || r.ir === 'planSem' ? !(S.ui.view === 'sala' && S.ui.slTab === 'plan') : r.ir !== S.ui.view) ? `<button class="btn sm" data-act="avIr" data-id="${r.id}">${r.ir === 'plan' ? 'Planificar el día' : r.ir === 'planSem' ? 'Planificar la semana' : r.ir === 'sala' ? 'Ir a la Sala de mando' : 'Abrir'}</button>` : ''}<button class="btn ghost sm" data-act="avHecho" data-id="${r.id}">Hecho</button></div></div>`).join('')}</div>`;
@@ -12898,7 +12900,7 @@ const actions = {
   /* ---- Barra lateral ---- */
   navToggle(el){
     const c = S.navCfg.find(x => x.k === el.dataset.k);
-    if (c.on && S.navCfg.filter(x => x.on).length === 1){ toast('Deja al menos un apartado visible'); render(); return; }
+    if (c.on && S.navCfg.filter(x => navOn(x.k)).length === 1){ toast('Deja al menos un apartado visible'); render(); return; }
     c.on = !c.on; render(); toast(`${NAV_DEFS[c.k].l}: ${c.on ? 'visible' : 'oculto'}`);
   },
   navMove(el){
