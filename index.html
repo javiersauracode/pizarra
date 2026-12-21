@@ -4840,7 +4840,7 @@ function pacBarraHTML(){
   const ed = PAC ? (() => { const p = l.find(x => x.id === PAC.id) || {};
     return `<div class="pac-ed"><p style="margin:0"><b>Editando la nutrición de ${esc(PAC.nombre)}</b> · copia del ${fch(p.de || p.importada)}. ${n ? `<b>${n} cambio${n === 1 ? '' : 's'} sin enviar</b>` : 'Sin cambios sin enviar.'}</p>
       <p class="muted small" style="margin:6px 0 0">Alimentos y recetas son comunes a los dos. Diario, tomas, almacén, planes y plan de macros son suyos y no cambian los tuyos. Sus cambios llegan a su Axis cuando lo abre.</p>
-      <div class="row-btns" style="margin-top:8px"><button class="btn sm" data-act="pacEnviar" ${n ? '' : 'disabled'}>Enviar a su buzón</button>${p.ultimo ? '<button class="btn ghost sm" data-act="pacReenviar">Reenviar el último</button>' : ''}<button class="btn ghost sm" data-act="pacImportar" data-id="${esc(PAC.id)}">Actualizar copia</button><button class="btn ghost sm danger" data-act="pacQuitar" data-id="${esc(PAC.id)}">Quitar</button></div></div>`; })() : '';
+      <div class="row-btns" style="margin-top:8px"><button class="btn sm" data-act="pacEnviar" ${n ? '' : 'disabled'}>Enviar a su buzón</button>${p.ultimo ? '<button class="btn ghost sm" data-act="pacReenviar">Reenviar el último</button><button class="btn ghost sm" data-act="pacGuardarArchivo">Guardar el archivo</button>' : ''}<button class="btn ghost sm" data-act="pacImportar" data-id="${esc(PAC.id)}">Actualizar copia</button><button class="btn ghost sm danger" data-act="pacQuitar" data-id="${esc(PAC.id)}">Quitar</button></div></div>`; })() : '';
   return `<div class="pac-bar"><div class="pills vis-pills" style="padding:0 0 4px">
       <button class="pill ${PAC ? '' : 'on'}" data-act="pacVer" data-id="">Yo</button>
       ${l.map(p => `<button class="pill ${PAC && PAC.id === p.id ? 'on' : ''}" data-act="pacVer" data-id="${esc(p.id)}">${esc(p.nombre)}</button>`).join('')}
@@ -11425,7 +11425,8 @@ function poFin(e, cancelado){
 document.addEventListener('pointerup', e => poFin(e, false));
 document.addEventListener('pointercancel', e => poFin(e, true));
 let pacTarget = '';
-async function pacEnviarPaquete(reenviar){
+function pacDescargar(f){ const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000); }
+async function pacEnviarPaquete(reenviar, descargar){
   if (!PAC) return;
   pacEspejo();
   const l = pacList(), p = l.find(x => x.id === PAC.id); if (!p) return;
@@ -11441,8 +11442,9 @@ async function pacEnviarPaquete(reenviar){
   }
   const texto = JSON.stringify(sobre), nombre = 'nutricion-' + sobre.iid + '.json', f = new File([texto], nombre, {type:'application/json'});
   try {
-    if (navigator.canShare && navigator.canShare({files:[f]})) await navigator.share({files:[f], title:'Nutrición para ' + p.nombre});
-    else { const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = nombre; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000); }
+    // solo el archivo, sin título ni texto: iOS convertiría el título en un segundo archivo «texto.txt»
+    if (!descargar && navigator.canShare && navigator.canShare({files:[f]})) await navigator.share({files:[f]});
+    else pacDescargar(f);
   } catch (e) { if (e && e.name === 'AbortError'){ toast('Envío cancelado: los cambios siguen pendientes'); return; } toast('No se pudo abrir el menú de compartir'); return; }
   if (!reenviar){ p.ultimo = {texto, at:Date.now()}; p.base = {comida:pacClon(S.comida), macros:pacClon(S.health.macros || [])}; pacStore(l); }
   render(); toast('Paquete listo: guárdalo en la carpeta «buzon» de ' + p.nombre + ' en Nextcloud');
@@ -13304,6 +13306,7 @@ Object.assign(actions, {
     if (PAC && PAC.id === id) pacSalir(); pacStore(l.filter(x => x.id !== id)); render(); toast('Copia quitada'); },
   async pacEnviar(){ await pacEnviarPaquete(false); },
   async pacReenviar(){ await pacEnviarPaquete(true); },
+  async pacGuardarArchivo(){ await pacEnviarPaquete(true, true); },
   visorQuitar(el){
     const id = el.dataset.id, p = visList().find(x => x.id === id);
     if (!p || !confirm(`¿Quitar el visor de ${p.nombre}? Solo se borra de este dispositivo.`)) return;
