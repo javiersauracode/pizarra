@@ -2195,7 +2195,7 @@ body.kb-on .co-pk-ay{display:none}
 .co-mclk{cursor:pointer;-webkit-tap-highlight-color:transparent} .co-mrow.co-mclk:active,.co-mi.co-mclk:active{opacity:.6}
 .co-pp{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:18px} .co-pp-bg{position:absolute;inset:0;background:rgba(0,0,0,.5)}
 .co-pp-c{position:relative;width:100%;max-width:380px;max-height:70dvh;overflow-y:auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px 12px;box-shadow:0 12px 40px rgba(0,0,0,.4)} .co-pp-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px} .co-pp-h b{font-size:16px} .co-pp .co-mrow{grid-template-columns:minmax(0,1.6fr) minmax(0,.5fr) auto}
-.pac-bar{margin:0 0 10px} .pac-ed{margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--surface2);border:1px solid var(--line);font-size:13px}
+.pac-bar{margin:0 0 10px} .vis-pills .pill.otro.on{background:#F59E0B;border-color:#F59E0B;color:#171103;font-weight:700} .pac-bar .pac-ed{border-left:4px solid #F59E0B} .pac-ed{margin-top:8px;padding:10px 12px;border-radius:12px;background:var(--surface2);border:1px solid var(--line);font-size:13px}
 .co-mrow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;align-items:center;gap:8px;padding:3px 0;font-size:12.5px}
 .co-mrow>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text)} .co-mrow b{font-weight:700;font-variant-numeric:tabular-nums;color:var(--text)} .co-mrow b small{font-weight:500;color:var(--muted);font-size:11px}
 .co-mbar{height:7px;border-radius:4px;background:var(--surface);overflow:hidden;border:1px solid var(--line)} .co-mbar em{display:block;height:100%;border-radius:3px;background:var(--brand)} .co-mbar em.ok{background:var(--ok,#3FBF7F)} .co-mbar em.mid{background:#F2A93B} .co-mbar em.bajo{background:#E5675B}
@@ -3115,7 +3115,13 @@ let PAC = null, COM_MINE = null, H_MINE = null, PAC_ENT = null;
 const pacList = () => { try { return JSON.parse(lsGet(PAC_KEY) || '[]'); } catch (e) { return []; } };
 const pacStore = l => { try { localStorage.setItem(PAC_KEY, JSON.stringify(l)); return true; } catch (e) { toast('No cabe más en este iPhone: quita a alguien o libera espacio'); return false; } };
 const pacClon = x => JSON.parse(JSON.stringify(x == null ? null : x));
-function pacGuardar(){ if (!PAC) return; const l = pacList(), p = l.find(x => x.id === PAC.id); if (p){ p.comida = pacClon(S.comida); p.macros = pacClon(S.health.macros || []); pacStore(l); } }
+function pacGuardar(){ if (!PAC) return; const l = pacList(), p = l.find(x => x.id === PAC.id); if (p){ p.comida = pacClon(S.comida); p.macros = pacClon(S.health.macros || []); if (p.completo) p.health = pacClon(S.health); pacStore(l); } }
+/* Su Health con la misma forma que usa la app (para que abrir una pestaña no cuente como cambio) */
+function pacSalud(health, macros){
+  const E = ensureDefaults({health:Object.assign(pacClon(health || {}), {macros:pacClon(macros || (health || {}).macros || [])}), device:{id:'paciente'}});
+  const mio = S.health; S.health = E.health; try { FZ(); } finally { S.health = mio; }
+  return E.health;
+}
 function pacBiblioteca(mine, hers){ // biblioteca común: alimentos y recetas
   ['alimentos', 'recetas'].forEach(k => { const M = mine[k] = mine[k] || [], H = hers[k] = hers[k] || [];
     M.slice().forEach(x => { const i = H.findIndex(y => y.id === x.id);
@@ -3134,18 +3140,26 @@ function pacEspejo(){ // lo que se ha creado o cambiado de alimentos y recetas m
 }
 function pacEntrar(id){
   if (PAC && PAC.id === id) return;
+  const pest = S.health.tab, sub = S.health.mtSub;
   if (VIS) visorSalir(); if (PAC) pacSalir();
   const p = pacList().find(x => x.id === id); if (!p) return;
-  const E = ensureDefaults({comida:pacClon(p.comida), health:{macros:pacClon(p.macros || [])}, device:{id:'paciente'}});
+  const E = ensureDefaults({comida:pacClon(p.comida), health:{}, device:{id:'paciente'}});
   pacBiblioteca(S.comida, E.comida); S.comida.v = (S.comida.v || 0) + 1; saveReal(); // lo suyo nuevo ya es tuyo
-  COM_MINE = S.comida; H_MINE = S.health; S.comida = E.comida; S.health = E.health;
-  PAC = {id:p.id, nombre:p.nombre}; PAC_ENT = pacSnap(); pacGuardar();
+  COM_MINE = S.comida; H_MINE = S.health;
+  const H = pacSalud(p.completo ? p.health : {}, p.macros); H.tab = p.completo ? pest || H.tab : 'nutricion';
+  S.comida = E.comida; S.health = H;
+  PAC = {id:p.id, nombre:p.nombre, completo:!!p.completo}; PAC_ENT = pacSnap(); pacGuardar();
 }
 function pacSalir(){
   if (!PAC) return;
   pacEspejo(); pacGuardar(); S.comida = COM_MINE; S.health = H_MINE; COM_MINE = H_MINE = PAC_ENT = null; PAC = null; saveReal();
 }
-function pacPendiente(){ const p = PAC && pacList().find(x => x.id === PAC.id); return p && p.base ? coDiffCom({...p.base.comida, macros:p.base.macros}, {...S.comida, macros:S.health.macros || []}) : {}; }
+function pacDiff(p, comida, health, macros){
+  const d = coDiffCom({...p.base.comida, macros:p.base.macros}, {...comida, macros:macros || []});
+  if (p.completo && p.base.health){ const h = hDiff(p.base.health, health || {}); if (Object.keys(h).length) d.health = h; }
+  return d;
+}
+function pacPendiente(){ const p = PAC && pacList().find(x => x.id === PAC.id); return p && p.base ? pacDiff(p, S.comida, S.health, S.health.macros) : {}; }
 function save(){
   if (PAC){ const c = S.comida, h = S.health; S.comida = COM_MINE; S.health = H_MINE; try { saveReal(); } finally { S.comida = c; S.health = h; } pacGuardar(); return; }
   if (VIS){ conMios(saveReal); const l = visList(), p = l.find(x => x.id === VIS.id); if (p){ p.health = S.health; visStore(l); } return; }
@@ -3325,10 +3339,39 @@ function coDiffCom(a, b){ // cambios para llegar de a a b (objetos de comida + m
   });
   return d;
 }
-const pacCuenta = d => Object.keys(d || {}).reduce((n, k) => { const o = d[k] || {}; return n + (o.map ? Object.keys(o.map.set || {}).length + (o.map.del || []).length : 'all' in o ? 1 : (o.set || []).length + (o.del || []).length); }, 0);
+/* Health completo (21-12-2026): pesadas (por fecha y hora), pasos y nutrición diaria (por día), medidas y fuerza (por id), para no pisar lo que la otra persona apunte entretanto. Los ajustes de la vista no viajan. */
+const H_SKIP = new Set(['macros', 'tab', 'range', 'mode', 'from', 'to', 'stepsRange', 'stepsFrom', 'stepsTo', 'nutriRange', 'nutriFrom', 'nutriTo', 'syncAt', 'semanaVista', 'activo']);
+const esMapa = v => v && typeof v === 'object' && !Array.isArray(v);
+function hDiff(a, b){
+  const d = {};
+  new Set([...Object.keys(a || {}), ...Object.keys(b || {})]).forEach(k => {
+    if (H_SKIP.has(k)) return;
+    const x = (a || {})[k], y = (b || {})[k];
+    if (pcanon(x) === pcanon(y)) return;
+    if (esMapa(x) && esMapa(y)){ const o = hDiff(x, y); if (Object.keys(o).length) d[k] = {obj:o}; return; }
+    if (Array.isArray(x) && Array.isArray(y)){ const by = ['id', 't', 'd'].find(c => [x, y].every(L => L.every(e => e && typeof e === 'object' && e[c]) && new Set(L.map(e => e[c])).size === L.length));
+      if (by){ const m = new Map(x.map(e => [e[by], pcanon(e)])), ids = new Set(y.map(e => e[by]));
+        d[k] = {by, set:pacClon(y.filter(e => m.get(e[by]) !== pcanon(e))), del:x.filter(e => !ids.has(e[by])).map(e => e[by])}; return; } }
+    d[k] = {all:pacClon(y)};
+  });
+  return d;
+}
+function hAplicar(H, d){
+  Object.keys(d || {}).forEach(k => { const o = d[k]; if (!o || H_SKIP.has(k)) return;
+    if (o.obj){ if (!esMapa(H[k])) H[k] = {}; hAplicar(H[k], o.obj); return; }
+    if ('all' in o){ H[k] = o.all; return; }
+    const L = Array.isArray(H[k]) ? H[k] : (H[k] = []), by = o.by || 'id', fuera = new Set(o.del || []);
+    (o.set || []).forEach(x => { const i = L.findIndex(y => y && y[by] === x[by]); if (i >= 0) L[i] = x; else L.push(x); });
+    for (let i = L.length - 1; i >= 0; i--) if (L[i] && fuera.has(L[i][by])) L.splice(i, 1);
+    if (by !== 'id') L.sort((p, q) => String(p[by]).localeCompare(String(q[by])));
+  });
+}
+const hCuenta = d => Object.values(d || {}).reduce((n, o) => n + (o.obj ? hCuenta(o.obj) : 'all' in o ? 1 : (o.set || []).length + (o.del || []).length), 0);
+const pacCuenta = d => Object.keys(d || {}).reduce((n, k) => { const o = d[k] || {}; if (k === 'health') return n + hCuenta(o); return n + (o.map ? Object.keys(o.map.set || {}).length + (o.map.del || []).length : 'all' in o ? 1 : (o.set || []).length + (o.del || []).length); }, 0);
 function coAplicarEn(C, d, H){ // aplica un paquete sobre un objeto de comida (y sus macros en H); devuelve un texto con lo que cambió
   const res = [], rot = (k, n) => `${n} ${(PAC_ROT[k] || [k, k])[n === 1 ? 0 : 1]}`;
   Object.keys(d || {}).forEach(k => { const o = d[k]; if (!o || PAC_SKIP.has(k)) return;
+    if (k === 'health'){ hAplicar(H, o); const n = hCuenta(o); if (n) res.push(n + (n === 1 ? ' dato' : ' datos') + ' de Health'); return; }
     if (k === 'etCarp' && !o.map && !o.all && !o.set && !o.del){ Object.assign(C.etCarp = C.etCarp || {}, o); res.push('carpetas por etapa'); return; } // formato del paquete del PC
     if (o.map){ const M = C[k] && typeof C[k] === 'object' && !Array.isArray(C[k]) ? C[k] : (C[k] = {}); let n = 0;
       Object.keys(o.map.set || {}).forEach(q => { M[q] = o.map.set[q]; n++; }); (o.map.del || []).forEach(q => { if (q in M){ delete M[q]; n++; } }); if (n) res.push(rot(k, n)); return; }
@@ -3343,7 +3386,7 @@ function coAplicarPaquete(it){
   coCongelar();
   const r = coAplicarEn(S.comida, it.data || {}, S.health);
   coTocar();
-  return `${it.de || 'Tu administrador'} ha actualizado tu nutrición: ${r || 'sin cambios'}`;
+  return `${it.de || 'Tu administrador'} ha actualizado tus datos: ${r || 'sin cambios'}`;
 }
 
 /* ---------- Helpers ---------- */
@@ -4135,20 +4178,12 @@ function viewHealth(){
   const tabs = healthTabs();
   if (!tabs.some(([k]) => k === S.health.tab)) S.health.tab = tabs[0][0];
   const t = S.health.tab;
-  const vl = NC ? [] : visList();
-  const who = NC ? '' : `<div class="pills vis-pills" style="padding-top:4px;padding-bottom:0">
-      <button class="pill ${VIS ? '' : 'on'}" data-act="visorVer" data-id="">Yo</button>
-      ${vl.map(p => `<button class="pill ${VIS && VIS.id === p.id ? 'on' : ''}" data-act="visorVer" data-id="${esc(p.id)}">${esc(p.nombre)}</button>`).join('')}
-      <button class="pill" data-act="visorImportar" data-id="">${ic('plus')} Ver a otra persona</button></div>
-    ${VIS ? (() => { const p = vl.find(x => x.id === VIS.id) || VIS, u = visLastDate(S.health);
-      return `<div class="note on vis-note" style="margin:10px 0 4px"><b>Viendo el Health de ${esc(p.nombre)} · solo lectura</b>
-        Copia importada: ${fmtShort((p.importada || '').slice(0, 10) || TODAY())}${u ? ` · último dato: ${fmtShort(u)}` : ''}. Su app la sube sola a Nextcloud: para ver lo último, pulsa «Actualizar copia» y elige <b>metricas.json</b> en su carpeta compartida.
-        <div class="row-btns" style="margin-top:10px"><button class="btn ghost sm" data-act="visorImportar" data-id="${esc(p.id)}">Actualizar copia</button><button class="btn ghost sm danger" data-act="visorQuitar" data-id="${esc(p.id)}">Quitar</button></div></div>`; })() : ''}`;
+  const who = quienHTML();
   // Arriba a la derecha, en cada pestaña con datos que llegan de fuera: «Pegar» (lee el portapapeles y lo importa
   // directamente) y el botón de importar (despliega la hoja para elegir un archivo o pegar el texto a mano)
   const imp = VIS || (t === 'metricas' && S.ui.mtVista === 'fotos') ? null : {metricas:['healthPaste', 'healthImport', 'pesadas'], pasos:['stepsPaste', 'stepsImport', 'pasos'], nutricion:['nutriPaste', 'nutriImport', 'nutrición'], fuerza:['fuerzaPaste', 'fuerzaImport', 'entrenos']}[t];
   const fotos = t === 'metricas' && S.ui.mtVista === 'fotos';
-  const acts = fotos ? (VIS ? '' : `<label class="btn ghost sm">${ic('upload')}<span class="tb-t">Importar</span><input type="file" class="ft-bulk" accept="image/*" multiple hidden></label><button class="btn sm hl-paste" data-act="ftNuevoDia">${ic('camera')} Nuevo día</button>`)
+  const acts = fotos ? (VIS || PAC ? '' : `<label class="btn ghost sm">${ic('upload')}<span class="tb-t">Importar</span><input type="file" class="ft-bulk" accept="image/*" multiple hidden></label><button class="btn sm hl-paste" data-act="ftNuevoDia">${ic('camera')} Nuevo día</button>`)
     : ((t === 'metricas' || t === 'pasos') && !VIS ? `<button class="btn ghost sm" data-act="${t === 'pasos' ? 'stepsGoal' : 'healthGoal'}" aria-label="Objetivo">${ic('flag')}<span class="tb-t">Objetivo</span></button>` : '')
     + (imp ? `<button class="icon-btn hl-hbtn" data-act="${imp[1]}" aria-label="Añadir o importar ${imp[2]}" title="Añadir a mano o importar">${ic('upload')}</button>
       <button class="btn sm hl-paste" data-act="${imp[0]}" aria-label="Pegar ${imp[2]} del portapapeles">${ic('paste')} Pegar</button>` : '');
@@ -4193,7 +4228,7 @@ function ftDelta(A, B){
 }
 const ftCap = (f, l) => { const w = ftPeso(f.d); return `<figcaption><small>${l}</small><b>${ftFecha(f.d)}</b><span>${w ? fmtKg(w.kg) + (w.fat ? ' · ' + String(w.fat).replace('.', ',') + ' %' : '') : 'sin pesada cerca'}</span></figcaption>`; };
 function viewFotos(){
-  if (VIS) return `<div class="empty" style="margin-top:14px"><b>Fotos solo en tu móvil</b>Las fotos de progreso no van en la copia de otra persona.</div>`;
+  if (VIS || PAC) return `<div class="empty" style="margin-top:14px"><b>Fotos solo en su móvil</b>Las fotos de progreso no van en la copia de otra persona.</div>`;
   const all = ftL(), {pose, A, B} = ftPar(), modo = S.ui.ftModo === 'desliza' ? 'desliza' : 'lado';
   setTimeout(ftPintar);
   if (!all.length) return `<div class="ft-hero"><div class="ft-hero-i">${ic('camera')}</div><b>Tu progreso, en fotos</b>
@@ -4833,22 +4868,29 @@ function viewAlmacen(){
 document.addEventListener('input', e => { const el = e.target; if (!el.dataset || !el.dataset.al) return; const C = S.comida, st = C.stock = C.stock || {}, v = numES(el.value) || 0; if (v > 0) st[el.dataset.al] = v; else delete st[el.dataset.al]; coTocar(); });
 document.addEventListener('change', e => { const el = e.target; if (el.dataset && el.dataset.al) render(); });
 document.addEventListener('input', e => { if (e.target.id === 'coPkC' && e.target.value){ coPrSel = 0; document.querySelectorAll('.co-pkl .co-fj.on').forEach(x => x.classList.remove('on')); } });
-function pacBarraHTML(){
-  if (NC || VIS) return '';
-  const l = pacList(), fch = t => t ? new Date(t).toLocaleDateString('es-ES', {day:'numeric', month:'short'}) : '';
-  const n = PAC ? pacCuenta(pacPendiente()) : 0;
-  const ed = PAC ? (() => { const p = l.find(x => x.id === PAC.id) || {};
-    return `<div class="pac-ed"><p style="margin:0"><b>Editando la nutrición de ${esc(PAC.nombre)}</b> · copia del ${fch(p.de || p.importada)}. ${n ? `<b>${n} cambio${n === 1 ? '' : 's'} sin enviar</b>` : 'Sin cambios sin enviar.'}</p>
-      <p class="muted small" style="margin:6px 0 0">Alimentos y recetas son comunes a los dos. Diario, tomas, almacén, planes y plan de macros son suyos y no cambian los tuyos. Sus cambios llegan a su Axis cuando lo abre.</p>
-      <div class="row-btns" style="margin-top:8px"><button class="btn sm" data-act="pacEnviar" ${n ? '' : 'disabled'}>Enviar a su buzón</button>${p.ultimo ? '<button class="btn ghost sm" data-act="pacReenviar">Reenviar el último</button><button class="btn ghost sm" data-act="pacGuardarArchivo">Guardar el archivo</button>' : ''}<button class="btn ghost sm" data-act="pacImportar" data-id="${esc(PAC.id)}">Actualizar copia</button><button class="btn ghost sm danger" data-act="pacQuitar" data-id="${esc(PAC.id)}">Quitar</button></div></div>`; })() : '';
-  return `<div class="pac-bar"><div class="pills vis-pills" style="padding:0 0 4px">
-      <button class="pill ${PAC ? '' : 'on'}" data-act="pacVer" data-id="">Yo</button>
-      ${l.map(p => `<button class="pill ${PAC && PAC.id === p.id ? 'on' : ''}" data-act="pacVer" data-id="${esc(p.id)}">${esc(p.nombre)}</button>`).join('')}
-      <button class="pill" data-act="pacImportar" data-id="">${ic('plus')} Nutrición de otra persona</button></div>${ed}</div>`;
+/* Arriba de Health: de quién son los datos que ves. «Yo» en azul; el perfil de otra persona en naranja, con una franja debajo. */
+function quienHTML(){
+  if (NC) return '';
+  const P = pacList(), V = visList().filter(v => !P.some(p => p.nombre === v.nombre));
+  const fch = t => t ? new Date(t).toLocaleDateString('es-ES', {day:'numeric', month:'short'}) : '';
+  const chip = (act, id, n, on) => `<button class="pill otro ${on ? 'on' : ''}" data-act="${act}" data-id="${esc(id)}">${esc(n)}</button>`;
+  let nota = '';
+  if (PAC){ const p = P.find(x => x.id === PAC.id) || {}, n = pacCuenta(pacPendiente());
+    nota = `<div class="pac-ed"><p style="margin:0"><b>Perfil de ${esc(PAC.nombre)}</b> · copia del ${fch(p.de || p.importada)} · ${n ? `<b>${n} cambio${n === 1 ? '' : 's'} sin enviar</b>` : 'sin cambios pendientes'}</p>
+      ${PAC.completo ? '' : '<p class="muted small" style="margin:6px 0 0">Solo te deja editar su nutrición. Para ver y editar lo demás tiene que marcar «Mi Health editable» en sus ajustes y después tú «Actualizar copia».</p>'}
+      <div class="row-btns" style="margin-top:8px"><button class="btn sm" data-act="pacEnviar" ${n ? '' : 'disabled'}>Enviar a su buzón</button>${p.ultimo ? '<button class="btn ghost sm" data-act="pacReenviar">Reenviar</button><button class="btn ghost sm" data-act="pacGuardarArchivo">Guardar archivo</button>' : ''}<button class="btn ghost sm" data-act="pacImportar" data-id="${esc(PAC.id)}">Actualizar copia</button><button class="btn ghost sm danger" data-act="pacQuitar" data-id="${esc(PAC.id)}">Quitar</button></div></div>`;
+  } else if (VIS){ const p = V.find(x => x.id === VIS.id) || VIS, u = visLastDate(S.health);
+    nota = `<div class="pac-ed"><p style="margin:0"><b>Perfil de ${esc(p.nombre)}</b> · solo lectura · importado el ${fmtShort((p.importada || '').slice(0, 10) || TODAY())}${u ? ` · último dato: ${fmtShort(u)}` : ''}</p>
+      <div class="row-btns" style="margin-top:8px"><button class="btn ghost sm" data-act="visorImportar" data-id="${esc(p.id)}">Actualizar copia</button><button class="btn ghost sm danger" data-act="visorQuitar" data-id="${esc(p.id)}">Quitar</button></div></div>`;
+  }
+  return `<div class="pac-bar"><div class="pills vis-pills" style="padding:4px 0 0">
+      <button class="pill ${PAC || VIS ? '' : 'on'}" data-act="pacVer" data-id="">Yo</button>
+      ${P.map(p => chip('pacVer', p.id, p.nombre, PAC && PAC.id === p.id)).join('')}${V.map(v => chip('visorVer', v.id, v.nombre, VIS && VIS.id === v.id)).join('')}
+      <button class="pill" data-act="pacImportar" data-id="">${ic('plus')} Añadir persona</button></div>${nota}</div>`;
 }
 function viewNutricion(){
   // Subpestañas: Resumen (gráfica y etapas), Diario (lo comido y lo planificado de cada día) y Planes. En el visor, solo Resumen
-  const pb = pacBarraHTML(), sub = VIS ? 'resumen' : S.ui.nuSub || 'resumen';
+  const pb = '', sub = VIS ? 'resumen' : S.ui.nuSub || 'resumen';
   const seg = VIS ? '' : `<div class="seg hl-seg co-seg" role="tablist">${[['resumen', 'Resumen'], ['diario', 'Diario'], ['planes', 'Biblioteca'], ['almacen', 'Almacén']].map(([k, l]) => `<button class="${sub === k ? 'on' : ''} ${k === 'planes' || k === 'almacen' ? 'ico' : ''}" data-act="nuSub" data-v="${k}" role="tab" aria-label="${l}">${k === 'planes' ? HL_TAB_IC.planes + `<span>${l}</span>` : k === 'almacen' ? HL_TAB_IC.almacen + `<span>${l}</span>` : l}</button>`).join('')}</div>`;
   if (sub === 'diario') return pb + seg + viewDiario();
   if (sub === 'planes') return pb + seg + viewPlanes();
@@ -9194,7 +9236,7 @@ function viewHojas(){
     }).join('') || empty('Aún no hay hojas guardadas', 'Crea una nueva o importa la que te pase Claude.')}</div>`;
 }
 /* Cuenta de Nextcloud (app Android): estado de la sincronización y qué compartes con tu administrador */
-const SHARE_OPTS = [['peso', 'Health completo (peso, pasos, macros y ajustes)'], ['macros', 'Macros'], ['habitos', 'Hábitos'], ['proyectos', 'Avance de proyectos'], ['nutricion', 'Nutrición editable: toda tu nutrición (alimentos, recetas, planes, tomas, diario y almacén) y tu plan de macros; esa persona puede cambiarlos y mandártelos']];
+const SHARE_OPTS = [['peso', 'Health completo (peso, pasos, macros y ajustes)'], ['macros', 'Macros'], ['habitos', 'Hábitos'], ['proyectos', 'Avance de proyectos'], ['editable', 'Mi Health editable: métricas, nutrición, fuerza y pasos. Esa persona puede ver y cambiar todo']];
 let shareBusy = false, compartidos = null, copiasNc = null;
 const fechaHora = t => new Date(t).toLocaleString('es-ES', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'});
 function syncLinea(){
@@ -11437,6 +11479,13 @@ function pacPartes(sobre, max = 9000){
     } else if (o.set || o.del){
       (o.set || []).forEach(x => pon(x, D => { (D[k] = D[k] || {set:[], del:[]}).set.push(x); }));
       (o.del || []).forEach(x => pon(x, D => { (D[k] = D[k] || {set:[], del:[]}).del.push(x); }));
+    } else if (k === 'health'){
+      const bajar = (ops, ruta) => Object.keys(ops).forEach(h => { const q = ops[h], sitio = D => { let M = D.health = D.health || {}; ruta.forEach(r => { M = (M[r] = M[r] || {obj:{}}).obj; }); return M; };
+        if (q.obj) return bajar(q.obj, ruta.concat(h));
+        if ('all' in q) return pon(q, D => { sitio(D)[h] = q; });
+        const en = D => { const M = sitio(D); return M[h] = M[h] || {by:q.by, set:[], del:[]}; };
+        (q.set || []).forEach(x => pon(x, D => { en(D).set.push(x); })); (q.del || []).forEach(x => pon(x, D => { en(D).del.push(x); })); });
+      bajar(o, []);
     } else pon(o, D => { D[k] = o; }); });
   cerrar();
   return partes.map((data, i) => Object.assign({}, sobre, {iid:sobre.iid + (partes.length > 1 ? '-' + (i + 1) : ''), at:sobre.at + i, data}));
@@ -11449,7 +11498,7 @@ async function pacEnviarPaquete(reenviar, descargar){
   let sobre = null;
   if (reenviar && p.ultimo) sobre = JSON.parse(p.ultimo.texto);
   else {
-    const d = coDiffCom({...p.base.comida, macros:p.base.macros}, {...S.comida, macros:S.health.macros || []});
+    const d = pacPendiente();
     if (!pacCuenta(d)){ toast('No hay cambios que enviar'); return; }
     let de = lsGet('pizarra.pacNombre') || '';
     if (!de){ de = (prompt('¿Cómo quieres que te vea ' + p.nombre + '? (tu nombre)', 'Tu nutricionista') || '').trim() || 'Tu nutricionista'; try { localStorage.setItem('pizarra.pacNombre', de); } catch (e) {} }
@@ -11462,36 +11511,42 @@ async function pacEnviarPaquete(reenviar, descargar){
     if (!descargar && navigator.canShare && navigator.canShare({files})) await navigator.share({files});
     else files.forEach(pacDescargar);
   } catch (e) { if (e && e.name === 'AbortError'){ toast('Envío cancelado: los cambios siguen pendientes'); return; } toast('No se pudo abrir el menú de compartir'); return; }
-  if (!reenviar){ p.ultimo = {texto, at:Date.now()}; p.base = {comida:pacClon(S.comida), macros:pacClon(S.health.macros || [])}; pacStore(l); }
+  if (!reenviar){ p.ultimo = {texto, at:Date.now()}; p.base = {comida:pacClon(S.comida), macros:pacClon(S.health.macros || []), ...(p.completo ? {health:pacClon(S.health)} : {})}; pacStore(l); }
   render(); toast((files.length > 1 ? files.length + ' archivos listos: guárdalos todos' : 'Paquete listo: guárdalo') + ' en la carpeta «buzon» de ' + p.nombre + ' en Nextcloud');
+}
+function pacCargar(o){
+  const nombre = String(o.de || '').trim() || 'Persona', id = 'p-' + nombre.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  if (pacTarget && pacTarget !== id && !confirm('Este archivo es de «' + nombre + '», no de la persona que estás actualizando. ¿Seguir?')) return;
+  if (PAC && PAC.id === id){ pacEspejo(); pacGuardar(); }
+  const completo = !!o.health;
+  const E = ensureDefaults({comida:pacClon(o.comida), health:{}, device:{id:'paciente'}});
+  const H = pacSalud(o.health, o.macros);
+  const l = pacList(), ex = l.find(x => x.id === id);
+  const nueva = {comida:E.comida, macros:H.macros || [], ...(completo ? {health:H} : {})};
+  let aviso = 'Perfil de ' + nombre + (ex ? ' actualizado' : ' añadido');
+  if (ex){ // lo que ya habías cambiado y no enviado se vuelve a poner sobre la copia nueva
+    const pend = pacDiff(ex, ex.comida, ex.health, ex.macros);
+    const C2 = pacClon(nueva.comida), H2 = completo ? pacClon(nueva.health) : {}; H2.macros = pacClon(nueva.macros);
+    if (pacCuenta(pend)){ coAplicarEn(C2, pend, H2); aviso += '; tus ' + pacCuenta(pend) + ' cambios sin enviar se mantienen'; }
+    Object.assign(ex, {completo, comida:C2, macros:H2.macros, health:completo ? H2 : undefined, base:pacClon(nueva), de:o.actualizado || Date.now(), importada:Date.now()});
+  } else l.push({id, nombre, completo, ...pacClon(nueva), base:pacClon(nueva), de:o.actualizado || Date.now(), importada:Date.now()});
+  if (!pacStore(l)) return;
+  if (PAC) pacSalir();
+  pacEntrar(id); S.ui.view = 'health'; render(); scrollTo(0, 0); toast(aviso);
 }
 $('#pacFile').addEventListener('change', e => {
   const file = e.target.files[0]; if (!file) return;
   const r = new FileReader();
   r.onload = () => {
-    try {
-      const o = JSON.parse(r.result);
-      if (!o || o.axis !== 'nutricion' || !o.comida) throw new Error('formato');
-      const nombre = String(o.de || '').trim() || 'Persona', id = 'p-' + nombre.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-      if (pacTarget && pacTarget !== id && !confirm('Este archivo es de «' + nombre + '», no de la persona que estás actualizando. ¿Seguir?')) return;
-      if (PAC && PAC.id === id){ pacEspejo(); pacGuardar(); }
-      const E = ensureDefaults({comida:pacClon(o.comida), health:{macros:pacClon(o.macros || [])}, device:{id:'paciente'}});
-      const l = pacList(), ex = l.find(x => x.id === id), nueva = {comida:E.comida, macros:E.health.macros || []};
-      let aviso = 'Copia de ' + nombre + ' importada';
-      if (ex){ // lo que ya habías cambiado y no enviado se vuelve a poner sobre la copia nueva
-        const pend = coDiffCom({...ex.base.comida, macros:ex.base.macros}, {...ex.comida, macros:ex.macros || []});
-        const base = pacClon(nueva), C2 = pacClon(nueva.comida), H2 = {macros:pacClon(nueva.macros)};
-        if (pacCuenta(pend)){ coAplicarEn(C2, pend, H2); aviso += '; tus ' + pacCuenta(pend) + ' cambios sin enviar se mantienen'; }
-        ex.comida = C2; ex.macros = H2.macros; ex.base = {comida:base.comida, macros:base.macros}; ex.de = o.actualizado || Date.now(); ex.importada = Date.now();
-      } else l.push({id, nombre, comida:nueva.comida, macros:nueva.macros, base:pacClon(nueva), de:o.actualizado || Date.now(), importada:Date.now()});
-      if (!pacStore(l)) return;
-      if (PAC) pacSalir();
-      pacEntrar(id); render(); scrollTo(0, 0); toast(aviso);
-    } catch (err) { toast('Ese archivo no es una copia de nutrición (nutricion.json de la carpeta compartida)'); }
     e.target.value = '';
+    let o; try { o = JSON.parse(r.result); } catch (err) { o = null; }
+    if (o && o.axis === 'nutricion' && o.comida) return pacCargar(o);
+    if (o && o.health){ visTarget = ''; return visorCargar(o); }   // metricas.json: solo lectura
+    alert('Ese archivo no es de un perfil de Axis. Elige nutricion.json (editable) o metricas.json (solo ver) de su carpeta compartida.');
   };
   r.readAsText(file);
 });
+
 /* ---------- Render ---------- */
 /* Animación de entrada solo al cambiar de pantalla, proyecto o pestaña (no al marcar cosas) */
 let enterKey = '', enterTimer;
@@ -13222,7 +13277,7 @@ document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]');
   if (!el) return;
   const fn = actions[el.dataset.act];
-  if (fn && PAC && ['exportData', 'importData', 'resetData'].includes(el.dataset.act)){ e.preventDefault(); e.stopPropagation(); toast('Estás editando la nutrición de otra persona: vuelve a «Yo» primero'); return; }
+  if (fn && PAC && ['exportData', 'importData', 'resetData', 'healthAndroid', 'healthHistory', 'sparkyForm', 'sparkySync', 'sparkyOff', 'fzEmpezar', 'fzIniciar'].includes(el.dataset.act)){ e.preventDefault(); e.stopPropagation(); toast('Estás en el perfil de otra persona: vuelve a «Yo» primero'); return; }
   if (fn && VIS && VIS_RO.has(el.dataset.act)){ e.preventDefault(); e.stopPropagation(); toast('Es un visor: solo lectura'); return; }
   if (fn){ e.preventDefault(); e.stopPropagation(); tapFx(e, el); fn(el, el.dataset.id); popAfter(el); }
 });
@@ -13316,7 +13371,7 @@ Object.assign(actions, {
     render(); scrollTo(0, 0);
   },
   visorImportar(el){ visTarget = el.dataset.id || ''; $('#visorFile').click(); },
-  pacVer(el){ const id = el.dataset.id || ''; if (id) pacEntrar(id); else pacSalir(); render(); scrollTo(0, 0); },
+  pacVer(el){ const id = el.dataset.id || ''; if (id) pacEntrar(id); else { pacSalir(); visorSalir(); } render(); scrollTo(0, 0); },
   pacImportar(el){ pacTarget = el.dataset.id || ''; $('#pacFile').click(); },
   pacQuitar(el){ const id = el.dataset.id, l = pacList(), p = l.find(x => x.id === id); if (!p || !confirm('¿Quitar de este iPhone la copia de ' + p.nombre + '? Lo que no hayas enviado se pierde. Sus datos en su móvil no cambian.')) return;
     if (PAC && PAC.id === id) pacSalir(); pacStore(l.filter(x => x.id !== id)); render(); toast('Copia quitada'); },
@@ -13330,24 +13385,24 @@ Object.assign(actions, {
     visStore(visList().filter(x => x.id !== id)); render(); toast('Visor quitado');
   },
 });
+function visorCargar(d){
+  if (!d || typeof d.health !== 'object' || !d.health){ alert(d && d.peso ? 'Ese metricas.json es de una versión antigua de la app: que esa persona actualice Axis en su Android y abra la app una vez.' : 'Ese archivo no es una copia de Axis con datos de Health.'); return; }
+  if (PAC) pacSalir();
+  const l = visList(), suyo = d.user && d.user.name ? String(d.user.name) : '';   // metricas.json de su carpeta compartida
+  const old = l.find(x => x.id === visTarget) || l.find(x => suyo && x.nombre === suyo);
+  const nombre = old ? old.nombre : (prompt('¿De quién es esta copia?', suyo) || '').trim();
+  if (!nombre) return;
+  const p = {id:old ? old.id : uid(), nombre, importada:new Date().toISOString(), health:visHealth(d.health)};
+  if (old) l[l.indexOf(old)] = p; else l.push(p);
+  if (!visStore(l)){ alert('No hay espacio en este dispositivo para guardar la copia.'); return; }
+  if (VIS){ S.health = MINE; MINE = null; VIS = null; }  // sin guardar la vista anterior: la copia nueva manda
+  MINE = S.health; S.health = visHealth(p.health); VIS = {id:p.id, nombre:p.nombre, importada:p.importada};
+  S.ui.view = 'health'; render(); scrollTo(0, 0); toast(old ? `Copia de ${nombre} actualizada` : `Ya puedes ver el Health de ${nombre}`);
+}
 $('#visorFile').addEventListener('change', e => {
   const file = e.target.files[0]; if (!file) return;
   const r = new FileReader();
-  r.onload = () => {
-    e.target.value = '';
-    let d; try { d = JSON.parse(r.result); } catch (err) { d = null; }
-    if (!d || typeof d.health !== 'object' || !d.health){ alert(d && d.peso ? 'Ese metricas.json es de una versión antigua de la app: que esa persona actualice Axis en su Android y abra la app una vez.' : 'Ese archivo no es una copia de Axis con datos de Health.'); return; }
-    const l = visList(), old = l.find(x => x.id === visTarget);
-    const suyo = d.user && d.user.name ? String(d.user.name) : '';   // metricas.json de su carpeta compartida
-    const nombre = old ? old.nombre : (prompt('¿De quién es esta copia?', suyo) || '').trim();
-    if (!nombre) return;
-    const p = {id:old ? old.id : uid(), nombre, importada:new Date().toISOString(), health:visHealth(d.health)};
-    if (old) l[l.indexOf(old)] = p; else l.push(p);
-    if (!visStore(l)){ alert('No hay espacio en este dispositivo para guardar la copia.'); return; }
-    if (VIS){ S.health = MINE; MINE = null; VIS = null; }  // sin guardar la vista anterior: la copia nueva manda
-    MINE = S.health; S.health = visHealth(p.health); VIS = {id:p.id, nombre:p.nombre, importada:p.importada};
-    S.ui.view = 'health'; render(); scrollTo(0, 0); toast(old ? `Copia de ${nombre} actualizada` : `Ya puedes ver el Health de ${nombre}`);
-  };
+  r.onload = () => { e.target.value = ''; let d; try { d = JSON.parse(r.result); } catch (err) { d = null; } visorCargar(d); };
   r.readAsText(file);
 });
 
