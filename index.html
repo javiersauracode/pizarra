@@ -11425,6 +11425,22 @@ function poFin(e, cancelado){
 document.addEventListener('pointerup', e => poFin(e, false));
 document.addEventListener('pointercancel', e => poFin(e, true));
 let pacTarget = '';
+/* El servidor de Nextcloud rechaza (error 500) los archivos a partir de unos 16-20 KB (visto el 21-12-2026): el paquete se parte en trozos pequeños. Cada trozo es un paquete completo con su iid. */
+function pacPartes(sobre, max = 9000){
+  const peso = x => new TextEncoder().encode(JSON.stringify(x)).length, partes = []; let d = {}, n = 0;
+  const cerrar = () => { if (n) partes.push(d); d = {}; n = 0; };
+  const pon = (v, poner) => { const b = peso(v); if (n && n + b > max) cerrar(); poner(d); n += b; };
+  Object.keys(sobre.data || {}).forEach(k => { const o = sobre.data[k] || {};
+    if (o.map){
+      Object.keys(o.map.set || {}).forEach(q => pon([q, o.map.set[q]], D => { const M = (D[k] = D[k] || {map:{set:{}, del:[]}}).map; M.set[q] = o.map.set[q]; }));
+      (o.map.del || []).forEach(q => pon(q, D => { (D[k] = D[k] || {map:{set:{}, del:[]}}).map.del.push(q); }));
+    } else if (o.set || o.del){
+      (o.set || []).forEach(x => pon(x, D => { (D[k] = D[k] || {set:[], del:[]}).set.push(x); }));
+      (o.del || []).forEach(x => pon(x, D => { (D[k] = D[k] || {set:[], del:[]}).del.push(x); }));
+    } else pon(o, D => { D[k] = o; }); });
+  cerrar();
+  return partes.map((data, i) => Object.assign({}, sobre, {iid:sobre.iid + (partes.length > 1 ? '-' + (i + 1) : ''), at:sobre.at + i, data}));
+}
 function pacDescargar(f){ const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000); }
 async function pacEnviarPaquete(reenviar, descargar){
   if (!PAC) return;
@@ -11440,14 +11456,14 @@ async function pacEnviarPaquete(reenviar, descargar){
     const iid = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
     sobre = {iid, at:Date.now(), type:'nutricion', de, data:d};
   }
-  const texto = JSON.stringify(sobre), nombre = 'nutricion-' + sobre.iid + '.json', f = new File([texto], nombre, {type:'application/json'});
+  const texto = JSON.stringify(sobre), files = pacPartes(sobre).map(x => new File([JSON.stringify(x)], 'nutricion-' + x.iid + '.json', {type:'application/json'}));
   try {
     // solo el archivo, sin título ni texto: iOS convertiría el título en un segundo archivo «texto.txt»
-    if (!descargar && navigator.canShare && navigator.canShare({files:[f]})) await navigator.share({files:[f]});
-    else pacDescargar(f);
+    if (!descargar && navigator.canShare && navigator.canShare({files})) await navigator.share({files});
+    else files.forEach(pacDescargar);
   } catch (e) { if (e && e.name === 'AbortError'){ toast('Envío cancelado: los cambios siguen pendientes'); return; } toast('No se pudo abrir el menú de compartir'); return; }
   if (!reenviar){ p.ultimo = {texto, at:Date.now()}; p.base = {comida:pacClon(S.comida), macros:pacClon(S.health.macros || [])}; pacStore(l); }
-  render(); toast('Paquete listo: guárdalo en la carpeta «buzon» de ' + p.nombre + ' en Nextcloud');
+  render(); toast((files.length > 1 ? files.length + ' archivos listos: guárdalos todos' : 'Paquete listo: guárdalo') + ' en la carpeta «buzon» de ' + p.nombre + ' en Nextcloud');
 }
 $('#pacFile').addEventListener('change', e => {
   const file = e.target.files[0]; if (!file) return;
