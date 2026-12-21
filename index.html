@@ -1469,6 +1469,7 @@ b.ok,.hl-d.ok{color:var(--ok)} b.off,.hl-d.off{color:var(--off)}
 .co-it{display:grid;grid-template-columns:1fr 64px 30px 46px 30px;align-items:center;gap:6px;padding:5px 0;border-top:1px solid var(--line);font-size:14px}
 .co-it:first-child{border-top:0}
 .co-it.pl{grid-template-columns:1fr auto 46px;opacity:.72}
+.co-it.co-itq{grid-template-columns:auto minmax(0,1fr) auto 28px 30px} .co-itq .co-alq .co-u{display:none}
 .co-n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .co-q{width:100%;padding:6px 7px;border-radius:8px;border:1px solid var(--line);background:var(--surface2);color:var(--text);font-weight:600;font-size:14px;line-height:1;font-family:inherit;text-align:right;font-variant-numeric:tabular-nums}
 .co-u,.co-qv{font-size:12px;color:var(--muted)}
@@ -5503,7 +5504,7 @@ function coTomaCard(d, t, D, obj){
   const rows = items.map((it, i) => { const sk = t.id + '|' + (reg ? i : 'plan'); return coSelOn
     ? `<button class="co-it co-selit ${coSelSet.has(sk) ? 'on' : ''}" data-act="coSelTog" data-k="${sk}"><span class="dn-chk">${ic('check')}</span>${coKit(it, 'sm')}<span class="co-n">${esc(coNombre(it))}<small>${fmtQ(it.q)} ${coUnidad(it)} · ${fmtNum(coMacrosItem(it).kcal)} kcal</small></span></button>`
     : reg
-    ? `<div class="co-it sel-ok" data-sk="${sk}">${coKit(it, 'sm')}<span class="co-n">${esc(coNombre(it))}<small>${fmtNum(coMacrosItem(it).kcal)} kcal</small></span><input class="co-q" inputmode="decimal" value="${fmtQ(it.q)}" data-coq="dia" ${a} data-i="${i}" aria-label="Cantidad de ${esc(coNombre(it))}"><span class="co-u">${coUnidad(it)}</span><button class="co-x" data-act="coQuitar" ${a} data-i="${i}" aria-label="Quitar">${ic('x')}</button></div>`
+    ? `<div class="co-it co-itq sel-ok" data-sk="${sk}">${coKit(it, 'sm')}<span class="co-n">${esc(coNombre(it))}<small>${fmtNum(coMacrosItem(it).kcal)} kcal</small></span><div class="co-alq"><button type="button" class="co-st" data-act="coDiaPaso" ${a} data-i="${i}" data-v="-1" aria-label="Menos">−</button><input class="co-q" inputmode="decimal" enterkeyhint="done" value="${fmtQ(it.q)}" data-coq="dia" ${a} data-i="${i}" aria-label="Cantidad de ${esc(coNombre(it))}"><button type="button" class="co-st" data-act="coDiaPaso" ${a} data-i="${i}" data-v="1" aria-label="Más">+</button></div><span class="co-u">${coUnidad(it)}</span><button class="co-x" data-act="coQuitar" ${a} data-i="${i}" aria-label="Quitar">${ic('x')}</button></div>`
     : `<div class="co-it pl sel-ok" data-sk="${sk}">${coKit(it, 'sm')}<span class="co-n">${esc(coNombre(it))}</span><span class="co-qv">${fmtQ(it.q)} ${coUnidad(it)}</span><b>${fmtNum(coMacrosItem(it).kcal)}</b></div>`; }).join('');
   const deTxt = de === 'semana' ? 'de tu semana' : de === 'dia' ? 'elegido para hoy' : '';
   const itsSec = reg ? coSec('Lo que has comido', `<small>${items.length} ${items.length === 1 ? 'cosa' : 'cosas'}</small>`) : plan ? coSec(`Plan «${esc(plan.n || 'sin nombre')}»`, deTxt ? `<small>${deTxt}</small>` : '') : '';
@@ -6142,6 +6143,9 @@ const COMIDA_ACTS = {
   coPrCero(el){ const a = coAli(el.dataset.id); if (!a) return; if (a.pr0) delete a.pr0; else { a.pr0 = 1; delete a.pr; delete a.pk; delete a.rv; } coTocar(); closeSheet(); render(); toast(a.pr0 ? a.n + ': cuesta 0 €, no se cuenta' : 'Vuelve a contar'); },
   coPrOk(el){ const a = coAli(el.dataset.id); if (!a) return; a.prw = coSemAct(); coTocar(); render(); },
   alEur(){ S.ui.alEur = !S.ui.alEur; S.ui.alCart = false; render(); },
+  coDiaPaso(el){ const it = (((S.comida.diario[el.dataset.d] || {})[el.dataset.t]) || [])[+el.dataset.i]; if (!it) return;
+    const p = coPaso(it), q = numES(it.q) || 0, n = +el.dataset.v > 0 ? Math.floor(q / p + 1e-9) * p + p : Math.ceil(q / p - 1e-9) * p - p;
+    it.q = Math.max(0, Math.round(n * 100) / 100); delete it.fz; coTocar(); const inp = el.parentNode.querySelector('input'); if (inp) inp.value = fmtQ(it.q); clearTimeout(coDiaT); coDiaT = setTimeout(render, 450); },
   coAlPaso(el){ const C = S.comida, st = C.stock = C.stock || {}, a = coAli(el.dataset.id); if (!a) return; const v = Math.max(0, Math.round(((st[a.id] || 0) + coAlPaso(a) * +el.dataset.v) * 100) / 100);
     if (v) st[a.id] = v; else delete st[a.id]; coTocar(); const inp = el.parentNode.querySelector('input'); if (inp) inp.value = v ? fmtQ(v) : ''; clearTimeout(coAlT); coAlT = setTimeout(render, 500); },
   coAlComprado(el){ const C = S.comida, st = C.stock = C.stock || {}, {a, b} = coSemSig(), need = coNecesidad(a, b), x = coAli(el.dataset.id); if (!x) return;
@@ -9077,7 +9081,8 @@ document.addEventListener('change', e => {
   const k = {hlFrom:'from', hlTo:'to', stFrom:'stepsFrom', stTo:'stepsTo', nuFrom:'nutriFrom', nuTo:'nutriTo'}[e.target.id]; if (!k) return;
   S.health[k] = e.target.value; render();
 });
-let hlResize; addEventListener('resize', () => { if (!S || S.ui.view !== 'health') return; clearTimeout(hlResize); hlResize = setTimeout(render, 200); });
+let coDiaT;
+let hlResize; addEventListener('resize', () => { if (!S || S.ui.view !== 'health') return; if (/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '')) return; /* con el teclado de Android abierto el tamaño cambia: repintar cerraba el teclado */ clearTimeout(hlResize); hlResize = setTimeout(render, 200); });
 /* Mezcla pesadas nuevas sin duplicar (misma fecha y minuto = la misma pesada) */
 function mergeWeights(items, src){
   const map = new Map(S.health.weight.map(w => [w.t, w])); let added = 0;
