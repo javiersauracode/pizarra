@@ -2104,16 +2104,7 @@ body.kb-on .co-pk-ay{display:none}
 .dn-meta > span{font-size:22px} .dn-meta div{display:flex;flex-direction:column} .dn-meta small{color:var(--muted);font-size:12px} .dn-meta b{font-size:15px}
 /* Huchas en carrusel */
 .dn-hucha{background:var(--surface)}
-.dn-hcar{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:4px -14px 0;-webkit-overflow-scrolling:touch}
-.dn-hcar::-webkit-scrollbar{display:none}
-.dn-hsl{flex:0 0 100%;scroll-snap-align:center;padding:8px 14px 4px;box-sizing:border-box;background:radial-gradient(110% 80% at 50% 28%,color-mix(in srgb,var(--c) 26%,transparent),transparent 70%)}
-.dn-hsl-n{display:flex;flex-direction:column;align-items:center} .dn-hsl-n b{font-size:18px} .dn-hsl-n small{color:var(--muted)}
-.dn-hsl .dn-hucha-n b{color:var(--c);filter:brightness(.85)}
-.dn-hsl .dn-hbar em{background:linear-gradient(90deg,var(--c),#F5C518)}
 .dn-hucha-eta{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
-.dn-hsl-b{justify-content:center;margin-top:10px}
-.dn-hdots{display:flex;justify-content:center;gap:8px;margin-top:10px} .dn-hdots button{width:9px;height:9px;padding:0;border-radius:99px;background:color-mix(in srgb,var(--c) 40%,var(--line));transition:width .25s}
-.dn-hdots button.on{width:24px;background:var(--c)}
 .dn-hucha-tot{margin:8px 0 0;font-size:13px;color:var(--muted)} .dn-hucha-tot b{color:var(--text)}
 .dn-hnew{justify-content:center;margin-top:10px}
 .co-tf{display:flex;gap:10px;margin-top:10px;justify-content:space-between}
@@ -2487,7 +2478,7 @@ button.co-fecha{display:block;width:auto;font-family:inherit;color:var(--text);c
 .dn-hist .dn-hist-l i.g{background:#2F80ED} .dn-hist .dn-hist-l i.a{background:#F2A7C3} .dn-hist .dn-hist-l i.x{background:var(--hl-yel)}
 .dn-hist-l{display:flex;gap:14px;font-size:11.5px;color:var(--muted);margin-bottom:6px}
 .dn-hist-l i{display:inline-block;width:12px;height:7px;border-radius:3px;margin-right:5px;vertical-align:middle;background:#F2A7C3} .dn-hist-l i.a{background:var(--ok)}
-.dn-hrow{display:grid;grid-template-columns:40px minmax(0,1fr) 104px;align-items:center;gap:8px;width:100%;padding:6px 4px;border:0;border-radius:10px;background:none;color:var(--text);font-family:inherit;text-align:left}
+.dn-hrow{display:grid;grid-template-columns:36px minmax(0,1fr) 142px;align-items:center;gap:8px;width:100%;padding:6px 4px;border:0;border-radius:10px;background:none;color:var(--text);font-family:inherit;text-align:left}
 .dn-hrow.on{background:color-mix(in srgb,var(--brand) 14%,transparent)}
 .dn-hrow > span{font-size:12.5px;font-weight:700;color:var(--muted);line-height:1.1} .dn-hrow > span small{display:block;font-size:10px;font-weight:600}
 .dn-hrow i{display:flex;flex-direction:column;gap:3px}
@@ -2732,6 +2723,10 @@ body:has(.dn-fbar) .fab{bottom:calc(86px + env(safe-area-inset-bottom))} body:ha
 .dn-selmas{position:relative} .dn-selpop{top:auto;bottom:calc(100% + 8px);right:-44px;min-width:230px}
 body:has(.dn-selbar) .fab{display:none} body:has(.dn-selbar) #dnLista{padding-bottom:96px}
 .dn-fctas{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:8px calc(-1 * var(--gx,16px)) 2px;padding:0 var(--gx,16px)} .dn-fctas::-webkit-scrollbar{display:none} .dn-fctas button{flex:none;white-space:nowrap}
+.dn-ht .dn-ri .dn-pig{width:32px}
+.dn-pig-hoja{width:170px}
+.dn-media{display:block;margin-top:2px}
+.dn-ahacts{margin-top:8px;flex-wrap:wrap} .dn-ahacts .btn{margin-top:0}
 .dn-zacts .co-ib{background:var(--surface2);border:1px solid var(--line);color:var(--muted);width:32px;height:32px;border-radius:11px}
 </style>
 </head>
@@ -6853,8 +6848,8 @@ function dnHucha(id){ // nivel: lo ahorrado (de una hucha o de todas) frente a s
   return {saldo, obj, pct:saldo != null && obj > 0 ? Math.max(0, Math.min(1, saldo / obj)) : 0};
 }
 function dnHuchaHoja(id){ // ver una hucha: lo ahorrado, su objetivo y sus aportaciones con fecha
-  const h = dnHuchaDe(id); if (!h) return; const x = dnHucha(id), l = dnAportes(id), c = dnCta(h.cta);
-  coHoja(`${coCab('🐷 ' + esc(h.n))}<div class="dn-remh ok"><b>${fmtEur(x.saldo)}</b><small>${dnHuAcum(h) ? 'acumulado · solo acumular' : 'ahorrado'}${x.obj ? ` de ${fmtEur0(x.obj)} · ${Math.round(x.pct * 100)} %` : ''}${c ? ` · en ${esc(c.n)}` : ''}</small></div>${dnHuEtaTxt(id) ? `<p class="muted small" style="margin:8px 2px 0">${dnHuEtaTxt(id)}</p>` : ''}
+  const h = dnHuchaDe(id); if (!h) return; const x = dnHucha(id), l = dnAportes(id), c = dnCta(h.cta), sig = [25, 50, 75, 100].find(v => v > Math.round(x.pct * 100));
+  coHoja(`${coCab('🐷 ' + esc(h.n))}<div class="dn-pig-w dn-pig-hoja" data-act="dnPig" data-id="${h.id}">${dnCerdito(dnHuVis(id), h.color || '#F2A7C3', '-' + h.id)}<div class="dn-coins" id="dnCoins-${h.id}"></div></div>${!dnHuAcum(h) && x.obj ? `<p class="dn-hucha-m" style="text-align:center;margin:0 0 8px">${x.saldo >= x.obj ? '🎉 ¡Objetivo conseguido!' : `Te faltan <b>${fmtEur0(x.obj - x.saldo)}</b>${sig ? ` · próximo hito: <b>${sig} %</b>` : ''}`}</p>` : ''}<div class="dn-remh ok"><b>${fmtEur(x.saldo)}</b><small>${dnHuAcum(h) ? 'acumulado · solo acumular' : 'ahorrado'}${x.obj ? ` de ${fmtEur0(x.obj)} · ${Math.round(x.pct * 100)} %` : ''}${c ? ` · en ${esc(c.n)}` : ''}</small></div>${dnHuEtaTxt(id) ? `<p class="muted small" style="margin:8px 2px 0">${dnHuEtaTxt(id)}</p>` : ''}
     ${x.obj ? `<i class="dn-bar dn-hbar" style="margin:10px 0"><em style="width:${Math.round(x.pct * 100)}%;--c:${h.color || '#F2A7C3'}"></em></i>` : ''}
     <div class="dn-lbl" style="margin-top:12px">Aportaciones (${l.length})</div>
     ${l.length ? `<div class="dn-inv-l">${l.map(m => `<button data-act="dnMovEditar" data-id="${m.id}"><span>${fmtShort(m.f)} · ${esc(m.nota || 'Ahorro')}</span><b>${fmtEur(m.imp)}</b></button>`).join('')}</div>` : '<p class="muted small">Aún no hay aportaciones. Usa «Aportar» o una transferencia marcada como ahorro.</p>'}
@@ -7159,24 +7154,9 @@ function dnHuEtaTxt(id){
   const n = Math.ceil(falta / r), ym = dnMesMas(TODAY().slice(0, 7), n);
   return `A este ritmo (≈ ${fmtEur0(r)}/mes): ${dnMesTxt(ym)}`;
 }
-function dnHuSlide(hu){
-  const x = dnHucha(hu.id), ac = dnHuAcum(hu), p = Math.round(x.pct * 100), col = hu.color || '#F2A7C3', c = dnCta(hu.cta), hitos = [25, 50, 75, 100], sig = hitos.find(v => v > p);
-  const msg = ac ? (x.saldo > 0 ? 'Hucha para acumular: sin objetivo, todo lo que entra suma.' : 'Aún vacía: aporta lo que quieras, sin objetivo.')
-    : p >= 100 ? '🎉 ¡Objetivo conseguido! Ponte uno nuevo cuando quieras.' : `Te faltan <b>${fmtEur0(Math.max(0, (dnParse(hu.obj) || 0) - x.saldo))}</b>${sig ? ` · próximo hito: <b>${sig} %</b>` : ''}`;
-  return `<div class="dn-hsl" data-id="${hu.id}" style="--c:${col}">
-    <div class="dn-hsl-n"><b>${esc(hu.n)}</b><small>${ac ? 'Solo acumular' : 'Objetivo ' + fmtEur0(dnParse(hu.obj))}${c ? ' · ' + esc(c.n) : ''}</small></div>
-    <div class="dn-pig-w" data-act="dnPig" data-id="${hu.id}">${dnCerdito(dnHuVis(hu.id), col, '-' + hu.id)}<div class="dn-coins" id="dnCoins-${hu.id}"></div></div>
-    <div class="dn-hucha-n"><b>${ac ? fmtEur0(x.saldo) : p + ' %'}</b><span>${ac ? 'acumulado' : fmtEur(x.saldo) + ' de ' + fmtEur0(dnParse(hu.obj))}</span></div>
-    ${ac ? '' : `<i class="dn-bar dn-hbar"><em style="width:${Math.min(100, p)}%"></em>${hitos.map(v => `<b class="${p >= v ? 'on' : ''}" style="left:${v}%"></b>`).join('')}</i>`}
-    <p class="dn-hucha-m">${msg}</p>${ac ? '' : `<p class="dn-hucha-eta">${dnHuEtaTxt(hu.id)}</p>`}
-    <div class="row-btns dn-hsl-b"><button class="btn ghost sm" data-act="dnHuchaVer" data-id="${hu.id}">Ver aportaciones</button><button class="btn sm" data-act="dnHuchaAportar" data-id="${hu.id}">🐷 Aportar</button></div></div>`;
-}
-function dnHuCarrusel(){
-  const L = dnHuchas(); if (!L.length) return '';
-  const sel = Math.max(0, L.findIndex(h => h.id === S.ui.dnHuSel));
-  setTimeout(() => { const c = $('#dnHcar'); if (c && sel) c.scrollLeft = sel * c.clientWidth; });
-  return `<div class="dn-hcar" id="dnHcar">${L.map(dnHuSlide).join('')}</div>
-    ${L.length > 1 ? `<div class="dn-hdots" id="dnHdots">${L.map((h, i) => `<button class="${i === sel ? 'on' : ''}" style="--c:${h.color || '#F2A7C3'}" data-act="dnHuIr" data-i="${i}" aria-label="${esc(h.n)}"></button>`).join('')}</div>` : ''}`;
+function dnHuFicha(hu){ // ficha compacta, como las categorías del presupuesto: anillo hasta el objetivo con su cerdito dentro
+  const x = dnHucha(hu.id), ac = dnHuAcum(hu), col = hu.color || '#F2A7C3', obj = dnParse(hu.obj) || 0;
+  return `<button type="button" class="dn-pt dn-ht" data-act="dnHuchaVer" data-id="${hu.id}" style="--c:${col}"><span class="dn-rw">${ac ? dnAnillo(x.saldo > 0 ? 1 : 0, 1, col, ' ') : dnAnillo(Math.max(0, Math.min(x.saldo, obj)), obj, col, ' ')}<span class="dn-ri">${dnCerdito(dnHuVis(hu.id), col, '-t' + hu.id)}</span></span><b>${esc(hu.n)}</b><small>${fmtEur0(x.saldo)}${ac ? '' : ' · ' + Math.round(x.pct * 100) + ' %'}</small></button>`;
 }
 
 /* ---- Adjuntos: en este dispositivo (IndexedDB) ---- */
@@ -7441,47 +7421,42 @@ function dnCerdito(pct, col = '#F2A7C3', k = ''){
   </svg>`;
 }
 function viewDnAhorro(){
-  const D = dnD(), R = D.reparto, H = D.hucha, hoy = TODAY().slice(0, 7), ym = S.ui.dnAhMes && S.ui.dnAhMes <= hoy ? S.ui.dnAhMes : hoy;
-  const r = dnAhoP(ym), h = dnHucha(), I = dnInv(), med = dnAhorroMedioP(), med12 = dnAhorroMedioP(12);
-  const listo = dnHuchas().length > 0, cInv = dnCta(R.ctaInv), mesN = y => parseISO(y + '-01').toLocaleDateString('es-ES', {month:'long'});
-  const pctTxt = Math.round(h.pct * 100), hitos = [25, 50, 75, 100];
-  const sig = hitos.find(x => x > pctTxt), falta = h.obj && h.saldo != null ? Math.max(0, h.obj - h.saldo) : null;
+  const D = dnD(), R = D.reparto, hoy = TODAY().slice(0, 7), ym = S.ui.dnAhMes && S.ui.dnAhMes <= hoy ? S.ui.dnAhMes : hoy;
+  const r = dnAhoP(ym), I = dnInv(), med = dnAhorroMedioP(), med12 = dnAhorroMedioP(12);
+  const L = dnHuchas(), listo = L.length > 0, cInv = dnCta(R.ctaInv);
   const pc = v => v == null ? '–' : Math.round(v * 100) + ' %';
   const Eh = dnEstr(hoy), invOn = Eh.inv && Eh.inv.modo !== 'no' && dnParse(Eh.inv.v);
   const regla = !invOn ? 'Inversión apagada desde ' + dnMesTxt(Eh.desde || hoy) : Eh.inv.modo === 'eur' ? fmtEur0(dnParse(Eh.inv.v) || 0) + ' al mes' : (dnParse(Eh.inv.v) || 0) + ' % de cada ingreso';
   // Bolsa de inversión
   const gInv = dnGrupo(R.ctaInv), ultInv = R.ctaInv ? D.movs.filter(m => m.tipo === 'trans' && !m.pend && gInv.includes(m.dest) && !gInv.includes(m.cta) && dnF(m) >= I.desde).sort((a, b) => dnF(b).localeCompare(dnF(a))).slice(0, 3) : [];
-  const inv = `<div class="dn-inv"><div class="dn-inv-h"><span>📈</span><div><small>Por invertir</small><b class="${I.pend < 0 ? 'ok' : ''}">${I.pend < 0 ? fmtEur(-I.pend) + ' adelantado' : fmtEur(I.pend)}</b></div></div>
-      ${I.pendCobro > 0 ? `<small class="dn-inv-pc">⏳ <b>${fmtEur(I.pendCobro)}</b> más por invertir cuando cobres los ingresos pendientes</small>` : ''}
-      <small>${invOn || Eh.desde || (R.estr || []).length ? regla : '<b class="off">Pon tu % de inversión (ajustes)</b>'}${(R.estr || []).length ? ` · ${R.estr.length + 1} estrategias` : ''} · desde ${dnMesTxt(I.desde)}: generado ${fmtEur0(I.gen + I.ini)} · invertido ${fmtEur0(I.hecho)}</small>
-      <div class="row-btns" style="margin-top:8px">${cInv ? `<button class="btn sm dn-apartar" data-act="dnInvertir">📈 Marcar inversión</button>` : '<button class="btn ghost sm" data-act="dnRepartoEditar">Elige tu cuenta de inversión</button>'}<button class="btn ghost sm" data-act="dnInvListaVer">📋 Cobro a cobro${I.nPend ? ` (${I.nPend})` : ''}</button></div>
-      ${ultInv.length ? `<div class="dn-inv-l">${ultInv.map(m => `<button data-act="dnMovEditar" data-id="${m.id}"><span>${fmtShort(dnF(m))}</span><b>${fmtEur(m.imp)}</b></button>`).join('')}</div>` : ''}</div>`;
+  const inv = `<div class="dn-ctas"><div class="dn-cta" style="--c:#9B51E0"><button class="dn-cta-b" data-act="dnInvListaVer"><span class="dn-ico" style="--c:#9B51E0">📈</span><div><b>${I.pend < 0 ? 'Invertido por adelantado' : 'Por invertir'}</b>
+        <small class="dn-cta-sub">${invOn || Eh.desde || (R.estr || []).length ? regla : '<span class="off">Pon tu % de inversión en ajustes</span>'}${(R.estr || []).length ? ` · ${R.estr.length + 1} estrategias` : ''} · invertido ${fmtEur0(I.hecho)} de ${fmtEur0(I.gen + I.ini)}</small></div>
+        <span class="dn-saldo-w"><b class="dn-saldo">${fmtEur(Math.abs(I.pend))}</b>${I.pendCobro > 0 ? `<small class="dn-pdl">⏳ ${fmtEur(I.pendCobro)}</small>` : ''}</span></button></div></div>
+      ${cInv ? '' : '<div class="row-btns" style="margin-top:8px"><button class="dn-dash" data-act="dnRepartoEditar">Elige tu cuenta de inversión</button></div>'}
+      ${ultInv.length ? `<details class="dn-arch"><summary>${ic('chev')} Últimas inversiones (${ultInv.length})</summary><div class="dn-inv-l">${ultInv.map(m => `<button data-act="dnMovEditar" data-id="${m.id}"><span>${fmtShort(dnF(m))}</span><b>${fmtEur(m.imp)}</b></button>`).join('')}</div></details>` : ''}`;
   // El mes elegido
   // Barra: lo gastado (azul) y el resto de lo asignado, ahorrado (rosa); si te pasas, el exceso en amarillo
   const barraP = (x, mx) => { if (!(x.asig > 0)) return ''; const w = v => `width:${(Math.max(0, v) / mx * 100).toFixed(1)}%`, g = Math.min(x.gas, x.asig), iv = Math.min(x.inv, x.asig - g);
     return `<em class="g" style="${w(g)}"></em>${iv > 0 ? `<em class="i" style="${w(iv)}"></em>` : ''}${x.aho > 0 ? `<em class="a" style="${w(x.aho)}"></em>` : x.aho < 0 ? `<em class="x" style="${w(Math.min(-x.aho, mx))}"></em>` : ''}`; };
-  const mes = `<div class="co-nav"><button class="icon-btn" data-act="dnAhMes" data-v="-1" aria-label="Mes anterior">${ic('left')}</button><b class="cap dn-mes">${dnMesTxt(ym)}</b><button class="icon-btn" data-act="dnAhMes" data-v="1" aria-label="Mes siguiente" ${ym >= hoy ? 'disabled' : ''}>${ic('chev')}</button></div>
-    <div class="hl-card dn-flujo ${r.fuera ? 'dn-fuera' : ''}"><div class="dn-flujo-l"><span><small>Presupuesto</small><b>${r.asig > 0 ? fmtEur0(r.asig) : '–'}</b></span><span><small>Gastado</small><b>${fmtEur0(r.gas)}</b></span><span><small>Ahorrado</small><b class="${r.asig > 0 && !r.fuera ? (r.aho < 0 ? 'off' : 'ok') : ''}">${r.asig > 0 ? fmtEur0(r.aho) : '–'}</b></span></div>
+  const nav = `<div class="co-nav"><button class="icon-btn" data-act="dnAhMes" data-v="-1" aria-label="Mes anterior">${ic('left')}</button><b class="cap dn-mes">${dnMesTxt(ym)}</b><button class="icon-btn" data-act="dnAhMes" data-v="1" aria-label="Mes siguiente" ${ym >= hoy ? 'disabled' : ''}>${ic('chev')}</button></div>`;
+  const estado = r.fuera ? 'Este mes no cuenta para la media.' : r.asig > 0 ? (r.aho >= 0 ? `Has ahorrado el <b class="ok">${pc(r.pct)}</b>${ym === hoy ? ' (mes en curso)' : ''}` : `Te has pasado <b class="off">${fmtEur0(-r.aho)}</b>`) + (r.res > 0 ? ` · ${fmtEur0(r.res)} reservados` : '') + (r.M.aho ? ` · 🐷 ${fmtEur0(r.M.aho)}` : '') : 'Este mes no tiene presupuesto.';
+  const media = med.meses ? `Media: <b>${pc(med.pct)}</b> (${med.meses} mes${med.meses === 1 ? '' : 'es'}) · ${fmtEur0(med.aho)} de ${fmtEur0(med.asig)}${med12.meses && med12.meses < med.meses ? ` · 12 meses: <b>${pc(med12.pct)}</b>` : ''}` : '';
+  const mes = `<div class="hl-card dn-pgraf dn-flujo ${r.fuera ? 'dn-fuera' : ''}"><div class="dn-pg-m"><span><small>Presupuesto</small><b>${r.asig > 0 ? fmtEur0(r.asig) : '–'}</b></span><span><small>Gastado</small><b>${fmtEur0(r.gas)}</b></span><span><small>Ahorrado</small><b class="${r.asig > 0 && !r.fuera ? (r.aho < 0 ? 'off' : 'ok') : ''}">${r.asig > 0 ? fmtEur0(r.aho) : '–'}</b></span></div>
       <div class="dn-pbar">${r.asig > 0 ? barraP(r, Math.max(r.asig, r.gas + r.inv)) : '<em class="v"></em>'}</div>
-      <small class="muted">${r.fuera ? 'Este mes no cuenta: no entra en la media ni se propone llevarlo a la hucha.' : r.asig > 0 ? (r.aho >= 0 ? `Has ahorrado el <b class="ok">${pc(r.pct)}</b> de tu presupuesto${ym === hoy ? ' (mes en curso: aún puede cambiar)' : ''}` : `Te has pasado <b class="off">${fmtEur0(-r.aho)}</b> del presupuesto`) + (r.res > 0 ? ` · incluye ${fmtEur0(r.res)} reservados para ahorro` : '') + (r.M.aho ? ` · 🐷 ${fmtEur0(r.M.aho)} a la hucha` : '') : 'Este mes no tiene presupuesto: ponlo en la pestaña Presupuesto para ver lo que ahorras.'}</small>
-      <div class="row-btns" style="margin-top:8px">${listo && r.falta > 0 && ym < hoy ? `<button class="btn sm dn-apartar" data-act="dnApartar" data-v="aho" data-ym="${ym}">🐷 Llevar ${fmtEur(r.falta)} a la hucha</button>` : ''}<button class="btn ghost sm" data-act="dnAhoFuera" data-v="${ym}">${r.fuera ? '↩︎ Volver a contar este mes' : '🚫 No contar este mes'}</button></div></div>`;
+      <small class="muted">${estado}</small>${media ? `<small class="muted dn-media">${media}</small>` : ''}
+      <div class="row-btns dn-ahacts">${listo && r.falta > 0 && ym < hoy ? `<button class="btn sm dn-apartar" data-act="dnApartar" data-v="aho" data-ym="${ym}">🐷 Llevar ${fmtEur(r.falta)}</button>` : ''}<button class="dn-dash" data-act="dnAhoFuera" data-v="${ym}">${r.fuera ? '↩︎ Volver a contarlo' : '🚫 No contar este mes'}</button></div></div>`;
   // Mes a mes: cada barra mide lo asignado; dentro, lo gastado y lo ahorrado
   const ms = dnMeses().reverse().slice(0, 36).map(dnAhoP);
   const mx = Math.max(1, ...ms.map(x => x.asig > 0 ? Math.max(x.asig, x.gas + x.inv) : 0));
   const hist = ms.map(x => `<button class="dn-hrow ${x.ym === ym ? 'on' : ''} ${x.fuera ? 'fuera' : ''}" data-act="dnAhMesIr" data-v="${x.ym}"><span class="cap">${parseISO(x.ym + '-01').toLocaleDateString('es-ES', {month:'short'})}<small>${x.ym.slice(2, 4)}</small></span>
       <i class="dn-pbar sm">${x.asig > 0 && !x.fuera ? `<s style="width:${(x.asig / mx * 100).toFixed(1)}%"></s>${barraP(x, mx)}` : ''}</i>
-      <small>${x.fuera ? '<b>–</b>no cuenta' : `<b class="${x.asig > 0 ? (x.aho < 0 ? 'off' : 'ok') : ''}">${x.asig > 0 ? fmtEur0(x.aho) : '–'}</b>${x.asig > 0 ? `${pc(x.pct)} de ${fmtEur0(x.asig)}` : 'sin presupuesto'}`}${x.M.aho ? ` · 🐷 ${fmtEur0(x.M.aho)}` : ''}</small></button>`).join('');
-  return `<div class="dn-hucha">
-      <div class="dn-hucha-h"><b>${listo ? (dnHuchas().length === 1 ? 'Tu hucha' : 'Tus huchas') : 'Mi hucha'}</b><button class="icon-btn" data-act="dnRepartoEditar" aria-label="Ajustar ahorro e inversión">${ic('sliders')}</button></div>
-      ${listo ? dnHuCarrusel() + (dnHuchas().length > 1 ? `<p class="dn-hucha-tot">Entre todas: <b>${fmtEur(dnAhorrado())}</b> · desliza para ver cada una</p>` : '')
-        : `<div class="dn-pig-w" data-act="dnPig" data-id="">${dnCerdito(0)}<div class="dn-coins" id="dnCoins"></div></div><p class="dn-hucha-m">Crea una hucha por cada propósito (fondo de emergencia, viaje…), con objetivo o solo para acumular: se llena con las transferencias que marques como ahorro.</p>`}
-      <div class="row-btns dn-hnew"><button class="btn ghost sm" data-act="dnHuchaEditar" data-id="">${ic('plus')} Nueva hucha</button></div>
-      <div class="dn-logros"><span><b class="${med.pct > 0 ? 'ok' : ''}">${pc(med.pct)}</b><small>del presupuesto ahorrado de media${med.meses ? ` (${med.meses} mes${med.meses === 1 ? '' : 'es'})` : ''}</small></span><span><b>${fmtEur0(Math.max(0, I.pend))}</b><small>por invertir</small></span></div>
-      ${med12.meses && med12.meses < med.meses ? `<p class="dn-hucha-m" style="margin-top:8px">Últimos 12 meses: <b>${pc(med12.pct)}</b> ahorrado · ${fmtEur0(med12.aho)} de ${fmtEur0(med12.asig)} presupuestados</p>` : med.meses ? `<p class="dn-hucha-m" style="margin-top:8px">${fmtEur0(med.aho)} ahorrados de ${fmtEur0(med.asig)} presupuestados</p>` : ''}
-    </div>
-    <div class="co-zh"><b>INVERSIÓN</b></div>${inv}
-    <div class="co-zh"><b>MES A MES</b></div>${mes}
-    ${ms.length > 1 ? `<div class="hl-card dn-hist"><div class="dn-hist-l"><span><i class="g"></i>Gastado</span><span><i class="a"></i>Ahorrado</span><span><i class="x"></i>Pasado</span></div>${hist}</div>` : ''}`;
+      <small>${x.fuera ? '<b>–</b>no cuenta' : `<b class="${x.asig > 0 ? (x.aho < 0 ? 'off' : 'ok') : ''}">${x.asig > 0 ? fmtEur0(x.aho) : '–'}</b>${x.asig > 0 ? `${pc(x.pct)} de ${fmtEur0(x.asig)}` : 'sin presupuesto'}`}${x.M.aho ? `<span>🐷 ${fmtEur0(x.M.aho)}</span>` : ''}</small></button>`).join('');
+  const filasH = ms.length > 1 ? hist.split('</button>').filter(Boolean).map(x => x + '</button>') : [];
+  return `${nav}${mes}
+    <div class="co-zh"><b>HUCHAS</b><small>${listo ? L.length + ' · ' + fmtEur0(dnAhorrado()) : ''}</small><span class="dn-zacts"><button type="button" class="co-ib" data-act="dnRepartoEditar" aria-label="Ajustar ahorro e inversión" title="Ajustes">${ic('sliders')}</button><button type="button" class="co-add" data-act="dnHuchaEditar" data-id="" aria-label="Nueva hucha" title="Nueva hucha">${ic('plus')}</button></span></div>
+    ${listo ? `<div class="dn-ptiles">${L.map(dnHuFicha).join('')}</div>` : '<div class="empty"><b>Sin huchas</b>Crea una con ＋ por cada propósito (fondo de emergencia, viaje…): se llena con las transferencias que marques como ahorro.</div>'}
+    <div class="co-zh"><b>INVERSIÓN</b><span class="dn-zacts"><button type="button" class="co-ib" data-act="dnInvListaVer" aria-label="Cobro a cobro" title="Cobro a cobro">${ic('list')}</button>${cInv ? `<button type="button" class="co-add" data-act="dnInvertir" aria-label="Marcar inversión" title="Marcar inversión">${ic('plus')}</button>` : ''}</span></div>${inv}
+    ${filasH.length ? `<div class="co-zh"><b>MES A MES</b><small>${ms.length}</small></div><div class="hl-card dn-hist"><div class="dn-hist-l"><span><i class="g"></i>Gastado</span><span><i class="a"></i>Ahorrado</span><span><i class="x"></i>Pasado</span></div>${filasH.slice(0, 6).join('')}${filasH.length > 6 ? `<details class="dn-arch"><summary>${ic('chev')} Anteriores (${filasH.length - 6})</summary>${filasH.slice(6).join('')}</details>` : ''}</div>` : ''}`;
 }
 
 /* ---- Hojas ---- */
@@ -7701,9 +7676,6 @@ function dnSubir(antes, id){ // la hucha se pinta con el nivel anterior y sube a
 }
 
 /* ---- Eventos ---- */
-document.addEventListener('scroll', e => { const c = e.target; if (!c || c.id !== 'dnHcar') return; // carrusel de huchas: punto activo y la elegida
-  const i = Math.round(c.scrollLeft / Math.max(1, c.clientWidth)), h = dnHuchas()[i]; if (h) S.ui.dnHuSel = h.id;
-  document.querySelectorAll('#dnHdots button').forEach((b, j) => b.classList.toggle('on', j === i)); }, true);
 document.addEventListener('input', e => {
   const el = e.target;
   if ((el.id === 'ftAjS' || el.id === 'ftAjR') && ftAj){ if (el.id === 'ftAjS') ftAj.aj.s = +el.value / 100; else ftAj.aj.r = +el.value; const i = $('#ftAjIn'); if (i) i.style.transform = ftTr(ftAj.aj).slice(10); clearTimeout(ftAj.t); ftAj.t = setTimeout(() => { ftAjGuardar(); render(); }, 400); return; }
@@ -7832,7 +7804,7 @@ const DINERO_ACTS = {
     E.quitados.forEach(id => ADJ.del(id));
     const tocaHucha = !!huA; if (huA) S.ui.dnHuSel = huA.id;
     dnTocar(); dnEd = null; closeSheet(); render(); toast(E.id ? 'Movimiento guardado' : o.tipo === 'gasto' ? 'Gasto apuntado' : o.tipo === 'ingreso' ? 'Ingreso apuntado' : 'Transferencia apuntada');
-    if (tocaHucha && S.ui.dnTab === 'ahorro') setTimeout(() => { dnMonedas(6, huA.id); dnSubir(antes, huA.id); }, 60);
+    if (tocaHucha && S.ui.dnTab === 'ahorro') setTimeout(() => { dnHuchaHoja(huA.id); dnMonedas(6, huA.id); dnSubir(antes, huA.id); }, 60);
   },
   dnMovDup(){ dnMovLeer(); dnEd.id = null; dnEd.obj = {...JSON.parse(JSON.stringify(dnEd.obj)), f:TODAY(), adj:[]}; dnMovHoja(); toast('Copia con fecha de hoy: cámbiala y guarda'); },
   dnMovBorrar(){
@@ -7934,7 +7906,7 @@ const DINERO_ACTS = {
     const fin = ym === TODAY().slice(0, 7) ? TODAY() : iso(new Date(+ym.slice(0, 4), +ym.slice(5, 7), 0));
     D.movs.push({id:uid() + uid(), ts:Date.now(), tipo:'trans', imp:dnRed(imp), cta:orig, dest, cat:'', f:fin, nota:(k === 'aho' ? 'Ahorro de ' : 'Inversión de ') + mes, adj:[], ...(hu ? {aho:hu.id} : {})});
     if (hu) S.ui.dnHuSel = hu.id; dnTocar(); render(); toast(`${fmtEur(imp)} ${k === 'aho' ? 'a ' + (hu ? hu.n : 'la hucha') + ' 🐷' : 'a inversión 📈'}`);
-    if (k === 'aho') setTimeout(() => { dnMonedas(8, hu && hu.id); dnSubir(antes, hu && hu.id); }, 60); else confetti();
+    if (k === 'aho' && hu) setTimeout(() => { dnHuchaHoja(hu.id); dnMonedas(8, hu.id); dnSubir(antes, hu.id); }, 60); else confetti();
   },
   dnPig(el){ dnMonedas(1, el.dataset.id); },
   dnHuchaVer(el){ S.ui.dnHuSel = el.dataset.id; dnHuchaHoja(el.dataset.id); },
@@ -7959,7 +7931,7 @@ const DINERO_ACTS = {
   dnCiSalOk(el){ if (!dnCi) return; dnCi.sal[el.dataset.id] = dnNumS(dnSaldoG(el.dataset.id, TODAY())); const b = $('#dcBody'), y = b ? b.scrollTop : 0; dnCiPintar(); const b2 = $('#dcBody'); if (b2) b2.scrollTop = y; },
   dnCiMetaRes(el){ const n = dnCi && (S.dinero.notas || {})[dnCi.ym]; if (!n) return; dnCiRepLeer(); n.res = n.res === el.dataset.v ? '' : el.dataset.v; dnTocar(); save();
     const b = $('#dcBody'), y = b ? b.scrollTop : 0; dnCiPintar(); const b2 = $('#dcBody'); if (b2) b2.scrollTop = y; },
-  dnHuIr(el){ const c = $('#dnHcar'); if (c) c.scrollTo({left:+el.dataset.i * c.clientWidth, behavior:calmMotion() ? 'auto' : 'smooth'}); },
+
   dnCiTr(el){ const t = dnCi && dnCi.tr && dnCi.tr[+el.dataset.i]; if (!t || t.hecho) return; t.on = !t.on; const b = $('#dcBody'), y = b ? b.scrollTop : 0; dnCiPintar(); const b2 = $('#dcBody'); if (b2) b2.scrollTop = y; },
   dnCiSig(){
     const C = dnCi; if (!C) return; const D = dnD();
