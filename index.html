@@ -2782,7 +2782,8 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches && !pausa){
     [q('.ax-mark'), {transform:['scale(1)', 'scale(1.35)'], opacity:[1, 0]}, {duration:.42, at:1.18, ease:[.4, 0, .2, 1]}],
     [q('.ax-word'), {opacity:[1, 0], transform:['translateY(0)', 'translateY(-8px)']}, {duration:.3, at:1.15}],
     [sp, {opacity:[1, 0]}, {duration:.42, at:1.26, ease:[.4, 0, .2, 1]}],
-    ...(app ? [[app, {opacity:[0, 1], transform:['scale(.985)', 'scale(1)'], filter:['blur(6px)', 'blur(0px)']}, {duration:.5, at:1.22, ease:[.2, .8, .2, 1]}]] : []),
+    // solo opacidad: un transform o filter que se quede en #app haría que las barras fijas bajen al final de la página
+    ...(app ? [[app, {opacity:[0, 1]}, {duration:.5, at:1.22, ease:[.2, .8, .2, 1]}]] : []),
   ];
   const waapi = () => Promise.all(pasos.map(([el, kf, o]) => { // sin Motion: lo mismo con la Web Animations API
     const props = Object.keys(kf), n = Math.max(...props.map(p => kf[p].length));
@@ -2797,7 +2798,7 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches && !pausa){
     if (ctl && ctl.pause){ ctl.pause(); ctl.time = pausa / 1000; } else document.getAnimations().forEach(x => { x.pause(); x.currentTime = pausa; });
     return; }
   try { await fin2; } catch (e) {}
-  if (app){ app.style.opacity = ''; app.style.transform = ''; app.style.filter = ''; }
+  if (app){ app.getAnimations().forEach(a => a.cancel()); app.style.opacity = ''; app.style.transform = ''; app.style.filter = ''; }
   fin();
 })();
 </script>
