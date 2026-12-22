@@ -11517,13 +11517,13 @@ async function pacEnviarPaquete(reenviar, descargar){
     else files.forEach(pacDescargar);
   } catch (e) { if (e && e.name === 'AbortError'){ toast('Envío cancelado: los cambios siguen pendientes'); return; } toast('No se pudo abrir el menú de compartir'); return; }
   if (!reenviar){ p.ultimo = {texto, at:Date.now()}; p.base = {comida:pacClon(S.comida), macros:pacClon(S.health.macros || []), ...(p.completo ? {health:pacClon(S.health)} : {})}; pacStore(l); }
-  render(); toast((files.length > 1 ? files.length + ' archivos listos: guárdalos todos' : 'Paquete listo: guárdalo') + ' en la carpeta «buzon» de ' + p.nombre + ' en Nextcloud');
+  render(); toast((files.length > 1 ? files.length + ' archivos listos: guárdalos todos' : 'Paquete listo: guárdalo') + ' en la carpeta «' + (p.buzon || 'buzon') + '» de Nextcloud');
 }
 function pacCargar(o){
   const nombre = String(o.de || '').trim() || 'Persona', id = 'p-' + nombre.toLowerCase().replace(/[^a-z0-9]+/g, '-');
   if (pacTarget && pacTarget !== id && !confirm('Este archivo es de «' + nombre + '», no de la persona que estás actualizando. ¿Seguir?')) return;
   if (PAC && PAC.id === id){ pacEspejo(); pacGuardar(); }
-  const completo = !!o.health;
+  const completo = !!o.health, buzon = String(o.buzon || 'buzon');
   const E = ensureDefaults({comida:pacClon(o.comida), health:{}, device:{id:'paciente'}});
   const H = pacSalud(o.health, o.macros);
   const l = pacList(), ex = l.find(x => x.id === id);
@@ -11533,8 +11533,8 @@ function pacCargar(o){
     const pend = pacDiff(ex, ex.comida, ex.health, ex.macros);
     const C2 = pacClon(nueva.comida), H2 = completo ? pacClon(nueva.health) : {}; H2.macros = pacClon(nueva.macros);
     if (pacCuenta(pend)){ coAplicarEn(C2, pend, H2); aviso += '; tus ' + pacCuenta(pend) + ' cambios sin enviar se mantienen'; }
-    Object.assign(ex, {completo, comida:C2, macros:H2.macros, health:completo ? H2 : undefined, base:pacClon(nueva), de:o.actualizado || Date.now(), importada:Date.now()});
-  } else l.push({id, nombre, completo, ...pacClon(nueva), base:pacClon(nueva), de:o.actualizado || Date.now(), importada:Date.now()});
+    Object.assign(ex, {completo, comida:C2, macros:H2.macros, health:completo ? H2 : undefined, base:pacClon(nueva), buzon, de:o.actualizado || Date.now(), importada:Date.now()});
+  } else l.push({id, nombre, completo, buzon, ...pacClon(nueva), base:pacClon(nueva), de:o.actualizado || Date.now(), importada:Date.now()});
   if (!pacStore(l)) return;
   if (PAC) pacSalir();
   pacEntrar(id); S.ui.view = 'health'; render(); scrollTo(0, 0); toast(aviso);
