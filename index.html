@@ -870,9 +870,7 @@ code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
 .inv:first-child{border-top:0}
 .inv code{font-size:16px;font-weight:800;letter-spacing:.08em;white-space:nowrap}
 .inv .muted{flex:1;min-width:0}
-.um-sec{margin-top:16px}
-.um-sec h3{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
-.um-spark{width:100%;height:90px;display:block}
+
 .sync-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#18A957;margin-right:6px;vertical-align:1px}
 .sync-dot.dirty{background:#F5C518}
 .sync-dot.off{background:var(--danger)}
@@ -3281,7 +3279,7 @@ window.onPizarraAndroid = (ev, d = {}) => { // avisos de la app
     if (d.conectado !== undefined) sparkyBusy = false;
     if (S && S.ui.view === 'health' && !$('#sheet').classList.contains('open')) render();
   }
-  if (ev === 'share'){ if (d.error) toast(d.error); else toast(d.cfg && d.cfg.activo ? 'Compartido con ' + d.cfg.con : 'Tus métricas son privadas'); shareBusy = false; render(); }
+  if (ev === 'share'){ if (d.error) toast(d.error); else toast(d.cfg && d.cfg.activo ? 'Compartido con ' + d.cfg.con : 'Tu Health es privado'); shareBusy = false; render(); }
   if (ev === 'compartidos'){ compartidos = d.error ? {error:d.error, lista:[]} : d; render(); }
   if (ev === 'compartidoAceptado'){ if (d.error) toast(d.error); compartidos = null; render(); }
   if (ev === 'copias'){ copiasNc = d.error ? {error:d.error, lista:[]} : d; render(); }
@@ -9241,7 +9239,6 @@ function viewHojas(){
     }).join('') || empty('Aún no hay hojas guardadas', 'Crea una nueva o importa la que te pase Claude.')}</div>`;
 }
 /* Cuenta de Nextcloud (app Android): estado de la sincronización y qué compartes con tu administrador */
-const SHARE_OPTS = [['peso', 'Health completo (peso, pasos, macros y ajustes)'], ['macros', 'Macros'], ['habitos', 'Hábitos'], ['proyectos', 'Avance de proyectos'], ['editable', 'Mi Health editable: métricas, nutrición, fuerza y pasos. Esa persona puede ver y cambiar todo']];
 let shareBusy = false, compartidos = null, copiasNc = null;
 const fechaHora = t => new Date(t).toLocaleString('es-ES', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'});
 function syncLinea(){
@@ -9261,12 +9258,11 @@ function viewCuenta(){
       ${st.conflictos ? `<p class="small" style="margin:8px 0 0"><b>${st.conflictos} conflicto${st.conflictos === 1 ? '' : 's'}</b> resuelto${st.conflictos === 1 ? '' : 's'} automáticamente: puedes revisarlos en Datos.</p>` : ''}
       <p class="muted small" style="margin:10px 0 0">Tus datos están en tu Nextcloud (carpeta <b>Pizarra</b>) y en este móvil. Funciona sin conexión: lo que cambies se envía solo en cuanto haya red, también con la app cerrada.</p></div>
     <div class="acc-card"><h3>Compartir con tu administrador</h3>
-      <p class="muted small" style="margin:0">Por defecto nadie ve tus datos. Si lo activas, Axis deja en tu Nextcloud un resumen con <b>solo</b> lo que marques y lo comparte (en solo lectura) con esa persona. Puedes quitarlo cuando quieras.</p>
+      <p class="muted small" style="margin:0">Por defecto nadie ve tus datos. Si lo activas, esa persona puede <b>ver y cambiar</b> tu Health: métricas, nutrición, fuerza y pasos. Puedes quitarlo cuando quieras.</p>
       <label class="nfield" style="margin-top:12px"><span>Usuario de Nextcloud del administrador</span><input id="shareCon" value="${esc(cfg.con || '')}" placeholder="p. ej. javier o javier@otra-nube.com" autocomplete="off"></label>
-      <div class="chkrow">${SHARE_OPTS.map(([k, l]) => `<label><input type="checkbox" class="shareQue" value="${k}" ${que.includes(k) ? 'checked' : ''}>${l}</label>`).join('')}</div>
       <div class="row-btns" style="margin-top:10px">${cfg.activo ? `<button class="btn sm" data-act="shareSave" ${shareBusy ? 'disabled' : ''}>Guardar cambios</button><button class="btn ghost sm danger" data-act="shareOff" ${shareBusy ? 'disabled' : ''}>Dejar de compartir</button>`
         : `<button class="btn sm" data-act="shareSave" ${shareBusy ? 'disabled' : ''}>Compartir</button>`}</div>
-      ${cfg.activo ? `<p class="small" style="margin:10px 0 0"><span class="sync-dot"></span>Compartiendo con <b>${esc(cfg.con)}</b>: ${que.map(k => (SHARE_OPTS.find(o => o[0] === k) || [k, k])[1]).join(', ') || 'nada marcado'}</p>` : ''}</div>
+      ${cfg.activo ? `<p class="small" style="margin:10px 0 0"><span class="sync-dot"></span>Compartiendo con <b>${esc(cfg.con)}</b>: ${que.includes('editable') ? 'puede ver y cambiar tu Health' : 'compartes solo una parte; pulsa «Guardar cambios» para compartirlo todo'}</p>` : ''}</div>
     <div class="acc-card"><h3>App Android</h3>
       <p class="muted small" style="margin:0">Versión ${esc(app.version || '')}. Los avisos los programa este móvil y el peso se lee directamente de Health Connect.</p>
       <label class="nfield" style="margin-top:12px"><span>Enlace de actualizaciones (te lo da tu administrador)</span><input id="updChannel" value="${esc(app.canal || '')}" placeholder="https://nube…/s/…" autocomplete="off"></label>
@@ -9300,31 +9296,13 @@ function viewUsuarios(){
   if (!compartidos){ andCall('sharedWithMe'); compartidos = {cargando:true, lista:[]}; }
   const C = compartidos;
   return `<div class="sec-h"><h1>Compartido</h1><button class="btn ghost sm" data-act="shReload">Actualizar</button></div>
-    <p class="muted small">Personas que comparten contigo su resumen de Axis (cada una lo activa en su Cuenta, poniendo tu usuario de Nextcloud). Solo ves lo que cada una ha marcado.</p>
+    <p class="muted small">Personas que comparten contigo su Health (cada una lo activa en su Cuenta, poniendo tu usuario de Nextcloud). Toca una para verlo.</p>
     ${C.cargando ? '<p class="muted">Cargando…</p>' : C.error ? `<div class="note"><b>No se pudo cargar</b>${esc(C.error)}</div>`
       : `<div class="ncard" style="margin-top:12px">${C.lista.map((s, i) => s.pendiente
         ? `<div class="u-row"><span class="avatar" style="background:var(--surface2);color:var(--text)">${esc(initials(s.nombre || s.propietario))}</span><div><b>${esc(s.nombre || s.propietario)}</b><small>${esc(s.propietario)} · desde otro Nextcloud, pendiente de aceptar</small></div><button class="btn sm" data-act="shAccept" data-id="${esc(s.id)}">Aceptar</button></div>`
         : `<button class="u-row" data-act="shOpen" data-i="${i}"><span class="avatar" style="background:var(--surface2);color:var(--text)">${esc(initials(s.nombre || s.propietario))}</span>
-          <div><b>${esc(s.metricas && s.metricas.user ? s.metricas.user.name : s.nombre)}</b><small>${esc(s.propietario)}${s.metricas && s.metricas.actualizado ? ' · actualizado ' + fechaHora(s.metricas.actualizado) : ''}</small></div>
-          <span class="badge ${s.metricas && (s.metricas.shared || []).length ? 'ok' : ''}">${s.error ? 'Error' : s.metricas && (s.metricas.shared || []).length ? 'Comparte' : 'Nada'}</span></button>`).join('') || '<p class="muted small" style="padding:12px">Nadie comparte contigo todavía.</p>'}</div>`}`;
-}
-function adminMetricsHTML(m){
-  if (!m || m.blocked || !(m.shared || []).length) return `<div class="empty" style="margin-top:6px"><b>No comparte nada contigo</b>Esta persona no ha dado permiso para ver sus métricas.</div>`;
-  const sec = (t, html) => `<div class="um-sec"><h3>${t}</h3>${html}</div>`;
-  let h = `<p class="muted small" style="margin:0">Comparte: ${m.shared.map(k => (SHARE_OPTS.find(o => o[0] === k) || [k, k])[1]).join(', ')}</p>`;
-  if (m.peso){
-    const s = m.peso.series || [];
-    if (s.length > 1){
-      const W = 320, H = 90, lo = Math.min(...s.map(x => x.kg)) - .3, hi = Math.max(...s.map(x => x.kg)) + .3, t0 = Date.parse(s[0].t), t1 = Math.max(Date.parse(s[s.length - 1].t), t0 + 1);
-      const d = s.map((x, i) => `${i ? 'L' : 'M'}${((Date.parse(x.t) - t0) / (t1 - t0) * (W - 8) + 4).toFixed(1)} ${((hi - x.kg) / (hi - lo) * (H - 10) + 5).toFixed(1)}`).join(' ');
-      h += sec('Peso', `<div class="hl-big" style="font-size:30px">${fmtKg(m.peso.last.kg)}</div><div class="muted small">${fmtLong(m.peso.last.t.slice(0, 10))} · ${fmtDiff(s[s.length - 1].kg - s[0].kg)} en ${Math.round((t1 - t0) / 864e5)} días${m.peso.goal ? ` · objetivo ${fmtKg(+m.peso.goal)}` : ''}</div>
-        <svg class="um-spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="#2BB673" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>`);
-    } else h += sec('Peso', m.peso.last ? `<b>${fmtKg(m.peso.last.kg)}</b>` : '<p class="muted small">Sin pesadas.</p>');
-  }
-  if (m.macros) h += sec('Macros', m.macros.length ? `<div class="hl-list">${m.macros.slice().reverse().map(x => `<div class="hl-row"><div><b>Desde ${fmtShort(x.from)}</b><small>CH ${x.ch} · P ${x.p} · G ${x.g}</small></div><b class="hl-kg">${fmtNum(x.kcal)} kcal</b></div>`).join('')}</div>` : '<p class="muted small">Sin macros guardadas.</p>');
-  if (m.habitos) h += sec('Hábitos', m.habitos.length ? `<div class="hl-list">${m.habitos.map(x => `<div class="hl-row"><div><b>${esc(x.title)}</b><small>${esc(x.project)} · ${x.total} veces en total</small></div><span class="hl-d">${x.d7} en 7 días</span><b class="hl-kg">${x.d30} / 30 d</b></div>`).join('')}</div>` : '<p class="muted small">Sin hábitos.</p>');
-  if (m.proyectos) h += sec('Proyectos', m.proyectos.length ? m.proyectos.map(x => `<div style="margin-bottom:10px"><div class="prow" style="margin:0"><b>${esc(x.name)}</b><span class="muted small">${x.done}/${x.total}</span></div><div class="bar" style="margin:6px 0 0"><span style="width:${x.total ? Math.round(x.done / x.total * 100) : 0}%;background:${esc(x.color || 'var(--accent)')}"></span></div></div>`).join('') : '<p class="muted small">Sin proyectos.</p>');
-  return h;
+          <div><b>${esc((s.perfil && s.perfil.de) || s.nombre)}</b><small>${esc(s.propietario)}${s.perfil && s.perfil.actualizado ? ' · actualizado ' + fechaHora(s.perfil.actualizado) : ''}</small></div>
+          <span class="badge ${s.perfil && s.perfil.health ? 'ok' : ''}">${s.error ? 'Error' : s.perfil && s.perfil.health ? 'Comparte' : 'Nada'}</span></button>`).join('') || '<p class="muted small" style="padding:12px">Nadie comparte contigo todavía.</p>'}</div>`}`;
 }
 function viewDatos(){
   if (NC){
@@ -11546,8 +11524,8 @@ $('#pacFile').addEventListener('change', e => {
     e.target.value = '';
     let o; try { o = JSON.parse(r.result); } catch (err) { o = null; }
     if (o && o.axis === 'nutricion' && o.comida) return pacCargar(o);
-    if (o && o.health){ visTarget = ''; return visorCargar(o); }   // metricas.json: solo lectura
-    alert('Ese archivo no es de un perfil de Axis. Elige nutricion.json (editable) o metricas.json (solo ver) de su carpeta compartida.');
+    if (o && o.health){ visTarget = ''; return visorCargar(o); }   // sin nutrición compartida: solo lectura
+    alert('Ese archivo no es de un perfil de Axis. Elige nutricion.json de su carpeta compartida.');
   };
   r.readAsText(file);
 });
@@ -13253,23 +13231,18 @@ const actions = {
     S = ensureDefaults({...blankData(), ui:S.ui, device:S.device}); save(); render(); toast('Cuenta desconectada');
   },
   shareSave(){
-    const con = ($('#shareCon') || {}).value || '', que = [...document.querySelectorAll('.shareQue:checked')].map(x => x.value);
+    const con = ($('#shareCon') || {}).value || '';
     if (!con.trim()){ toast('Escribe el usuario de Nextcloud de tu administrador'); return; }
-    if (!que.length){ toast('Marca al menos una cosa para compartir'); return; }
-    shareBusy = true; andCall('shareSet', JSON.stringify({con:con.trim(), que, activo:true})); render();
+    shareBusy = true; andCall('shareSet', JSON.stringify({con:con.trim(), que:['editable'], activo:true})); render();
   },
   shareOff(){ const cfg = andJSON('shareGet') || {}; shareBusy = true; andCall('shareSet', JSON.stringify({...cfg, activo:false})); render(); },
   shReload(){ compartidos = null; render(); },
   shAccept(el, id){ andCall('shareAccept', id); toast('Aceptando…'); },
   shOpen(el){
-    const s = (compartidos.lista || [])[Number(el.dataset.i)], sh = $('#sheet'); if (!s) return;
-    const m = s.metricas || {};
-    delete sh.dataset.day; sh.classList.remove('has-pv');
-    sh.innerHTML = `<div class="sheet-bg" data-act="closeSheet"></div><div class="sheet"><div class="grab"></div>
-      <div class="sheet-h"><h2>${esc(m.user ? m.user.name : s.nombre)}</h2><button type="button" class="icon-btn" data-act="closeSheet" aria-label="Cerrar">${ic('x')}</button></div>
-      <p class="muted small" style="margin:-6px 0 12px">${esc(s.propietario)}${m.actualizado ? ' · actualizado ' + fechaHora(m.actualizado) : ''}</p>
-      ${s.error ? `<div class="note"><b>No se pudo leer</b>${esc(s.error)}</div>` : adminMetricsHTML(m)}</div>`;
-    sh.classList.add('open'); document.body.classList.add('locked');
+    const s = (compartidos.lista || [])[Number(el.dataset.i)]; if (!s) return;
+    const p = s.perfil || {};
+    if (s.error || !p.health){ toast(s.error || 'No comparte su Health contigo'); return; }
+    visTarget = ''; visorCargar({health:p.health, user:{name:p.de || s.nombre}});
   },
   confOtra(el, cid){ if (andCall('conflictResolve', cid, 'otra')) ncAdopt(); render(); toast('Recuperada la otra versión'); },
   confMia(el, cid){ andCall('conflictResolve', cid, 'mia'); render(); },
@@ -13391,9 +13364,9 @@ Object.assign(actions, {
   },
 });
 function visorCargar(d){
-  if (!d || typeof d.health !== 'object' || !d.health){ alert(d && d.peso ? 'Ese metricas.json es de una versión antigua de la app: que esa persona actualice Axis en su Android y abra la app una vez.' : 'Ese archivo no es una copia de Axis con datos de Health.'); return; }
+  if (!d || typeof d.health !== 'object' || !d.health){ alert(d && d.peso ? 'Ese archivo es de una versión antigua de la app: que esa persona actualice Axis en su Android y abra la app una vez.' : 'Ese archivo no es una copia de Axis con datos de Health.'); return; }
   if (PAC) pacSalir();
-  const l = visList(), suyo = d.user && d.user.name ? String(d.user.name) : '';   // metricas.json de su carpeta compartida
+  const l = visList(), suyo = d.user && d.user.name ? String(d.user.name) : '';   // archivo de su carpeta compartida
   const old = l.find(x => x.id === visTarget) || l.find(x => suyo && x.nombre === suyo);
   const nombre = old ? old.nombre : (prompt('¿De quién es esta copia?', suyo) || '').trim();
   if (!nombre) return;
