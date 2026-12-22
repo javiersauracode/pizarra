@@ -2474,8 +2474,8 @@ button.co-fecha{display:block;width:auto;font-family:inherit;color:var(--text);c
 .dn-pbar.sm{height:9px;margin:0;flex-direction:row !important;gap:0 !important;background:none;border-radius:5px}
 .dn-pbar.sm s{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:color-mix(in srgb,var(--line) 70%,transparent)}
 .dn-hist .dn-pbar em,.dn-flujo .dn-pbar em{display:block;flex:none;height:100%;position:relative;min-width:0;border-radius:0}
-.dn-hist .dn-pbar em.g,.dn-flujo .dn-pbar em.g{background:#2F80ED} .dn-hist .dn-pbar em.a,.dn-flujo .dn-pbar em.a{background:#F2A7C3} .dn-hist .dn-pbar em.x,.dn-flujo .dn-pbar em.x{background:var(--hl-yel)} .dn-flujo .dn-pbar em.v{flex:1;background:var(--line)}
-.dn-hist .dn-hist-l i.g{background:#2F80ED} .dn-hist .dn-hist-l i.a{background:#F2A7C3} .dn-hist .dn-hist-l i.x{background:var(--hl-yel)}
+.dn-hist .dn-pbar em.g,.dn-flujo .dn-pbar em.g{background:#E5675B} .dn-hist .dn-pbar em.a,.dn-flujo .dn-pbar em.a{background:#2BB673} .dn-hist .dn-pbar em.x,.dn-flujo .dn-pbar em.x{background:var(--hl-yel)} .dn-flujo .dn-pbar em.v{flex:1;background:var(--line)}
+.dn-hist .dn-hist-l i.g{background:#E5675B} .dn-hist .dn-hist-l i.a{background:#2BB673} .dn-hist .dn-hist-l i.x{background:var(--hl-yel)}
 .dn-hist-l{display:flex;gap:14px;font-size:11.5px;color:var(--muted);margin-bottom:6px}
 .dn-hist-l i{display:inline-block;width:12px;height:7px;border-radius:3px;margin-right:5px;vertical-align:middle;background:#F2A7C3} .dn-hist-l i.a{background:var(--ok)}
 .dn-hrow{display:grid;grid-template-columns:36px minmax(0,1fr) 142px;align-items:center;gap:8px;width:100%;padding:6px 4px;border:0;border-radius:10px;background:none;color:var(--text);font-family:inherit;text-align:left}
@@ -2725,7 +2725,6 @@ body:has(.dn-selbar) .fab{display:none} body:has(.dn-selbar) #dnLista{padding-bo
 .dn-fctas{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:8px calc(-1 * var(--gx,16px)) 2px;padding:0 var(--gx,16px)} .dn-fctas::-webkit-scrollbar{display:none} .dn-fctas button{flex:none;white-space:nowrap}
 .dn-ht .dn-ri .dn-pig{width:32px}
 .dn-pig-hoja{width:170px}
-.dn-media{display:block;margin-top:2px}
 .dn-ahacts{margin-top:8px;flex-wrap:wrap} .dn-ahacts .btn{margin-top:0}
 .dn-zacts .co-ib{background:var(--surface2);border:1px solid var(--line);color:var(--muted);width:32px;height:32px;border-radius:11px}
 </style>
@@ -7422,7 +7421,7 @@ function dnCerdito(pct, col = '#F2A7C3', k = ''){
 }
 function viewDnAhorro(){
   const D = dnD(), R = D.reparto, hoy = TODAY().slice(0, 7), ym = S.ui.dnAhMes && S.ui.dnAhMes <= hoy ? S.ui.dnAhMes : hoy;
-  const r = dnAhoP(ym), I = dnInv(), med = dnAhorroMedioP(), med12 = dnAhorroMedioP(12);
+  const r = dnAhoP(ym), I = dnInv();
   const L = dnHuchas(), listo = L.length > 0, cInv = dnCta(R.ctaInv);
   const pc = v => v == null ? '–' : Math.round(v * 100) + ' %';
   const Eh = dnEstr(hoy), invOn = Eh.inv && Eh.inv.modo !== 'no' && dnParse(Eh.inv.v);
@@ -7439,11 +7438,8 @@ function viewDnAhorro(){
   const barraP = (x, mx) => { if (!(x.asig > 0)) return ''; const w = v => `width:${(Math.max(0, v) / mx * 100).toFixed(1)}%`, g = Math.min(x.gas, x.asig), iv = Math.min(x.inv, x.asig - g);
     return `<em class="g" style="${w(g)}"></em>${iv > 0 ? `<em class="i" style="${w(iv)}"></em>` : ''}${x.aho > 0 ? `<em class="a" style="${w(x.aho)}"></em>` : x.aho < 0 ? `<em class="x" style="${w(Math.min(-x.aho, mx))}"></em>` : ''}`; };
   const nav = `<div class="co-nav"><button class="icon-btn" data-act="dnAhMes" data-v="-1" aria-label="Mes anterior">${ic('left')}</button><b class="cap dn-mes">${dnMesTxt(ym)}</b><button class="icon-btn" data-act="dnAhMes" data-v="1" aria-label="Mes siguiente" ${ym >= hoy ? 'disabled' : ''}>${ic('chev')}</button></div>`;
-  const estado = r.fuera ? 'Este mes no cuenta para la media.' : r.asig > 0 ? (r.aho >= 0 ? `Has ahorrado el <b class="ok">${pc(r.pct)}</b>${ym === hoy ? ' (mes en curso)' : ''}` : `Te has pasado <b class="off">${fmtEur0(-r.aho)}</b>`) + (r.res > 0 ? ` · ${fmtEur0(r.res)} reservados` : '') + (r.M.aho ? ` · 🐷 ${fmtEur0(r.M.aho)}` : '') : 'Este mes no tiene presupuesto.';
-  const media = med.meses ? `Media: <b>${pc(med.pct)}</b> (${med.meses} mes${med.meses === 1 ? '' : 'es'}) · ${fmtEur0(med.aho)} de ${fmtEur0(med.asig)}${med12.meses && med12.meses < med.meses ? ` · 12 meses: <b>${pc(med12.pct)}</b>` : ''}` : '';
   const mes = `<div class="hl-card dn-pgraf dn-flujo ${r.fuera ? 'dn-fuera' : ''}"><div class="dn-pg-m"><span><small>Presupuesto</small><b>${r.asig > 0 ? fmtEur0(r.asig) : '–'}</b></span><span><small>Gastado</small><b>${fmtEur0(r.gas)}</b></span><span><small>Ahorrado</small><b class="${r.asig > 0 && !r.fuera ? (r.aho < 0 ? 'off' : 'ok') : ''}">${r.asig > 0 ? fmtEur0(r.aho) : '–'}</b></span></div>
       <div class="dn-pbar">${r.asig > 0 ? barraP(r, Math.max(r.asig, r.gas + r.inv)) : '<em class="v"></em>'}</div>
-      <small class="muted">${estado}</small>${media ? `<small class="muted dn-media">${media}</small>` : ''}
       <div class="row-btns dn-ahacts">${listo && r.falta > 0 && ym < hoy ? `<button class="btn sm dn-apartar" data-act="dnApartar" data-v="aho" data-ym="${ym}">🐷 Llevar ${fmtEur(r.falta)}</button>` : ''}<button class="dn-dash" data-act="dnAhoFuera" data-v="${ym}">${r.fuera ? '↩︎ Volver a contarlo' : '🚫 No contar este mes'}</button></div></div>`;
   // Mes a mes: cada barra mide lo asignado; dentro, lo gastado y lo ahorrado
   const ms = dnMeses().reverse().slice(0, 36).map(dnAhoP);
