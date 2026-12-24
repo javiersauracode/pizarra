@@ -2066,6 +2066,12 @@ body.kb-on .co-pk-ay{display:none}
 .sl-sheet .sl-cola{margin:0 0 4px} .sl-sheet .sl-cola button{border-color:#2e2538;color:#2e2538}
 .pl-sub,.sl-sub{font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--muted);margin:14px 2px 6px;text-transform:uppercase}
 .field[hidden]{display:none!important}
+.dia-hoy{display:flex;flex-direction:column;gap:4px;margin:0 0 14px;padding:12px 14px;border-radius:16px;background:var(--surface);border:1px solid color-mix(in srgb,var(--brand) 40%,var(--line))}
+.dia-hoy button:not(.btn){display:flex;border:0;background:none;color:inherit;font:inherit;text-align:left;padding:0;cursor:pointer;width:100%}
+.dia-cab{display:flex;align-items:center;justify-content:space-between;gap:8px} .dia-cab small,.dia-hoy h3{margin:0;color:var(--muted);font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em} .dia-hoy h3{margin-top:8px}
+.dia-hoy button.dia-uno{flex-direction:column;gap:2px;border-left:4px solid var(--pc);padding-left:10px} .dia-uno b{font-size:19px;line-height:1.25;overflow-wrap:anywhere} .dia-uno small{color:var(--muted);font-size:12.5px}
+.dia-hoy button.dia-f{align-items:center;gap:8px;min-height:30px;font-size:14px} .dia-f i{width:8px;height:8px;border-radius:50%;background:var(--pc);flex:none} .dia-f time{font-weight:700;font-variant-numeric:tabular-nums} .dia-f span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .dia-f small{color:var(--muted);font-size:12px;flex:none;max-width:40%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dia-pie,.dia-nada{margin:6px 0 0;font-size:12.5px;color:var(--muted)}
 .av-ban{display:flex;flex-direction:column;gap:8px;margin:0 0 14px}
 .av-it{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--brand) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--brand) 40%,var(--line))}
 .av-it > div:nth-child(2){flex:1;min-width:150px;display:flex;flex-direction:column;gap:1px} .av-it small{color:var(--muted);font-size:12px;font-weight:600} .av-it b{font-size:14.5px;line-height:1.3}
@@ -11792,7 +11798,7 @@ function render(){
   $('#view').dataset.v = S.ui.view; // permite anchos distintos por vista
   document.body.classList.toggle('v-sala', S.ui.view === 'sala');
   $('#fab').style.display = VIS || (S.ui.view === 'dinero' && (S.ui.dnTab === 'presu' || !S.ui.dnTab || S.ui.dnTab === 'cuentas')) || S.ui.view === 'health' || S.ui.view === 'sala' || S.ui.view === 'ajustes' &&!['perfiles', 'hojas'].includes(S.ui.setTab) ? 'none' : ''; // el + solo donde crea algo
-  $('#view').innerHTML = avisosBanner() + html;
+  $('#view').innerHTML = avisosBanner() + diaBanner() + html;
   plTrasRender();
   document.querySelectorAll('.fz-map').forEach(m => { m.scrollLeft = m.scrollWidth; });
   document.querySelectorAll('.nu-swipe').forEach(sw => { const c = sw.querySelector('.et-card.cur'); sw.scrollLeft = c ? c.getBoundingClientRect().left - sw.getBoundingClientRect().left + sw.scrollLeft - parseFloat(getComputedStyle(sw).paddingLeft) : sw.scrollWidth; }); // etapa de macros actual a la vista
@@ -12472,6 +12478,45 @@ const recordToca = (r, d) => !!r.on && /^\d\d:\d\d$/.test(r.h || '') && (!(r.dia
 let avKey = '';
 function avisosDe(){ const L = S.recordatorios; if (!Array.isArray(L) || VIS) return []; const hoy = TODAY(), hm = slHM(Date.now()), V = S.ui.recVisto || {};
   return L.filter(r => recordToca(r, hoy) && r.h <= hm && V[r.id] !== hoy && !(window.PizarraAndroid && ['plan', 'planSem', 'sala'].includes(r.ir))); } // sin Sala de mando en Android
+/* ---------- «Tu día» (meta 1): por la mañana, arriba del todo, por dónde empezar. Solo lee datos reales.
+   S.ui.diaVisto = 'AAAA-MM-DD' (de cada dispositivo) lo quita hasta mañana. */
+const DIA_DESDE = 5, DIA_HASTA = 14;
+function diaDatos(){
+  const hoy = TODAY(), ahora = slHM(Date.now()), cal = (calIndex()[hoy] || []).filter(x => !x.done);
+  const pend = S.tasks.filter(t => !t.done && (t.title || '').trim() && !(t.rm && t.rm.ph) && projVisible(t.projectId));
+  const conHora = [
+    ...cal.filter(x => x.time).map(x => ({hora:x.time, fin:x.end, titulo:x.title, color:x.color, attrs:evAttrs(x)})),
+    ...pend.filter(t => t.due === hoy && t.time && !t.rm).map(t => ({hora:t.time, fin:t.end, titulo:t.title, color:slPcol(t.projectId), attrs:`data-act="editTask" data-id="${t.id}"`})),
+  ].filter(x => (x.fin || x.hora) >= ahora).sort((a, b) => a.hora.localeCompare(b.hora));
+  // orden: tus 3 de hoy, lo atrasado, lo de hoy y lo de prioridad alta
+  const top = ((S.sala || {}).top || {}).ids || [];
+  const peso = t => top.includes(t.id) ? 0 : t.due && t.due < hoy ? 1 : t.due === hoy ? 2 : t.priority === 'alta' ? 3 : 9;
+  const sinHora = pend.filter(t => peso(t) < 9 && !(t.due === hoy && t.time))
+    .sort((a, b) => peso(a) - peso(b) || (a.due || '9999').localeCompare(b.due || '9999') || PRIO_RANK[a.priority] - PRIO_RANK[b.priority]);
+  const tareas = sinHora.map(t => ({id:t.id, titulo:t.title, color:slPcol(t.projectId), attrs:`data-act="editTask" data-id="${t.id}"`, nota:t.due && t.due < hoy ? 'atrasada' : (project(t.projectId) || {}).name || ''}));
+  const sueltos = cal.filter(x => !x.time && !tareas.some(t => t.titulo === x.title)).map(x => ({titulo:x.title, color:x.color, attrs:evAttrs(x), nota:'hoy'}));
+  return {conHora, resto:[...tareas, ...sueltos],
+    atrasadas:pend.filter(t => t.due && t.due < hoy).length,
+    habitos:habitList().filter(h => scheduled(h.r, new Date()) && !h.log.has(hoy)).length};
+}
+function diaBanner(){
+  const h = new Date().getHours();
+  if (VIS || PAC || h < DIA_DESDE || h >= DIA_HASTA || S.ui.diaVisto === TODAY() || ['sala', 'ajustes', 'health'].includes(S.ui.view)) return '';
+  const D = diaDatos();
+  // Si algo con hora empieza en menos de una hora (o ya está en marcha), manda eso; si no, la primera tarea
+  const cerca = D.conHora[0] && D.conHora[0].hora <= slHM(Date.now() + 3600000);
+  const primero = cerca || !D.resto.length ? D.conHora[0] : D.resto[0];
+  const fila = x => `<button type="button" class="dia-f" style="--pc:${x.color}" ${x.attrs}><i></i>${x.hora ? `<time>${x.hora}</time>` : ''}<span>${esc(x.titulo)}</span>${x.nota ? `<small>${esc(x.nota)}</small>` : ''}</button>`;
+  const horas = D.conHora.filter(x => x !== primero).slice(0, 3), luego = D.resto.filter(x => x !== primero).slice(0, 2);
+  const pie = [D.atrasadas ? `${D.atrasadas} atrasada${D.atrasadas > 1 ? 's' : ''}` : '', D.habitos ? `${D.habitos} hábito${D.habitos > 1 ? 's' : ''} por hacer` : ''].filter(Boolean).join(' · ');
+  return `<section class="dia-hoy" aria-label="Tu día">
+    <div class="dia-cab"><small>Empieza por</small><button type="button" class="btn ghost sm" data-act="diaHecho">Entendido</button></div>
+    ${primero ? `<button type="button" class="dia-uno" style="--pc:${primero.color}" ${primero.attrs}><b>${esc(primero.titulo)}</b><small>${esc(primero.hora ? 'a las ' + primero.hora : primero.nota || '')}</small></button>` : '<p class="dia-nada">No tienes nada pendiente para hoy.</p>'}
+    ${horas.length ? `<h3>Con hora</h3>${horas.map(fila).join('')}` : ''}
+    ${luego.length ? `<h3>Después</h3>${luego.map(fila).join('')}` : ''}
+    ${pie ? `<p class="dia-pie">${pie}</p>` : ''}
+  </section>`;
+}
 function avisosBanner(){
   const l = avisosDe(); avKey = l.map(r => r.id).join(','); if (!l.length) return '';
   return `<div class="av-ban">${l.map(r => `<div class="av-it"><span class="av-i">${ic('bell')}</span><div><small>${esc(r.h)} · Recordatorio</small><b>${esc(r.t)}</b></div><div class="av-b">${r.ir && (r.ir === 'plan' || r.ir === 'planSem' ? !(S.ui.view === 'sala' && S.ui.slTab === 'plan') : r.ir !== S.ui.view) ? `<button class="btn sm" data-act="avIr" data-id="${r.id}">${r.ir === 'plan' ? 'Planificar el día' : r.ir === 'planSem' ? 'Planificar la semana' : r.ir === 'sala' ? 'Ir a la Sala de mando' : 'Abrir'}</button>` : ''}<button class="btn ghost sm" data-act="avHecho" data-id="${r.id}">Hecho</button></div></div>`).join('')}</div>`;
@@ -12690,6 +12735,7 @@ const actions = {
   avIr(el){ const r = (S.recordatorios || []).find(x => x.id === el.dataset.id); if (!r) return; S.ui.recVisto = {...(S.ui.recVisto || {}), [r.id]:TODAY()};
     if (r.ir === 'plan' || r.ir === 'planSem'){ S.ui.view = 'sala'; S.ui.slTab = 'plan'; plPonDef(r.ir === 'planSem' ? 'semana' : 'dia'); }
     else { S.ui.view = r.ir || S.ui.view; if (r.ir === 'sala') S.ui.slTab = 'sala'; } closeNav(); render(); scrollTo(0, 0); },
+  diaHecho(){ S.ui.diaVisto = TODAY(); render(); },
   avHecho(el){ S.ui.recVisto = {...(S.ui.recVisto || {}), [el.dataset.id]:TODAY()}; render(); },
   recordNuevo(){ recordForm(null); },
   recordVer(el){ recordForm((S.recordatorios || []).find(x => x.id === el.dataset.id)); },
