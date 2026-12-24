@@ -1558,7 +1558,7 @@ body.v-sala #view{padding-bottom:0;width:100%;box-sizing:border-box;flex:1;min-h
 .sl-tool svg{width:24px;height:24px}
 .sl-tool.grande{position:absolute;bottom:16px;z-index:3;width:56px;height:56px} .sl-tool.grande svg{width:29px;height:29px}
 .sl-abi{left:14px} .sl-abd{right:14px} .sl-tool.sl-abi2{bottom:84px}
-body.v-sala .sl-win.t-carro .sala{background:#fff;border-radius:12px;padding:12px 12px 16px}
+body.v-sala .sl-win.t-carro .sala{color:#17203d;background:#fff;border-radius:12px;padding:12px 12px 16px}
 body.v-sala .sl-win.t-hucha .sl-seg3{margin-bottom:0}
 .cr-h{display:flex;flex-wrap:wrap;gap:6px 22px;padding:14px 16px;border-radius:12px;color:#fff;background:linear-gradient(115deg,#1b78e0 60%,#2f95f5 60%);box-shadow:0 4px 0 #1459ad;margin-bottom:10px}
 .cr-h small{display:block;font-size:11.5px;opacity:.85;font-weight:600} .cr-h b{display:block;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums} .cr-h b.neg{color:#ffd0d0}
@@ -2122,7 +2122,7 @@ body:has(.plan-barra) .sl-win-b{padding-bottom:130px}
 .pl-p span{flex:1;min-width:0} .pl-p b{display:block;font-size:14px;overflow-wrap:anywhere} .pl-p small{display:block;font-size:11.5px;color:var(--muted)} .pl-p small i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--bc);margin-right:5px}
 .pl-p em{flex:none;font-style:normal;font-weight:800;font-size:11.5px;padding:6px 9px;border-radius:999px;background:#ffc94d;color:#3a2800} .pl-urg.tarde .pl-p{border-color:#d0433a}
 .pl-vacio{text-align:center;font-weight:700;color:var(--muted);margin:18px 0}
-.s3-host{position:absolute;inset:0;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:linear-gradient(#8fa9c4,#bdc9d8 30%,#bdc9d8)}
+.s3-host{position:absolute;inset:0;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:linear-gradient(#4f9fe8,#b8dcfa 30%,#d3ebfc)}
 @media (prefers-color-scheme:dark){ .s3-host{background:linear-gradient(#080d22,#242e57 30%,#242e57)} }
 .s3-host.noche{background:linear-gradient(#080d22,#242e57 30%,#242e57)}
 .sl-sig small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
@@ -2132,13 +2132,30 @@ body:has(.plan-barra) .sl-win-b{padding-bottom:130px}
 .s3-tag{padding:3px 9px 4px;border-radius:10px;font-size:11.5px;text-align:center} .s3-tag small{font-size:10px;color:#59618a;font-weight:700} .s3-tag i,.s3-piso i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
 .s3-tag u{display:block;height:3px;margin-top:2px;border-radius:2px;background:#dbe0f0;text-decoration:none} .s3-tag s{display:block;height:100%;border-radius:2px;background:#2bb673;text-decoration:none}
 .s3-eti .s3-zona{padding:3px 10px;border-radius:999px;font-size:11px;background:rgba(24,28,44,.82);color:#fff}
-.s3-eti .s3-piso{display:flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:12px} .s3-piso small{font-size:11px;color:#59618a} .s3-piso em{font-style:normal;font-size:11px;font-weight:800;background:#4a63e7;color:#fff;border-radius:999px;padding:0 6px}
-.sl-asc.s3-asc{left:8px;max-height:calc(100% - 340px);min-height:90px;overflow-y:auto;scrollbar-width:none} .s3-asc button{flex:none;width:42px;min-height:34px} .s3-asc small{max-width:46px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.s3-eti .s3-piso{background:rgba(20,24,32,.74);color:#f2f3f5;border:1px solid rgba(255,255,255,.14);box-shadow:0 2px 10px rgba(0,0,0,.25);font-weight:600;letter-spacing:.01em;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)} .s3-eti .s3-piso small{color:#c3c8d0}
-.s3-eti .s3-piso.aviso{border-color:#f0b84a;animation:s3av 1.1s ease-in-out infinite} .s3-eti .s3-piso.aviso small{color:#ffd07a} .s3-eti .s3-piso.aviso{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:0;border-radius:12px;text-align:left} .s3-piso.aviso small{grid-column:2}
-.s3-asc button.aviso{color:#ffd23f;animation:s3asc 1.1s ease-in-out infinite} .s3-asc button.aviso.on{color:#fff;box-shadow:0 0 0 2px #ffd23f}
-@keyframes s3av{50%{box-shadow:0 0 0 6px rgba(255,210,63,.35)}} @keyframes s3asc{50%{background:rgba(255,210,63,.3)}}
-@media (prefers-reduced-motion:reduce){ .s3-eti .s3-piso.aviso,.s3-asc button.aviso{animation:none} }
+/* 3D: nombres de planta, selector y carrito */
+.s3-eti .s3-piso{display:flex;align-items:center;gap:8px;width:clamp(124px,36%,200px);max-width:none;box-sizing:border-box;padding:6px 8px;border-radius:12px;text-align:left;white-space:normal;background:rgba(255,255,255,.94);color:#17203d;border:0;box-shadow:0 4px 14px rgba(12,22,50,.22);font-weight:400}
+.s3-piso > i{flex:none;width:4px;align-self:stretch;border-radius:3px;margin:0;height:auto} .s3-piso > span{flex:1;min-width:0;display:block} .s3-eti .s3-piso b{font-size:12px;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal} .s3-eti .s3-piso small{font-size:10px;color:#66708f;white-space:nowrap}
+.s3-piso em{flex:none;display:grid;place-items:center;min-width:21px;height:21px;border-radius:999px;background:#ff9f1a;color:#fff;font-style:normal;font-size:11.5px;font-weight:800;animation:s3ping 1.8s ease-out infinite}
+@keyframes s3ping{0%{box-shadow:0 0 0 0 rgba(255,159,26,.65)}70%,100%{box-shadow:0 0 0 9px rgba(255,159,26,0)}}
+.s3-lin{position:absolute;left:0;top:0;height:1.5px;transform-origin:0 50%;background:rgba(255,255,255,.85);box-shadow:0 0 3px rgba(12,22,50,.45)} .s3-lin::after{content:'';position:absolute;right:-3px;top:-2.5px;width:6.5px;height:6.5px;border-radius:50%;background:#fff} .s3-lin.aviso,.s3-lin.aviso::after{background:#ffb02e}
+.s3-eti .s3-holo{display:flex;align-items:center;gap:4px;padding:3px 9px 3px 6px;border-radius:999px;font-size:11px;background:rgba(6,30,56,.82);color:#bff3ff;border:1px solid rgba(120,230,255,.75);box-shadow:0 0 12px rgba(70,200,255,.55)} .s3-holo b{font-size:11px}
+.s3-abajo{position:absolute;left:8px;right:8px;bottom:10px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none} .s3-abajo > *{pointer-events:auto}
+.sl-room .s3-abajo .sl-sig{position:static;margin:0;width:100%;box-sizing:border-box}
+.s3-dock{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),rgba(0,0,0,.25));mask-image:linear-gradient(90deg,#000 calc(100% - 26px),rgba(0,0,0,.25));display:flex;gap:4px;max-width:100%;box-sizing:border-box;padding:5px;border-radius:16px;overflow-x:auto;scrollbar-width:none;background:rgba(255,255,255,.93);box-shadow:0 6px 18px rgba(12,22,50,.28)} .s3-dock::-webkit-scrollbar{display:none}
+.s3-dock button{flex:none;display:flex;align-items:center;gap:6px;height:34px;padding:0 11px;border:0;border-radius:11px;background:none;color:#3a4468;font:700 12px var(--sl-font,system-ui);white-space:nowrap;cursor:pointer} .s3-dock button.on{background:#17203d;color:#fff}
+.s3-dock i{width:8px;height:8px;border-radius:50%} .s3-dock em{font-style:normal;font-size:10.5px;min-width:17px;height:17px;display:grid;place-items:center;border-radius:999px;background:#ff9f1a;color:#fff}
+.sl-cnt.carro i{background:#0f9bd8}
+.cr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.cr-card{display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 8px 10px;border:1.5px solid #bfe6fb;border-radius:16px;background:linear-gradient(#f2fbff,#fff);color:#17203d;font:inherit;cursor:pointer;min-width:0} .cr-card.ya{border-color:#2bb673} .cr-card.real{border-color:#f2c94c;background:linear-gradient(#fff8e1,#fff)}
+.cr-card b{max-width:100%;font-size:13px;line-height:1.2;text-align:center;overflow-wrap:anywhere} .cr-card em{font-style:normal;font-weight:800;font-size:16px} .cr-card small{font-size:11px;color:#66708f} .cr-card .nv-pb{width:100%}
+.cr-holo{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;font-size:28px;background:radial-gradient(circle,#d9f6ff 40%,#9fe2ff 72%,transparent 73%)} .cr-card.real .cr-holo{background:radial-gradient(circle,#fff1bd 40%,#ffe08a 72%,transparent 73%)}
+.cr-est{color:#f2a90f;font-size:12px;letter-spacing:1px;white-space:nowrap} .cr-est i{font-style:normal;color:#d5daea}
+.cr-ficha{text-align:center} .cr-ficha h3{margin:2px 0 10px;font-size:20px} .cr-tipo{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#0f86c4}
+.cr-escena{display:grid;place-items:center;height:128px;margin-bottom:8px;border-radius:16px;background:repeating-linear-gradient(0deg,rgba(140,230,255,.14) 0 2px,transparent 2px 7px),radial-gradient(circle at 50% 60%,#14508a,#08182f 75%)} .cr-escena span{font-size:58px;filter:drop-shadow(0 0 14px #6fe3ff);animation:crFlota 2.6s ease-in-out infinite} .cr-ficha.real .cr-escena{background:radial-gradient(circle at 50% 60%,#ffe9a8,#f3c14a 80%)} .cr-ficha.real .cr-escena span{filter:none}
+@keyframes crFlota{50%{transform:translateY(-7px)}}
+.cr-stats{display:flex;gap:6px} .cr-stats > div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 4px;border-radius:12px;background:#eef3fd} .cr-stats small{font-size:10.5px;color:#66708f} .cr-stats b{font-size:17px} .cr-stats b.peq{font-size:11.5px;line-height:1.2;overflow-wrap:anywhere}
+.cr-efecto{margin:10px 2px 0;font-size:14px;font-weight:600} .cr-prog{display:flex;flex-direction:column;gap:4px;margin:12px 0 4px;font-size:12.5px} .cr-comprar{width:100%;justify-content:center;margin-top:10px}
+@media (prefers-reduced-motion:reduce){ .s3-piso em,.cr-escena span{animation:none} }
 .sl-room .sl-sig{left:12px;right:12px} .sl-sig-b.foco{background:#1d2247;box-shadow:0 3px 0 #05071a;font-size:19px}
 .sl-mc.nuevo{justify-content:center;gap:6px;cursor:pointer} .sl-mc.nuevo svg{width:18px;height:18px}
 .sl-no3d{position:absolute;inset:40% 24px auto;text-align:center;color:#fff;font-weight:700}
@@ -2169,7 +2186,7 @@ body:has(.plan-barra) .sl-win-b{padding-bottom:130px}
 .fo-m .fo-hold{position:relative;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none} .fo-hold i{position:absolute;inset:0;background:rgba(255,255,255,.22);transform:scaleX(0);transform-origin:left} .fo-hold.on i{transform:scaleX(1);transition:transform 3s linear} .fo-hold span{position:relative}
 .fo-g{text-align:left;font-size:12.5px;line-height:1.45;opacity:.92} .fo-g summary{text-align:center;font-weight:700;cursor:pointer;padding:6px} .fo-g h4{margin:10px 0 4px;font-size:12.5px} .fo-g ol{margin:0;padding-left:18px} .fo-g p{margin:6px 0;opacity:.75}
 .fo-fin{margin-top:6px;padding:14px;border:0;border-radius:999px;background:#2f9d57;color:#fff;font:800 16px system-ui,sans-serif;cursor:pointer}
-@media (max-height:520px){ .sl-asc.s3-asc{left:150px;right:auto;top:8px;bottom:auto;max-height:none;min-height:0;flex-direction:row-reverse;justify-content:flex-end;overflow-x:auto;overflow-y:hidden;width:max-content;max-width:calc(100% - 340px)} .sl-room .sl-tools{top:48px;gap:5px} .sl-room .sl-tools .sl-tool{width:40px;height:40px;min-height:0} }
+@media (max-height:520px){ .s3-abajo{flex-direction:row;justify-content:center} .sl-room .s3-abajo .sl-sig{width:auto} .sl-room .sl-tools{top:48px;gap:5px} .sl-room .sl-tools .sl-tool{width:40px;height:40px;min-height:0} }
 .av-ban{display:flex;flex-direction:column;gap:8px;margin:0 0 14px}
 .av-it{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--brand) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--brand) 40%,var(--line))}
 .av-it > div:nth-child(2){flex:1;min-width:150px;display:flex;flex-direction:column;gap:1px} .av-it small{color:var(--muted);font-size:12px;font-weight:600} .av-it b{font-size:14.5px;line-height:1.3}
@@ -6442,6 +6459,9 @@ const COMIDA_ACTS = {
   salaIrCuentas(){ S.ui.view = 'dinero'; S.ui.dnTab = 'cuentas'; render(); scrollTo(0, 0); },
   finAbrir(){ S.ui.finTab = 'res'; S.ui.dnPer = 'mes'; delete S.ui.dnMes; S.ui.slTab = 'hucha'; slLista = false; slWinSc = 0; render(); scrollTo(0, 0); },
   crIrCarro(){ S.ui.slTab = 'carro'; slWinSc = 0; render(); },
+  crFicha(el){ crFicha(el.dataset.id); },
+  crVer(el){ const x = dnCarro().items.find(y => y.id === el.dataset.id); if (!x) return; closeSheet(); S.ui.slTab = 'sala'; slFoco = null; render();
+    const s = crSitio(x), i = s === 'calle' ? -1 : Sala3D.plantas().findIndex(p => p.id === s); setTimeout(() => { Sala3D.irPiso(i); sala3Ascensor(); }, 60); },
   crNuevo(){ crHoja(null); }, crEditar(el){ crHoja(el.dataset.id); }, crGuardar(el){ crGuarda(el.dataset.id); },
   crBorrar(el){ const C = dnCarro(); C.items = C.items.filter(x => x.id !== el.dataset.id); dnTocar(); save(); closeSheet(); render(); },
   crHecho(el){ const x = dnCarro().items.find(y => y.id === el.dataset.id); if (!x) return; x.done = x.done ? 0 : Date.now(); dnTocar(); save(); closeSheet(); toast(x.done ? 'Hecho. Mueve el dinero en Finanzas si aún no lo has hecho' : 'Vuelve al carrito'); render(); },
@@ -10039,10 +10059,7 @@ function slVxDraw(m, Q){
   });
   return out.sort((a, b) => a[0] - b[0]).map(x => x[1]).join('');
 }
-const slCaraRobot = b => { const c = /^#[0-9a-f]{6}$/i.test((b || {}).color || '') ? b.color : '#2F80ED';
-  return '<svg viewBox="0 0 40 40" aria-hidden="true" style="width:100%;height:100%;display:block"><rect width="40" height="40" rx="9" fill="' + c + '"/><path d="M20 9V5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="20" cy="4.5" r="2.4" fill="#fff"/><rect x="7" y="9" width="26" height="23" rx="10" fill="#eef1f6"/><rect x="11" y="14" width="18" height="12" rx="5" fill="#161b2e"/><rect x="15" y="17" width="3" height="6" rx="1.5" fill="#7ff5ff"/><rect x="22" y="17" width="3" height="6" rx="1.5" fill="#7ff5ff"/><rect x="13" y="34" width="14" height="6" rx="3" fill="#eef1f6"/></svg>'; };
 function slCara(b){
-  if (sala3On()) return slCaraRobot(b);
  // foto de perfil: la cara de frente en píxeles, con su pelo y su camiseta
   const L = SL_LOOK[salaSkin(b)], st = L.st, c = b.color || '#2F80ED';
   const pal = {H:L.hair, h:slSh(L.hair, L.hair === '#c9c9cf' ? .82 : .72), S:L.skin, s:slSh(L.skin, .86), E:'#2a1f1a', W:'#ffffff', M:'#9c4a3a', C:slSh(c, .62), c:slSh(c, .42)};
@@ -11073,12 +11090,14 @@ function sala3Datos(){
   const B = salaD().bichos, h = new Date().getHours(), hm = slHM(Date.now()), s = salaSueno();
   const hora = s.d > s.w ? hm >= s.d || hm < s.w : hm >= s.d && hm < s.w; // en 3D duermen solo en su horario; de día hacen cosas
   return {noche:h >= 20 || h < 8,
+    cosas:dnCarro().items.filter(x => !x.done).concat(dnCarro().items.filter(x => x.done).sort((a, b) => b.done - a.done).slice(0, 14)).map(x => ({id:x.id, ico:x.ico || '🛒', hecho:!!x.done, precio:fmtEur0(x.imp), sitio:crSitio(x)})),
     casa:sala3Aviso(''),
     proyectos:S.projects.filter(p => projVisible(p.id)).map(p => { const pr = progress(p.id); return {aviso:sala3Aviso(p.id), id:p.id, nombre:p.name, color:/^#[0-9a-f]{6}$/i.test(p.color || '') ? p.color : slPcol(p.id), pct:pr.total ? pr.done / pr.total : 0, pend:pr.total - pr.done}; }),
     minions:B.map(b => { const pr = salaProg(b);
       const estado = b.est === 'trabaja' ? (pr.fin ? 'hecho' : 'trabaja') : b.pausa ? 'pausa' : slComiendo(b) ? 'come' : hora ? 'duerme' : 'libre';
       const tk = b.tid && task(b.tid);
-      return {id:b.id, nombre:b.n, color:/^#[0-9a-f]{6}$/i.test(b.color || '') ? b.color : '#2F80ED', estado, pid:b.pid || (b.pausa || {}).pid || '', zona:slZonaDe(b), prog:pr.p,
+      const L = SL_LOOK[salaSkin(b)];
+      return {id:b.id, look:{skin:L.skin, hair:L.hair, pants:L.pants, st:L.st, ref:salaSkin(b) === 'arbitro'}, nombre:b.n, color:/^#[0-9a-f]{6}$/i.test(b.color || '') ? b.color : '#2F80ED', estado, pid:b.pid || (b.pausa || {}).pid || '', zona:slZonaDe(b), prog:pr.p,
         texto:estado === 'trabaja' ? (tk ? slCorto(tk.title, 22) + ' · ' : '') + salaT(pr.resta) : estado === 'hecho' ? '✓ ¡Hecho!' : estado === 'pausa' ? 'En pausa' : estado === 'come' ? 'Comiendo' : estado === 'duerme' ? '💤' : ''}; })};
 }
 function sala3Alto(){
@@ -11090,18 +11109,19 @@ function sala3Monta(){
   const h = $('#s3host'); if (!h) return;
   sala3Alto();
   Sala3D.montar(h, {datos:sala3Datos,
+    onCosa:id => crFicha(id),
     onPiso:() => sala3Ascensor(),
     onMinion:id => { if ((id || null) === slFoco) return; slFoco = id || null; slLista = false; render(); },
     onZona:(z, pid) => { if (z === 'proyecto') actions.salaEdif({dataset:{id:pid}}); else actions.salaEstancia({dataset:{z:z === 'sofa' || z === 'pista' ? (z === 'pista' ? 'gym' : 'comedor') : z}}); }});
   Sala3D.enfocar(slFoco || null); sala3Ascensor();
 }
-function sala3Ascensor(){
+function sala3Ascensor(){ // selector de planta: una fila abajo, con el nombre entero
   const a = $('#s3asc'); if (!a) return;
   const sel = Sala3D.piso(), P = Sala3D.plantas();
-  const av = p => p.aviso && (p.aviso.curso || p.aviso.pronto) ? ' aviso' : '';
-  a.innerHTML = '<button type="button" class="' + (sel < 0 ? 'on' : '') + '" data-act="sala3Piso" data-v="-1" aria-label="Ver el edificio"><b>🏢</b><small>Todo</small></button>'
-    + P.map((p, i) => '<button type="button" class="' + (sel === i ? 'on' : '') + av(p) + '" data-act="sala3Piso" data-v="' + i + '" aria-label="' + esc(p.n) + '"><b>' + p.corto + '</b><small>' + esc(slCorto(p.n, 9)) + '</small></button>').reverse().join('');
-  const on = a.querySelector('.on'); if (on) a.scrollTop = on.offsetTop - a.clientHeight / 2 + on.offsetHeight / 2;
+  const n = p => p.aviso ? p.aviso.curso + p.aviso.pronto : 0;
+  a.innerHTML = '<button type="button" class="' + (sel < 0 ? 'on' : '') + '" data-act="sala3Piso" data-v="-1">Edificio</button>'
+    + P.map((p, i) => '<button type="button" class="' + (sel === i ? 'on' : '') + '" data-act="sala3Piso" data-v="' + i + '"><i style="background:' + esc(p.color) + '"></i>' + esc(p.n) + (n(p) ? '<em>' + n(p) + '</em>' : '') + '</button>').join('');
+  const on = a.querySelector('.on'); if (on) a.scrollLeft = on.offsetLeft - a.clientWidth / 2 + on.offsetWidth / 2;
 }
 const SALA3_ACTS = {
   sala3Piso(el){ slFoco = null; slLista = false; Sala3D.irPiso(+el.dataset.v); render(); },
@@ -11133,14 +11153,14 @@ function viewSala(){
   return `<div class="sala">
       <div class="sl-room" id="slRoom">
         ${sala3On() ? '<div class="s3-host" id="s3host"></div>' : '<p class="sl-no3d">Este navegador no puede dibujar el edificio en 3D. Planificación y Hoy funcionan igual.</p>'}
-        <div class="sl-top">${finHUD()}<div class="sl-barra"><button type="button" class="sl-cnt" data-act="salaLista" aria-expanded="${slLista}" aria-label="Ver los MINIONS"><i class="c-m">${SL_IC.persona}</i><b>${B.length}</b><em class="${slLista ? 'ab' : ''}">${ic('chev')}</em></button>
+        <div class="sl-top">${finHUD()}<div class="sl-barra"><button type="button" class="sl-cnt" data-act="salaLista" aria-expanded="${slLista}" aria-label="Ver los MINIONS"><i class="c-m">${SL_IC.persona}</i><b>${B.length}</b><em class="${slLista ? 'ab' : ''}">${ic('chev')}</em></button><button type="button" class="sl-cnt carro" data-act="crIrCarro" aria-label="Carrito"><i>${SL_CART}</i><b>${dnCarro().items.filter(x => !x.done).length}</b></button>
           </div>
           ${slLista ? `<div class="sl-lista cards">${B.map(b => { const v = nvBicho(b);
             return `<button type="button" class="sl-mc ${b.est === 'trabaja' ? 'on' : ''}" data-act="salaFoco" data-id="${b.id}" style="--bc:${b.color}" title="${slEstado(b)}"><span class="sl-ava">${slCara(b)}</span><span class="sl-mc-i"><b>${esc(b.n)}</b><i></i></span><span class="sl-mc-n">${SL_STAR}${v.L}</span></button>`; }).join('')}<button type="button" class="sl-mc nuevo" data-act="salaNuevo">${ic('plus')}<span class="sl-mc-i"><b>Nuevo</b></span></button></div>` : ''}</div>
         ${nvPill()}
         <div class="sl-tools">${tool('salaTab', 'plan', SL_IC.plan, 'Planificación', 'azul')}${tool('salaTab', 'panel', SL_IC.lista, 'Hoy e informes')}</div>
         ${foco ? `<div class="sl-foco-w">${B.length > 1 ? `<div class="sl-fles">${flecha(-1, 'MINION anterior')}${flecha(1, 'MINION siguiente')}</div>` : ''}<div class="sl-foco"><button type="button" class="sl-foco-x" data-act="salaAjustar" aria-label="Cerrar">${ic('x')}</button>${slTarjeta(foco)}</div></div>`
-        : `<div class="sl-asc s3-asc" id="s3asc" role="group" aria-label="Plantas"></div>${salaSigHTML()}`}
+        : `<div class="s3-abajo"><div class="s3-dock" id="s3asc" role="group" aria-label="Plantas"></div>${salaSigHTML()}</div>`}
       </div>
     </div>${win}`;
 }
@@ -11516,26 +11536,52 @@ const SL_STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.
    S.dinero.carro = {items:[{id, n, ico, imp, nota, done:ms|0}]}: lo que quieres invertir o comprar, por orden de prioridad.
    El dinero disponible (lo ahorrado en las huchas) va cubriendo el carrito en ese orden; el resto de Finanzas sigue en su apartado. */
 const dnCarro = () => { const D = dnD(); if (!D.carro || !Array.isArray(D.carro.items)) D.carro = {items:[]}; return D.carro; };
-const CR_TIPOS = [['📈', 'Fondo indexado'], ['🌍', 'ETF'], ['🏦', 'Cuenta remunerada'], ['🏢', 'Acciones'], ['🪙', 'Cripto'], ['🏠', 'Inmueble'], ['🚀', 'Mi proyecto o negocio'], ['🎓', 'Formación'], ['🎥', 'Equipo'], ['🛒', 'Otro']];
+const CR_TIPOS = [['💻', 'Ordenador'], ['📱', 'Móvil'], ['🛋️', 'Mueble'], ['📺', 'Tele'], ['🏋️', 'Gimnasio'], ['☕', 'Cafetera'], ['🚲', 'Bici'], ['🚗', 'Coche'], ['🎮', 'Consola'], ['🪴', 'Planta'], ['📈', 'Fondo indexado'], ['🌍', 'ETF'], ['🏦', 'Cuenta remunerada'], ['🏢', 'Acciones'], ['🪙', 'Cripto'], ['🏠', 'Inmueble'], ['🚀', 'Mi proyecto o negocio'], ['🎓', 'Formación'], ['🎥', 'Equipo'], ['🛒', 'Otro']];
 function crDisp(){ let inv = 0; try { const R = dnD().reparto || {}; if (R.ctaInv) inv = Math.max(0, dnInv().pend || 0); } catch (e) {} const H = dnHucha(); return {disp:H.saldo || 0, hay:H.saldo != null, inv}; }
+/* ---- Carrito (24-12-2026): cada deseo se ve en el edificio como holograma; al comprarlo se hace real. Campos nuevos opcionales: efecto, nivel, sitio. ---- */
+const CR_SITIO = {'🚗':'calle', '🚲':'calle', '📈':'azotea', '🌍':'azotea', '🏦':'azotea', '🏢':'azotea', '🪙':'azotea', '🏠':'azotea', '🚀':'azotea'};
+const crSitio = x => x.sitio && (x.sitio === 'calle' || x.sitio === 'casa' || x.sitio === 'azotea' || (x.sitio.startsWith('p:') && project(x.sitio.slice(2)))) ? x.sitio : CR_SITIO[x.ico] || 'casa';
+const crSitioTxt = s => s === 'calle' ? 'En la calle, delante' : s === 'casa' ? 'En casa' : s === 'azotea' ? 'En la azotea' : (project(s.slice(2)) || {}).name || 'En casa';
+const crNivel = x => Math.max(1, Math.min(5, +x.nivel || 3));
+const crEstrellas = n => `<span class="cr-est" role="img" aria-label="Impacto ${n} de 5">${'★'.repeat(n)}<i>${'★'.repeat(5 - n)}</i></span>`;
+function crCubierto(){ // lo ahorrado cubre el carrito por orden de prioridad
+  const {disp} = crDisp(), M = new Map(); let resto = disp;
+  dnCarro().items.filter(x => !x.done).forEach(x => { const c = Math.min(resto, x.imp || 0); resto = dnRed(resto - c); M.set(x.id, c); });
+  return M;
+}
 function viewSalaCarro(){
-  const C = dnCarro(), {disp, hay, inv} = crDisp(); let resto = disp;
-  const pend = C.items.filter(x => !x.done), hechos = C.items.filter(x => x.done).sort((a, b) => b.done - a.done).slice(0, 8), total = pend.reduce((s, x) => s + (x.imp || 0), 0);
-  const fila = (x, i) => { const cub = Math.min(resto, x.imp || 0); resto = dnRed(resto - cub); const ok = cub >= (x.imp || 0) - .005, p = x.imp ? cub / x.imp : 1;
-    return `<div class="cr-i ${ok ? 'ok' : ''}"><button type="button" class="cr-m" data-act="crEditar" data-id="${x.id}"><span class="cr-ic">${x.ico || '🛒'}</span><span class="cr-t"><b>${esc(x.n)}</b><small>${fmtEur0(x.imp)} · ${ok ? 'Ya te llega' : 'te faltan ' + fmtEur0((x.imp || 0) - cub)}</small><i class="nv-pb"><u style="width:${Math.max(p ? 3 : 0, Math.round(p * 100))}%"></u></i></span></button><button type="button" class="cr-ok" data-act="crHecho" data-id="${x.id}" aria-label="Marcar como hecho">${ic('check')}</button></div>`; };
-  return `<div class="cr-h"><div><small>Ahorrado en tus huchas</small><b>${hay ? fmtEur(disp) : 'Sin huchas'}</b></div>${inv > 0 ? `<div><small>Por invertir este periodo</small><b>${fmtEur(inv)}</b></div>` : ''}</div>
-    <p class="nv-ay">Apunta aquí en qué quieres invertir o gastar. El dinero ahorrado va cubriendo lo de arriba primero; ordénalo por lo que más te importa.</p>
-    <div class="nv-sec">Mi carrito ${pend.length ? `· ${fmtEur0(total)}` : ''}</div>
-    ${pend.length ? pend.map(fila).join('') : '<p class="muted" style="margin:10px 2px">Aún no hay nada. Añade el tipo de inversión que quieres hacer cuando tengas el dinero.</p>'}
-    <button type="button" class="btn cr-add" data-act="crNuevo">${ic('plus')} Añadir al carrito</button>
-    ${hechos.length ? `<div class="nv-sec">Hecho</div>${hechos.map(x => `<button type="button" class="cr-d" data-act="crEditar" data-id="${x.id}"><span>${x.ico || '🛒'}</span><b>${esc(x.n)}</b><em>${fmtEur0(x.imp)}</em></button>`).join('')}` : ''}`;
+  const C = dnCarro(), {disp, hay} = crDisp(), cub = crCubierto();
+  const pend = C.items.filter(x => !x.done), hechos = C.items.filter(x => x.done).sort((a, b) => b.done - a.done), total = pend.reduce((s, x) => s + (x.imp || 0), 0);
+  const carta = x => { const c = x.done ? x.imp || 0 : cub.get(x.id) || 0, p = x.imp ? c / x.imp : 1;
+    return `<button type="button" class="cr-card ${x.done ? 'real' : p >= .999 ? 'ya' : ''}" data-act="crFicha" data-id="${x.id}"><span class="cr-holo">${x.ico || '🛒'}</span><b>${esc(x.n)}</b><em>${fmtEur0(x.imp)}</em>${crEstrellas(crNivel(x))}${x.done ? '<small>Ya es real</small>' : `<i class="nv-pb"><u style="width:${Math.round(p * 100)}%"></u></i><small>${p >= .999 ? 'Ya te llega' : Math.round(p * 100) + ' % cubierto'}</small>`}</button>`; };
+  return `<div class="cr-h"><div><small>Ahorrado en tus huchas</small><b>${hay ? fmtEur0(disp) : 'Sin huchas'}</b></div><div><small>Lo que quieres</small><b>${fmtEur0(total)}</b></div></div>
+    ${pend.length ? `<div class="cr-grid">${pend.map(carta).join('')}</div>` : '<p class="muted" style="margin:14px 2px">Añade lo que quieres conseguir: aparecerá en tu edificio como holograma.</p>'}
+    <button type="button" class="btn cr-add" data-act="crNuevo">${ic('plus')} Añadir un deseo</button>
+    ${hechos.length ? `<div class="nv-sec">Conseguido</div><div class="cr-grid">${hechos.slice(0, 12).map(carta).join('')}</div>` : ''}`;
+}
+function crFicha(id){
+  const x = dnCarro().items.find(y => y.id === id); if (!x) return;
+  const pend = dnCarro().items.filter(y => !y.done), i = pend.indexOf(x), c = x.done ? x.imp || 0 : crCubierto().get(x.id) || 0, p = x.imp ? c / x.imp : 1, falta = dnRed((x.imp || 0) - c);
+  const A = dnAhorroMedioP(3), mes = A.meses ? A.aho / A.meses : 0, antes = pend.slice(0, Math.max(0, i)).reduce((s, y) => s + dnRed((y.imp || 0) - (crCubierto().get(y.id) || 0)), 0), meses = mes > 0 ? Math.ceil((falta + antes) / mes) : 0;
+  const tipo = (CR_TIPOS.find(t => t[0] === x.ico) || ['', 'Deseo'])[1], n = crNivel(x);
+  coHoja(`${coCab(x.done ? 'Conseguido' : 'En tu lista')}
+    <div class="cr-ficha ${x.done ? 'real' : ''}"><div class="cr-escena"><span>${x.ico || '🛒'}</span></div><small class="cr-tipo">${esc(tipo)}${!x.done && i >= 0 ? ` · prioridad ${i + 1}` : ''}</small><h3>${esc(x.n)}</h3>
+      <div class="cr-stats"><div><small>Cuesta</small><b>${fmtEur0(x.imp)}</b></div><div><small>Impacto</small>${crEstrellas(n)}</div><div><small>Dónde</small><b class="peq">${esc(crSitioTxt(crSitio(x)))}</b></div></div>
+      ${x.efecto ? `<p class="cr-efecto">${esc(x.efecto)}</p>` : ''}
+      ${x.done ? '' : `<div class="cr-prog"><i class="nv-pb"><u style="width:${Math.round(p * 100)}%"></u></i><span><b>${fmtEur0(c)}</b> cubierto${falta > 0 ? ` · faltan <b>${fmtEur0(falta)}</b>` : ' · ¡ya te llega!'}</span>${falta > 0 && meses ? `<span>A tu ritmo de ahorro, en unos ${meses} mes${meses === 1 ? '' : 'es'}</span>` : ''}</div>`}
+      ${x.nota ? `<p class="muted small">${esc(x.nota)}</p>` : ''}</div>
+    <button type="button" class="btn cr-comprar ${x.done ? 'ghost' : ''}" data-act="crHecho" data-id="${x.id}">${x.done ? 'Volver a la lista' : '✓ Lo he comprado: hacerlo real'}</button>
+    <div class="sheet-f"><button type="button" class="btn ghost" data-act="crEditar" data-id="${x.id}">${ic('edit')} Editar</button><button type="button" class="btn ghost" data-act="crVer" data-id="${x.id}">Ver en el edificio</button></div>`, 'co-ed sl-sheet');
 }
 function crHoja(id){
   const x = id ? dnCarro().items.find(y => y.id === id) : null, ico = x ? x.ico : CR_TIPOS[0][0], pend = dnCarro().items.filter(y => !y.done), i = x ? pend.findIndex(y => y.id === x.id) : -1;
   coHoja(`${coCab(x ? 'Editar' : 'Añadir al carrito')}
     <div class="fields"><div class="field"><label for="crT">Tipo</label><select id="crT">${CR_TIPOS.map(([e, n]) => `<option value="${e}" ${e === ico ? 'selected' : ''}>${e} ${n}</option>`).join('')}</select></div>
       <div class="field"><label for="crN">Nombre</label><input id="crN" value="${x ? esc(x.n) : ''}" placeholder="p. ej. Fondo indexado mundial" autocomplete="off"></div>
-      <div class="field"><label for="crI">Cuánto quieres poner (€)</label><input id="crI" inputmode="decimal" enterkeyhint="done" value="${x && x.imp ? dnNum(x.imp) : ''}" placeholder="p. ej. 500"></div>
+      <div class="field"><label for="crI">Cuánto cuesta (€)</label><input id="crI" inputmode="decimal" enterkeyhint="done" value="${x && x.imp ? dnNum(x.imp) : ''}" placeholder="p. ej. 500"></div>
+      <div class="field"><label for="crE">¿Qué cambia cuando lo tengas?</label><input id="crE" value="${x ? esc(x.efecto || '') : ''}" placeholder="p. ej. Edito los vídeos en la mitad de tiempo" autocomplete="off"></div>
+      <div class="field"><label for="crL">Impacto</label><select id="crL">${[[1, 'Capricho'], [2, 'Ayuda un poco'], [3, 'Se nota'], [4, 'Importante'], [5, 'Cambia las reglas']].map(([v, t]) => `<option value="${v}" ${(x ? crNivel(x) : 3) === v ? 'selected' : ''}>${'★'.repeat(v)} ${t}</option>`).join('')}</select></div>
+      <div class="field"><label for="crS">Dónde ponerlo en el edificio</label><select id="crS"><option value="">Automático</option>${[['casa', 'En casa'], ['azotea', 'En la azotea'], ['calle', 'En la calle, delante'], ...S.projects.filter(p => projVisible(p.id)).map(p => ['p:' + p.id, p.name])].map(([v, t]) => `<option value="${v}" ${x && x.sitio === v ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></div>
       <div class="field"><label for="crO">Nota</label><input id="crO" value="${x ? esc(x.nota || '') : ''}" placeholder="plataforma, plazo, por qué…" autocomplete="off"></div></div>
     ${x && !x.done ? `<div class="cr-mv"><button type="button" class="btn ghost sm" data-act="crMover" data-id="${x.id}" data-v="-1" ${i <= 0 ? 'disabled' : ''}>↑ Más prioridad</button><button type="button" class="btn ghost sm" data-act="crMover" data-id="${x.id}" data-v="1" ${i >= pend.length - 1 ? 'disabled' : ''}>↓ Menos</button></div>` : ''}
     <div class="sheet-f">${x ? `<button class="btn ghost danger" data-act="crBorrar" data-id="${x.id}">Eliminar</button>` : '<span></span>'}${x && x.done ? `<button class="btn ghost" data-act="crHecho" data-id="${x.id}">Volver al carrito</button>` : ''}<button class="btn" data-act="crGuardar" data-id="${id || ''}">Guardar</button></div>`, 'co-ed sl-sheet');
@@ -11545,7 +11591,8 @@ function crHoja(id){
 function crGuarda(id){
   const C = dnCarro(), ico = ($('#crT') || {}).value || '🛒', n = (($('#crN') || {}).value || '').trim(), imp = dnParse(($('#crI') || {}).value) || 0, nota = (($('#crO') || {}).value || '').trim();
   if (!n){ toast('Ponle un nombre'); return; } if (!(imp > 0)){ toast('Pon cuánto quieres poner'); return; }
-  const x = id && C.items.find(y => y.id === id); if (x) Object.assign(x, {ico, n, imp, nota}); else C.items.push({id:'cr' + uid(), ico, n, imp, nota, done:0});
+  const x = id && C.items.find(y => y.id === id); const mas = {efecto:(($('#crE') || {}).value || '').trim(), nivel:+(($('#crL') || {}).value || 3), sitio:($('#crS') || {}).value || ''};
+  if (x) Object.assign(x, {ico, n, imp, nota}, mas); else C.items.push({id:'cr' + uid(), ico, n, imp, nota, done:0, ...mas});
   dnTocar(); save(); closeSheet(); render();
 }
 /* ---- Finanzas en la Sala (24-12-2026): Resumen, Presupuesto y Ahorro, con anillos y gráficas. Usa los datos y las hojas de FINANZAS. ---- */
