@@ -82,7 +82,7 @@ void main(){ vec4 w = m * vec4(p,1.); vp3 = w.xyz; vn = mat3(m) * n; vc = c; ve 
 const FS = `#version 300 es
 precision highp float; precision highp sampler2DShadow;
 in vec3 vn, vc, vp3; in float ve; in vec4 vl; out vec4 o;
-uniform sampler2DShadow mapa; uniform vec3 sol, colSol, cielo, suelo, ojo; uniform float base, noche;
+uniform sampler2DShadow mapa; uniform vec3 sol, colSol, cielo, suelo, ojo; uniform float base, noche, aviso;
 float sombra(){ vec3 q = vl.xyz / vl.w * .5 + .5; if (q.x<0.||q.x>1.||q.y<0.||q.y>1.||q.z>1.) return 1.;
   float s = 0.; vec2 t = 1. / vec2(textureSize(mapa,0));
   for (int x=-2;x<=2;x++) for (int y=-2;y<=2;y++) s += texture(mapa, vec3(q.xy + vec2(x,y)*t*1.1, q.z - .0016));
@@ -97,6 +97,7 @@ void main(){
   col += vc * pow(1. - max(dot(N,V),0.), 3.) * .12;
   col = mix(col, vc * (1.15 + noche*.35), ve);
   col = col / (1. + col*.12) * 1.1;
+  col = mix(col, vec3(1., .8, .08) * (.82 + d*.3 + ve*.3), aviso);
   o = vec4(pow(col, vec3(.95)), 1.);
 }`;
 const VSS = `#version 300 es
@@ -122,7 +123,7 @@ function inicia(){
   gl = cv.getContext('webgl2', {antialias:true, alpha:true, powerPreference:'low-power'});
   if (!gl) return false;
   prog = compila(VS, FS); progS = compila(VSS, FSS);
-  for (const n of ['vp','m','luz','mapa','sol','colSol','cielo','suelo','ojo','base','noche']) U[n] = gl.getUniformLocation(prog, n);
+  for (const n of ['vp','m','luz','mapa','sol','colSol','cielo','suelo','ojo','base','noche','aviso']) U[n] = gl.getUniformLocation(prog, n);
   for (const n of ['m','luz']) US[n] = gl.getUniformLocation(progS, n);
   tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.DEPTH_COMPONENT24, TAM, TAM, 0, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, null);
@@ -354,8 +355,8 @@ const E = {firma:'', geo:[], plantas:[], sel:0, datos:null, op:{}, host:null, et
   cam:{az:.62, el:.6, zoom:1, tx:0, ty:1, tz:0, px:0, pz:0, ini:false}, eventos:{}, noche:false};
 
 function listaPlantas(d){
-  return [{id:'casa', n:'Casa', corto:'PB', tipo:'casa', color:'#6ea8ff'},
-    ...d.proyectos.map((p, i) => ({id:'p:' + p.id, n:p.nombre, corto:String(i + 1), tipo:'proyecto', color:p.color, p})),
+  return [{id:'casa', n:'Casa', corto:'PB', tipo:'casa', color:'#6ea8ff', aviso:d.casa},
+    ...d.proyectos.map((p, i) => ({id:'p:' + p.id, n:p.nombre, corto:String(i + 1), tipo:'proyecto', color:p.color, p, aviso:p.aviso})),
     {id:'dorm', n:'Dormitorios', corto:'Zz', tipo:'dorm', color:'#9B7BE8'},
     {id:'azotea', n:'Azotea', corto:'▲', tipo:'azotea', color:'#e2793d'}];
 }
@@ -374,7 +375,7 @@ function construye(d){
     if (abierta || pl.tipo === 'azotea' && E.sel < 0)
       E.info[i] = pl.tipo === 'casa' ? plantaCasa(m, y, d.noche) : pl.tipo === 'proyecto' ? plantaProyecto(m, y, pl.p, d.noche) : pl.tipo === 'dorm' ? plantaDorm(m, y, d.minions.length, d.noche) : plantaAzotea(m, y, d.noche);
     else fachada(m, y, pl.color, d.noche);
-    E.geo.push(sube(m));
+    const g = sube(m); if (!abierta) g.planta = i; E.geo.push(g); // las cerradas pueden parpadear
   }
   // los sitios de las plantas que no se ven también hacen falta, para saber dónde está cada uno
   E.plantas.forEach((pl, i) => { if (E.info[i]) return; const m = new Malla(), y = i * FH;
@@ -481,7 +482,8 @@ function pinta(t){
   const objetos = E.geo.filter(g => g !== E.asc).map(g => [g, M.id()]);
   if (E.sel >= 0 && E.plantas[E.sel].tipo !== 'azotea') objetos.push([E.asc, M.t(ASC.x, Math.min(E.ascY, E.sel * FH), ASC.z - .45)]);
   for (const k in E.actores) if (visible(E.actores[k])) for (const p of partesDe(E.actores[k], t)) objetos.push(p);
-  const dibuja = u => { for (const [g, m] of objetos){ gl.uniformMatrix4fv(u, false, m); gl.bindVertexArray(g.vao); gl.drawArrays(gl.TRIANGLES, 0, g.n); } };
+  const pulso = matchMedia('(prefers-reduced-motion: reduce)').matches ? .55 : .2 + .55 * (.5 + .5 * Math.sin(t * 4.2));
+  const dibuja = (u, color) => { for (const [g, m] of objetos){ gl.uniformMatrix4fv(u, false, m); if (color) gl.uniform1f(U.aviso, g.planta != null && pide(E.plantas[g.planta]) ? pulso : 0); gl.bindVertexArray(g.vao); gl.drawArrays(gl.TRIANGLES, 0, g.n); } };
   gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
   gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.viewport(0, 0, TAM, TAM); gl.clear(gl.DEPTH_BUFFER_BIT);
   gl.useProgram(progS); gl.uniformMatrix4fv(US.luz, false, luz); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1.5, 2); dibuja(US.m); gl.disable(gl.POLYGON_OFFSET_FILL);
@@ -493,10 +495,11 @@ function pinta(t){
   gl.uniform3fv(U.cielo, E.noche ? [.44, .47, .68] : [.66, .72, .84]);
   gl.uniform3fv(U.suelo, E.noche ? [.24, .22, .3] : [.42, .37, .36]);
   gl.uniform1f(U.base, E.sel < 0 ? -.3 : E.sel * FH); gl.uniform1f(U.noche, E.noche ? 1 : 0);
-  dibuja(U.m); gl.bindVertexArray(null);
+  dibuja(U.m, true); gl.bindVertexArray(null);
   return cam;
 }
 
+const pide = pl => !!(pl && pl.aviso && (pl.aviso.curso || pl.aviso.pronto));
 /* Etiquetas en HTML encima del dibujo: nítidas y siempre dentro del marco */
 function pon(clave, html, x, y, cls, datos){
   let el = E.eventos[clave];
@@ -516,8 +519,8 @@ function etiquetas(cam){
   if (E.sel < 0){
     E.plantas.forEach((pl, i) => {
       const q = proyecta(cam.vp, 0, i * FH + 1.6, D/2); if (!q) return;
-      const n = E.datos.minions.filter(b => E.actores[b.id] && E.actores[b.id].piso === i).length;
-      pon('f:' + i, `<i style="background:${esc(pl.color)}"></i><b>${esc(pl.n)}</b>${pl.p ? `<small>${Math.round(pl.p.pct * 100)} %</small>` : ''}${n ? `<em>${n}</em>` : ''}`, q.x + 14, q.y + 14, 's3-piso', {piso:i});
+      const av = pide(pl), txt = av ? [pl.aviso.curso ? pl.aviso.curso + ' en curso' : '', pl.aviso.pronto ? pl.aviso.pronto + ' por empezar' : ''].filter(Boolean).join(' · ') : '';
+      pon('f:' + i, `<i style="background:${esc(pl.color)}"></i><b>${esc(pl.n)}</b>${txt ? `<small>${txt}</small>` : pl.p ? `<small>${Math.round(pl.p.pct * 100)} %</small>` : ''}`, q.x + 40, q.y + 14, av ? 's3-piso aviso' : 's3-piso', {piso:i});
     });
   } else {
     const info = E.info[E.sel];
