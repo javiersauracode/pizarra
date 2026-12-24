@@ -2132,6 +2132,19 @@ body:has(.plan-barra) .sl-win-b{padding-bottom:130px}
 .fo-d{margin:0;padding:8px 12px;border-radius:12px;background:#ffc94d;color:#3a2800;font-weight:700;font-size:13px}
 .fo-l{display:flex;flex-direction:column;gap:5px;text-align:left;font-size:12px;font-weight:700;opacity:.95} .fo-l span{display:flex;gap:6px}
 .fo-l input{flex:1;min-width:0;width:100%;padding:12px;border:1px solid rgba(255,255,255,.22);border-radius:12px;background:rgba(255,255,255,.08);color:#fff;font:600 16px system-ui,sans-serif} .fo-l span button{width:46px;border:0;border-radius:12px;background:#4a63e7;color:#fff;cursor:pointer} .fo-l span button svg{width:20px;height:20px}
+.cr-tb{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:0;border-radius:999px;background:var(--brand);color:#fff;font:800 13px system-ui,sans-serif;white-space:nowrap;cursor:pointer;font-variant-numeric:tabular-nums}
+.cr-tb.va{background:#c9372c} .cr-tb i{width:9px;height:9px;border-radius:50%;background:#fff;animation:crp 1.2s ease-in-out infinite} @keyframes crp{50%{opacity:.25}}
+.cr-rec{display:flex;flex-wrap:wrap;gap:6px;width:100%} .cr-rec button{padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);color:var(--text);font:600 12.5px system-ui,sans-serif;cursor:pointer}
+.sl-chk[hidden]{display:none}
+@media (max-width:360px){ #main:has(#view[data-v="health"]) .topbar .t{visibility:hidden;width:0;min-width:0;flex:1 1 0;overflow:hidden} }
+@media (max-width:480px){ #main:has(#view[data-v="health"]) .cr-tb{width:32px;padding:0;justify-content:center;flex:none} #main:has(#view[data-v="health"]) .cr-tb b{display:none} }
+.sheet-f.cr-f{flex-wrap:wrap;gap:8px} .sheet-f.cr-f .btn{flex:1 1 auto} .sheet-f.cr-f .btn:last-child{flex-basis:100%;order:-1}
+.fo-nom{width:100%;box-sizing:border-box;padding:12px;border:1px solid rgba(255,255,255,.22);border-radius:14px;background:rgba(255,255,255,.08);color:#fff;font:700 17px system-ui,sans-serif;text-align:center}
+.fo-s{margin:0;font-size:12.5px;font-weight:700;color:#ffb4a8}
+.fo-fin.stop{background:#c9372c}
+.fo-m{display:flex;flex-wrap:wrap;gap:8px;justify-content:center} .fo-m button,.fo-m a{flex:1;min-width:130px;padding:11px;border:1px solid rgba(255,255,255,.25);border-radius:999px;background:none;color:#fff;font:700 13px system-ui,sans-serif;text-decoration:none;text-align:center;cursor:pointer}
+.fo-m .fo-hold{position:relative;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none} .fo-hold i{position:absolute;inset:0;background:rgba(255,255,255,.22);transform:scaleX(0);transform-origin:left} .fo-hold.on i{transform:scaleX(1);transition:transform 3s linear} .fo-hold span{position:relative}
+.fo-g{text-align:left;font-size:12.5px;line-height:1.45;opacity:.92} .fo-g summary{text-align:center;font-weight:700;cursor:pointer;padding:6px} .fo-g h4{margin:10px 0 4px;font-size:12.5px} .fo-g ol{margin:0;padding-left:18px} .fo-g p{margin:6px 0;opacity:.75}
 .fo-fin{margin-top:6px;padding:14px;border:0;border-radius:999px;background:#2f9d57;color:#fff;font:800 16px system-ui,sans-serif;cursor:pointer}
 @media (max-height:520px){ .sl-asc.s3-asc{left:150px;right:auto;top:8px;bottom:auto;max-height:none;min-height:0;flex-direction:row-reverse;justify-content:flex-end;overflow-x:auto;overflow-y:hidden;width:max-content;max-width:calc(100% - 340px)} .sl-room .sl-tools{top:48px;gap:5px} .sl-room .sl-tools .sl-tool{width:40px;height:40px;min-height:0} }
 .av-ban{display:flex;flex-direction:column;gap:8px;margin:0 0 14px}
@@ -10911,37 +10924,99 @@ function viewSalaHoy(){ // cómo va el día; solo se ven los apartados que tiene
     <button class="sl-sueno sl-cierre ${(D.cierres || {})[hoy] ? 'ok' : ''}" data-act="salaCierre">${(D.cierres || {})[hoy] ? '✓ Día cerrado' : '🌙 Cerrar el día'}</button>`;
 }
 /* ---- Modo foco: una sola cosa en pantalla. Primer paso apuntado antes de empezar, hueco para soltar lo que distrae y aviso de descanso. ---- */
-let focoT = null, focoLuz = null;
+/* ---- Cronómetro rápido y modo sin móvil (24-12-2026). Empezar con un toque, parar y decir qué era; el tiempo cuenta en el total del día.
+   S.sala.crono = {ini, nom} (se sincroniza: se puede parar en otro dispositivo) · S.ui.cronoVer, S.ui.bloq, S.ui.salidas son de cada móvil ---- */
+let focoT = null, focoLuz = null, focoFuera = 0, cronoHasta = 0, salirT = null;
 const focoBicho = () => S.ui.foco && salaD().bichos.find(b => b.id === S.ui.foco && b.est === 'trabaja' && b.ini);
+const crono = () => { const c = salaD().crono; return c && c.ini ? c : null; };
+const cronoTxt = ms => { const s = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = String(s % 60).padStart(2, '0'); return h ? h + ':' + String(m).padStart(2, '0') + ':' + x : String(m).padStart(2, '0') + ':' + x; };
+const hoyTrabajado = () => plMin(plDe(TODAY()).filter(x => x.hecho));
+const cronoBoton = () => { const c = crono(); return '<button type="button" class="cr-tb' + (c ? ' va' : '') + '" data-act="cronoAbrir" aria-label="' + (c ? 'Ver el cronómetro en marcha' : 'Empezar a contar tiempo') + '">' + (c ? '<i></i><b id="crTb">' + cronoTxt(Date.now() - c.ini) + '</b>' : '▶ <b>Empezar</b>') + '</button>'; };
 async function focoPantalla(on){ // que no se apague la pantalla mientras trabajas
   try { if (on && !focoLuz && navigator.wakeLock && !document.hidden){ focoLuz = await navigator.wakeLock.request('screen'); focoLuz.addEventListener('release', () => { focoLuz = null; }); } else if (!on && focoLuz){ const l = focoLuz; focoLuz = null; await l.release(); } } catch (e) {}
 }
+const esIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+function bloqueoGuia(){
+  const paso = (t, l) => '<h4>' + t + '</h4><ol>' + l.map(x => '<li>' + x + '</li>').join('') + '</ol>';
+  const ios = paso('iPhone · bloqueo total (Acceso guiado)', ['Una sola vez: Ajustes → Accesibilidad → Acceso guiado, actívalo y pon un código.', 'Abre Axis, empieza el foco y pulsa tres veces el botón lateral → Iniciar.', 'No podrás salir de Axis hasta pulsar tres veces y poner el código. Si quieres que cueste, que el código lo ponga otra persona.'])
+    + paso('iPhone · silenciar avisos con un toque', ['App Atajos → + → añade «Definir modo de concentración»: No molestar, Activar.', 'Ponle de nombre exacto <b>AXIS Foco</b>. El botón «No molestar» de arriba lo ejecutará.'])
+    + paso('iPhone · limitar apps a ciertas horas', ['Ajustes → Tiempo de uso → Tiempo de inactividad, con horario.', 'En «Permitidas siempre» deja Teléfono y lo imprescindible, y usa un código de Tiempo de uso.']);
+  const and = paso('Android · fijar Axis en pantalla', ['Ajustes → Seguridad → Fijar aplicaciones (el nombre cambia según la marca), actívalo y pide PIN al soltar.', 'Abre las apps recientes, toca el icono de Axis → Fijar.'])
+    + paso('Android · pausar apps', ['Ajustes → Bienestar digital → Modo concentración: elige las apps que se pausan.']);
+  return '<details class="fo-g"><summary>Cómo bloquear el móvil de verdad</summary><p>Una web no puede impedirte abrir otras apps: eso lo hace el sistema.</p>' + (esIOS() ? ios + and : and + ios) + '</details>';
+}
 function focoPintar(){
-  let ov = document.getElementById('focoOv'); const b = focoBicho();
-  if (!b){ if (ov) ov.remove(); clearInterval(focoT); focoT = null; focoPantalla(false); if (S.ui.foco) delete S.ui.foco; return; }
-  const tk = b.tid && task(b.tid), pj = project(b.pid), clave = b.tid || b.pid || b.id;
+  let ov = document.getElementById('focoOv'); const b = focoBicho(), c = crono(), ver = !!b || !!(c && (S.ui.cronoVer || S.ui.bloq));
+  const tb = document.getElementById('crTb'); if (tb && c) tb.textContent = cronoTxt(Date.now() - c.ini);
+  if (!b && S.ui.foco) delete S.ui.foco;
+  if (!ver){ if (ov) ov.remove(); focoPantalla(false); if (!c){ clearInterval(focoT); focoT = null; } else if (!focoT) focoT = setInterval(focoPintar, 1000); return; }
+  const tk = b && b.tid && task(b.tid), pj = b && project(b.pid), clave = b ? b.tid || b.pid || b.id : 'crono', k = [b ? b.id + b.ini : 'c' + c.ini, clave, S.ui.bloq ? 1 : 0].join(':');
   if (!ov){ ov = document.createElement('div'); ov.id = 'focoOv'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Modo foco'); document.body.appendChild(ov); }
-  if (ov.dataset.k !== b.id + ':' + b.ini + ':' + clave){
-    ov.dataset.k = b.id + ':' + b.ini + ':' + clave;
-    ov.innerHTML = `<div class="fo-in"><button type="button" class="fo-x" data-act="focoCerrar" aria-label="Salir del foco">${ic('x')}</button>
-      <small class="fo-p">${esc(pj ? pj.name : 'Sin proyecto')}</small><h2>${esc(tk ? tk.title : 'Sin tarea concreta')}</h2>
+  if (ov.dataset.k !== k){
+    ov.dataset.k = k;
+    const bloq = !!S.ui.bloq;
+    ov.innerHTML = `<div class="fo-in">${bloq ? '' : `<button type="button" class="fo-x" data-act="focoCerrar" aria-label="${b ? 'Salir del foco' : 'Seguir usando Axis'}">${ic('x')}</button>`}
+      <small class="fo-p">${b ? esc(pj ? pj.name : 'Sin proyecto') : 'Cronómetro · desde las ' + slHM(c.ini)}</small>${b ? `<h2>${esc(tk ? tk.title : 'Sin tarea concreta')}</h2>` : `<input id="foNom" class="fo-nom" autocomplete="off" enterkeyhint="done" placeholder="¿Qué haces? (puedes ponerlo al final)" value="${esc(c.nom || '')}">`}
       <div class="fo-r"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><circle class="v" cx="60" cy="60" r="54" pathLength="100"/></svg><b></b><span></span></div>
-      <p class="fo-d" hidden>Llevas mucho rato seguido: levántate 5 minutos y vuelve.</p>
-      <label class="fo-l">Siguiente paso concreto<input id="foPaso" data-k="${esc(clave)}" autocomplete="off" placeholder="p. ej. abrir el guion y escribir la escena 2" value="${esc((salaD().paso || {})[clave] || '')}"></label>
+      <p class="fo-d" hidden>Llevas mucho rato seguido: levántate 5 minutos y vuelve.</p><p class="fo-s" hidden></p>
+      ${b ? `<label class="fo-l">Siguiente paso concreto<input id="foPaso" data-k="${esc(clave)}" autocomplete="off" placeholder="p. ej. abrir el guion y escribir la escena 2" value="${esc((salaD().paso || {})[clave] || '')}"></label>` : ''}
       <label class="fo-l">¿Se te cruza otra cosa? Suéltala aquí<span><input id="foIdea" autocomplete="off" enterkeyhint="done" placeholder="Se guarda en «Por ordenar»"><button type="button" data-act="focoApunta" aria-label="Guardar idea">${ic('plus')}</button></span></label>
-      <button type="button" class="fo-fin" data-act="focoFin" data-id="${b.id}">✓ He terminado</button></div>`;
+      ${b ? `<button type="button" class="fo-fin" data-act="focoFin" data-id="${b.id}">✓ He terminado</button>` : '<button type="button" class="fo-fin stop" data-act="cronoParar">■ Parar y guardar</button>'}
+      <div class="fo-m">${bloq ? '<button type="button" class="fo-hold" id="foSalir"><i></i><span>Mantén pulsado 3 s para salir del bloqueo</span></button>' : '<button type="button" data-act="focoBloq">🔒 Sin móvil</button>'}${esIOS() ? '<a href="shortcuts://run-shortcut?name=AXIS%20Foco">🔕 No molestar</a>' : ''}</div>
+      ${bloqueoGuia()}</div>`;
   }
-  const pr = salaProg(b), seg = Math.max(0, Math.round((b.ini + b.dur * 60000 - Date.now()) / 1000));
-  ov.querySelector('.fo-r b').textContent = pr.fin ? '¡Hecho!' : (seg >= 3600 ? Math.floor(seg / 3600) + ':' + String(Math.floor(seg % 3600 / 60)).padStart(2, '0') : String(Math.floor(seg / 60)).padStart(2, '0')) + ':' + String(seg % 60).padStart(2, '0');
-  ov.querySelector('.fo-r span').textContent = pr.fin ? 'tiempo cumplido' : 'hasta las ' + slHM(b.ini + b.dur * 60000);
-  ov.querySelector('.fo-r .v').style.strokeDashoffset = 100 - Math.min(1, pr.p) * 100;
-  ov.querySelector('.fo-d').hidden = Date.now() - b.ini < 50 * 60000;
+  const r = ov.querySelector('.fo-r'), pasado = Date.now() - (b ? b.ini : c.ini);
+  if (b){ const pr = salaProg(b); r.querySelector('b').textContent = pr.fin ? '¡Hecho!' : cronoTxt(b.ini + b.dur * 60000 - Date.now() + 999); r.querySelector('span').textContent = pr.fin ? 'tiempo cumplido' : 'hasta las ' + slHM(b.ini + b.dur * 60000); r.querySelector('.v').style.strokeDashoffset = 100 - Math.min(1, pr.p) * 100; }
+  else { r.querySelector('b').textContent = cronoTxt(pasado); r.querySelector('span').textContent = 'hoy llevas ' + slH(hoyTrabajado() + pasado / 60000); r.querySelector('.v').style.strokeDashoffset = 100 - (pasado % 3600000) / 36000; }
+  ov.querySelector('.fo-d').hidden = pasado < 50 * 60000;
+  const s = S.ui.salidas, sEl = ov.querySelector('.fo-s'); sEl.hidden = !(s && s.n);
+  if (s && s.n) sEl.textContent = 'Has dejado esta pantalla ' + s.n + (s.n === 1 ? ' vez' : ' veces') + ' (' + cronoTxt(s.ms) + ' fuera)';
   if (!focoT) focoT = setInterval(focoPintar, 1000);
   focoPantalla(true);
 }
-document.addEventListener('input', e => { if (e.target.id !== 'foPaso') return; const D = salaD(); if (!D.paso) D.paso = {}; const v = e.target.value.slice(0, 200); if (v.trim()) D.paso[e.target.dataset.k] = v; else delete D.paso[e.target.dataset.k]; save(); });
-document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'foIdea'){ e.preventDefault(); actions.focoApunta(); } });
-document.addEventListener('visibilitychange', () => { if (!document.hidden && document.getElementById('focoOv')) focoPintar(); });
+function cronoHoja(){ // al parar: qué era, de qué proyecto y quién
+  const c = crono(); if (!c) return; const B = salaD().bichos, fin = cronoHasta, min = Math.max(1, Math.round((fin - c.ini) / 60000));
+  const pend = salaTareas().slice(0, 40), recientes = [...new Set((salaD().ses || []).slice().reverse().map(s => s.tt).filter(Boolean))].slice(0, 5);
+  coHoja(`${coCab('Guardar ' + slH(min))}<p class="muted small" style="margin:-4px 2px 8px">De ${slHM(c.ini)} a ${slHM(fin)}. Cuenta en el total de hoy.</p>
+    <div class="fields"><div class="field"><label for="crNom">Nombre o concepto</label><input id="crNom" list="crLista" autocomplete="off" placeholder="p. ej. llamadas, montaje, estudiar" value="${esc(c.nom || '')}"><datalist id="crLista">${[...new Set([...recientes, ...pend.map(t => t.title)])].map(t => `<option value="${esc(t)}">`).join('')}</datalist></div>
+    ${recientes.length ? `<div class="cr-rec">${recientes.map(t => `<button type="button" data-act="cronoRec">${esc(t)}</button>`).join('')}</div>` : ''}
+    <div class="field half"><label for="crPro">Proyecto</label><select id="crPro"><option value="">Ninguno</option>${S.projects.filter(p => projVisible(p.id)).map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select></div>
+    <div class="field half"><label for="crQui">Personaje</label><select id="crQui"><option value="">Ninguno</option>${B.map(x => `<option value="${x.id}">${esc(x.n)}</option>`).join('')}</select></div>
+    <label class="field sl-chk" id="crHw" hidden><input type="checkbox" id="crHe"><span>Tarea completada</span></label>
+    <div class="field"><label for="crSig">¿Por dónde sigues? (opcional)</label><input id="crSig" autocomplete="off" placeholder="lo primero que harás al volver"></div></div>
+    <div class="sheet-f cr-f"><button type="button" class="btn ghost danger" data-act="cronoTirar">No guardar</button><button type="button" class="btn ghost" data-act="cronoSeguir">Seguir contando</button><button type="button" class="btn" data-act="cronoGuardar">✓ Guardar</button></div>`, 'co-ed sl-sheet');
+}
+const cronoTarea = nom => nom && salaTareas().find(t => t.title.trim().toLowerCase() === nom.trim().toLowerCase());
+function cronoFuera(){ delete salaD().crono; delete S.ui.cronoVer; delete S.ui.bloq; delete S.ui.salidas; cronoHasta = 0; save(); }
+const CRONO_ACTS = {
+  cronoAbrir(){ const D = salaD(); if (!D.crono){ D.crono = {ini:Date.now(), nom:''}; delete S.ui.salidas; } S.ui.cronoVer = true; save(); render(); },
+  cronoParar(){ if (!crono()) return; cronoHasta = Date.now(); S.ui.cronoVer = false; delete S.ui.bloq; save(); render(); cronoHoja(); },
+  cronoSeguir(){ cronoHasta = 0; closeSheet(); render(); },
+  cronoTirar(){ cronoFuera(); closeSheet(); render(); toast('No se ha guardado'); },
+  cronoRec(el){ const i = $('#crNom'); if (i){ i.value = el.textContent; i.dispatchEvent(new Event('input', {bubbles:true})); } },
+  cronoGuardar(){ const c = crono(); if (!c) return; const val = id => (($('#' + id) || {}).value || '').trim(), D = salaD();
+    const fin = cronoHasta || Date.now(), min = Math.max(1, Math.round((fin - c.ini) / 60000)), nom = val('crNom'), tk = cronoTarea(nom), pid = val('crPro') || (tk ? tk.projectId : ''), b = D.bichos.find(x => x.id === val('crQui')), hecho = !!(tk && ($('#crHe') || {}).checked);
+    if (!Array.isArray(D.ses)) D.ses = [];
+    D.ses.push({id:'s' + uid(), plan:0, b:b ? b.id : '', bn:b ? b.n : '', pid, tid:tk ? tk.id : '', tt:nom || 'Sin nombre', tipo:'trabaja', ini:c.ini, fin, min, hecho, nota:val('crSig') ? 'Sigue: ' + val('crSig') : ''});
+    if (D.ses.length > 3000) D.ses = D.ses.slice(-3000);
+    if (tk){ salaFechar(tk, c.ini, fin); if (val('crSig')){ if (!D.paso) D.paso = {}; D.paso[tk.id] = val('crSig'); } if (hecho) salaMarcar(tk); }
+    salaSnap(); cronoFuera(); closeSheet(); render(); toast(slH(min) + ' guardados · hoy llevas ' + slH(hoyTrabajado())); },
+  focoBloq(){ S.ui.bloq = true; delete S.ui.salidas; save(); focoPintar(); toast('Modo sin móvil. Para bloquear de verdad, mira la guía de abajo'); },
+};
+document.addEventListener('input', e => {
+  if (e.target.id === 'crNom'){ const tk = cronoTarea(e.target.value), w = $('#crHw'); if (w) w.hidden = !tk; if (tk && $('#crPro') && tk.projectId) $('#crPro').value = tk.projectId; return; }
+  if (e.target.id === 'foNom'){ const c = crono(); if (c){ c.nom = e.target.value.slice(0, 120); save(); } return; }
+  if (e.target.id !== 'foPaso') return; const D = salaD(); if (!D.paso) D.paso = {}; const v = e.target.value.slice(0, 200); if (v.trim()) D.paso[e.target.dataset.k] = v; else delete D.paso[e.target.dataset.k]; save(); });
+document.addEventListener('keydown', e => { if (e.key !== 'Enter') return; if (e.target.id === 'foIdea'){ e.preventDefault(); actions.focoApunta(); } else if (e.target.id === 'foNom') e.target.blur(); });
+/* salir del bloqueo cuesta a propósito: hay que mantener pulsado */
+const salirSuelta = () => { clearTimeout(salirT); salirT = null; const h = $('#foSalir'); if (h) h.classList.remove('on'); };
+document.addEventListener('pointerdown', e => { const h = e.target.closest && e.target.closest('#foSalir'); if (!h) return; salirSuelta(); h.classList.add('on'); salirT = setTimeout(() => { delete S.ui.bloq; save(); focoPintar(); }, 3000); });
+for (const ev of ['pointerup', 'pointercancel']) document.addEventListener(ev, salirSuelta);
+document.addEventListener('contextmenu', e => { if (e.target.closest && e.target.closest('#foSalir')) e.preventDefault(); });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden){ if (document.getElementById('focoOv')) focoFuera = Date.now(); return; }
+  if (focoFuera){ const s = S.ui.salidas || {n:0, ms:0}; s.n++; s.ms += Date.now() - focoFuera; S.ui.salidas = s; focoFuera = 0; save(); }
+  if (S.ui.foco || salaD().crono) focoPintar(); });
 /* ---------- Sala en 3D (sala3d.js): la app le da el estado real y atiende los toques. ---------- */
 const sala3On = () => !!window.Sala3D && Sala3D.soportado();
 /* Lo que pide atención en una planta: en curso ahora, y por empezar (programado hoy o que vence hoy o antes) */
@@ -10990,8 +11065,9 @@ function sala3Ascensor(){
 }
 const SALA3_ACTS = {
   sala3Piso(el){ slFoco = null; slLista = false; Sala3D.irPiso(+el.dataset.v); render(); },
+  ...CRONO_ACTS,
   focoAbrir(el){ S.ui.foco = el.dataset.id; save(); focoPintar(); },
-  focoCerrar(){ delete S.ui.foco; save(); focoPintar(); },
+  focoCerrar(){ delete S.ui.foco; delete S.ui.cronoVer; save(); focoPintar(); },
   focoFin(el){ const id = el.dataset.id; delete S.ui.foco; save(); focoPintar(); actions.salaTerminar({dataset:{id}}); },
   focoApunta(){ const i = document.getElementById('foIdea'), t = i && i.value.trim(); if (!t) return;
     S.tasks.push({id:uid(), projectId:'', parentId:'', title:t, priority:'media', due:'', time:'', end:'', notes:'', done:false, order:Date.now()}); i.value = ''; save(); toast('Guardado. Sigue con lo tuyo'); },
@@ -11082,7 +11158,7 @@ function salaFinHoja(id){
 function salaSesHoja(id){
   const s = (salaD().ses || []).find(x => x.id === id); if (!s) return; const pj = project(s.pid), fin = s.fin || s.ini + s.min * 60000;
   coHoja(`${coCab(s.tipo === 'espera' ? 'Espera' : 'Sesión de trabajo')}
-    <div class="sl-fin-c" style="--bc:${slPcol(s.pid)}"><b>${pj ? esc(pj.name) : '(proyecto borrado)'}</b>${s.tt ? `<span>${esc(s.tt)}</span>` : ''}<small>${new Date(s.ini).toLocaleString('es-ES', {weekday:'long', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'})} · ${slH(s.min)} · ${esc(s.bn || '')}</small></div>
+    <div class="sl-fin-c" style="--bc:${slPcol(s.pid)}"><b>${pj ? esc(pj.name) : s.pid ? '(proyecto borrado)' : 'Sin proyecto'}</b>${s.tt ? `<span>${esc(s.tt)}</span>` : ''}<small>${new Date(s.ini).toLocaleString('es-ES', {weekday:'long', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'})} · ${slH(s.min)} · ${esc(s.bn || '')}</small></div>
     <div class="fields"><div class="field"><label for="slSd">Día</label><input type="date" id="slSd" value="${iso(new Date(s.ini))}" max="${TODAY()}"></div>
       <div class="field half"><label for="slSt">Empezó a las</label><input type="time" id="slSt" value="${slHM(s.ini)}"></div>
       <div class="field half"><label for="slSf">Terminó a las</label><input type="time" id="slSf" value="${slHM(fin)}"></div>
@@ -11097,7 +11173,7 @@ function viewSalaSemana(){
   const tr = ses.filter(s => s.tipo !== 'espera'), suma = l => l.reduce((t, s) => t + s.min, 0), esM = suma(ses.filter(s => s.tipo === 'espera')), totM = suma(tr);
   const antes = suma(todas.filter(s => s.tipo !== 'espera' && s.ini >= a0 && s.ini < a));
   const P0 = (D.prog || {})[lun] || {}, P1 = (D.prog || {})[sig] || (lun === hoy ? Object.fromEntries(S.projects.map(p => { const g = progress(p.id); return [p.id, [g.done, g.total]]; })) : null);
-  const pct = v => v && v[1] ? v[0] / v[1] * 100 : 0, pn = pid => (project(pid) || {}).name || (pid ? '(proyecto borrado)' : 'Sin proyecto');
+  const pct = v => v && v[1] ? v[0] / v[1] * 100 : 0, pn = pid => (project(pid) || {}).name || (pid ? '(proyecto borrado)' : 'Sin proyecto'); // con el cronómetro rápido puede no haber proyecto
   const pids = [...new Set([...tr.map(s => s.pid), ...S.projects.filter(p => P0[p.id] && P1 && P1[p.id] && P1[p.id][0] > P0[p.id][0]).map(p => p.id)])];
   const filas = pids.map(pid => { const l = tr.filter(s => s.pid === pid), i0 = P0[pid], i1 = P1 && P1[pid];
     return {pid, l, m:suma(l), i0, i1, hechas:i0 && i1 ? Math.max(0, i1[0] - i0[0]) : l.filter(s => s.hecho).length}; }).sort((x, y) => y.m - x.m);
@@ -11943,7 +12019,8 @@ function render(){
   const sameView = lastView === S.ui.view && S.ui.view === 'calendario', keepY = scrollY;
   const keepIn = $('#calbox') ? $('#calbox').scrollTop : 0, keepDv = $('#dvGrid') ? $('#dvGrid').scrollTop : 0;
   $('#title').textContent = title;
-  $('#tbActs').innerHTML = v === 'health' ? hlTbActs + `<button class="icon-btn tb-help ${healthHelpPendiente() ? 'pend' : ''}" data-act="healthHelp" aria-label="Ayuda e información de esta pestaña">${ic('help')}</button>` : '';
+  queueMicrotask(focoPintar);
+  $('#tbActs').innerHTML = (VIS ? '' : cronoBoton()) + (v === 'health' ? hlTbActs + `<button class="icon-btn tb-help ${healthHelpPendiente() ? 'pend' : ''}" data-act="healthHelp" aria-label="Ayuda e información de esta pestaña">${ic('help')}</button>` : '');
   paintHealthHelp();
   $('#view').dataset.v = S.ui.view; // permite anchos distintos por vista
   document.body.classList.toggle('v-sala', S.ui.view === 'sala');
