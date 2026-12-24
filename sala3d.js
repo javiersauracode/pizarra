@@ -275,6 +275,15 @@ function plantaDorm(m, y, n, noche){
     S.cama.push({x, z:z+.25, ry:0, pose:'dormir', alto:.62});
   }
   planta(m, y, 7.3, 4.3, 1.2); planta(m, y, -6.2, 4.4); lampara(m, y, 7.2, -4.2); cuadro(m, y+1.3, -7.75, .8, .02, 1, '#9B51E0');
+  // suelo de madera, alfombra central, guirnaldas, cortinas, rincón de lectura, armario y pósteres
+  for (let z = -4.5; z <= 4.6; z += .55) m.caja(0, y+.022, z, W, .002, .02, '#a27a58', {r:0});
+  m.caja(1.1, y+.025, -.1, 11.4, .02, 2.5, '#7468c8', {r:0}); m.caja(1.1, y+.047, -.1, 10.8, .004, 1.9, '#8e84dd', {r:0}); for (let i = 0; i < 9; i++) m.caja(-3.3 + i*1.1, y+.053, -.1, .34, .003, .34, i % 2 ? '#F2C94C' : '#F2A7C3', {r:0});
+  for (const [gz, alto] of [[-4.55, 2.5], [-.1, 2.85]]){ for (let i = 0; i <= 26; i++){ const gx = -5.2 + i*.48, caida = Math.abs(Math.sin(i*.785))*.16; m.bola(gx, y+alto-caida, gz, .055, ['#ffd76a','#ff9ecb','#9fe0ff','#b8f2a6'][i % 4], {e:1, n:6}); } if (alto > 2.6) for (const gx of [-5.4, 7.5]) m.cil(gx, y, gz, .035, alto, '#54585f', {n:6}); }
+  for (const px of [-7.7, -4.6, -1.5, 1.6, 4.7, 7.6]) m.caja(px, y+.9, -D/2+.24, .34, 1.75, .1, '#8d7ad6', {r:.05});
+  sofa(m, y, -6.3, -.6, 1.9, '#e8794f'); mesa(m, y, -6.3, .7, .9, .6, MADERA, .45); m.cil(-6.5, y+.45, .7, .08, .13, BLANCO); m.caja(-6.05, y+.45, .7, .3, .06, .22, '#2F80ED');
+  m.caja(-7.55, y, 2.3, .6, 2.2, 1.8, MADERA2, {r:.04}); m.caja(-7.23, y+.1, 1.86, .03, 1.95, .82, MADERA, {r:0}); m.caja(-7.23, y+.1, 2.74, .03, 1.95, .82, MADERA, {r:0}); for (const z of [2.18, 2.42]) m.bola(-7.19, y+1.05, z, .05, METAL);
+  [['#EB5757', -2.6], ['#56CCF2', -.9], ['#F2C94C', 3.3]].forEach(([c, z]) => { m.caja(-7.78, y+1.35, z, .04, .95, .72, BLANCO, {r:0}); m.caja(-7.75, y+1.41, z, .02, .83, .6, c, {r:0, e:.25}); m.bola(-7.72, y+1.95, z+.12, .1, '#ffffff'); });
+  m.bola(6.2, y+.22, -.2, .42, '#2BD47D', {sy:.6}); m.bola(7, y+.22, -1, .38, '#F2A7C3', {sy:.6});
   S.planta.push({x:6.4, z:4.2, ry:Math.PI/2, pose:'regar'});
   S.paseo.push({x:-2, z:.4, ry:0, pose:'estirar'}, {x:2.5, z:.6, ry:-.6, pose:'estirar'}, {x:7, z:.6, ry:-1, pose:'pie'});
   Z.push({z:'dorm', x:0, y:y+2.3, zz:-3, n:'Dormitorios', x0:-6, x1:8, z0:-4.6, z1:-1.4});
@@ -296,13 +305,17 @@ function plantaAzotea(m, y, noche){
   m.caja(-4.6, y+.02, 0, 6.2, .02, 8.6, '#77604a', {r:0});
   for (let x = -7.6; x <= -1.6; x += .5) m.caja(x, y+.042, 0, .02, .003, 8.6, '#62503f', {r:0});
   for (let i = 0; i < 3; i++){ const x = -6.6 + i*2; m.caja(x, y+.1, 2.7, .85, .16, 1.7, '#cfc8bb', {r:.04}); m.caja(x, y+.2, 3.42, .85, .45, .16, '#cfc8bb', {r:.04}); m.caja(x, y+.26, 2.6, .7, .06, 1.2, '#8b8f96', {r:.02}); S.tumbona.push({x, z:2.45, ry:Math.PI, pose:'sofa', asiento:.34}); }
-  for (const [x, z] of [[-6.9,-2.2], [-4.3,-2.2], [-6.9,.3], [-4.3,.3]]) m.caja(x, y, z, .09, 2.1, .09, '#3b3a3d', {r:0});
-  for (let z = -2.3; z <= .4; z += .3) m.caja(-5.6, y+2.1, z, 2.9, .05, .09, '#8a7259', {r:0});
-  mesa(m, y, -5.6, -1, 1.5, .9, MADERA2, .7);
+  // piscina: borde de piedra clara, agua con reflejo, calles de luz, escalerilla y flotadores
+  m.caja(-4.6, y+.02, -1.4, 5, .34, 3.6, '#eee9df', {r:.08}); m.caja(-4.6, y+.3, -1.4, 4.4, .07, 3, '#1fb6e0', {r:0, e:-.35});
+  for (let i = 0; i < 9; i++) m.caja(-6.5 + azar(i*3+1)*3.6, y+.375, -2.7 + azar(i*7+2)*2.6, .45 + azar(i)*.3, .004, .05, '#bdf3ff', {r:0, e:.7});
+  for (const z of [-1.9, -1.45]) { m.cil(-2.2, y+.3, z, .035, .75, METAL, {n:8}); m.cil(-2.5, y+.3, z, .035, .55, METAL, {n:8}); m.caja(-2.35, y+1.0, z, .34, .05, .05, METAL); }
+  for (let i = 0; i < 14; i++){ const a = i/14*6.283; m.bola(-5.5 + Math.cos(a)*.42, y+.45, -.9 + Math.sin(a)*.42, .15, i % 2 ? '#ffffff' : '#e8473f', {n:8}); }
+  m.bola(-3.4, y+.52, -2.1, .24, '#F2C94C', {n:12});
+  for (const x of [-6.9, -1.9]){ m.cil(x, y, 1.1, .04, 1.9, METAL, {n:8}); m.cil(x, y+1.85, 1.1, .85, .24, x < -4 ? '#e8473f' : '#2F80ED', {rt:.05, n:16}); }
   const jardinera = (x, z, w, d) => { m.caja(x, y, z, w, .42, d, '#4b4b4e', {r:.03}); const n = Math.round(Math.max(w, d) / .28); for (let i = 0; i < n; i++){ const f = (i + .5) / n - .5; m.bola(x + (w > d ? f*w : 0), y+.5 + azar(i+x)*.1, z + (d > w ? f*d : 0), .19 + azar(i*3+z)*.08, i % 3 ? '#4a664c' : '#5f7a55', {n:7}); } };
   jardinera(-7.45, 0, .5, 8.6); jardinera(-4.6, -4.5, 5, .5); jardinera(-1.2, 1.5, .5, 4);
-  S.planta.push({x:-6.7, z:-3.6, ry:-Math.PI/2, pose:'regar'});
-  S.paseo.push({x:-3, z:-1.4, ry:.6, pose:'pie'}, {x:-4, z:.9, ry:0, pose:'estirar'});
+  S.planta.push({x:-6.9, z:.9, ry:-Math.PI/2, pose:'regar'});
+  S.paseo.push({x:-1.3, z:-3.2, ry:.6, pose:'pie'}, {x:-4, z:.9, ry:0, pose:'estirar'});
   // instalaciones: placas solares, climatizadoras y la caseta del ascensor
   for (let i = 0; i < 4; i++){ const x = .9 + i*1.75; m.caja(x, y+.04, -4.45, 1.5, .28, .08, '#c4c8cc', {r:0}); m.caja(x, y+.3, -4.45, 1.55, .05, .75, '#1f3148', {r:0, e:-.6}); }
   m.caja(ASC.x, y, ASC.z-.3, 1.9, 2.4, 1.5, '#cfcac1', {r:.03}); m.caja(ASC.x, y, ASC.z+.47, 1.1, 2, .04, '#54585f', {r:0, e:-.4});
@@ -528,13 +541,14 @@ function cosas(){
   (E.datos.cosas || []).forEach(c => {
     let k = c.sitio === 'calle' ? -1 : P.findIndex(p => p.id === c.sitio); if (c.sitio !== 'calle' && k < 0) k = 0;
     const tipo = k < 0 ? 'calle' : P[k].tipo === 'azotea' ? 'azotea' : P[k].tipo === 'casa' ? 'casa' : 'proyecto';
-    const j = usados[k] = (usados[k] || 0) + 1; if (j > 6) return;
+    const puesto = c.px != null && c.pz != null;
+    const j = puesto ? 1 : (usados[k] = (usados[k] || 0) + 1); if (j > 6) return;
     let x, y, z, esc = 1;
-    if (k < 0){ [x, z] = SITIOS.calle[j - 1]; y = -.3; esc = E.sel < 0 ? 1.25 : 1; }
-    else if (E.sel < 0){
-      if (tipo === 'azotea'){ [x, z] = SITIOS.azotea[j - 1]; y = alto * FH; esc = 1.3; }
-      else { x = W/2 + 1.7; z = 3.8 - (j - 1)*2.5; y = k * FH + .5; esc = 1.05; }
-    } else { if (k !== E.sel) return; [x, z] = SITIOS[tipo][j - 1]; y = k * FH + .03; }
+    if (k < 0){ [x, z] = puesto ? [c.px, c.pz] : SITIOS.calle[j - 1]; y = -.3; esc = E.sel < 0 ? 1.25 : 1; }
+    else {
+      if (E.sel >= 0 ? k !== E.sel : tipo !== 'azotea') return; // con el edificio entero solo se ve lo que está al aire libre
+      [x, z] = puesto ? [c.px, c.pz] : SITIOS[tipo][j - 1]; y = k * FH + .03; esc = E.sel < 0 ? 1.3 : 1;
+    }
     out.push({c, x, y, z, esc});
   });
   return out;
@@ -661,7 +675,7 @@ function camara(dt){
   C.dist = C.dist == null || k === 1 ? dist : C.dist + (dist - C.dist) * k;
   const c = [C.tx, C.ty, C.tz], el = E.sel < 0 && !a ? Math.min(C.el, .37) : Math.min(1.25, C.el + (asp < .8 ? .12 : 0));
   const ojo = [c[0] + Math.sin(C.az) * Math.cos(el) * C.dist, c[1] + Math.sin(el) * C.dist, c[2] + Math.cos(C.az) * Math.cos(el) * C.dist];
-  return {ojo, vp:M.mul(M.persp(fov, asp, .5, 600), M.mira(ojo, c))};
+  return {ojo, c, asp, t, vp:M.mul(M.persp(fov, asp, .5, 600), M.mira(ojo, c))};
 }
 const proyecta = (vp, x, y, z) => { const w = vp[3]*x + vp[7]*y + vp[11]*z + vp[15]; if (w <= 0) return null;
   return {x:((vp[0]*x + vp[4]*y + vp[8]*z + vp[12]) / w * .5 + .5) * cv.clientWidth, y:(.5 - (vp[1]*x + vp[5]*y + vp[9]*z + vp[13]) / w * .5) * cv.clientHeight}; };
@@ -739,19 +753,18 @@ function etiquetas(cam){
   const W2 = cv.clientWidth, H2 = cv.clientHeight;
   if (E.sel < 0){ // una columna a la izquierda, de arriba (azotea) abajo (casa), con su línea hasta la esquina de la planta
     const L = E.plantas.map((pl, i) => ({pl, i, q:proyecta(cam.vp, -W/2 - .3, i * FH + 1.5, D/2 + .3)})).filter(o => o.q).reverse();
+    const nCosas = id => (E.datos.cosas || []).filter(c => !c.hecho && c.sitio === id && id !== 'azotea').length;
     const texto = pl => pide(pl) ? [pl.aviso.curso ? pl.aviso.curso + ' en curso' : '', pl.aviso.pronto ? pl.aviso.pronto + ' por empezar' : ''].filter(Boolean).join(' · ') : pl.p ? Math.round(pl.p.pct * 100) + ' % hecho' : pl.tipo === 'casa' ? 'Cocina, gimnasio, salón' : pl.tipo === 'dorm' ? 'Descanso' : 'Pista y terraza';
     for (const o of L){ const pl = o.pl, av = pide(pl);
-      o.el = pon('f:' + o.i, `<i style="background:${esc(pl.color)}"></i><span><b>${esc(pl.n)}</b><small>${texto(pl)}</small></span>${av ? `<em>${pl.aviso.curso + pl.aviso.pronto}</em>` : ''}`, 0, 0, av ? 's3-piso aviso' : 's3-piso', {piso:o.i}, true);
+      o.el = pon('f:' + o.i, `<i style="background:${esc(pl.color)}"></i><b>${esc(pl.n)}</b>${nCosas(pl.id) ? `<small>🛒 ${nCosas(pl.id)}</small>` : ''}${av ? `<em>${pl.aviso.curso + pl.aviso.pronto}</em>` : ''}`, 0, 0, av ? 's3-piso aviso' : 's3-piso', {piso:o.i}, true);
       o.h = o.el.offsetHeight; }
-    let suelo = 112;
-    for (const o of L){ o.y = Math.max(suelo + o.h / 2, o.q.y); suelo = o.y + o.h / 2 + 6; }
+    const H0 = 116; let suelo = H0;
+    for (const o of L){ // la esquina que más a la izquierda queda al girar: el nombre sale de ahí y se mueve con el edificio
+      const esq = [[-W/2 - .3, D/2 + .3], [W/2 + .3, D/2 + .3], [-W/2 - .3, -D/2 - .3]].map(([x, z]) => proyecta(cam.vp, x, o.i * FH + 1.5, z)).filter(Boolean).sort((a, b) => a.x - b.x)[0]; if (esq) o.q = esq;
+      o.y = Math.max(suelo + o.h / 2, o.q.y); suelo = o.y + o.h / 2 + 4; }
     let techo = H2 - 122;
-    for (let n = L.length - 1; n >= 0; n--){ const o = L[n]; o.y = Math.min(o.y, techo - o.h / 2); techo = o.y - o.h / 2 - 6; }
-    L.forEach(({pl, i, q, y, el}) => {
-      const av = pide(pl);
-      el.style.transform = `translate(8px,${Math.round(y - el.offsetHeight / 2)}px)`;
-      const x1 = 8 + el.offsetWidth; if (q.x > x1 + 6) linea('l:' + i, x1, y, q.x, q.y, av);
-    });
+    for (let n = L.length - 1; n >= 0; n--){ const o = L[n]; o.y = Math.min(o.y, techo - o.h / 2); techo = o.y - o.h / 2 - 4; }
+    for (const o of L) o.el.style.transform = `translate(${Math.round(Math.max(6, Math.min(W2 - o.el.offsetWidth - 6, o.q.x - o.el.offsetWidth + 6)))}px,${Math.round(o.y - o.h / 2)}px)`;
   } else {
     const info = E.info[E.sel], puestos = [];
     const sitio = (x, y, w) => { while (puestos.some(p => Math.abs(p.x - x) < (p.w + w) / 2 && Math.abs(p.y - y) < 36)) y -= 36; puestos.push({x, y, w}); return y; };
@@ -761,7 +774,7 @@ function etiquetas(cam){
     });
   }
   const usados = [];
-  if (!E.foco) (E.cosas || []).forEach(q => { if (q.c.hecho) return; const p = proyecta(cam.vp, q.x, q.y + 2 * q.esc, q.z); if (!p) return;
+  if (!E.foco && E.sel >= 0) (E.cosas || []).forEach(q => { if (q.c.hecho || q.c.sitio === 'calle') return; const p = proyecta(cam.vp, q.x, q.y + 2 * q.esc, q.z); if (!p) return;
     p.y = Math.min(p.y, H2 - 130); while (usados.some(u => Math.abs(u.x - p.x) < 72 && Math.abs(u.y - p.y) < 26)) p.y -= 26; usados.push(p); pon('h:' + q.c.id, `<span>${q.c.ico}</span><b>${esc(q.c.precio)}</b>`, p.x, p.y, 's3-holo', {cosa:q.c.id}); });
   for (const k in E.eventos) if (!E.eventos[k]._usado){ E.eventos[k].remove(); delete E.eventos[k]; }
 }
@@ -800,6 +813,14 @@ function gestos(){
 const lim = (v, m) => Math.max(-m, Math.min(m, v));
 function toque(e){
   const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, cam = camara(0);
+  if (E.colocando){ // el rayo del dedo contra el suelo de la planta (o la calle, con el edificio entero)
+    const f = norm([cam.c[0]-cam.ojo[0], cam.c[1]-cam.ojo[1], cam.c[2]-cam.ojo[2]]), d = norm(cruz(f, [0,1,0])), u = cruz(d, f), nx = (x / r.width * 2 - 1) * cam.t * cam.asp, ny = (1 - y / r.height * 2) * cam.t;
+    const v = [0,1,2].map(i => f[i] + d[i]*nx + u[i]*ny), s = ((E.sel < 0 ? -.3 : E.sel * FH + .03) - cam.ojo[1]) / v[1]; if (!(s > 0)) return;
+    const px = Math.round((cam.ojo[0] + v[0]*s)*10)/10, pz = Math.round((cam.ojo[2] + v[2]*s)*10)/10;
+    if (E.sel < 0){ if (Math.abs(px) < W/2 + .5 && Math.abs(pz) < D/2 + .5) E.colocando(null); else E.colocando('calle', Math.max(-13, Math.min(13, px)), Math.max(-11, Math.min(13, pz))); }
+    else E.colocando(E.plantas[E.sel].id, Math.max(-W/2 + .9, Math.min(W/2 - .9, px)), Math.max(-D/2 + .9, Math.min(D/2 - .7, pz)));
+    E.leido = -1e9; return;
+  }
   for (const q of E.cosas || []){ const p = proyecta(cam.vp, q.x, q.y + .7 * q.esc, q.z); if (p && Math.hypot(p.x - x, p.y - y) < 30){ E.op.onCosa && E.op.onCosa(q.c.id); return; } }
   if (E.sel < 0){ // la planta cuya fachada queda más cerca del dedo
     let mejor = -1, md = 1e9;
@@ -845,7 +866,7 @@ function montar(host, op){
 }
 window.Sala3D = {
   soportado:() => { try { return inicia(); } catch (e) { console.error('Sala3D', e); return false; } },
-  montar, irPiso, enfocar, ajustar,
+  montar, irPiso, enfocar, ajustar, colocar:f => { E.colocando = f; E.leido = -1e9; },
   piso:() => E.sel, plantas:() => E.plantas, actores:() => E.actores,
 };
 })();
