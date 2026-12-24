@@ -82,7 +82,7 @@ void main(){ vec4 w = m * vec4(p,1.); vp3 = w.xyz; vn = mat3(m) * n; vc = c; ve 
 const FS = `#version 300 es
 precision highp float; precision highp sampler2DShadow;
 in vec3 vn, vc, vp3; in float ve; in vec4 vl; out vec4 o;
-uniform sampler2DShadow mapa; uniform vec3 sol, colSol, cielo, suelo, ojo; uniform float base, noche, aviso;
+uniform sampler2DShadow mapa; uniform vec3 sol, colSol, cielo, suelo, ojo; uniform float base, noche, aviso; uniform vec3 niebla;
 float sombra(){ vec3 q = vl.xyz / vl.w * .5 + .5; if (q.x<0.||q.x>1.||q.y<0.||q.y>1.||q.z>1.) return 1.;
   float s = 0.; vec2 t = 1. / vec2(textureSize(mapa,0));
   for (int x=-2;x<=2;x++) for (int y=-2;y<=2;y++) s += texture(mapa, vec3(q.xy + vec2(x,y)*t*1.1, q.z - .0016));
@@ -98,7 +98,9 @@ void main(){
   col = mix(col, vc * (1.15 + noche*.35), ve);
   col = col / (1. + col*.12) * 1.1;
   col = mix(col, vec3(1., .8, .08) * (.82 + d*.3 + ve*.3), aviso);
-  o = vec4(pow(col, vec3(.95)), 1.);
+  float lejos = length(vp3.xz), a = 1. - smoothstep(66., 105., lejos);
+  col = mix(col, niebla, smoothstep(24., 78., lejos) * .8);
+  o = vec4(pow(col, vec3(.95)) * a, a);
 }`;
 const VSS = `#version 300 es
 layout(location=0) in vec3 p; uniform mat4 m, luz; void main(){ gl_Position = luz * m * vec4(p,1.); }`;
@@ -123,7 +125,7 @@ function inicia(){
   gl = cv.getContext('webgl2', {antialias:true, alpha:true, powerPreference:'low-power'});
   if (!gl) return false;
   prog = compila(VS, FS); progS = compila(VSS, FSS);
-  for (const n of ['vp','m','luz','mapa','sol','colSol','cielo','suelo','ojo','base','noche','aviso']) U[n] = gl.getUniformLocation(prog, n);
+  for (const n of ['vp','m','luz','mapa','sol','colSol','cielo','suelo','ojo','base','noche','aviso','niebla']) U[n] = gl.getUniformLocation(prog, n);
   for (const n of ['m','luz']) US[n] = gl.getUniformLocation(progS, n);
   tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.DEPTH_COMPONENT24, TAM, TAM, 0, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, null);
@@ -132,7 +134,7 @@ function inicia(){
   gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, tex, 0);
   gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   gestos();
-  cv.addEventListener('webglcontextlost', e => { e.preventDefault(); gl = null; cv.remove(); cv = null; E.firma = ''; E.geo = []; for (const k in MALLAS) delete MALLAS[k]; });
+  cv.addEventListener('webglcontextlost', e => { e.preventDefault(); gl = null; cv.remove(); cv = null; E.firma = ''; E.geo = []; for (const k in MALLAS) delete MALLAS[k]; COCHES = null; });
   return true;
 }
 
@@ -236,6 +238,11 @@ function plantaProyecto(m, y, p, noche){
   m.caja(6.6, y, 2.9, .9, 1, 1.4, MADERA2); m.caja(6.6, y+1, 2.6, .5, .55, .45, OSCURO); m.caja(6.33, y+1.3, 2.6, .06, .08, .2, '#ff5b4a', {e:.9});
   S.cafe.push({x:5.75, z:2.6, ry:Math.PI/2, pose:'beber'}, {x:5.75, z:3.5, ry:Math.PI/2, pose:'beber'});
   sofa(m, y, -6.2, 3.9, 2.2, mezcla(p.color, '#2b3042', .25));
+  // estantería con archivadores, fuente de agua, pantallas colgadas y armario de servidores
+  m.caja(-7.6, y, -1.2, .45, 2.1, 2.2, MADERA2, {r:.03}); for (let j = 0; j < 3; j++) for (let i = 0; i < 7; i++) m.caja(-7.34, y+.18+j*.66, -2.1+i*.3, .05, .46 - (i*j%3)*.05, .2, [p.color, BLANCO, '#F2C94C', '#56CCF2', '#EB5757'][(i+j*2)%5], {r:0});
+  m.caja(2.6, y, -4.4, .5, 1.05, .5, BLANCO, {r:.08}); m.cil(2.6, y+1.05, -4.4, .2, .45, '#8fd4ff', {n:10});
+  m.caja(-4.5, y, -4.4, .9, 1.9, .7, OSCURO, {r:.04}); for (let j = 0; j < 8; j++) for (let i = 0; i < 3; i++) m.caja(-4.75+i*.22, y+.25+j*.19, -4.04, .06, .04, .02, (i+j)%3 ? '#2BD47D' : '#56CCF2', {r:0, e:1});
+  for (const x of [3.3, 5]) { m.caja(x, y+1.25, -4.68, 1.45, .85, .07, OSCURO, {r:.03}); for (let i = 0; i < 5; i++) m.caja(x-.48+i*.24, y+1.36, -4.63, .15, .2+((i*3+Math.round(x))%5)*.1, .01, p.color, {r:0, e:.9}); }
   planta(m, y, -7.2, 1.6, 1.3); planta(m, y, 7.3, 4.3); planta(m, y, 3.6, -4.3); lampara(m, y, -7.3, 4.4);
   cuadro(m, y+1.3, -7.75, 1, .02, 1, p.color);
   S.planta.push({x:-6.4, z:1.6, ry:-Math.PI/2, pose:'regar'});
@@ -279,26 +286,98 @@ function plantaAzotea(m, y, noche){
   S.planta.push({x:-6.5, z:-4, ry:-Math.PI/2, pose:'regar'});
   S.paseo.push({x:-3, z:-1.4, ry:.6, pose:'pie'}, {x:-4, z:.9, ry:0, pose:'estirar'});
   m.caja(ASC.x, y, ASC.z-.3, 1.86, 2.4, 1.4, METAL, {r:.1}); m.caja(ASC.x, y, ASC.z+.42, 1.1, 2, .04, '#5b6680'); m.caja(ASC.x, y+2.1, ASC.z+.44, .6, .14, .04, '#7dffc0', {e:1});
+  rotulo(m, y);
   Z.push({z:'pista', x:3.6, y:y+2.9, zz:0, n:'Azotea · pista', x0:0, x1:8, z0:-4, z1:4});
   return {S, Z};
 }
 /* Planta cerrada (fachada) para las que quedan debajo o para la vista del edificio */
-function fachada(m, y, color, noche){
+function fachada(m, y, color, noche, n){
   m.caja(0, y-.3, 0, W+.3, .3, D+.3, BLANCO, {r:.06});
   m.caja(0, y, 0, W-.4, FH-.3, D-.4, '#39425e', {r:.05});
   const luz = noche ? '#ffd98a' : '#8fc7f5';
-  for (let i = 0; i < 7; i++){ const x = -6.6 + i*2.2, enc = noche ? ((i*7 + Math.round(y*3)) % 5 > 1) : true; m.caja(x, y+.5, D/2-.18, 1.7, 2.1, .04, enc ? luz : '#2b3350', {r:.02, e:enc ? (noche ? .9 : .35) : 0}); m.caja(x, y+.5, D/2-.14, .06, 2.1, .03, METAL, {r:0}); }
-  for (let i = 0; i < 4; i++){ const z = -3.3 + i*2.2; m.caja(W/2-.18, y+.5, z, .04, 2.1, 1.7, mezcla(luz, '#39425e', .2), {r:.02, e:noche ? .7 : .3}); }
+  for (let i = 0; i < 7; i++){ const x = -6.6 + i*2.2, enc = noche ? ((i*7 + Math.round(y*3)) % 5 > 1) : true; if (n === 0 && i === 3) continue;
+    m.caja(x, y+.5, D/2-.18, 1.7, 2.1, .04, enc ? luz : '#2b3350', {r:.02, e:enc ? (noche ? .9 : .35) : 0}); m.caja(x, y+.5, D/2-.14, .06, 2.1, .03, METAL, {r:0}); m.caja(x, y+1.9, D/2-.14, 1.7, .05, .03, METAL, {r:0});
+    if (!noche) m.caja(x-.4, y+1.5, D/2-.152, .3, .95, .006, '#c6e4ff', {r:0, e:.5}); }
+  for (let i = 0; i < 8; i++) m.caja(-7.7 + i*2.2, y, D/2-.08, .26, FH-.3, .22, BLANCO, {r:.04});
+  for (let i = 0; i < 4; i++){ const z = -3.3 + i*2.2; m.caja(W/2-.18, y+.5, z, .04, 2.1, 1.7, mezcla(luz, '#39425e', .2), {r:.02, e:noche ? .7 : .3}); m.caja(W/2-.14, y+.5, z, .03, 2.1, .06, METAL, {r:0}); }
+  for (let i = 0; i < 5; i++) m.caja(W/2-.08, y, -4.4 + i*2.2, .22, FH-.3, .26, BLANCO, {r:.04});
+  if (n > 0) for (const x of [-4.4, 4.4]){ m.caja(x, y-.05, D/2+.45, 3.6, .1, .75, METAL, {r:.03}); m.caja(x, y+.65, D/2+.8, 3.6, .07, .06, OSCURO, {r:0}); m.caja(x, y+.08, D/2+.8, 3.5, .55, .03, '#9fd2ff', {r:0, e:.3}); for (const s of [-1.78, 0, 1.78]) m.caja(x+s, y+.05, D/2+.8, .05, .62, .05, OSCURO, {r:0}); planta(m, y+.05, x-1.4, D/2+.45, .5); }
+  else { m.caja(0, y, D/2-.12, 2, 2.3, .06, '#cfeaff', {r:.03, e:.6}); m.caja(0, y, D/2-.06, .07, 2.3, .04, OSCURO, {r:0}); m.caja(0, y+2.4, D/2+.75, 3.8, .16, 1.7, OSCURO, {r:.06}); m.caja(0, y+2.44, D/2+1.62, 3, .08, .03, '#6ea8ff', {r:0, e:1});
+    for (const s of [-1.75, 1.75]){ m.cil(s, y-.3, D/2+1.45, .07, 2.75, METAL, {n:8}); planta(m, y-.3, s*1.5, D/2+1.2, 1.1); } m.caja(0, y-.3, D/2+.8, 3.4, .14, 1.5, BLANCO, {r:.03}); }
   m.caja(0, y+2.82, D/2-.1, W-.2, .18, .08, color, {r:.03, e:.55}); m.caja(W/2-.1, y+2.82, 0, .08, .18, D-.2, color, {r:.03, e:.55});
 }
+/* Rótulo AXIS en la azotea, con letras de bloques */
+function rotulo(m, y){
+  const L = {A:['010','101','111','101','101'], X:['101','101','010','101','101'], I:['111','010','010','010','111'], S:['111','100','111','001','111']};
+  let x = -3.6;
+  for (const c of 'AXIS'){ L[c].forEach((f, j) => [...f].forEach((b, i) => { if (b === '1') m.caja(x + i*.34, y + 2.3 + (4-j)*.34, -D/2+.2, .34, .34, .16, '#4a63e7', {r:.04, e:.75}); })); x += 1.35; }
+  for (const px of [-3.4, 1.4]) m.cil(px, y, -D/2+.2, .07, 2.35, METAL, {n:8});
+}
+function azar(n){ const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); } // siempre la misma ciudad
+function arbol(m, x, z, s, noche){ m.cil(x, -.32, z, .13*s, .9*s, MADERA2, {n:7}); m.bola(x, -.32+1.45*s, z, .8*s, noche ? '#2c6b48' : '#46a366', {n:8}); m.bola(x+.4*s, -.32+1.85*s, z-.2, .52*s, noche ? '#357a54' : '#63c283', {n:8}); }
+/* Un edificio del fondo: cuerpo, ventanas por planta en las dos caras que ve la cámara y remates en la azotea */
+function torre(m, x, z, w, d, plantas, col, noche, k){
+  const h = plantas * 1.5 + .6, y = -.34;
+  m.caja(x, y, z, w, h, d, noche ? mezcla(col, '#141a30', .55) : col, {r:0});
+  m.caja(x, y, z, w+.15, .7, d+.15, mezcla(col, '#1d2338', .5), {r:0});
+  m.caja(x, y+h, z, w+.2, .18, d+.2, mezcla(col, '#ffffff', .35), {r:0});
+  const vidrio = azar(k+1) > .5 ? '#5d8fc4' : '#47688f';
+  for (let p = 0; p < plantas; p++){ const vy = y + .85 + p*1.5;
+    const nx = Math.max(2, Math.floor(w / 1.3)), nz = Math.max(2, Math.floor(d / 1.3));
+    for (let i = 0; i < nx; i++){ const on = noche && azar(k*31 + p*7 + i) > .55; m.caja(x - w/2 + (i+.5)*w/nx, vy, z + d/2 + .01, w/nx*.7, .9, .02, on ? '#ffd58a' : noche ? '#222c4a' : vidrio, {r:0, e:on ? .95 : noche ? 0 : .22}); }
+    for (let i = 0; i < nz; i++){ const on = noche && azar(k*17 + p*13 + i) > .6; m.caja(x + w/2 + .01, vy, z - d/2 + (i+.5)*d/nz, .02, .9, d/nz*.7, on ? '#ffd58a' : noche ? '#1c2540' : mezcla(vidrio, '#1d2338', .2), {r:0, e:on ? .9 : noche ? 0 : .12}); }
+  }
+  m.caja(x - w*.2, y+h+.18, z - d*.15, w*.3, .55, d*.3, '#98a0b2', {r:0});
+  if (azar(k+2) > .6){ m.cil(x + w*.22, y+h+.18, z + d*.1, .55, 1, '#8c6a52', {n:9}); m.cil(x + w*.22, y+h+1.18, z + d*.1, .6, .4, '#6e5240', {n:9, rt:.05}); }
+  if (azar(k+3) > .7){ m.cil(x + w*.25, y+h, z - d*.25, .04, 2.4, METAL, {n:6}); m.bola(x + w*.25, y+h+2.45, z - d*.25, .1, '#ff5b4a', {e:1, n:6}); }
+}
+const CALLES_Z = [9.6, -14], CALLES_X = [-14.5, 15.5];
 function entorno(m, noche){
-  m.caja(0, -.62, 0, 34, .3, 28, noche ? '#24402f' : '#5f9e5a', {r:.14});
-  m.caja(0, -.34, 0, W+3, .04, D+3, '#c9ced9', {r:0});
-  m.caja(0, -.33, 9.6, 34, .05, 3, '#3a3f4f', {r:0}); for (let x = -15; x <= 15; x += 2.4) m.caja(x, -.27, 9.6, 1.1, .01, .12, '#e8e2a8', {r:0});
-  const arbol = (x, z, s) => { m.cil(x, -.32, z, .16*s, .9*s, MADERA2); m.bola(x, -.32+1.5*s, z, .85*s, noche ? '#2c6b48' : '#46a366', {n:10}); m.bola(x+.45*s, -.32+1.9*s, z-.2, .55*s, noche ? '#357a54' : '#5cbd7c', {n:10}); };
-  for (const [x, z, s] of [[-12,-8,1.2], [-13,-2,1], [-11.5,4,1.3], [12,-7,1.1], [13,0,1.3], [11.5,5.5,.9], [-4,-10,1.1], [5,-10.5,1.3], [0,-11,1]]) arbol(x, z, s);
-  for (const x of [-9, 9]){ m.cil(x, -.32, 7.6, .07, 2.4, OSCURO); m.bola(x, 2.15, 7.6, .22, '#ffe2a8', {e:noche ? 1 : .2}); }
-  m.caja(-3, -.3, 9.1, 1.8, .5, .95, '#e8473f', {r:.2}); m.caja(-3.1, .2, 9.1, 1, .42, .85, '#cfe8ff', {r:.18}); for (const dx of [-.6, .6]) for (const dz of [-.5, .5]) m.bola(-3+dx, -.22, 9.1+dz, .2, '#1b1e28', {n:10});
+  const cesped = noche ? '#22382d' : '#74ab63', acera = noche ? '#4a5066' : '#c6cbd6', asfalto = noche ? '#232838' : '#474d5e';
+  m.caja(0, -.82, 0, 240, .46, 240, noche ? '#2a3044' : '#a7aebb', {r:0});
+  m.caja(0, -.37, -2.2, 26.5, .02, 21, acera, {r:0});
+  m.caja(0, -.34, 0, W+3, .04, D+3, noche ? '#596079' : '#d9dde6', {r:0});
+  for (const z of CALLES_Z){ m.caja(0, -.36, z, 200, .03, 3.2, asfalto, {r:0}); for (const s of [-2, 2]) m.caja(0, -.36, z+s, 200, .045, .8, acera, {r:0});
+    for (let x = -60; x <= 60; x += 2.4) if (!CALLES_X.some(c => Math.abs(c - x) < 2.6)) m.caja(x, -.33, z, 1.1, .006, .1, '#ede6a6', {r:0}); }
+  for (const x of CALLES_X){ m.caja(x, -.355, 0, 3.2, .03, 200, asfalto, {r:0});
+    for (let z = -60; z <= 60; z += 2.4) if (!CALLES_Z.some(c => Math.abs(c - z) < 2.6)) m.caja(x, -.323, z, .1, .006, 1.1, '#ede6a6', {r:0});
+    for (const z of CALLES_Z) for (let i = -3; i <= 3; i++) m.caja(x + i*.42, -.322, z + (z > 0 ? -2.3 : 2.3), .22, .006, 1, '#f2f4f8', {r:0}); }
+  // parque delante
+  m.caja(0, -.355, 18.5, 26, .03, 12.5, cesped, {r:0}); m.caja(0, -.34, 18.5, 1.8, .03, 12.5, acera, {r:0}); m.caja(0, -.34, 18, 26, .03, 1.2, acera, {r:0});
+  m.cil(0, -.34, 18, 2.2, .35, BLANCO, {n:22}); m.cil(0, -.1, 18, 1.9, .14, '#64c3e8', {n:22}); m.cil(0, 0, 18, .22, .9, BLANCO, {n:10}); m.bola(0, 1.05, 18, .34, '#bfeaff', {e:.5, n:10});
+  for (let i = 0; i < 34; i++){ const x = -12 + azar(i*3)*24, z = 13 + azar(i*3+1)*11; if (Math.abs(x) < 3.4 || Math.abs(z-18) < 1.4) continue; arbol(m, x, z, .55 + azar(i*3+2)*.5, noche); }
+  for (const x of [-8, -4, 4, 8]){ m.caja(x, -.33, 17, 1.3, .25, .42, MADERA, {r:0}); m.caja(x, -.08, 16.82, 1.3, .35, .08, MADERA2, {r:0}); }
+  // árboles y farolas junto al edificio
+  for (const [x, z, s] of [[-11,-9,1.1], [-11.8,-3,.95], [-11,4,1.2], [11.8,-8,1], [12.3,0,1.2], [11.2,5.5,.85], [-5,-9.6,1], [3,-9.9,1.15], [9,-9.5,.9]]) arbol(m, x, z, s, noche);
+  for (const x of [-11, -5.5, 5.5, 11]){ m.cil(x, -.32, 7.4, .06, 2.5, OSCURO, {n:8}); m.bola(x, 2.25, 7.4, .2, '#ffe2a8', {e:noche ? 1 : .2, n:8}); if (noche) m.cil(x, -.31, 7.4, 1.3, .005, '#8a7a52', {n:14}); }
+  // ciudad: torres detrás y a la izquierda, casas bajas en el resto para que no tapen
+  const COL = ['#d9dee8', '#c9b7a6', '#9fb0c9', '#b9c6d4', '#d8c9b4', '#8e9bb5', '#c58f7a', '#aebdb4', '#e6e1d8', '#7f8fae'];
+  let k = 0;
+  for (let gx = -8; gx <= 8; gx++) for (let gz = -8; gz <= 8; gz++){
+    const x = gx*8.4 + (azar(gx*13+gz) - .5)*1.4, z = gz*8.4 + (azar(gz*29+gx) - .5)*1.4; k++;
+    if (x > -19 && x < 20 && z > -18 && z < 27) continue;
+    if (CALLES_X.some(c => Math.abs(c - x) < 5) || CALLES_Z.some(c => Math.abs(c - z) < 5)) continue;
+    if (Math.hypot(x, z) > 72) continue;
+    const fondo = (x < -18 && z < 8) || (z < -18 && x < 20), r = azar(k*5);
+    if (!fondo && r < .3){ m.caja(x, -.35, z, 6.5, .03, 6.5, cesped, {r:0}); for (let i = 0; i < 4; i++) arbol(m, x + (azar(k+i)-.5)*5, z + (azar(k+i+9)-.5)*5, .7 + azar(k+i+3)*.5, noche); continue; }
+    const col = COL[Math.floor(azar(k*7) * COL.length)];
+    torre(m, x, z, 3.6 + azar(k*11)*2.4, 3.6 + azar(k*13)*2.4, fondo ? 3 + Math.floor(r*r*11) : 1 + Math.floor(r*1.6), col, noche, k);
+  }
+}
+/* Coches que dan vueltas por las calles */
+let COCHES = null;
+function coches(){
+  if (COCHES) return COCHES;
+  return COCHES = ['#e8473f', '#2F80ED', '#F2C94C', '#eef1f6', '#2BD47D', '#9B51E0', '#343b52', '#ff8a4c'].map((c, i) => {
+    const m = new Malla().caja(0, .14, 0, 1.7, .42, .9, c, {r:.14}).caja(-.1, .52, 0, .95, .38, .82, '#cfe8ff', {r:.14}).caja(-.1, .86, 0, .8, .07, .84, c, {r:.03}).caja(.86, .3, 0, .02, .12, .6, '#fff3c4', {r:0, e:1}).caja(-.86, .3, 0, .02, .12, .6, '#ff5b4a', {r:0, e:.8});
+    for (const x of [-.55, .55]) for (const z of [-.45, .45]) m.bola(x, .17, z, .19, '#171a24', {n:8});
+    const enZ = i < 5, via = enZ ? CALLES_Z[i % 2] : CALLES_X[i % 2], sent = i % 4 < 2 ? 1 : -1;
+    return {g:sube(m), enZ, via:via + sent*.75, sent, vel:3 + (i % 3)*1.1, off:i*23};
+  });
+}
+function matCoche(c, t){
+  const p = ((c.off + t * c.vel) % 100) - 50, s = p * c.sent;
+  return c.enZ ? M.mul(M.t(s, -.33, c.via), M.ry(c.sent > 0 ? 0 : Math.PI)) : M.mul(M.t(c.via, -.33, s), M.ry(c.sent > 0 ? -Math.PI/2 : Math.PI/2));
 }
 
 /* ---------- Personajes: robots ayudantes propios (cuerpo, cabeza con visor, brazos y piernas) ---------- */
@@ -374,7 +453,7 @@ function construye(d){
     const pl = E.plantas[i], y = i * FH, m = new Malla(), abierta = i === E.sel;
     if (abierta || pl.tipo === 'azotea' && E.sel < 0)
       E.info[i] = pl.tipo === 'casa' ? plantaCasa(m, y, d.noche) : pl.tipo === 'proyecto' ? plantaProyecto(m, y, pl.p, d.noche) : pl.tipo === 'dorm' ? plantaDorm(m, y, d.minions.length, d.noche) : plantaAzotea(m, y, d.noche);
-    else fachada(m, y, pl.color, d.noche);
+    else fachada(m, y, pl.color, d.noche, i);
     const g = sube(m); if (!abierta) g.planta = i; E.geo.push(g); // las cerradas pueden parpadear
   }
   // los sitios de las plantas que no se ven también hacen falta, para saber dónde está cada uno
@@ -464,7 +543,7 @@ function camara(dt){
   const k = C.ini ? Math.min(1, dt * 6) : 1; C.ini = true;
   C.tx += (obj[0] - C.tx) * k; C.ty += (obj[1] - C.ty) * k; C.tz += (obj[2] - C.tz) * k;
   C.dist = C.dist == null || k === 1 ? dist : C.dist + (dist - C.dist) * k;
-  const c = [C.tx, C.ty, C.tz], el = E.sel < 0 && !a ? Math.min(C.el, .42) : Math.min(1.25, C.el + (asp < .8 ? .12 : 0));
+  const c = [C.tx, C.ty, C.tz], el = E.sel < 0 && !a ? Math.min(C.el, .37) : Math.min(1.25, C.el + (asp < .8 ? .12 : 0));
   const ojo = [c[0] + Math.sin(C.az) * Math.cos(el) * C.dist, c[1] + Math.sin(el) * C.dist, c[2] + Math.cos(C.az) * Math.cos(el) * C.dist];
   return {ojo, vp:M.mul(M.persp(fov, asp, .5, 600), M.mira(ojo, c))};
 }
@@ -482,6 +561,7 @@ function pinta(t){
   const objetos = E.geo.filter(g => g !== E.asc).map(g => [g, M.id()]);
   if (E.sel >= 0 && E.plantas[E.sel].tipo !== 'azotea') objetos.push([E.asc, M.t(ASC.x, Math.min(E.ascY, E.sel * FH), ASC.z - .45)]);
   for (const k in E.actores) if (visible(E.actores[k])) for (const p of partesDe(E.actores[k], t)) objetos.push(p);
+  for (const c of coches()) objetos.push([c.g, matCoche(c, t)]);
   const pulso = matchMedia('(prefers-reduced-motion: reduce)').matches ? .55 : .2 + .55 * (.5 + .5 * Math.sin(t * 4.2));
   const dibuja = (u, color) => { for (const [g, m] of objetos){ gl.uniformMatrix4fv(u, false, m); if (color) gl.uniform1f(U.aviso, g.planta != null && pide(E.plantas[g.planta]) ? pulso : 0); gl.bindVertexArray(g.vao); gl.drawArrays(gl.TRIANGLES, 0, g.n); } };
   gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
@@ -494,6 +574,7 @@ function pinta(t){
   gl.uniform3fv(U.colSol, E.noche ? [.3, .36, .55] : [.72, .66, .56]);
   gl.uniform3fv(U.cielo, E.noche ? [.44, .47, .68] : [.66, .72, .84]);
   gl.uniform3fv(U.suelo, E.noche ? [.24, .22, .3] : [.42, .37, .36]);
+  gl.uniform3fv(U.niebla, E.noche ? [.14, .18, .34] : [.79, .87, .96]);
   gl.uniform1f(U.base, E.sel < 0 ? -.3 : E.sel * FH); gl.uniform1f(U.noche, E.noche ? 1 : 0);
   dibuja(U.m, true); gl.bindVertexArray(null);
   return cam;

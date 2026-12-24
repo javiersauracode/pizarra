@@ -2100,9 +2100,9 @@ body:has(.plan-barra) .sl-win-b{padding-bottom:130px}
 .pl-p span{flex:1;min-width:0} .pl-p b{display:block;font-size:14px;overflow-wrap:anywhere} .pl-p small{display:block;font-size:11.5px;color:var(--muted)} .pl-p small i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--bc);margin-right:5px}
 .pl-p em{flex:none;font-style:normal;font-weight:800;font-size:11.5px;padding:6px 9px;border-radius:999px;background:#ffc94d;color:#3a2800} .pl-urg.tarde .pl-p{border-color:#d0433a}
 .pl-vacio{text-align:center;font-weight:700;color:var(--muted);margin:18px 0}
-.s3-host{position:absolute;inset:0;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:linear-gradient(#8ecbff,#d9efff 55%,#9bc48f)}
-@media (prefers-color-scheme:dark){ .s3-host{background:linear-gradient(#101a3a,#24335f 60%,#1b2b33)} }
-.s3-host.noche{background:linear-gradient(#0b1230,#1d2a55 60%,#1b2b33)}
+.s3-host{position:absolute;inset:0;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:linear-gradient(#6fb4f5,#c9deF5 30%,#c9def5)}
+@media (prefers-color-scheme:dark){ .s3-host{background:linear-gradient(#080d22,#242e57 30%,#242e57)} }
+.s3-host.noche{background:linear-gradient(#080d22,#242e57 30%,#242e57)}
 .sl-sig small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .s3-cv{display:block;width:100%;height:100%;cursor:grab} .s3-eti{position:absolute;inset:0;pointer-events:none}
 .s3-eti button{position:absolute;left:0;top:0;pointer-events:auto;border:0;cursor:pointer;font-family:var(--sl-font,system-ui);white-space:nowrap;max-width:min(190px,70%);box-shadow:0 3px 10px rgba(0,0,0,.28);background:#fff;color:#232a44}
@@ -2116,8 +2116,24 @@ body:has(.plan-barra) .sl-win-b{padding-bottom:130px}
 .s3-asc button.aviso{color:#ffd23f;animation:s3asc 1.1s ease-in-out infinite} .s3-asc button.aviso.on{color:#fff;box-shadow:0 0 0 2px #ffd23f}
 @keyframes s3av{50%{box-shadow:0 0 0 6px rgba(255,210,63,.35)}} @keyframes s3asc{50%{background:rgba(255,210,63,.3)}}
 @media (prefers-reduced-motion:reduce){ .s3-eti .s3-piso.aviso,.s3-asc button.aviso{animation:none} }
-.s3-modo{position:absolute;right:14px;bottom:92px;z-index:3;width:44px;height:34px;border:0;border-radius:10px;background:rgba(24,26,34,.82);color:#fff;font:800 12px system-ui,sans-serif;cursor:pointer}
-@media (max-height:520px){ .sl-asc.s3-asc{left:150px;right:auto;top:8px;bottom:auto;max-height:none;min-height:0;flex-direction:row-reverse;justify-content:flex-end;overflow-x:auto;overflow-y:hidden;width:max-content;max-width:calc(100% - 340px)} .s3-modo{right:76px;bottom:64px} .sl-room .sl-tools{top:48px;gap:5px} .sl-room .sl-tools .sl-tool{width:40px;height:40px;min-height:0} }
+.sl-room .sl-sig{left:12px;right:12px} .sl-sig-b.foco{background:#1d2247;box-shadow:0 3px 0 #05071a;font-size:19px}
+.sl-mc.nuevo{justify-content:center;gap:6px;cursor:pointer} .sl-mc.nuevo svg{width:18px;height:18px}
+.sl-no3d{position:absolute;inset:40% 24px auto;text-align:center;color:#fff;font-weight:700}
+.sl-win-b .sl-sueno{max-width:100%;box-sizing:border-box;white-space:normal}
+.sl-seg3{display:flex;gap:6px;margin:0 0 10px} .sl-seg3 button{flex:1;padding:8px;border:0;border-radius:999px;background:rgba(255,255,255,.18);color:#fff;font:800 13px system-ui,sans-serif;cursor:pointer} .sl-seg3 button.on{background:#fff;color:#1d2247}
+.sl-win-b .sl-rbtn{flex-wrap:wrap}
+.sl-win .sl-res{margin:0 2px 10px;color:#fff;font-size:13.5px;opacity:.95}
+#focoOv{position:fixed;inset:0;z-index:58;overflow:auto;background:radial-gradient(circle at 50% 20%,#24336b,#0a0f24 70%);color:#fff;font-family:system-ui,sans-serif}
+.fo-in{min-height:100%;max-width:440px;margin:0 auto;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:12px;text-align:center;padding:calc(56px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom))}
+.fo-x{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;cursor:pointer} .fo-x svg{width:20px;height:20px}
+.fo-p{font-weight:800;opacity:.7;text-transform:uppercase;letter-spacing:.06em} .fo-in h2{margin:0;font-size:22px;line-height:1.25;overflow-wrap:anywhere}
+.fo-r{position:relative;width:min(230px,62vw);aspect-ratio:1;margin:4px auto} .fo-r svg{width:100%;height:100%;transform:rotate(-90deg)} .fo-r circle{fill:none;stroke:rgba(255,255,255,.12);stroke-width:8} .fo-r circle.v{stroke:#6ea8ff;stroke-linecap:round;stroke-dasharray:100}
+.fo-r b{position:absolute;inset:0;display:grid;place-items:center;font-size:44px;font-variant-numeric:tabular-nums} .fo-r span{position:absolute;left:0;right:0;bottom:24%;font-size:12px;opacity:.65}
+.fo-d{margin:0;padding:8px 12px;border-radius:12px;background:#ffc94d;color:#3a2800;font-weight:700;font-size:13px}
+.fo-l{display:flex;flex-direction:column;gap:5px;text-align:left;font-size:12px;font-weight:700;opacity:.95} .fo-l span{display:flex;gap:6px}
+.fo-l input{flex:1;min-width:0;width:100%;padding:12px;border:1px solid rgba(255,255,255,.22);border-radius:12px;background:rgba(255,255,255,.08);color:#fff;font:600 16px system-ui,sans-serif} .fo-l span button{width:46px;border:0;border-radius:12px;background:#4a63e7;color:#fff;cursor:pointer} .fo-l span button svg{width:20px;height:20px}
+.fo-fin{margin-top:6px;padding:14px;border:0;border-radius:999px;background:#2f9d57;color:#fff;font:800 16px system-ui,sans-serif;cursor:pointer}
+@media (max-height:520px){ .sl-asc.s3-asc{left:150px;right:auto;top:8px;bottom:auto;max-height:none;min-height:0;flex-direction:row-reverse;justify-content:flex-end;overflow-x:auto;overflow-y:hidden;width:max-content;max-width:calc(100% - 340px)} .sl-room .sl-tools{top:48px;gap:5px} .sl-room .sl-tools .sl-tool{width:40px;height:40px;min-height:0} }
 .av-ban{display:flex;flex-direction:column;gap:8px;margin:0 0 14px}
 .av-it{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--brand) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--brand) 40%,var(--line))}
 .av-it > div:nth-child(2){flex:1;min-width:150px;display:flex;flex-direction:column;gap:1px} .av-it small{color:var(--muted);font-size:12px;font-weight:600} .av-it b{font-size:14.5px;line-height:1.3}
@@ -6268,7 +6284,7 @@ const COMIDA_ACTS = {
     dd[to] = p.id; dd[t] = ''; coTocar(); closeSheet(); render(); toast(`Plan movido a ${coToma(to).n}`); },
   salaVer(el){ salaHoja(el.dataset.id, null, el.dataset.v || ''); },
   slModo(el){ const v = slVals(); ['slMo', 'slIh', 'slFt', 'slId'].forEach(k => delete v[k]); salaHoja(el.dataset.id, v, el.dataset.v); },
-  salaAjustar(){ slSigue = false; slLista = false; const h = slFoco; slFoco = null; slVuela(1); if (h) render(); },
+  salaAjustar(){ slSigue = false; slLista = false; slFoco = null; render(); },
   salaNuevo(){ const D = salaD(), n = ['Nano', 'Giga', 'Kilo', 'Mega', 'Tera', 'Zip', 'Lux', 'Rex'].find(x => !D.bichos.some(b => b.n === x)) || 'Minion ' + (D.bichos.length + 1);
     const col = SALA_COL[D.bichos.length % SALA_COL.length], sk = SL_SKINS[D.bichos.length % SL_SKINS.length];
     coHoja(`${coCab('Nuevo MINION')}<div class="fields"><div class="field half"><label for="slN">Nombre</label><input id="slN" value="" placeholder="${esc(n)}" data-def="${esc(n)}" autocomplete="off"></div>
@@ -6362,7 +6378,6 @@ const COMIDA_ACTS = {
     save(); closeSheet(); render(); toast(ok ? `Semana tipo aplicada: ${ok} bloque${ok === 1 ? '' : 's'}${no ? ` (${no} no cabían o ya pasaron)` : ''}` : 'No se pudo aplicar: todo ocupado o ya pasado'); },
   salaRevHoja(){ salaRevHoja(); },
   salaRevOk(el){ const D = salaD(); if (!D.rev) D.rev = {}; D.rev[el.dataset.id] = {ts:Date.now(), nota:($('#slRv').value || '').trim()}; save(); closeSheet(); render(); toast('Revisión guardada'); },
-  salaJuego(){ const D = salaD(); D.sinJuego = !D.sinJuego; S.ui.slTab = D.sinJuego ? 'panel' : 'sala'; save(); render(); scrollTo(0, 0); },
   salaCapEd(){ coHoja(`${coCab('Horas productivas al día')}<p class="muted small" style="margin:-4px 2px 10px">Cuántas horas reales de trabajo te caben en un día. La carga de la semana se compara con esto.</p><div class="fields"><div class="field"><label for="slCap">Horas al día</label><input id="slCap" inputmode="decimal" enterkeyhint="done" value="${String(salaCap()).replace('.', ',')}"></div></div><div class="sheet-f"><span></span><button class="btn" data-act="salaCapOk">Guardar</button></div>`, 'co-ed sl-sheet'); },
   salaCapOk(){ const v = dnParse($('#slCap').value); if (!(v > 0 && v <= 16)){ toast('Pon entre 1 y 16 horas'); return; } salaD().cap = v; save(); closeSheet(); render(); },
   salaCargaDia(el){ S.ui.slTab = 'plan'; S.ui.plModo = 'dia'; S.ui.plDia = el.dataset.v; render(); },
@@ -6381,9 +6396,9 @@ const COMIDA_ACTS = {
   poSel(el){ S.ui.poSel = S.ui.poSel === el.dataset.id ? '' : el.dataset.id; render(); },
   poA(el){ if (!S.ui.poSel){ toast('Elige antes la tarea (o arrástrala hasta aquí)'); return; } poUbicar(S.ui.poSel, el.dataset.pid, el.dataset.fase); },
   poEditar(el){ const t = task(el.dataset.id); if (t) taskForm(t); },
-  salaTab(el){ S.ui.slTab = salaD().sinJuego && el.dataset.v === 'sala' ? 'panel' : el.dataset.v; slLista = false; slWinSc = 0; if (el.dataset.v === 'plan') plPonDef(); render(); scrollTo(0, 0); },
+  salaTab(el){ S.ui.slTab = el.dataset.v; slLista = false; slWinSc = 0; if (el.dataset.v === 'plan') plPonDef(); render(); scrollTo(0, 0); },
   salaLista(){ slLista = !slLista; render(); },
-  salaFoco(el){ slLista = false; if (sala3On()){ slFoco = el.dataset.id; slSigue = true; render(); return; } if (slPiso()){ S.ui.slPlanta = 0; slFoco = el.dataset.id; render(); } slVuela(4); slFoco = el.dataset.id; slSigue = true; render(); },
+  salaFoco(el){ slLista = false; slFoco = el.dataset.id; slSigue = true; render(); },
   plModo(el){ S.ui.plModo = el.dataset.v; render(); },
   finAbrir(){ S.ui.slTab = 'hucha'; slLista = false; slWinSc = 0; render(); scrollTo(0, 0); },
   crIrCarro(){ S.ui.slTab = 'carro'; slWinSc = 0; render(); },
@@ -10311,7 +10326,7 @@ function salaTopD(){ // las 3 de hoy; lo que quedó sin hacer otro día se arras
 const salaOcupada = () => { const s = new Set(); salaD().bichos.forEach(b => { (b.cola || []).forEach(q => q.tid && s.add(q.tid)); if (b.est === 'trabaja' && b.tid) s.add(b.tid); }); return s; };
 function salaSigHTML(){ // una línea: qué estoy haciendo o qué toca ahora, con su botón
   const B = salaD().bichos, ahora = Date.now(), tit = x => (x.tid && task(x.tid) || {}).title || x.tt || (project(x.pid) || {}).name || 'Sin tarea';
-  const linea = (k, col, et, t, act, id, btn, bAct) => `<div class="sl-sig ${k}" style="--bc:${col}"><button type="button" class="sl-sig-t" data-act="${act}" data-id="${id}"><i></i><span><small>${et}</small><b>${esc(t)}</b></span></button>${btn ? `<button type="button" class="sl-sig-b" data-act="${bAct}" data-id="${id}" aria-label="${k === 'va' ? 'Terminar' : 'Empezar'}">${btn}</button>` : ''}</div>`;
+  const linea = (k, col, et, t, act, id, btn, bAct) => `<div class="sl-sig ${k}" style="--bc:${col}"><button type="button" class="sl-sig-t" data-act="${act}" data-id="${id}"><i></i><span><small>${et}</small><b>${esc(t)}</b></span></button>${btn ? `<button type="button" class="sl-sig-b" data-act="${bAct}" data-id="${id}" aria-label="${k === 'va' ? 'Terminar' : 'Empezar'}">${btn}</button>` : ''}${k === 'va' ? `<button type="button" class="sl-sig-b foco" data-act="focoAbrir" data-id="${id}" aria-label="Modo foco">◎</button>` : ''}</div>`;
   const va = B.filter(b => b.est === 'trabaja' && b.ini).sort((a, b) => a.ini + a.dur * 60000 - b.ini - b.dur * 60000)[0];
   if (va){ const fin = va.ini + va.dur * 60000; return linea('va', va.color, fin <= ahora ? 'Tiempo cumplido' : `Ahora · hasta ${slHM(fin)}`, tit(va), 'salaFoco', va.id, '✓', 'salaTerminar'); }
   const L = plDe(TODAY()).filter(x => x.q && x.fin > ahora)[0];
@@ -10793,10 +10808,6 @@ function salaProyDatos(dias = 30){
 }
 function viewSalaRec(){
   const hoy = TODAY(), cap = salaCap() * 60, sem = Array.from({length:7}, (_, i) => plMin(plDe(iso(addDays(parseISO(hoy), i))))).reduce((a, b) => a + b, 0), libre = Math.max(0, cap * 7 - sem);
-  const ym = hoy.slice(0, 7), A = S.dinero && S.dinero.cuentas && S.dinero.cuentas.length ? dnAhoP(ym) : null, sd = salaSueno();
-  const sue = (() => { const a = +sd.d.slice(0, 2) * 60 + +sd.d.slice(3), b = +sd.w.slice(0, 2) * 60 + +sd.w.slice(3); return ((b - a + 1440) % 1440) / 60; })();
-  let kc = null, kp = null; try { const c = coComido(hoy); kc = c && c.kcal ? Math.round(c.kcal) : 0; kp = planDia(hoy); } catch (e) {}
-  const tarj = (ico, t, v, s, cls = '') => `<div class="sl-rc ${cls}"><i>${ico}</i><small>${t}</small><b>${v}</b><span>${s}</span></div>`;
   const P = salaProyDatos(30), act = P.filter(x => x.activo), mx = salaMaxAct();
   const rmax = x => x.riesgo === 'alto' ? '<em class="rg alto">Riesgo alto</em>' : x.riesgo === 'medio' ? '<em class="rg medio">Atrasos</em>' : '';
   const proy = P.filter(x => x.pend || x.min).sort((a, b) => (b.activo - a.activo) || b.min - a.min).map(x => { const pc = x.pr.total ? Math.round(x.pr.done / x.pr.total * 100) : 0, col = x.p.color || pColor(x.p.profileId);
@@ -10806,17 +10817,10 @@ function viewSalaRec(){
   const con = (S.sala && S.sala.ses || []).filter(s => s.plan > 0 && s.min > 0 && s.tipo !== 'espera'), pl = con.reduce((s, x) => s + x.plan, 0), re = con.reduce((s, x) => s + x.min, 0), ratio = pl ? re / pl : null;
   const est = ratio == null ? 'Aún no hay datos: se irán sumando con cada sesión que termines.' : `Con ${con.length} sesiones: sueles tardar un <b class="${ratio > 1.1 ? 'off' : 'ok'}">${Math.round(Math.abs(ratio - 1) * 100)} % ${ratio >= 1 ? 'más' : 'menos'}</b> de lo que planificas${ratio > 1.1 ? '. Planifica ' + Math.round(ratio * 100 - 100) + ' % más de tiempo.' : '.'}`;
   const sec = (tt, n, html, cls = '') => `<div class="sl-hsec ${cls}"><h3>${tt}${n != null ? ` <em>${n}</em>` : ''}</h3>${html}</div>`;
-  const go = (v, ex) => `data-act="salaIr" data-v="${v}" ${ex || ''}`;
-  const est4 = `<div class="sl-es">
-    <button type="button" class="sl-eb" ${go('health')}><i>🍳</i><b>Cocina</b><small>${kp ? `${kc} / ${Math.round(kp)} kcal hoy` : kc != null ? kc + ' kcal hoy' : 'Nutrición'}</small></button>
-    <button type="button" class="sl-eb" ${go('health')}><i>🏋️</i><b>Gimnasio</b><small>Entrenos y peso</small></button>
-    <button type="button" class="sl-eb" ${go('dinero')}><i>💼</i><b>Despacho</b><small>${A ? (A.asig > 0 ? `Quedan ${fmtEur0(A.asig - A.gas)} del mes` : 'Finanzas') : 'Finanzas'}</small></button>
-    <button type="button" class="sl-eb" data-act="salaSueno"><i>🛏</i><b>Dormitorio</b><small>${String(Math.round(sue * 10) / 10).replace('.', ',')} h de sueño</small></button></div>`;
-  return `<div class="sl-rg">${tarj('⏱', 'Tiempo', slH(libre), 'libres esta semana de ' + slH(cap * 7), libre < cap ? 'warn' : '')}${tarj('€', 'Dinero', A && A.asig > 0 ? fmtEur0(A.asig - A.gas) : '–', A && A.asig > 0 ? 'queda del presupuesto' : 'sin presupuesto', A && A.asig > 0 && A.gas > A.asig ? 'over' : '')}${tarj('⚡', 'Energía', String(Math.round(sue * 10) / 10).replace('.', ',') + ' h', kp ? `sueño · ${kc} / ${Math.round(kp)} kcal` : 'de sueño al día')}</div>
-    ${sec('Estancias', null, est4)}
+  return `<p class="sl-res"><b>${slH(libre)}</b> libres esta semana de ${slH(cap * 7)}</p>
     ${sec('Proyectos', act.length + ' / ' + mx + ' activos', `<button type="button" class="sl-cap sl-capw" data-act="salaMaxEd">Límite ${mx} ${ic('edit')}</button>${act.length > mx ? `<p class="sl-cgn">⚠ Tienes ${act.length} proyectos activos y tu límite es ${mx}: cierra o pausa alguno antes de abrir otro.</p>` : ''}${proy || '<p>Aún no hay proyectos con tareas.</p>'}`)}
-    ${sec('Rentabilidad del tiempo', '30 días', rent ? `<div class="sl-rts">${rent}</div><small class="sl-nota">€/hora = ingresos − gastos de las categorías ligadas al proyecto ÷ horas apuntadas. Toca uno para ligar sus categorías.</small>` : '<p>Cuando apuntes sesiones en un proyecto, aquí verás cuánto rinde cada hora.</p>')}
-    ${sec('Estimado frente a real', null, `<p>${est}</p>`)}
+    ${rent ? sec('Rentabilidad del tiempo', '30 días', `<div class="sl-rts">${rent}</div><small class="sl-nota">€/hora = ingresos − gastos de las categorías ligadas al proyecto ÷ horas apuntadas. Toca uno para ligar sus categorías.</small>`) : ''}
+    ${ratio == null ? '' : sec('Estimado frente a real', null, `<p>${est}</p>`)}
     <div class="sl-rbtn"><button type="button" class="btn ghost" data-act="salaRevHoja">📋 Revisión semanal</button><button type="button" class="btn ghost" data-act="salaTipoHoja">🗓 Semana tipo</button></div>`;
 }
 function salaRentHoja(pid){
@@ -10882,44 +10886,64 @@ function salaCierreHoja(){
     <div class="sheet-f"><span>${pend.length > 1 ? '<button type="button" class="btn ghost" data-act="salaCierreTodo">Todo a mañana</button>' : ''}</span><button class="btn" data-act="salaCierreOk">${cerr ? 'Día cerrado ✓' : 'Cerrar el día'}</button></div>`, 'co-ed sl-sheet');
 }
 const salaCierreRep = () => { const sh = $('#sheet'); sh.classList.add('re'); salaCierreHoja(); setTimeout(() => sh.classList.remove('re'), 60); render(); };
-function viewSalaLista(tab){
-  const cuerpo = tab === 'plan' ? viewSalaPlan() : tab === 'semana' ? viewSalaSemana() : tab === 'hucha' ? viewSalaHucha() : tab === 'carro' ? viewSalaCarro() : tab === 'rec' ? viewSalaRec() : viewSalaHoy();
-  const T = [['panel', 'Hoy'], ['plan', 'Plan'], ['semana', 'Horas'], ['rec', 'Recursos'], ['hucha', 'Ahorro']];
-  return `<div class="sala sl-lista-m"><div class="sl-lm-h"><div class="seg">${T.map(([k, l]) => `<button class="${tab === k ? 'on' : ''}" data-act="salaTab" data-v="${k}">${l}</button>`).join('')}</div><button type="button" class="btn ghost sm" data-act="salaJuego">🎮 Ver la sala</button></div><div class="sl-lm-b">${cuerpo}</div></div>`;
-}
-function viewSalaHoy(){ // el botón de las tres barritas: cómo va el día, de un vistazo
+function viewSalaHoy(){ // cómo va el día; solo se ven los apartados que tienen algo
   const D = salaD(), B = D.bichos, hoy = TODAY(), ahora = Date.now(), L = plDe(hoy);
   const tit = x => { const t = x.tid && task(x.tid); return t ? t.title : x.tt || (project(x.pid) || {}).name || 'Sin tarea'; };
   const pn = x => (project(x.pid) || {}).name || '';
   const hechas = L.filter(x => x.hecho), queda = L.filter(x => x.q && x.fin > ahora), marcha = B.filter(b => b.est !== 'libre' && b.ini), pausas = B.filter(b => b.est === 'libre' && b.pausa);
   const minHecho = hechas.reduce((t, x) => t + (x.fin - x.at) / 60000, 0) + marcha.filter(b => b.est === 'trabaja').reduce((t, b) => t + Math.max(0, (ahora - b.ini) / 60000), 0);
   const minQueda = queda.reduce((t, x) => t + (x.fin - x.at) / 60000, 0);
-  const urg = plPendientes().flatMap(g => g.l.filter(t => t.due && t.due <= hoy).map(t => ({t, p:g.p}))).sort((x, y) => x.t.due < y.t.due ? -1 : 1);
-  const ava = (b, k) => `<span class="sl-ava">${slCara(b)}</span>`;
-  const sec = (t, n, html, vacio) => `<div class="sl-hsec"><h3>${t}${n ? ` <em>${n}</em>` : ''}</h3>${html || `<p>${vacio}</p>`}</div>`;
-  const ahoraL = marcha.map(b => { const pr = salaProg(b); return `<div class="sl-hrow" style="--bc:${b.color}">${ava(b, 'ho')}<div class="sl-htx"><b>${esc(tit(b))}</b><small>${esc(b.n)} · ${slHM(b.ini)}–${slHM(b.ini + b.dur * 60000)}</small>
+  const ava = b => `<span class="sl-ava">${slCara(b)}</span>`;
+  const sec = (t, n, html) => html ? `<div class="sl-hsec"><h3>${t}${n ? ` <em>${n}</em>` : ''}</h3>${html}</div>` : '';
+  const ahoraL = marcha.map(b => { const pr = salaProg(b); return `<div class="sl-hrow" style="--bc:${b.color}">${ava(b)}<div class="sl-htx"><b>${esc(tit(b))}</b><small>${esc(b.n)} · ${slHM(b.ini)}–${slHM(b.ini + b.dur * 60000)}</small>
       <div class="sl-bar"><em style="width:${Math.min(100, pr.p * 100).toFixed(1)}%" data-slbar="${b.id}"></em><span data-sltxt="${b.id}">${pr.fin ? 'hecho · revísalo' : salaT(pr.resta) + ' · ' + Math.round(pr.p * 100) + ' %'}</span></div></div>
-      <button class="sl-btn pri" data-act="salaTerminar" data-id="${b.id}" aria-label="Terminar">✓</button></div>`; }).join('')
-    + pausas.map(b => `<div class="sl-hrow">${ava(b, 'hp')}<div class="sl-htx"><b>${esc(tit(b.pausa))}</b><small>${esc(b.n)} · en pausa, quedaban ${slH(b.pausa.resta / 60000)}</small></div><button class="sl-btn pri" data-act="salaSeguir" data-id="${b.id}" aria-label="Seguir">▶</button></div>`).join('');
-  const quedaL = queda.map(x => `<div class="sl-hrow linea" style="--pc:${x.pid ? slPcol(x.pid) : '#8ba0da'}"><time>${slHM(x.at)}<i>${slHM(x.fin)}</i></time><div class="sl-htx"><b>${esc(tit(x))}</b><small>${esc(x.b.n)}${pn(x) ? ' · ' + esc(pn(x)) : ''}</small></div></div>`).join('');
-  const urgL = urg.map(({t, p}) => `<button class="sl-hrow linea" style="--pc:${p.color || pColor(p.profileId)}" data-act="plTk" data-id="${t.id}" data-pid="${p.id}"><time class="${t.due < hoy ? 'tarde' : ''}">${t.due < hoy ? 'Atrasada' : 'Hoy'}</time><div class="sl-htx"><b>${esc(t.title)}</b><small>${esc(p.name)}</small></div><span class="sl-hmas">${ic('plus')}</span></button>`).join('');
-  const hechoL = hechas.slice().reverse().map(x => `<div class="sl-hrow linea" style="--pc:#55bf5a"><time>${slHM(x.at)}<i>${slHM(x.fin)}</i></time><div class="sl-htx"><b>${esc(tit(x))}</b><small>${esc(x.b.n || '')}${pn(x) ? ' · ' + esc(pn(x)) : ''}</small></div></div>`).join('');
-  return `<div class="sl-hnum"><div class="v"><b>${slH(minHecho)}</b><small>trabajado</small></div><div><b>${slH(minQueda)}</b><small>por delante</small></div><div><b>${hechas.length}</b><small>${hechas.length === 1 ? 'sesión hecha' : 'sesiones hechas'}</small></div></div>
-    ${salaCapturaHTML()}
+      ${b.est === 'trabaja' ? `<button class="sl-btn" data-act="focoAbrir" data-id="${b.id}" aria-label="Modo foco">◎</button>` : ''}<button class="sl-btn pri" data-act="salaTerminar" data-id="${b.id}" aria-label="Terminar">✓</button></div>`; }).join('')
+    + pausas.map(b => `<div class="sl-hrow">${ava(b)}<div class="sl-htx"><b>${esc(tit(b.pausa))}</b><small>${esc(b.n)} · en pausa, quedaban ${slH(b.pausa.resta / 60000)}</small></div><button class="sl-btn pri" data-act="salaSeguir" data-id="${b.id}" aria-label="Seguir">▶</button></div>`).join('');
+  const fila = (x, col) => `<div class="sl-hrow linea" style="--pc:${col}"><time>${slHM(x.at)}<i>${slHM(x.fin)}</i></time><div class="sl-htx"><b>${esc(tit(x))}</b><small>${esc(x.b.n || '')}${pn(x) ? ' · ' + esc(pn(x)) : ''}</small></div></div>`;
+  const resumen = minHecho >= 1 || minQueda ? `<p class="sl-res"><b>${slH(minHecho)}</b> trabajado · <b>${slH(minQueda)}</b> por delante</p>` : '';
+  return `${resumen}${salaCapturaHTML()}
+    ${sec('Ahora mismo', 0, ahoraL)}
     ${salaTopHTML()}
-    ${consHTML()}
+    ${sec('Lo que queda de hoy', queda.length, queda.map(x => fila(x, x.pid ? slPcol(x.pid) : '#8ba0da')).join(''))}
     ${salaAtencionHTML()}
-    ${salaCargaHTML()}
-    ${sec('Ahora mismo', 0, ahoraL, 'Nadie está con nada ahora mismo.')}
-    ${sec('Lo que queda de hoy', queda.length, quedaL, 'No queda nada programado para hoy.')}
-    ${urg.length ? sec('Tocan hoy y no tienen MINION', urg.length, urgL) : ''}
-    ${hechas.length ? sec('Hecho hoy', hechas.length, hechoL) : ''}
-    <button class="sl-sueno" data-act="salaJuego">${D.sinJuego ? '🎮 Ver la sala' : '📋 Modo sin juego: todo en lista'}</button>
-    <button class="sl-sueno sl-cierre ${(D.cierres || {})[hoy] ? 'ok' : ''}" data-act="salaCierre">${(D.cierres || {})[hoy] ? '✓ Día cerrado' : '🌙 Cerrar el día'}</button>
-    <button class="sl-sueno" data-act="salaSueno">🛏 Se acuestan a las <b>${salaSueno().d}</b> y se levantan a las <b>${salaSueno().w}</b></button>`;
+    ${consHTML()}
+    ${sec('Hecho hoy', hechas.length, hechas.slice().reverse().map(x => fila(x, '#55bf5a')).join(''))}
+    <button class="sl-sueno sl-cierre ${(D.cierres || {})[hoy] ? 'ok' : ''}" data-act="salaCierre">${(D.cierres || {})[hoy] ? '✓ Día cerrado' : '🌙 Cerrar el día'}</button>`;
 }
-/* ---------- Sala en 3D (sala3d.js): la app le da el estado real y atiende los toques. La vista dibujada de antes sigue en «2D». ---------- */
-const sala3On = () => !S.ui.sl2d && !!window.Sala3D && Sala3D.soportado();
+/* ---- Modo foco: una sola cosa en pantalla. Primer paso apuntado antes de empezar, hueco para soltar lo que distrae y aviso de descanso. ---- */
+let focoT = null, focoLuz = null;
+const focoBicho = () => S.ui.foco && salaD().bichos.find(b => b.id === S.ui.foco && b.est === 'trabaja' && b.ini);
+async function focoPantalla(on){ // que no se apague la pantalla mientras trabajas
+  try { if (on && !focoLuz && navigator.wakeLock && !document.hidden){ focoLuz = await navigator.wakeLock.request('screen'); focoLuz.addEventListener('release', () => { focoLuz = null; }); } else if (!on && focoLuz){ const l = focoLuz; focoLuz = null; await l.release(); } } catch (e) {}
+}
+function focoPintar(){
+  let ov = document.getElementById('focoOv'); const b = focoBicho();
+  if (!b){ if (ov) ov.remove(); clearInterval(focoT); focoT = null; focoPantalla(false); if (S.ui.foco) delete S.ui.foco; return; }
+  const tk = b.tid && task(b.tid), pj = project(b.pid), clave = b.tid || b.pid || b.id;
+  if (!ov){ ov = document.createElement('div'); ov.id = 'focoOv'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Modo foco'); document.body.appendChild(ov); }
+  if (ov.dataset.k !== b.id + ':' + b.ini + ':' + clave){
+    ov.dataset.k = b.id + ':' + b.ini + ':' + clave;
+    ov.innerHTML = `<div class="fo-in"><button type="button" class="fo-x" data-act="focoCerrar" aria-label="Salir del foco">${ic('x')}</button>
+      <small class="fo-p">${esc(pj ? pj.name : 'Sin proyecto')}</small><h2>${esc(tk ? tk.title : 'Sin tarea concreta')}</h2>
+      <div class="fo-r"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><circle class="v" cx="60" cy="60" r="54" pathLength="100"/></svg><b></b><span></span></div>
+      <p class="fo-d" hidden>Llevas mucho rato seguido: levántate 5 minutos y vuelve.</p>
+      <label class="fo-l">Siguiente paso concreto<input id="foPaso" data-k="${esc(clave)}" autocomplete="off" placeholder="p. ej. abrir el guion y escribir la escena 2" value="${esc((salaD().paso || {})[clave] || '')}"></label>
+      <label class="fo-l">¿Se te cruza otra cosa? Suéltala aquí<span><input id="foIdea" autocomplete="off" enterkeyhint="done" placeholder="Se guarda en «Por ordenar»"><button type="button" data-act="focoApunta" aria-label="Guardar idea">${ic('plus')}</button></span></label>
+      <button type="button" class="fo-fin" data-act="focoFin" data-id="${b.id}">✓ He terminado</button></div>`;
+  }
+  const pr = salaProg(b), seg = Math.max(0, Math.round((b.ini + b.dur * 60000 - Date.now()) / 1000));
+  ov.querySelector('.fo-r b').textContent = pr.fin ? '¡Hecho!' : (seg >= 3600 ? Math.floor(seg / 3600) + ':' + String(Math.floor(seg % 3600 / 60)).padStart(2, '0') : String(Math.floor(seg / 60)).padStart(2, '0')) + ':' + String(seg % 60).padStart(2, '0');
+  ov.querySelector('.fo-r span').textContent = pr.fin ? 'tiempo cumplido' : 'hasta las ' + slHM(b.ini + b.dur * 60000);
+  ov.querySelector('.fo-r .v').style.strokeDashoffset = 100 - Math.min(1, pr.p) * 100;
+  ov.querySelector('.fo-d').hidden = Date.now() - b.ini < 50 * 60000;
+  if (!focoT) focoT = setInterval(focoPintar, 1000);
+  focoPantalla(true);
+}
+document.addEventListener('input', e => { if (e.target.id !== 'foPaso') return; const D = salaD(); if (!D.paso) D.paso = {}; const v = e.target.value.slice(0, 200); if (v.trim()) D.paso[e.target.dataset.k] = v; else delete D.paso[e.target.dataset.k]; save(); });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'foIdea'){ e.preventDefault(); actions.focoApunta(); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && document.getElementById('focoOv')) focoPintar(); });
+/* ---------- Sala en 3D (sala3d.js): la app le da el estado real y atiende los toques. ---------- */
+const sala3On = () => !!window.Sala3D && Sala3D.soportado();
 /* Lo que pide atención en una planta: en curso ahora, y por empezar (programado hoy o que vence hoy o antes) */
 function sala3Aviso(pid){
   const D = salaD(), hoy = TODAY(), curso = D.bichos.filter(b => b.est === 'trabaja' && (b.pid || '') === pid);
@@ -10966,12 +10990,15 @@ function sala3Ascensor(){
 }
 const SALA3_ACTS = {
   sala3Piso(el){ slFoco = null; slLista = false; Sala3D.irPiso(+el.dataset.v); render(); },
-  sala3Modo(){ S.ui.sl2d = !S.ui.sl2d; slFoco = null; save(); render(); },
+  focoAbrir(el){ S.ui.foco = el.dataset.id; save(); focoPintar(); },
+  focoCerrar(){ delete S.ui.foco; save(); focoPintar(); },
+  focoFin(el){ const id = el.dataset.id; delete S.ui.foco; save(); focoPintar(); actions.salaTerminar({dataset:{id}}); },
+  focoApunta(){ const i = document.getElementById('foIdea'), t = i && i.value.trim(); if (!t) return;
+    S.tasks.push({id:uid(), projectId:'', parentId:'', title:t, priority:'media', due:'', time:'', end:'', notes:'', done:false, order:Date.now()}); i.value = ''; save(); toast('Guardado. Sigue con lo tuyo'); },
 };
 function viewSala(){
   if (salaSnap()) save();
   const tab = ['semana', 'plan', 'panel', 'hucha', 'carro', 'rec'].includes(S.ui.slTab) ? S.ui.slTab : 'sala';
-  if (salaD().sinJuego) return viewSalaLista(tab === 'sala' ? 'panel' : tab);
   salaCola();
   const D = salaD(), B = D.bichos, tr = B.filter(b => b.est === 'trabaja').length, hoyQ = q => iso(new Date(q.at)) === TODAY(), es = B.reduce((s, b) => s + (b.cola || []).filter(hoyQ).length, 0);
   const pids = [...new Set(B.map(b => b.pid).filter(Boolean))], pend = pids.reduce((s, p) => s + salaPend(p).length, 0);
@@ -10984,21 +11011,20 @@ function viewSala(){
     queueMicrotask(() => { const w = $('#slWinB'); if (w) w.scrollTop = slWinSc; });
     const cuerpo = tab === 'plan' ? viewSalaPlan() : tab === 'semana' ? viewSalaSemana() : tab === 'hucha' ? viewSalaHucha() : tab === 'carro' ? viewSalaCarro() : tab === 'rec' ? viewSalaRec() : viewSalaHoy();
     win = `<div class="sl-win t-${tab}"><div class="sl-win-b" id="slWinB" onscroll="slWinSc=this.scrollTop">
-      <div class="sl-win-h"><h2>${{plan:'Planificación', semana:'Informe horario', panel:'Hoy', hucha:'Ahorro', carro:'Carrito', rec:'Recursos'}[tab]}</h2><button type="button" class="icon-btn" data-act="salaTab" data-v="sala" aria-label="Cerrar">${ic('x')}</button></div>
-      <div class="sala">${cuerpo}</div></div></div>`;
+      <div class="sl-win-h"><h2>${{plan:'Planificación', semana:'Horas', panel:'Hoy', hucha:'Ahorro', carro:'Carrito', rec:'Proyectos'}[tab]}</h2><button type="button" class="icon-btn" data-act="salaTab" data-v="sala" aria-label="Cerrar">${ic('x')}</button></div>
+      ${['panel', 'semana', 'rec'].includes(tab) ? `<div class="sl-seg3" role="tablist">${[['panel', 'Hoy'], ['semana', 'Horas'], ['rec', 'Proyectos']].map(([k, l]) => `<button type="button" role="tab" class="${tab === k ? 'on' : ''}" data-act="salaTab" data-v="${k}">${l}</button>`).join('')}</div>` : ''}<div class="sala">${cuerpo}</div></div></div>`;
   }
   return `<div class="sala">
       <div class="sl-room" id="slRoom">
-        ${sala3On() ? '<div class="s3-host" id="s3host"></div>' : `<div class="sl-scroll" id="slScroll">${salaEscena(B)}</div>`}
+        ${sala3On() ? '<div class="s3-host" id="s3host"></div>' : '<p class="sl-no3d">Este navegador no puede dibujar el edificio en 3D. Planificación y Hoy funcionan igual.</p>'}
         <div class="sl-top">${finHUD()}<div class="sl-barra"><button type="button" class="sl-cnt" data-act="salaLista" aria-expanded="${slLista}" aria-label="Ver los MINIONS"><i class="c-m">${SL_IC.persona}</i><b>${B.length}</b><em class="${slLista ? 'ab' : ''}">${ic('chev')}</em></button>
           </div>
           ${slLista ? `<div class="sl-lista cards">${B.map(b => { const v = nvBicho(b);
-            return `<button type="button" class="sl-mc ${b.est === 'trabaja' ? 'on' : ''}" data-act="salaFoco" data-id="${b.id}" style="--bc:${b.color}" title="${slEstado(b)}"><span class="sl-ava">${slCara(b)}</span><span class="sl-mc-i"><b>${esc(b.n)}</b><i></i></span><span class="sl-mc-n">${SL_STAR}${v.L}</span></button>`; }).join('') || '<p>Aún no hay MINIONS.</p>'}</div>`
-          : `<div class="sl-chip"><i>${ic('clock')}</i><span id="slHoraYa">${slHM(Date.now())}</span></div><div class="sl-chip"><i class="${tr ? 'on' : ''}"></i>${tr ? 'Activo' : 'En calma'}</div>`}</div>
+            return `<button type="button" class="sl-mc ${b.est === 'trabaja' ? 'on' : ''}" data-act="salaFoco" data-id="${b.id}" style="--bc:${b.color}" title="${slEstado(b)}"><span class="sl-ava">${slCara(b)}</span><span class="sl-mc-i"><b>${esc(b.n)}</b><i></i></span><span class="sl-mc-n">${SL_STAR}${v.L}</span></button>`; }).join('')}<button type="button" class="sl-mc nuevo" data-act="salaNuevo">${ic('plus')}<span class="sl-mc-i"><b>Nuevo</b></span></button></div>` : ''}</div>
         ${nvPill()}
-        <div class="sl-tools">${tool('salaTab', 'plan', SL_IC.plan, 'Planificación', 'azul')}${tool('salaTab', 'semana', SL_IC.horas, 'Informe horario')}${tool('salaTab', 'panel', SL_IC.lista, 'Cómo va el día')}${tool('salaTab', 'rec', ic('layers'), 'Recursos')}</div>
+        <div class="sl-tools">${tool('salaTab', 'plan', SL_IC.plan, 'Planificación', 'azul')}${tool('salaTab', 'panel', SL_IC.lista, 'Hoy e informes')}</div>
         ${foco ? `<div class="sl-foco-w">${B.length > 1 ? `<div class="sl-fles">${flecha(-1, 'MINION anterior')}${flecha(1, 'MINION siguiente')}</div>` : ''}<div class="sl-foco"><button type="button" class="sl-foco-x" data-act="salaAjustar" aria-label="Cerrar">${ic('x')}</button>${slTarjeta(foco)}</div></div>`
-        : `${sala3On() ? '<div class="sl-asc s3-asc" id="s3asc" role="group" aria-label="Plantas"></div>' : slAscensor()}<button type="button" class="s3-modo" data-act="sala3Modo">${sala3On() ? '2D' : '3D'}</button>${salaSigHTML()}${tool('salaTab', 'carro', SL_CART, 'Carrito: qué voy a invertir', 'azul grande sl-abi sl-abi2')}${tool('salaNuevo', '', SL_IC.nuevo, 'Nuevo MINION', 'azul grande sl-abi')}${tool('salaAjustar', '', SL_IC.ajustar, 'Ajustar al ancho', 'grande sl-abd sl-fit')}`}
+        : `<div class="sl-asc s3-asc" id="s3asc" role="group" aria-label="Plantas"></div>${salaSigHTML()}`}
       </div>
     </div>${win}`;
 }
@@ -11420,7 +11446,7 @@ const SL_HU = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 14c0-4.4 
 const SL_EUR = '<svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="6" width="24" height="16" rx="3" fill="#2f9d57" stroke="#1b6b3a" stroke-width="1.6"/><rect x="5" y="9" width="18" height="10" rx="1.6" fill="#8fe3a6"/><circle cx="14" cy="14" r="3.6" fill="#2f9d57" stroke="#1b6b3a" stroke-width="1.2"/><path d="M15.4 12.7a2 2 0 0 0-2.9.2M12.2 14h2.6M12.6 15.1a2 2 0 0 0 2.9.2" stroke="#e8fff0" stroke-width="1" fill="none" stroke-linecap="round"/></svg>';
 function finHUD(){
   const tot = (S.dinero && Array.isArray(S.dinero.cuentas)) ? dnTotal() : 0;
-  return `<div class="sl-fin"><button type="button" class="sl-money ${tot < 0 ? 'neg' : ''}" data-act="finAbrir" data-v="cuentas" aria-label="Finanzas: ${esc(fmtEur(tot))}"><i>${SL_EUR}</i><b>${fmtEur0(tot)}</b></button><button type="button" class="sl-hucha" data-act="finAbrir" data-v="ahorro" aria-label="Huchas y ahorro"><i>${SL_HU}</i><u>+</u></button></div>`;
+  return `<div class="sl-fin"><button type="button" class="sl-money ${tot < 0 ? 'neg' : ''}" data-act="finAbrir" aria-label="Ahorro y carrito: ${esc(fmtEur(tot))}"><i>${SL_EUR}</i><b>${fmtEur0(tot)}</b></button></div>`;
 }
 function nvPill(){
   nvSync();
@@ -11462,7 +11488,7 @@ function viewSalaPlan(){
   const modo = ['semana', 'ordenar', 'misiones'].includes(S.ui.plModo) ? S.ui.plModo : 'dia', hoy = TODAY(), nOrd = plSinOrdenar().filter(t => !t.done).length;
   if (!S.ui.plDia || S.ui.plDia < hoy) S.ui.plDia = plDiaDef();
   if (!S.ui.plSem || S.ui.plSem < isoWeekStart(hoy)) S.ui.plSem = plSemDef();
-  const seg = `<div class="seg pl-modo" role="tablist">${[['dia', 'Día'], ['semana', 'Semana'], ['ordenar', 'Por ordenar' + (nOrd ? ` <em class="po-n">${nOrd}</em>` : '')], ['misiones', 'Misiones']].map(([k, l]) => `<button class="${modo === k ? 'on' : ''}" data-act="plModo" data-v="${k}" role="tab">${l}</button>`).join('')}</div>`;
+  const seg = `<div class="seg pl-modo" role="tablist">${[['dia', 'Día'], ['semana', 'Semana'], ...(nOrd || modo === 'ordenar' ? [['ordenar', 'Por ordenar' + (nOrd ? ` <em class="po-n">${nOrd}</em>` : '')]] : []), ...(modo === 'misiones' ? [['misiones', 'Misiones']] : [])].map(([k, l]) => `<button class="${modo === k ? 'on' : ''}" data-act="plModo" data-v="${k}" role="tab">${l}</button>`).join('')}</div>`;
   if (modo === 'ordenar') return seg + viewSalaOrdenar();
   if (modo === 'misiones') return seg + viewSalaMisiones();
   if (!salaD().bichos.length) return seg + '<p class="muted">Añade antes un MINION con el botón del muñeco, en la sala.</p>';
