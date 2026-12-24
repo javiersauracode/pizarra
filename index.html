@@ -2072,6 +2072,17 @@ body.kb-on .co-pk-ay{display:none}
 .dia-hoy button.dia-uno{flex-direction:column;gap:2px;border-left:4px solid var(--pc);padding-left:10px} .dia-uno b{font-size:19px;line-height:1.25;overflow-wrap:anywhere} .dia-uno small{color:var(--muted);font-size:12.5px}
 .dia-hoy button.dia-f{align-items:center;gap:8px;min-height:30px;font-size:14px} .dia-f i{width:8px;height:8px;border-radius:50%;background:var(--pc);flex:none} .dia-f time{font-weight:700;font-variant-numeric:tabular-nums} .dia-f span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .dia-f small{color:var(--muted);font-size:12px;flex:none;max-width:40%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dia-pie,.dia-nada{margin:6px 0 0;font-size:12.5px;color:var(--muted)}
+.plan-full{position:fixed;inset:0;z-index:500;display:flex;overflow-y:auto;background:var(--bg);color:var(--text);padding:calc(20px + env(safe-area-inset-top)) 24px calc(20px + env(safe-area-inset-bottom))}
+.plan-caja{margin:auto;width:100%;max-width:360px;display:flex;flex-direction:column;gap:12px;text-align:center} .plan-caja h2{margin:0;font-size:26px} .plan-caja p{margin:0 0 8px;color:var(--muted)}
+.plan-ico{font-size:52px;line-height:1} .plan-caja .plan-b{width:100%;min-height:50px;justify-content:center;font-size:16px} .plan-b:disabled{opacity:.45}
+.plan-ruedas{display:flex;gap:16px;justify-content:center} .plan-col{display:flex;flex-direction:column;gap:6px} .plan-col small{color:var(--muted)}
+.plan-rueda{width:96px;height:200px;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;padding:80px 0;box-sizing:border-box;border-radius:14px;scrollbar-width:none;background:linear-gradient(transparent 80px,color-mix(in srgb,var(--brand) 18%,transparent) 80px 120px,transparent 120px),var(--surface)} .plan-rueda::-webkit-scrollbar{display:none}
+.plan-rueda button{display:block;width:100%;height:40px;scroll-snap-align:center;border:0;background:none;color:inherit;font:700 22px/40px system-ui,sans-serif;font-variant-numeric:tabular-nums;padding:0;cursor:pointer}
+.plan-barra{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:55;max-width:460px;margin:0 auto;display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:16px;background:var(--surface);color:var(--text);border:1px solid var(--brand);box-shadow:0 8px 24px rgba(0,0,0,.4)}
+body:has(.plan-barra) .sl-win-b{padding-bottom:130px}
+.plan-barra small{color:var(--muted);text-align:center} .plan-barra div{display:flex;gap:8px} .plan-barra .btn{flex:1;justify-content:center} .plan-barra .btn:last-child{flex:2}
+.cons p{margin:0 0 8px} .cons-g{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;font-size:11px;font-weight:700} .cons-g i{height:22px;border-radius:6px;border:2px solid color-mix(in srgb,currentColor 18%,transparent)}
+.cons i.p{border-color:#3d8bff} .cons i.h{background:#2f9d57;border-color:#2f9d57} .cons-g i.f{opacity:.35} .cons-g i.hoy{outline:2px solid currentColor;outline-offset:1px} .cons .small i{display:inline-block;width:11px;height:11px;border-radius:3px;border:2px solid transparent;vertical-align:-2px;margin:0 2px 0 6px}
 .av-ban{display:flex;flex-direction:column;gap:8px;margin:0 0 14px}
 .av-it{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--brand) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--brand) 40%,var(--line))}
 .av-it > div:nth-child(2){flex:1;min-width:150px;display:flex;flex-direction:column;gap:1px} .av-it small{color:var(--muted);font-size:12px;font-weight:600} .av-it b{font-size:14.5px;line-height:1.3}
@@ -10854,6 +10865,7 @@ function viewSalaHoy(){ // el botón de las tres barritas: cómo va el día, de 
   return `<div class="sl-hnum"><div class="v"><b>${slH(minHecho)}</b><small>trabajado</small></div><div><b>${slH(minQueda)}</b><small>por delante</small></div><div><b>${hechas.length}</b><small>${hechas.length === 1 ? 'sesión hecha' : 'sesiones hechas'}</small></div></div>
     ${salaCapturaHTML()}
     ${salaTopHTML()}
+    ${consHTML()}
     ${salaAtencionHTML()}
     ${salaCargaHTML()}
     ${sec('Ahora mismo', 0, ahoraL, 'Nadie está con nada ahora mismo.')}
@@ -11811,6 +11823,8 @@ function render(){
     else { scrollTo(0, 0); scrollToMonth(TODAY().slice(0, 7), false); dvScroll(S.ui.selDay); } // al entrar: el mes actual
   }
   lastView = S.ui.view;
+  consHoy();
+  planPintar();
   save();
 }
 let lastView = null;
@@ -12517,8 +12531,94 @@ function diaBanner(){
     ${pie ? `<p class="dia-pie">${pie}</p>` : ''}
   </section>`;
 }
+/* ---------- Planificar: ventana que cubre la app (24-12-2026) ----------
+   Los recordatorios de planificar (ir 'plan' | 'planSem') no salen como aviso arriba: tapan todo hasta confirmar o posponer.
+   S.ui.planPend = {id, ir, d: día en que saltó, obj: día o semana a planificar, pos: ms si está pospuesto, va: 1 si entró al planificador}
+   (de este dispositivo). Sigue pendiente aunque pase la medianoche. */
+const planEs = r => r.ir === 'plan' || r.ir === 'planSem';
+let planRueda = false;
+function planPend(){
+  if (!S || VIS || PAC || window.PizarraAndroid) return null;
+  let P = S.ui.planPend;
+  if (P && !(S.recordatorios || []).some(r => r.id === P.id && r.on && planEs(r))) P = S.ui.planPend = null;
+  if (!P){
+    const r = avisosDe().find(planEs); if (!r) return null;
+    P = S.ui.planPend = {id:r.id, ir:r.ir, d:TODAY(), obj:r.ir === 'planSem' ? plSemDef() : plDiaDef(), pos:0, va:0}; save();
+  }
+  return P;
+}
+const planEnPlanificador = () => S.ui.view === 'sala' && S.ui.slTab === 'plan';
+function planResumen(P){
+  if (P.ir === 'planSem'){ let n = 0; for (let i = 0; i < 7; i++) n += plDe(iso(addDays(parseISO(P.obj), i))).filter(x => !x.hecho).length; return {n, t:'esa semana'}; }
+  return {n:plDe(P.obj).filter(x => !x.hecho).length, t:P.obj === TODAY() ? 'hoy' : P.obj === iso(addDays(new Date(), 1)) ? 'mañana' : fmtShort(P.obj)};
+}
+const planRes = P => { const r = planResumen(P); return r.n ? r.n + (r.n === 1 ? ' bloque programado para ' : ' bloques programados para ') + r.t : 'Nada programado todavía para ' + r.t; };
+function planRuedaHTML(){
+  const col = (id, n, paso, u) => '<div class="plan-col"><div class="plan-rueda" id="' + id + '" data-paso="' + paso + '">' + Array.from({length:n}, (_, i) => '<button type="button" data-act="planGira" data-v="' + i + '">' + pad(i * paso) + '</button>').join('') + '</div><small>' + u + '</small></div>';
+  return '<h2>Posponer</h2><div class="plan-ruedas">' + col('planH', 13, 1, 'horas') + col('planM', 12, 5, 'minutos') + '</div><p class="plan-hasta" id="planHasta"></p>'
+    + '<button type="button" class="btn plan-b" id="planOk" data-act="planPosponerOk">Posponer</button><button type="button" class="btn ghost plan-b" data-act="planAtras">Volver</button>';
+}
+const planVal = id => { const e = $('#' + id); return e ? Math.round(e.scrollTop / 40) * +e.dataset.paso : 0; };
+const planMin = () => planVal('planH') * 60 + planVal('planM');
+function planHasta(){
+  const m = planMin(), t = $('#planHasta'), b = $('#planOk'); if (!t || !b) return;
+  t.textContent = m ? 'Te lo vuelvo a preguntar a las ' + slHM(Date.now() + m * 60000) : 'Elige cuánto tiempo'; b.disabled = !m;
+}
+function planPintar(){
+  let o = $('#planOv'); const P = planPend(), quitar = () => { if (o) o.remove(); planRueda = false; };
+  if (!P || P.pos > Date.now()) return quitar();
+  const barra = P.va && planEnPlanificador() && !planRueda, modo = barra ? 'barra' : planRueda ? 'rueda' : 'aviso';
+  const html = barra
+    ? '<small>' + esc(planRes(P)) + '</small><div><button type="button" class="btn ghost" data-act="planPosponer">Posponer</button><button type="button" class="btn" data-act="planListo">✓ Está todo planificado</button></div>'
+    : '<div class="plan-caja">' + (planRueda ? planRuedaHTML()
+      : '<div class="plan-ico">🗓</div><h2>' + (P.ir === 'planSem' ? 'Planifica tu semana' : 'Planifica tu día') + '</h2><p>' + esc(planRes(P)) + '</p>'
+        + '<button type="button" class="btn plan-b" data-act="planIr">' + (P.va ? 'Seguir planificando' : 'Entrar al planificador') + '</button>'
+        + (P.va ? '<button type="button" class="btn plan-b plan-ok" data-act="planListo">✓ Está todo planificado</button>' : '')
+        + '<button type="button" class="btn ghost plan-b" data-act="planPosponer">Posponer</button>') + '</div>';
+  if (!o){ o = document.createElement('div'); o.id = 'planOv'; document.body.appendChild(o); }
+  if (o.dataset.modo === modo && (modo === 'rueda' || o._h === html)) return; // no se repinta la rueda mientras se gira
+  o.dataset.modo = modo; o._h = html; o.className = barra ? 'plan-barra' : 'plan-full'; o.innerHTML = html;
+  if (modo === 'rueda'){ $('#planM').scrollTop = 6 * 40; o.querySelectorAll('.plan-rueda').forEach(e => e.addEventListener('scroll', planHasta)); planHasta(); }
+}
+const PLAN_ACTS = {
+  planIr(){ const P = planPend(); if (!P) return; P.va = 1; P.pos = 0; closeSheet(); closeNav(); S.ui.view = 'sala'; S.ui.slTab = 'plan'; plPonDef(P.ir === 'planSem' ? 'semana' : 'dia');
+    if (P.ir === 'planSem') S.ui.plSem = P.obj; else if (P.obj >= TODAY()) S.ui.plDia = P.obj; render(); scrollTo(0, 0); },
+  planPosponer(){ planRueda = true; planPintar(); },
+  planAtras(){ planRueda = false; planPintar(); },
+  planGira(el){ el.parentElement.scrollTo({top:+el.dataset.v * 40, behavior:'smooth'}); },
+  planPosponerOk(){ const P = planPend(), m = planMin(); if (!P || !m) return; P.pos = Date.now() + m * 60000; P.va = 0; planRueda = false; save(); planPintar(); toast('Te lo pregunto a las ' + slHM(P.pos)); },
+  planListo(){ const P = planPend(); if (!P) return; if (!planResumen(P).n && !confirm('No hay nada programado. ¿Confirmas que ya está planificado?')) return;
+    consPlan(P); S.ui.recVisto = {...(S.ui.recVisto || {}), [P.id]:P.d}; S.ui.planPend = null; save(); render(); toast('Planificación confirmada'); },
+};
+setInterval(() => { try { planPintar(); } catch (e) { console.error(e); } }, 15000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') try { planPintar(); } catch (e) {} });
+
+/* ---------- Constancia (meta 7): días planificados y cumplidos. Sin rachas: fallar un día no borra nada.
+   S.sala.cons = {'AAAA-MM-DD': {p:1 planificado, h:1 cumplido}}. Cumplido: al menos 1 de las 3; sin las 3 elegidas, algo programado terminado. */
+const consD = () => { const D = salaD(); if (!D.cons || typeof D.cons !== 'object') D.cons = {}; return D.cons; };
+const consPon = (d, k, v) => { const C = consD(), x = C[d] || {}; if (!!x[k] === v) return false; if (v) x[k] = 1; else delete x[k]; C[d] = x; return true; };
+function consPlan(P){
+  if (P.ir !== 'planSem') return consPon(P.obj < TODAY() ? TODAY() : P.obj, 'p', true);
+  for (let i = 0; i < 7; i++){ const d = iso(addDays(parseISO(P.obj), i)); if (plDe(d).some(x => !x.hecho)) consPon(d, 'p', true); }
+}
+function consHoy(){
+  if (VIS || PAC || !S.sala) return;
+  const hoy = TODAY(), T = S.sala.top && S.sala.top.d === hoy ? S.sala.top.ids.map(task).filter(Boolean) : [];
+  if (T.length) consPon(hoy, 'p', true);
+  consPon(hoy, 'h', T.length ? T.some(t => t.done) : plDe(hoy).some(x => x.hecho && consD()[hoy] && consD()[hoy].p));
+  Object.keys(consD()).sort().slice(0, -120).forEach(k => delete consD()[k]);
+}
+function consHTML(){
+  const C = consD(), hoy = TODAY(), ini = addDays(parseISO(isoWeekStart(hoy)), -21), desde = Object.keys(C).filter(k => C[k].p || C[k].h).sort()[0] || hoy;
+  let n = 0, p = 0, h = 0, celdas = '';
+  for (let i = 0; i < 28; i++){ const d = iso(addDays(ini, i)), x = C[d] || {}, fuera = d > hoy || d < desde;
+    if (!fuera){ n++; if (x.p) p++; if (x.h) h++; }
+    celdas += '<i class="' + (x.h ? 'h' : x.p ? 'p' : '') + (fuera ? ' f' : '') + (d === hoy ? ' hoy' : '') + '" title="' + fmtShort(d) + '"></i>'; }
+  return '<div class="sl-hsec cons"><h3>Constancia · 4 semanas</h3><p><b>' + p + '</b> de ' + n + (n === 1 ? ' día planificado' : ' días planificados') + ' · <b>' + h + '</b> cumplido' + (h === 1 ? '' : 's') + '</p>'
+    + '<div class="cons-g">' + ['L', 'M', 'X', 'J', 'V', 'S', 'D'].map(l => '<span>' + l + '</span>').join('') + celdas + '</div><p class="muted small"><i class="p"></i> planificado <i class="h"></i> cumplido</p></div>';
+}
 function avisosBanner(){
-  const l = avisosDe(); avKey = l.map(r => r.id).join(','); if (!l.length) return '';
+  const l = avisosDe().filter(r => !planEs(r) || window.PizarraAndroid); avKey = avisosDe().map(r => r.id).join(','); if (!l.length) return '';
   return `<div class="av-ban">${l.map(r => `<div class="av-it"><span class="av-i">${ic('bell')}</span><div><small>${esc(r.h)} · Recordatorio</small><b>${esc(r.t)}</b></div><div class="av-b">${r.ir && (r.ir === 'plan' || r.ir === 'planSem' ? !(S.ui.view === 'sala' && S.ui.slTab === 'plan') : r.ir !== S.ui.view) ? `<button class="btn sm" data-act="avIr" data-id="${r.id}">${r.ir === 'plan' ? 'Planificar el día' : r.ir === 'planSem' ? 'Planificar la semana' : r.ir === 'sala' ? 'Ir a la Sala de mando' : 'Abrir'}</button>` : ''}<button class="btn ghost sm" data-act="avHecho" data-id="${r.id}">Hecho</button></div></div>`).join('')}</div>`;
 }
 setInterval(() => { try { if (!S || $('#sheet').classList.contains('open')) return; if (avisosDe().map(r => r.id).join(',') !== avKey) render(); } catch (e) {} }, 30000); // aparece a su hora aunque la app ya esté abierta
@@ -13505,6 +13605,7 @@ const actions = {
 Object.assign(actions, COMIDA_ACTS);
 Object.assign(actions, DINERO_ACTS);
 Object.assign(actions, SALA_MAS);
+Object.assign(actions, PLAN_ACTS);
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]');
   if (!el) return;
