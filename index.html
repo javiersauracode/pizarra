@@ -1606,6 +1606,25 @@ body.v-sala .sl-win.t-hucha .sl-seg3{margin-bottom:0}
 .fz-barras em.ing,.fz-ley i.ing{background:var(--ok)} .fz-barras em.gas,.fz-ley i.gas{background:var(--nu-out,#5B8DEF)} .fz-ley{display:flex;justify-content:center;gap:14px;margin-top:6px;font-size:11.5px;color:var(--muted)} .fz-ley i{display:inline-block;width:9px;height:9px;margin-right:5px;border-radius:3px}
 .fz-ctas{display:flex;flex-direction:column;gap:9px} .fz-ctas > div{display:flex;align-items:center;gap:10px} .fz-ctas .dn-ico{width:30px;height:30px;border-radius:10px} .fz-ctas .dn-ico svg{width:17px;height:17px} .fz-ctas span:not(.dn-ico){flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px} .fz-ctas b{font-size:13.5px;font-variant-numeric:tabular-nums}
 .fz-link{border:0;background:none;padding:10px;color:var(--muted);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.p7{display:flex;flex-direction:column;gap:12px;max-width:980px;margin:0 auto;padding-bottom:24px}
+.p7-top{display:flex;flex-wrap:wrap;align-items:center;gap:14px;background:#141a33;color:#fff;border-radius:18px;padding:16px} .p7-top h2{margin:0;font-size:19px} .p7-top p{margin:3px 0 0;color:#aeb8de;font-size:12.5px}
+.p7-aro{width:74px;height:74px;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#3ddc84 calc(var(--p)*1%),rgba(255,255,255,.14) 0)} .p7-aro b{width:58px;height:58px;border-radius:50%;background:#141a33;display:grid;place-items:center;font-size:17px}
+.p7-cerrar{flex:1 1 100%;border:0;border-radius:12px;padding:13px;font:inherit;font-weight:800;background:#4a63e7;color:#fff;cursor:pointer}
+.p7-pils{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.p7-c{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0} .p7-c h3{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:15.5px}
+.p7-pil{border-top:4px solid var(--c)} .p7-pil h3 em{margin-left:auto;font-style:normal;color:var(--c);font-weight:800} .p7-pil h3 button{border:0;background:none;color:inherit;opacity:.6;cursor:pointer;padding:4px} .p7-pil h3 button svg{width:17px;height:17px}
+.p7-ideal{display:block;width:100%;text-align:left;border:0;border-radius:10px;padding:9px 11px;background:rgba(128,128,160,.1);color:inherit;font:inherit;font-size:13.5px;cursor:pointer;margin-bottom:8px;overflow-wrap:anywhere} .p7-ideal.vacio{color:var(--c);font-weight:700;border:1.5px dashed var(--c);background:none}
+.p7-ideal small,.p7-meta small{display:block;font-size:10.5px;font-weight:800;opacity:.6;text-transform:uppercase;letter-spacing:.05em} .p7-meta{margin:0 0 8px;padding:0 11px;font-size:13.5px}
+.p7-acc{display:flex;align-items:center;gap:11px;width:100%;text-align:left;border:0;background:none;color:inherit;font:inherit;padding:8px 0;cursor:pointer} .p7-acc i{flex:none;width:28px;height:28px;border-radius:9px;border:2px solid var(--c,#3ddc84);display:grid;place-items:center;font-style:normal;font-weight:900} .p7-acc.on i{background:var(--c,#3ddc84);color:#fff} .p7-acc.on span{opacity:.55;text-decoration:line-through} .p7-acc span{min-width:0}
+.p7-emb{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:8px 0} .p7-emb>div{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0} .p7-emb button{border:0;cursor:pointer;color:inherit;font:inherit} .p7-emb>div>button{width:100%;border-radius:10px;padding:7px 0;background:rgba(59,107,255,.13)} .p7-emb b{display:block;font-size:18px} .p7-emb small{display:block;font-size:9px;font-weight:700;overflow:hidden;text-overflow:ellipsis} .p7-emb span{font-size:9.5px;opacity:.65;min-height:18px} .p7-emb span button{background:rgba(128,128,160,.18);border-radius:6px;padding:0 10px}
+.p7-sem{display:flex;align-items:center;gap:4px;margin-top:8px} .p7-sem i{width:13px;height:13px;border-radius:4px;background:rgba(128,128,160,.22)} .p7-sem i.mid{background:color-mix(in srgb,var(--c) 45%,transparent)} .p7-sem i.full{background:var(--c)} .p7-sem i.no{opacity:.35} .p7-sem i.hoy{outline:2px solid var(--c);outline-offset:1px} .p7-sem small{margin-left:auto;font-size:11.5px;opacity:.7;text-align:right}
+.p7-mapa{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;max-width:420px} .p7-mapa i{aspect-ratio:1;border-radius:3px;background:rgba(128,128,160,.18)} .p7-mapa i.n1{background:#b9ecce} .p7-mapa i.n2{background:#5fd393} .p7-mapa i.n3{background:#149a55} .p7-mapa i.fut{opacity:.3}
+.p7-h{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid rgba(128,128,160,.18)} .p7-h time{flex:none;width:44px;font-weight:800;font-size:12.5px} .p7-h>span{flex:1;min-width:0;overflow-wrap:anywhere} .p7-h>span small{display:block;font-size:11px;opacity:.6} .p7-h em{font-size:11px;opacity:.55;font-style:normal} .p7-h>button{flex:none;width:32px;height:32px;border-radius:10px;border:1.5px solid rgba(128,128,160,.45);background:none;color:inherit;font:inherit;font-weight:800;cursor:pointer}
+.p7-h.ok span{opacity:.5;text-decoration:line-through} .p7-h.ok>button{background:#1aa85c;border-color:#1aa85c;color:#fff} .p7-h.ya{background:rgba(74,99,231,.14);border-radius:10px;padding-left:8px;padding-right:8px} .p7-guion{border-color:#4a63e7}
+.p7-ajus{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px} .p7-ajus label{flex:1 1 140px;font-size:12px;font-weight:700} .p7-ajus input{display:block;width:100%;box-sizing:border-box;margin-top:4px}
+.p7-ed{display:grid;grid-template-columns:1fr 34px;gap:6px;margin-bottom:12px} .p7-ed input{min-width:0;box-sizing:border-box;width:100%} .p7-ed>button{border:0;border-radius:9px;background:rgba(128,128,160,.18);color:inherit;cursor:pointer} .p7-ed>div{grid-column:1/-1;display:flex;gap:4px} .p7-ed>div button{flex:1;border:0;border-radius:8px;padding:8px 0;background:rgba(128,128,160,.16);color:inherit;font:inherit;font-weight:800;cursor:pointer} .p7-ed>div button.on{background:#4a63e7;color:#fff}
+.p7-paso{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 6px;font-weight:800} .p7-paso b{width:22px;height:22px;border-radius:50%;background:#4a63e7;color:#fff;display:grid;place-items:center;font-size:12px} .p7-paso small{flex-basis:100%;font-weight:500;opacity:.65}
+#p7Cierre .co-busca{width:100%;box-sizing:border-box;margin:6px 0 0} .p7-nueva{display:flex;gap:8px;align-items:center} .p7-nueva input{flex:1;min-width:0} .p7-nueva .btn{margin-top:6px}
 .tf-asa{flex:none;touch-action:none;cursor:grab;padding:4px 3px;margin:-4px 0;font-size:17px;line-height:1;color:#a5aecf;user-select:none;-webkit-user-select:none} .tf-main .tf-asa{float:right;color:#8e9bd0;padding:2px 6px;font-size:19px}
 .tf-fantasma{position:fixed;z-index:200;pointer-events:none;box-sizing:border-box;background:#fff;color:#1d2247;border-radius:12px;box-shadow:0 12px 28px rgba(10,18,50,.35);padding:8px 10px;opacity:.96} .tf-fantasma.tf-main{background:#141a33;color:#fff}
 .tf-va{opacity:.3} .tf-aqui{box-shadow:0 -3px 0 #4a63e7} .tf-zona{min-height:44px;border-radius:12px} .tf-zona.tf-fin{box-shadow:0 3px 0 #4a63e7}
@@ -3066,6 +3085,7 @@ ICONS.wallet = '<path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a2 2 0 0 1 2 2v
 const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
 // Apartados de la barra lateral (el orden por defecto es este)
 const NAV_DEFS = {
+  plan:{l:'PLAN 2027', i:'target'},
   calendario:{l:'CALENDARIO', i:'cal'},
   contenido:{l:'CONTENIDO', i:'layers'},
   habitos:{l:'HÁBITOS', i:'flame'},
@@ -3110,7 +3130,7 @@ function ensureDefaults(d){
     if (pl && !L.some(r => r.id === 'planSemana') && !pl.v3){ pl.v3 = 1; L.push({id:'planSemana', t:'Programa la semana que viene en la Sala de mando → Planificar', h:'20:00', dias:[0], on:true, ir:'planSem'}); } }
   // Barra lateral configurable: orden y apartados visibles (Configuración → Barra)
   const navCfg = Array.isArray(d.navCfg) ? d.navCfg.filter(x => NAV_DEFS[x.k]) : [];
-  Object.keys(NAV_DEFS).forEach(k => { if (!navCfg.some(x => x.k === k)) navCfg.push({k, on:true}); });
+  Object.keys(NAV_DEFS).forEach(k => { if (!navCfg.some(x => x.k === k)) navCfg[k === 'plan' ? 'unshift' : 'push']({k, on:true}); });
   d.navCfg = navCfg;
   // Health: pesos (kg) por momento ISO. src: 'renpho' (llega solo) o 'manual'
   // rateMin/rateMax: ritmo objetivo en % al mes (p. ej. 0.8 y 1.2); expected = línea de progreso esperado en la gráfica
@@ -3603,6 +3623,7 @@ function sideHTML(){
   // Los apartados salen en el orden y con la visibilidad de Configuración → Barra
   const last = lastWeight();
   const item = {
+    plan: () => navItem('plan', 'PLAN 2027', 'target', (() => { const l = accDe(TODAY()); return l.length ? `<span class="count">${l.filter(a => hecha(a, TODAY())).length}/${l.length}</span>` : ''; })()),
     calendario: () => navItem('calendario', 'CALENDARIO', 'cal', upcoming ? `<span class="count">${upcoming}</span>` : ''),
     contenido: () => navItem('contenido', 'CONTENIDO', 'layers'),
     habitos: () => navItem('habitos', 'HÁBITOS', 'flame', (() => { const td = habitList().filter(h => scheduled(h.r, new Date())); return td.length ? `<span class="count">${td.filter(h => h.log.has(TODAY())).length}/${td.length}</span>` : ''; })()),
@@ -10390,7 +10411,8 @@ const salaTareas = () => { const hoy = TODAY(), k = t => (t.due && t.due <= hoy 
   return S.tasks.filter(t => !t.done && (t.title || '').trim() && !(t.rm && t.rm.ph)).sort((a, b) => k(a) < k(b) ? -1 : 1); };
 function salaTopD(){ // las 3 de hoy; lo que quedó sin hacer otro día se arrastra
   const D = salaD(), hoy = TODAY(), ids = D.top && Array.isArray(D.top.ids) ? D.top.ids : [];
-  if (!D.top || D.top.d !== hoy) D.top = {d:hoy, ids:ids.filter(id => { const t = task(id); return t && !t.done; })};
+  if (!D.top || D.top.d !== hoy){ const m = S.plan && S.plan.man, anoche = m && m.d === hoy ? m.ids : []; // primero lo decidido anoche
+    D.top = {d:hoy, ids:[...new Set([...anoche, ...ids])].filter(id => { const t = task(id); return t && !t.done; })}; }
   D.top.ids = D.top.ids.filter(id => task(id));
   return D.top;
 }
@@ -12236,6 +12258,7 @@ function render(){
     if (lastView !== 'calendario') S.ui.selDay = TODAY(); // al entrar: hoy seleccionado
     title = 'CALENDARIO'; html = viewCal();
   }
+  else if (v === 'plan'){ title = 'PLAN 2027'; html = viewPlan(); }
   else if (v === 'contenido'){ title = 'CONTENIDO'; html = viewContenido(); }
   else if (v === 'habitos'){ title = 'HÁBITOS'; html = viewHabitos(); }
   else if (v === 'health'){ title = 'HEALTH'; html = viewHealth(); }
@@ -12257,7 +12280,7 @@ function render(){
   paintHealthHelp();
   $('#view').dataset.v = S.ui.view; // permite anchos distintos por vista
   document.body.classList.toggle('v-sala', S.ui.view === 'sala');
-  $('#fab').style.display = VIS || (S.ui.view === 'dinero' && (S.ui.dnTab === 'presu' || !S.ui.dnTab || S.ui.dnTab === 'cuentas')) || S.ui.view === 'health' || S.ui.view === 'sala' || S.ui.view === 'ajustes' &&!['perfiles', 'hojas'].includes(S.ui.setTab) ? 'none' : ''; // el + solo donde crea algo
+  $('#fab').style.display = VIS || (S.ui.view === 'dinero' && (S.ui.dnTab === 'presu' || !S.ui.dnTab || S.ui.dnTab === 'cuentas')) || S.ui.view === 'health' || S.ui.view === 'sala' || S.ui.view === 'plan' || S.ui.view === 'ajustes' &&!['perfiles', 'hojas'].includes(S.ui.setTab) ? 'none' : ''; // el + solo donde crea algo
   $('#view').innerHTML = avisosBanner() + diaBanner() + html;
   plTrasRender();
   document.querySelectorAll('.fz-map').forEach(m => { m.scrollLeft = m.scrollWidth; });
@@ -13014,7 +13037,7 @@ function planHasta(){
 }
 function planPintar(){
   let o = $('#planOv'); const P = planPend(), quitar = () => { if (o) o.remove(); planRueda = false; };
-  if (!P || P.pos > Date.now()) return quitar();
+  if (!P || P.pos > Date.now() || ($('#p7Cierre') && $('#sheet').classList.contains('open'))) return quitar(); // el cierre no se tapa
   const barra = P.va && planEnPlanificador() && !planRueda, modo = barra ? 'barra' : planRueda ? 'rueda' : 'aviso';
   const html = barra
     ? '<small>' + esc(planRes(P)) + '</small><div><button type="button" class="btn ghost" data-act="planPosponer">Posponer</button><button type="button" class="btn" data-act="planListo">✓ Está todo planificado</button></div>'
@@ -13028,9 +13051,152 @@ function planPintar(){
   o.dataset.modo = modo; o._h = html; o.className = barra ? 'plan-barra' : 'plan-full'; o.innerHTML = html;
   if (modo === 'rueda'){ $('#planM').scrollTop = 6 * 40; o.querySelectorAll('.plan-rueda').forEach(e => e.addEventListener('scroll', planHasta)); planHasta(); }
 }
+/* ---------- Plan 2027: cuatro pilares, acciones diarias y cierre de noche.
+   S.plan (→ Nextcloud: ajustes/plan) = {ideal, meta (por pilar), acc:[{id,p,t,dias}], log:{d:{accId:1}}, bien:{d:texto}, cerr:{d:1},
+   man:{d, ids, h:[{t,ini,fin,tid}]}, fijos:[{id,t,dias,ini,fin}], desde:'HH:MM', emb:{lunes:{c,r,re,pr,cl}}}. Sin datos personales de serie: la web es pública. */
+const PIL = [['fis', 'Físico', '💪', '#FF5A36', 'Cómo quiero estar de cuerpo y energía'], ['pro', 'Éxito profesional', '🚀', '#3B6BFF', 'Dónde quiero estar con mi trabajo'], ['emo', 'Emocional', '🧠', '#9B51E0', 'Cómo quiero reaccionar y relacionarme'], ['img', 'Imagen', '✨', '#00A39A', 'Cómo quiero que me vean, en redes y en persona']];
+const PL_ACC = [['fis', 'Entrenar', [1,2,3,4,5]], ['fis', 'Acostarme a mi hora', []], ['pro', '1 bloque de agencia antes de abrir Instagram', [1,2,3,4,5]], ['pro', 'Contactar 5 posibles clientes', [1,2,3,4,5]], ['emo', 'Anotar cómo estoy y algo que hice bien', []], ['emo', 'Un rato presente, sin móvil', []], ['img', 'Cuidar mi imagen: higiene, pelo, piel y ropa', []], ['img', 'Publicar algo propio en redes', [2,4,6]]];
+const PL_EMB = [['c', 'Contactos'], ['r', 'Respuestas'], ['re', 'Reuniones'], ['pr', 'Propuestas'], ['cl', 'Clientes']];
+const DIAS_L = [[1,'L'], [2,'M'], [3,'X'], [4,'J'], [5,'V'], [6,'S'], [0,'D']];
+function plan(){
+  let P = S.plan; if (!P || typeof P !== 'object') P = S.plan = {};
+  ['ideal', 'meta', 'log', 'bien', 'cerr', 'emb'].forEach(k => { if (!P[k]) P[k] = {}; });
+  if (!Array.isArray(P.fijos)) P.fijos = []; if (!P.desde) P.desde = '09:00';
+  if (!Array.isArray(P.acc)) P.acc = PL_ACC.map(([p, t, dias], i) => ({id:'pa' + i, p, t, dias}));
+  return P;
+}
+const toca = (a, d) => !a.dias || !a.dias.length || a.dias.includes(parseISO(d).getDay());
+const accDe = d => plan().acc.filter(a => toca(a, d));
+const hecha = (a, d) => !!(plan().log[d] || {})[a.id];
+const pctDia = d => { const l = accDe(d); return l.length ? l.filter(a => hecha(a, d)).length / l.length : 0; };
+function semPil(pid, lunes, hasta){ let n = 0, de = 0; for (let i = 0; i < 7; i++){ const d = iso(addDays(parseISO(lunes), i)); if (d > hasta) break; accDe(d).filter(a => a.p === pid).forEach(a => { de++; if (hecha(a, d)) n++; }); } return {n, de}; }
+const plMarca = (a, d) => `<button type="button" class="p7-acc ${hecha(a, d) ? 'on' : ''}" data-act="p7Marca" data-id="${a.id}" data-d="${d}" aria-pressed="${hecha(a, d)}"><i>${hecha(a, d) ? '✓' : ''}</i><span>${esc(a.t)}</span></button>`;
+const plDiaNom = d => d === TODAY() ? 'hoy' : d === iso(addDays(new Date(), 1)) ? 'mañana' : fmtShort(d);
+function plGuionHTML(){ // el día ya decidido anoche: solo hay que seguirlo
+  const M = plan().man, hoy = TODAY(); if (!M || M.d !== hoy || !(M.h || []).length) return '';
+  const ahora = slHM(Date.now());
+  return `<section class="p7-c p7-guion"><h3>Hoy solo sigue esto</h3>${M.h.map(x => { const t = x.tid && task(x.tid), ok = t && t.done;
+    return `<div class="p7-h ${ok ? 'ok' : ''} ${!ok && x.ini <= ahora && ahora < x.fin ? 'ya' : ''}"><time>${x.ini}</time><span>${esc(t ? t.title : x.t)}</span>${t ? `<button type="button" data-act="salaTopHecha" data-id="${t.id}" aria-label="Marcar hecha: ${esc(t.title)}">${ok ? '✓' : ''}</button>` : '<em>fijo</em>'}</div>`; }).join('')}</section>`;
+}
+function viewPlan(){
+  const P = plan(), hoy = TODAY(), L = accDe(hoy), n = L.filter(a => hecha(a, hoy)).length, lun = isoWeekStart(hoy), antes = iso(addDays(parseISO(lun), -7));
+  const listo = P.man && P.man.d > hoy;
+  const pil = PIL.map(([k, nom, ico, col, preg]) => { const s = semPil(k, lun, hoy), a = semPil(k, antes, iso(addDays(parseISO(antes), 6))), pct = s.de ? Math.round(s.n / s.de * 100) : 0;
+    const puntos = Array.from({length:7}, (_, i) => { const d = iso(addDays(parseISO(lun), i)), l = accDe(d).filter(x => x.p === k), h = l.filter(x => hecha(x, d)).length; return `<i class="${!l.length ? 'no' : h === l.length ? 'full' : h ? 'mid' : ''} ${d === hoy ? 'hoy' : ''}"></i>`; }).join('');
+    const emb = k !== 'pro' ? '' : (() => { const E = P.emb[lun] || {}, A = P.emb[antes] || {}; return `<div class="p7-emb">${PL_EMB.map(([c, l]) => `<div><button type="button" data-act="p7Emb" data-k="${c}" data-n="1" aria-label="Sumar uno a ${l}"><b>${E[c] || 0}</b><small>${l}</small></button><span>${E[c] ? `<button type="button" data-act="p7Emb" data-k="${c}" data-n="-1" aria-label="Restar uno a ${l}">−</button>` : `sem. ant. ${A[c] || 0}`}</span></div>`).join('')}</div>`; })();
+    return `<section class="p7-c p7-pil" style="--c:${col}"><h3><span>${ico}</span>${nom}<em>${pct}%</em><button type="button" data-act="p7Editar" data-k="${k}" aria-label="Editar ${nom}">${ic('edit')}</button></h3>
+      <button type="button" class="p7-ideal ${P.ideal[k] ? '' : 'vacio'}" data-act="p7Editar" data-k="${k}">${P.ideal[k] ? '<small>Dic. 2027</small>' + esc(P.ideal[k]) : '＋ ' + preg + ' en diciembre de 2027'}</button>
+      ${P.meta[k] ? `<p class="p7-meta"><small>De aquí a marzo</small>${esc(P.meta[k])}</p>` : ''}
+      ${L.filter(x => x.p === k).map(x => plMarca(x, hoy)).join('') || '<p class="muted small">Hoy no toca nada aquí.</p>'}
+      ${emb}
+      <div class="p7-sem">${puntos}<small>Semana: ${s.n}/${s.de}${a.n ? ' · anterior ' + a.n + '/' + a.de : ''}</small></div></section>`; }).join('');
+  const mon = addDays(parseISO(lun), -11 * 7); let celdas = '', dias = 0;
+  for (let i = 0; i < 84; i++){ const d = iso(addDays(mon, i)), p = d > hoy ? -1 : pctDia(d); if (p > 0) dias++; celdas += `<i class="${p < 0 ? 'fut' : p >= .8 ? 'n3' : p >= .5 ? 'n2' : p > 0 ? 'n1' : ''}" title="${fmtShort(d)}${p >= 0 ? ' · ' + Math.round(p * 100) + ' %' : ''}"></i>`; }
+  const fij = P.fijos.map(f => `<div class="p7-h"><time>${f.ini}</time><span>${esc(f.t)}<small>${DIAS_L.filter(([v]) => f.dias.includes(v)).map(x => x[1]).join(' ')} · hasta ${f.fin}</small></span><button type="button" data-act="p7FijoQuitar" data-id="${f.id}" aria-label="Quitar ${esc(f.t)}">×</button></div>`).join('');
+  const av = (S.recordatorios || []).find(r => r.id === 'planificar');
+  return `<div class="p7">
+    <section class="p7-top"><div class="p7-aro" style="--p:${L.length ? Math.round(n / L.length * 100) : 0}"><b>${n}/${L.length}</b></div>
+      <div><h2>${!L.length ? 'Hoy toca descansar' : n === L.length ? 'Día completo' : n ? 'Vas avanzando' : 'Empieza por una'}</h2><p>${dias} día${dias === 1 ? '' : 's'} con avance en 12 semanas</p></div>
+      <button type="button" class="p7-cerrar" data-act="p7Cerrar">${listo ? '✓ Mañana listo · revisar' : '🌙 Cerrar el día'}</button></section>
+    ${plGuionHTML()}
+    <div class="p7-pils">${pil}</div>
+    <section class="p7-c"><h3>Tu avance</h3><div class="p7-mapa">${celdas}</div><p class="muted small">Cada cuadro es un día: cuanto más verde, más de tu plan hiciste.</p></section>
+    <section class="p7-c"><h3>Mis horarios fijos</h3>${fij || '<p class="muted small">Lo que no se mueve (gimnasio, clases…). Se reserva solo al preparar cada día.</p>'}
+      <button type="button" class="btn ghost sm" data-act="p7Fijo">＋ Añadir horario fijo</button>
+      ${av ? `<div class="p7-ajus"><label>Aviso para cerrar el día<input type="time" data-p7="aviso" value="${av.h}"></label><label>Mi mañana empieza a las<input type="time" data-p7="desde" value="${P.desde}"></label></div>` : ''}</section>
+  </div>`;
+}
+function p7Editar(k){
+  const P = plan(), [, nom, ico, , preg] = PIL.find(x => x[0] === k);
+  const fila = a => `<div class="p7-ed" data-id="${a.id}"><input class="p7-t" value="${esc(a.t)}" placeholder="Acción pequeña y concreta" aria-label="Acción"><button type="button" data-act="p7Quita" aria-label="Quitar">×</button><div>${DIAS_L.map(([v, l]) => `<button type="button" data-act="p7Dia" data-v="${v}" class="${!a.dias.length || a.dias.includes(v) ? 'on' : ''}">${l}</button>`).join('')}</div></div>`;
+  coHoja(`${coCab(ico + ' ' + nom)}<div class="fields"><div class="field"><label for="p7I">${preg} (diciembre de 2027)</label><textarea id="p7I" rows="3">${esc(P.ideal[k] || '')}</textarea></div>
+    <div class="field"><label for="p7M">Meta hasta marzo, que se pueda comprobar</label><textarea id="p7M" rows="2">${esc(P.meta[k] || '')}</textarea></div></div>
+    <div class="dn-lbl">Acciones (mejor pocas)</div><div id="p7L">${P.acc.filter(a => a.p === k).map(fila).join('')}</div>
+    <button type="button" class="btn ghost sm" data-act="p7Mas">＋ Otra acción</button>
+    <div class="sheet-f"><button type="button" class="btn ghost" data-act="closeSheet">Cancelar</button><button type="button" class="btn" data-act="p7Guardar" data-k="${k}">Guardar</button></div>`, 'co-ed sl-sheet');
+}
+function p7Fijo(){
+  coHoja(`${coCab('Horario fijo')}<div class="fields"><div class="field"><label for="p7Fn">¿Qué es?</label><input id="p7Fn" placeholder="p. ej. Gimnasio" autocomplete="off"></div>
+    <div class="field"><label for="p7Fi">Desde</label><input id="p7Fi" type="time"></div><div class="field"><label for="p7Ff">Hasta</label><input id="p7Ff" type="time"></div></div>
+    <div class="p7-ed"><div>${DIAS_L.map(([v, l]) => `<button type="button" data-act="p7Dia" data-v="${v}" class="${v > 0 && v < 6 ? 'on' : ''}">${l}</button>`).join('')}</div></div>
+    <div class="sheet-f"><button type="button" class="btn ghost" data-act="closeSheet">Cancelar</button><button type="button" class="btn" data-act="p7FijoOk">Guardar</button></div>`, 'co-ed sl-sheet');
+}
+/* Cierre de noche: repasar hoy, una cosa buena y dejar mañana decidido. */
+let p7C = null; // {cierra, d, ids, bien}
+const p7Objetivo = () => new Date().getHours() < 5 ? TODAY() : iso(addDays(new Date(), 1));
+function p7Abrir(){
+  const P = plan(), d = p7Objetivo(), cierra = iso(addDays(parseISO(d), -1)), pend = id => { const t = task(id); return t && !t.done; };
+  const ids = P.man && P.man.d === d ? P.man.ids.filter(pend) : salaTopD().ids.filter(pend);
+  p7C = {cierra, d, ids, bien:P.bien[cierra] || ''}; p7Hoja();
+}
+const hm = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+const mm = s => +s.slice(0, 2) * 60 + +s.slice(3, 5);
+function p7Horario(){ // fijos de ese día + tareas en los huecos, en el orden elegido
+  const P = plan(), dia = parseISO(p7C.d).getDay(), F = P.fijos.filter(f => f.dias.includes(dia)).map(f => ({t:f.t, ini:f.ini, fin:f.fin}));
+  const oc = F.map(f => [mm(f.ini), mm(f.fin)]), out = [...F]; let t = mm(P.desde);
+  for (const id of p7C.ids){ const tk = task(id); if (!tk) continue;
+    const propia = tk.due === p7C.d && tk.time, dur = tk.time && tk.end > tk.time ? mm(tk.end) - mm(tk.time) : 60;
+    let ini = propia ? mm(tk.time) : t, c; if (!propia) while ((c = oc.find(([a, z]) => ini < z && a < ini + dur))) ini = c[1] + 10;
+    if (ini + dur > 24 * 60 - 1) continue;
+    out.push({t:tk.title, tid:id, ini:hm(ini), fin:hm(ini + dur)}); oc.push([ini, ini + dur]); if (!propia) t = ini + dur + 10; }
+  return out.sort((a, b) => a.ini < b.ini ? -1 : 1);
+}
+function p7Hoja(){
+  const C = p7C, libres = salaTareas().filter(t => !C.ids.includes(t.id)), h = p7Horario(), L = accDe(C.cierra);
+  coHoja(`${coCab('Cerrar el día')}<div id="p7Cierre">
+    <div class="p7-paso"><b>1</b> ¿Qué hiciste ${plDiaNom(C.cierra) === 'hoy' ? 'hoy' : 'ayer'}?</div>${L.map(a => `<div style="--c:${PIL.find(x => x[0] === a.p)[3]}">${plMarca(a, C.cierra)}</div>`).join('')}
+    <div class="p7-paso"><b>2</b> Una cosa que ha salido bien</div><input id="p7Bien" class="co-busca" value="${esc(C.bien)}" placeholder="Aunque sea pequeña" autocomplete="off">
+    <div class="p7-paso"><b>3</b> ${C.d === TODAY() ? 'Hoy' : 'Mañana'}: ¿qué sale sí o sí? <small>La primera es lo primero que harás</small></div>
+    ${C.ids.map((id, i) => `<div class="p7-h"><time>${i + 1}º</time><span>${esc(task(id).title)}</span>${i ? `<button type="button" data-act="p7Sube" data-id="${id}" aria-label="Subir">↑</button>` : ''}<button type="button" data-act="p7Saca" data-id="${id}" aria-label="Quitar">×</button></div>`).join('') || '<p class="muted small">Elige al menos una. Si es de la agencia, mejor.</p>'}
+    <select id="p7Sel" class="co-busca" data-p7="sel" aria-label="Añadir una tarea pendiente"><option value="">＋ Elegir una tarea pendiente…</option>${libres.slice(0, 60).map(t => `<option value="${t.id}">${esc(t.title)} · ${esc((project(t.projectId) || {}).name || 'Sin proyecto')}</option>`).join('')}</select>
+    <div class="p7-nueva"><input id="p7Nueva" class="co-busca" placeholder="…o escribe una nueva" autocomplete="off"><button type="button" class="btn" data-act="p7Crear">Añadir</button></div>
+    <div class="p7-paso"><b>4</b> Así queda tu día</div>${h.map(x => `<div class="p7-h"><time>${x.ini}</time><span>${esc(x.t)}<small>hasta ${x.fin}${x.tid ? '' : ' · fijo'}</small></span></div>`).join('') || '<p class="muted small">Vacío todavía.</p>'}
+    </div><div class="sheet-f"><button type="button" class="btn ghost" data-act="closeSheet">Luego</button><button type="button" class="btn" data-act="p7Listo">✓ Dejar ${C.d === TODAY() ? 'el día' : 'mañana'} listo</button></div>`, 'co-ed sl-sheet');
+}
+const p7Re = () => { p7C.bien = ($('#p7Bien') || {}).value ?? p7C.bien; const s = document.querySelector('#sheet .sheet'), y = s ? s.scrollTop : 0; salaRepinta(p7Hoja); const n = document.querySelector('#sheet .sheet'); if (n) n.scrollTop = y; };
+const PLAN7_ACTS = {
+  p7Marca(el){ const P = plan(), d = el.dataset.d, id = el.dataset.id, x = P.log[d] || (P.log[d] = {}); if (x[id]) delete x[id]; else x[id] = 1; save(); scheduleSync(); render(); if (el.closest('#sheet')) p7Re(); },
+  p7Emb(el){ const P = plan(), k = isoWeekStart(TODAY()), E = P.emb[k] || (P.emb[k] = {}), c = el.dataset.k; E[c] = Math.max(0, (E[c] || 0) + +el.dataset.n); save(); scheduleSync(); render(); },
+  p7Editar(el){ p7Editar(el.dataset.k); },
+  p7Dia(el){ el.classList.toggle('on'); },
+  p7Quita(el){ el.closest('.p7-ed').remove(); },
+  p7Mas(){ $('#p7L').insertAdjacentHTML('beforeend', `<div class="p7-ed" data-id="pa${uid()}"><input class="p7-t" placeholder="Acción pequeña y concreta" aria-label="Acción"><button type="button" data-act="p7Quita" aria-label="Quitar">×</button><div>${DIAS_L.map(([v, l]) => `<button type="button" data-act="p7Dia" data-v="${v}" class="on">${l}</button>`).join('')}</div></div>`); },
+  p7Guardar(el){ const P = plan(), k = el.dataset.k;
+    P.ideal[k] = $('#p7I').value.trim(); P.meta[k] = $('#p7M').value.trim();
+    const nuevas = [...document.querySelectorAll('#p7L .p7-ed')].map(f => { const on = [...f.querySelectorAll('[data-v].on')].map(b => +b.dataset.v); return {id:f.dataset.id, p:k, t:f.querySelector('.p7-t').value.trim(), dias:on.length === 7 ? [] : on}; }).filter(a => a.t);
+    P.acc = [...P.acc.filter(a => a.p !== k), ...nuevas]; save(); scheduleSync(); closeSheet(); render(); },
+  p7Fijo(){ p7Fijo(); },
+  p7FijoOk(){ const t = $('#p7Fn').value.trim(), ini = $('#p7Fi').value, fin = $('#p7Ff').value, dias = [...document.querySelectorAll('#sheet .p7-ed [data-v].on')].map(b => +b.dataset.v);
+    if (!t || !ini || !(fin > ini) || !dias.length){ toast('Pon nombre, horas y algún día'); return; }
+    plan().fijos.push({id:uid(), t, ini, fin, dias}); save(); scheduleSync(); closeSheet(); render(); },
+  p7FijoQuitar(el){ const P = plan(); P.fijos = P.fijos.filter(f => f.id !== el.dataset.id); save(); scheduleSync(); render(); },
+  p7Cerrar(){ p7Abrir(); },
+  p7Sube(el){ const l = p7C.ids, i = l.indexOf(el.dataset.id); if (i > 0) [l[i - 1], l[i]] = [l[i], l[i - 1]]; p7Re(); },
+  p7Saca(el){ p7C.ids = p7C.ids.filter(x => x !== el.dataset.id); p7Re(); },
+  p7Crear(){ const i = $('#p7Nueva'), t = i.value.trim(); if (!t){ i.focus(); return; }
+    const x = {id:uid(), projectId:'', parentId:'', title:t, priority:'media', due:p7C.d, time:'', end:'', notes:'', done:false, order:Date.now()};
+    S.tasks.push(x); p7C.ids.push(x.id); save(); scheduleSync(); p7Re(); },
+  p7Listo(){ const P = plan(), C = p7C; if (!C.ids.length && !confirm('No has elegido ninguna tarea. ¿Cerrar igualmente?')) return;
+    const bien = $('#p7Bien').value.trim(); if (bien) P.bien[C.cierra] = bien;
+    const h = p7Horario(); P.man = {d:C.d, ids:C.ids.slice(), h}; P.cerr[C.cierra] = 1;
+    for (const id of C.ids){ const t = task(id); if (!t) continue; const x = h.find(q => q.tid === id); if (x && !(t.due === C.d && t.time)){ if (!t.due || t.due <= C.d){ t.due = C.d; t.time = x.ini; t.end = x.fin; } } }
+    if (C.d === TODAY()) salaD().top = {d:C.d, ids:C.ids.slice()};
+    consPon(C.d, 'p', true);
+    S.ui.recVisto = {...(S.ui.recVisto || {}), planificar:TODAY()}; if (S.ui.planPend && S.ui.planPend.ir === 'plan') S.ui.planPend = null;
+    p7C = null; save(); scheduleSync(); closeSheet(); render(); toast('Hecho. Mañana solo tienes que seguirlo'); },
+};
+document.addEventListener('change', e => {
+  const k = e.target.dataset && e.target.dataset.p7; if (!k) return;
+  if (k === 'sel'){ if (e.target.value && p7C){ p7C.ids.push(e.target.value); p7Re(); } return; }
+  if (k === 'desde') plan().desde = e.target.value || '09:00';
+  if (k === 'aviso'){ const r = (S.recordatorios || []).find(x => x.id === 'planificar'); if (r && e.target.value){ r.h = e.target.value; r.on = true; } }
+  save(); scheduleSync();
+});
+
 const PLAN_ACTS = {
   consDia(el){ consSel = el.dataset.d; render(); },
-  planIr(){ const P = planPend(); if (!P) return; P.va = 1; P.pos = 0; closeSheet(); closeNav(); S.ui.view = 'sala'; S.ui.slTab = 'plan'; plPonDef(P.ir === 'planSem' ? 'semana' : 'dia');
+  planIr(){ const P = planPend(); if (!P) return; P.va = 1; P.pos = 0; closeSheet(); closeNav();
+    if (P.ir === 'plan'){ S.ui.view = 'plan'; render(); p7Abrir(); planPintar(); return; } S.ui.view = 'sala'; S.ui.slTab = 'plan'; plPonDef(P.ir === 'planSem' ? 'semana' : 'dia');
     if (P.ir === 'planSem') S.ui.plSem = P.obj; else if (P.obj >= TODAY()) S.ui.plDia = P.obj; render(); scrollTo(0, 0); },
   planPosponer(){ planRueda = true; planPintar(); },
   planAtras(){ planRueda = false; planPintar(); },
@@ -14070,7 +14236,7 @@ const actions = {
 Object.assign(actions, COMIDA_ACTS);
 Object.assign(actions, DINERO_ACTS);
 Object.assign(actions, SALA_MAS);
-Object.assign(actions, PLAN_ACTS);
+Object.assign(actions, PLAN_ACTS, PLAN7_ACTS);
 Object.assign(actions, SALA3_ACTS);
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]');
