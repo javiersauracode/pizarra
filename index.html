@@ -1644,6 +1644,15 @@ body.v-sala .sl-win.t-hucha .sl-seg3{margin-bottom:0}
 .ah-cerrar{border:1px solid var(--line);border-radius:14px;padding:14px;font:inherit;font-weight:800;background:var(--surface);color:var(--text);cursor:pointer} .ah-cerrar.ya{background:#4a63e7;border-color:#4a63e7;color:#fff;animation:ahLatido 2.4s ease-in-out infinite}
 @keyframes ahLatido{50%{box-shadow:0 0 0 7px rgba(74,99,231,.22)}} @media (prefers-reduced-motion:reduce){.ah-now,.ah-cerrar.ya{animation:none}}
 .p7-pasos{display:flex;gap:6px;margin:0 0 4px} .p7-pasos i{flex:1;height:5px;border-radius:3px;background:rgba(128,128,160,.28);transition:background .3s} .p7-pasos i.on{background:#4a63e7}
+.crm-c{border-left:4px solid var(--c);background:rgba(128,128,160,.09);border-radius:12px;padding:9px 11px;margin-bottom:8px;min-width:0;animation:pgSube .35s ease both}
+.crm-t{display:block;width:100%;text-align:left;border:0;background:none;color:inherit;font:inherit;padding:0;cursor:pointer;overflow-wrap:anywhere} .crm-t b{display:block;font-size:14.5px} .crm-t small{display:block;opacity:.65;font-size:12px} .crm-t span{display:block;margin-top:4px;font-size:12px;font-weight:700;opacity:.8} .crm-t span.ya{color:#ffab3d;opacity:1}
+.crm-c>div{display:flex;gap:7px;margin-top:8px} .crm-c>div button{flex:1;border:0;border-radius:10px;padding:9px;font:inherit;font-size:12.5px;font-weight:800;background:rgba(128,128,160,.2);color:inherit;cursor:pointer} .crm-c>div button.ok{background:#1a9d57;color:#fff}
+.crm-hoy{margin-left:auto;font-style:normal;font-size:12px;opacity:.75} .crm-pie{display:flex;gap:8px;justify-content:flex-end}
+.crm-fil{flex-wrap:wrap;overflow:visible} .crm-fil button{flex:0 0 auto;background:rgba(128,128,160,.16);color:inherit} .crm-fil button.on{background:var(--c,#4a63e7);color:#fff}
+.crm-top{display:flex;flex-wrap:wrap;align-items:center;gap:14px;border-radius:22px;padding:16px;color:#fff;background:linear-gradient(145deg,#0f7a4c,#0a2f25)} .crm-top .p7-aro{width:92px;height:92px} .crm-top .p7-aro b{width:74px;height:74px;font-size:15px;background:#0c4532} .crm-top>div:nth-child(2){flex:1;min-width:150px} .crm-top small{font-weight:800;font-size:11px;opacity:.75;text-transform:uppercase} .crm-top h2{margin:3px 0;font-size:20px} .crm-top p{margin:0;font-size:12.5px;opacity:.8} .crm-top>button{flex:1 1 100%;border:0;border-radius:11px;padding:10px;font:inherit;font-weight:800;background:rgba(255,255,255,.15);color:#fff;cursor:pointer}
+.crm-sem{display:grid;grid-template-columns:repeat(5,1fr);gap:5px} .crm-sem div{background:#f4f6fa;border-radius:10px;padding:7px 2px;text-align:center;min-width:0} .crm-sem b{display:block;font-size:19px} .crm-sem small{display:block;font-size:9px;font-weight:800;color:#7d86a3;overflow:hidden;text-overflow:ellipsis}
+.crm-tpl,.crm-op{display:block;width:100%;text-align:left;border:0;border-radius:12px;padding:11px 13px;margin-bottom:8px;background:rgba(128,128,160,.14);color:inherit;font:inherit;cursor:pointer} .crm-tpl b,.crm-op b{display:block;font-size:14px} .crm-tpl small,.crm-op small{display:block;opacity:.65;font-size:12px} .crm-tpl small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .crm-op.si{background:#1a9d57;color:#fff} .crm-op.si small{opacity:.85}
+@media (prefers-reduced-motion:reduce){.crm-c{animation:none}}
 .p7-ver{flex:1 1 100%;border:0;background:none;color:#aeb8de;font:inherit;font-weight:700;font-size:13px;cursor:pointer;padding:2px}
 .p7-ajus{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px} .p7-ajus label{flex:1 1 140px;font-size:12px;font-weight:700} .p7-ajus input{display:block;width:100%;box-sizing:border-box;margin-top:4px}
 .p7-ed{display:grid;grid-template-columns:1fr 34px;gap:6px;margin-bottom:12px} .p7-ed input{min-width:0;box-sizing:border-box;width:100%} .p7-ed>button{border:0;border-radius:9px;background:rgba(128,128,160,.18);color:inherit;cursor:pointer} .p7-ed>div{grid-column:1/-1;display:flex;gap:4px} .p7-ed>div button{flex:1;border:0;border-radius:8px;padding:8px 0;background:rgba(128,128,160,.16);color:inherit;font:inherit;font-weight:800;cursor:pointer} .p7-ed>div button.on{background:#4a63e7;color:#fff}
@@ -3110,6 +3119,7 @@ const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n
 // Apartados de la barra lateral (el orden por defecto es este)
 const NAV_DEFS = {
   ahora:{l:'HOY', i:'sun'},
+  agencia:{l:'AGENCIA', i:'users'},
   plan:{l:'PLAN 2027', i:'target'},
   calendario:{l:'CALENDARIO', i:'cal'},
   contenido:{l:'CONTENIDO', i:'layers'},
@@ -3155,7 +3165,7 @@ function ensureDefaults(d){
     if (pl && !L.some(r => r.id === 'planSemana') && !pl.v3){ pl.v3 = 1; L.push({id:'planSemana', t:'Programa la semana que viene en la Sala de mando → Planificar', h:'20:00', dias:[0], on:true, ir:'planSem'}); } }
   // Barra lateral configurable: orden y apartados visibles (Configuración → Barra)
   const navCfg = Array.isArray(d.navCfg) ? d.navCfg.filter(x => NAV_DEFS[x.k]) : [];
-  Object.keys(NAV_DEFS).forEach(k => { if (!navCfg.some(x => x.k === k)) if (k === 'ahora') navCfg.unshift({k, on:true}); else if (k === 'plan' || k === 'agencia') navCfg.splice(Math.max(0, navCfg.findIndex(x => x.k === (k === 'plan' ? 'ahora' : 'plan')) + 1), 0, {k, on:true}); else navCfg.push({k, on:true}); });
+  Object.keys(NAV_DEFS).forEach(k => { if (!navCfg.some(x => x.k === k)) if (k === 'ahora') navCfg.unshift({k, on:true}); else if (k === 'plan' || k === 'agencia') navCfg.splice(navCfg.findIndex(x => x.k === 'ahora') + 1, 0, {k, on:true}); else navCfg.push({k, on:true}); });
   d.navCfg = navCfg;
   // Health: pesos (kg) por momento ISO. src: 'renpho' (llega solo) o 'manual'
   // rateMin/rateMax: ritmo objetivo en % al mes (p. ej. 0.8 y 1.2); expected = línea de progreso esperado en la gráfica
@@ -3649,6 +3659,7 @@ function sideHTML(){
   const last = lastWeight();
   const item = {
     ahora: () => navItem('ahora', 'HOY', 'sun'),
+    agencia: () => navItem('agencia', 'AGENCIA', 'users', (() => { const n = crmVencidos().length; return n ? `<span class="count">${n}</span>` : ''; })()),
     plan: () => navItem('plan', 'PLAN 2027', 'target', (() => { const l = accDe(TODAY()); return l.length ? `<span class="count">${l.filter(a => hecha(a, TODAY())).length}/${l.length}</span>` : ''; })()),
     calendario: () => navItem('calendario', 'CALENDARIO', 'cal', upcoming ? `<span class="count">${upcoming}</span>` : ''),
     contenido: () => navItem('contenido', 'CONTENIDO', 'layers'),
@@ -12285,6 +12296,7 @@ function render(){
     title = 'CALENDARIO'; html = viewCal();
   }
   else if (v === 'ahora'){ title = 'HOY'; html = viewAhora(); }
+  else if (v === 'agencia'){ title = 'AGENCIA'; html = viewAgencia(); }
   else if (v === 'plan'){ title = 'PLAN 2027'; html = viewPlan(); }
   else if (v === 'contenido'){ title = 'CONTENIDO'; html = viewContenido(); }
   else if (v === 'habitos'){ title = 'HÁBITOS'; html = viewHabitos(); }
@@ -13110,7 +13122,7 @@ function viewPlan(){
   const listo = P.man && P.man.d === p7Objetivo();
   const pil = PIL.map(([k, nom, ico, col, preg]) => { const s = semPil(k, lun, hoy), a = semPil(k, antes, iso(addDays(parseISO(antes), 6))), pct = s.de ? Math.round(s.n / s.de * 100) : 0;
     const puntos = Array.from({length:7}, (_, i) => { const d = iso(addDays(parseISO(lun), i)), l = accDe(d).filter(x => x.p === k), h = l.filter(x => hecha(x, d)).length; return `<i class="${!l.length ? 'no' : h === l.length ? 'full' : h ? 'mid' : ''} ${d === hoy ? 'hoy' : ''}"></i>`; }).join('');
-    const emb = k !== 'pro' ? '' : (() => { const E = P.emb[lun] || {}, A = P.emb[antes] || {}; return `<div class="p7-emb">${PL_EMB.map(([c, l]) => `<div><button type="button" data-act="p7Emb" data-k="${c}" data-n="1" aria-label="Sumar uno a ${l}"><b>${E[c] || 0}</b><small>${l}</small></button><span>${E[c] ? `<button type="button" data-act="p7Emb" data-k="${c}" data-n="-1" aria-label="Restar uno a ${l}">−</button>` : `sem. ant. ${A[c] || 0}`}</span></div>`).join('')}</div>`; })();
+    const emb = k !== 'pro' ? '' : (() => { const E = crmSemana(lun), A = crmSemana(antes); return `<div class="p7-emb">${PL_EMB.map(([c, l]) => `<div><button type="button" data-act="go" data-v="agencia" aria-label="${l}: ${E[c]}. Abrir Agencia"><b>${E[c]}</b><small>${l}</small></button><span>sem. ant. ${A[c]}</span></div>`).join('')}</div>`; })();
     return `<section class="p7-c p7-pil" style="--c:${col}"><h3><span>${ico}</span>${nom}<em>${pct}%</em><button type="button" data-act="p7Editar" data-k="${k}" aria-label="Editar ${nom}">${ic('edit')}</button></h3>
       <button type="button" class="p7-ideal ${P.ideal[k] ? '' : 'vacio'}" data-act="p7Editar" data-k="${k}">${P.ideal[k] ? '<small>Dic. 2027</small>' + esc(P.ideal[k]) : '＋ ' + preg + ' en diciembre de 2027'}</button>
       ${P.meta[k] ? `<p class="p7-meta"><small>De aquí a marzo</small>${esc(P.meta[k])}</p>` : ''}
@@ -13271,7 +13283,7 @@ function pgComparar(){
     + '<small class="pg-nota">Con pocas semanas, tómalo como una pista, no como una prueba.</small>';
 }
 function pgEmbudo(){
-  const lun = isoWeekStart(TODAY()), sem = Array.from({length:6}, (_, i) => plan().emb[iso(addDays(parseISO(lun), (i - 5) * 7))] || {});
+  const lun = isoWeekStart(TODAY()), sem = Array.from({length:6}, (_, i) => crmSemana(iso(addDays(parseISO(lun), (i - 5) * 7))));
   return `<h4 class="pg-h4">Agencia, semana a semana</h4><div class="pg-emb">${PL_EMB.map(([k, l]) => { const v = sem.map(s => s[k] || 0), max = Math.max(1, ...v);
     return `<div><span>${l}</span><i>${v.map((n, i) => `<s style="height:${n ? Math.max(12, n / max * 100) : 4}%;animation-delay:${i * 70}ms" class="${n ? '' : 'cero'}" title="${n}"></s>`).join('')}</i><b data-n="${v[5]}">${v[5]}</b></div>`; }).join('')}</div><small class="pg-nota">Las 6 últimas semanas; el número es el de esta.</small>`;
 }
@@ -13413,8 +13425,10 @@ document.addEventListener('change', e => {
 const hhmm = () => slHM(Date.now());
 function ahSiguiente(){ // en este orden: el bloque del guion que toca, un seguimiento vencido, lo elegido para hoy, lo pendiente
   const M = plan().man, hoy = TODAY(), L = [];
-  if (M && M.d === hoy) (M.h || []).forEach(x => { const t = x.tid && task(x.tid); if (t && !t.done) L.push({k:'t', id:t.id, t:t.title, s:(x.fin <= hhmm() ? 'Pendiente desde las ' : x.ini <= hhmm() ? 'Te toca ahora · ' : 'Previsto a las ') + x.ini}); });
+  const guion = futuros => { if (M && M.d === hoy) (M.h || []).forEach(x => { const t = x.tid && task(x.tid); if (t && !t.done && (x.ini > hhmm()) === futuros) L.push({k:'t', id:t.id, t:t.title, s:(x.fin <= hhmm() ? 'Pendiente desde las ' : x.ini <= hhmm() ? 'Te toca ahora · ' : 'Previsto a las ') + x.ini}); }); };
+  guion(false);
   (window.crmVencidos ? crmVencidos() : []).forEach(l => L.push({k:'l', id:l.id, t:(l.que || 'Seguir') + ': ' + l.n, s:l.sig < hoy ? 'Seguimiento atrasado' : 'Seguimiento de hoy'}));
+  guion(true);
   salaTopD().ids.map(task).filter(t => t && !t.done).forEach(t => L.push({k:'t', id:t.id, t:t.title, s:'Elegida para hoy'}));
   salaTareas().forEach(t => L.push({k:'t', id:t.id, t:t.title, s:t.due && t.due < hoy ? 'Atrasada' : t.due === hoy ? 'Para hoy' : 'Pendiente'}));
   const u = [...new Map(L.map(x => [x.k + x.id, x])).values()];
@@ -13458,6 +13472,150 @@ function ahApunta(){
 }
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target && e.target.id === 'ahQ'){ e.preventDefault(); ahApunta(); } });
 setInterval(() => { const e = $('#ahT'), c = e && crono(); if (c) e.textContent = cronoTxt(Date.now() - c.ini); }, 1000);
+
+/* ---------- AGENCIA (meta 25): posibles clientes, seguimientos y embudo. S.crm (→ Nextcloud: ajustes/crm) =
+   {l:[{id,n,dato,valor (€/mes),nota,et,sig:'AAAA-MM-DD',que,hist:[{d,et}]}], tpl:[{id,n,t}], meta (€/mes), ver (etapa a la vista)}.
+   Todo cliente sin cerrar tiene siempre un próximo paso con fecha: así no se olvida ninguno. ---------- */
+const CRM_ET = [['pc', 'Por contactar', '#8b93b0'], ['co', 'Contactado', '#3b6bff'], ['re', 'Respondió', '#00a3b4'], ['ru', 'Reunión', '#9B51E0'], ['pr', 'Propuesta', '#e8920c'], ['cl', 'Cliente', '#1a9d57'], ['no', 'Descartado', '#b05a5a']];
+const CRM_PASO = {pc:['Escribir el primer mensaje', 0], co:['Insistir si no contesta', 3], re:['Proponer una reunión', 1], ru:['Mandar la propuesta', 2], pr:['Preguntar por la propuesta', 3]};
+const CRM_TPL = [['Primer mensaje', 'Hola {nombre}, he visto lo que hacéis y me ha gustado. Ayudo a negocios como el vuestro a conseguir clientes con contenido en redes. ¿Te enseño dos ideas concretas para vosotros?'], ['Seguimiento', 'Hola {nombre}, te escribí hace unos días. Te dejo una idea rápida que os puede funcionar. ¿Lo vemos 15 minutos esta semana?'], ['Tras la reunión', 'Gracias por el rato, {nombre}. Te paso la propuesta con lo que hablamos. ¿Te viene bien que la comentemos el jueves?']];
+function crm(){
+  let C = S.crm; if (!C || typeof C !== 'object') C = S.crm = {};
+  if (!Array.isArray(C.l)) C.l = []; if (!Array.isArray(C.tpl)) C.tpl = CRM_TPL.map(([n, t], i) => ({id:'tp' + i, n, t}));
+  return C;
+}
+const crmEt = k => CRM_ET.find(e => e[0] === k) || CRM_ET[0];
+const crmVivo = l => !!CRM_PASO[l.et];
+const crmMas = (d, n) => iso(addDays(parseISO(d), n));
+function crmVencidos(d = TODAY()){ return crm().l.filter(l => crmVivo(l) && (l.sig || d) <= d).sort((a, b) => (a.sig || '') < (b.sig || '') ? -1 : 1); }
+function crmSemana(lun){ // lo que pasó esa semana, sacado del historial (más lo que apuntaste a mano antes)
+  const fin = crmMas(lun, 6), M = plan().emb[lun] || {}, o = {c:M.c || 0, r:M.r || 0, re:M.re || 0, pr:M.pr || 0, cl:M.cl || 0}, K = {co:'c', re:'r', ru:'re', pr:'pr', cl:'cl'};
+  crm().l.forEach(l => (l.hist || []).forEach(h => { if (K[h.et] && h.d >= lun && h.d <= fin) o[K[h.et]]++; })); return o;
+}
+const crmContactosHoy = () => crm().l.filter(l => (l.hist || []).some(h => h.et === 'co' && h.d === TODAY())).length;
+function crmAuto(){ // cinco contactos hoy marcan solos la acción del plan
+  if (crmContactosHoy() < 5) return;
+  const a = accDe(TODAY()).find(a => a.p === 'pro' && /contactar/i.test(a.t)); if (!a || hecha(a, TODAY())) return;
+  (plan().log[TODAY()] = plan().log[TODAY()] || {})[a.id] = 1; save();
+}
+const crmCuando = d => !d ? '' : d < TODAY() ? 'atrasado' : d === TODAY() ? 'hoy' : d === crmMas(TODAY(), 1) ? 'mañana' : fmtShort(d);
+function crmFila(l){
+  const [, et, col] = crmEt(l.et);
+  return `<article class="crm-c" style="--c:${col}"><button type="button" class="crm-t" data-act="crmAbrir" data-id="${l.id}"><b>${esc(l.n)}</b><small>${esc([l.dato, l.valor ? fmtEur0(l.valor) + '/mes' : ''].filter(Boolean).join(' · ') || et)}</small>
+      ${crmVivo(l) ? `<span class="${l.sig <= TODAY() ? 'ya' : ''}">${esc(l.que || CRM_PASO[l.et][0])} · ${crmCuando(l.sig)}</span>` : ''}</button>
+    ${crmVivo(l) ? `<div><button type="button" data-act="crmMensaje" data-id="${l.id}">✉ Mensaje</button><button type="button" class="ok" data-act="crmPaso" data-id="${l.id}">✓ Hecho</button></div>` : ''}</article>`;
+}
+function crmHoyHTML(){
+  const C = crm(), v = crmVencidos(), n = crmContactosHoy();
+  if (!C.l.length) return `<section class="p7-c"><h3>Agencia</h3><p class="muted small">Apunta los primeros negocios a los que vas a escribir. Cada uno tendrá siempre su próximo paso.</p><button type="button" class="btn sm" data-act="crmNuevo">＋ Añadir posibles clientes</button></section>`;
+  return `<section class="p7-c"><h3>Agencia <em class="crm-hoy">${n}/5 contactos hoy</em></h3>${v.slice(0, 3).map(crmFila).join('') || '<p class="muted small">Sin seguimientos para hoy. Buen momento para sumar contactos.</p>'}
+    <div class="crm-pie"><button type="button" class="btn ghost sm" data-act="go" data-v="agencia">${v.length > 3 ? 'Ver los ' + v.length : 'Ver el tablero'}</button><button type="button" class="btn ghost sm" data-act="crmNuevo">＋ Añadir</button></div></section>`;
+}
+function viewAgencia(){
+  const C = crm(), L = C.l, suma = f => L.filter(f).reduce((s, l) => s + (+l.valor || 0), 0), mes = suma(l => l.et === 'cl'), juego = suma(l => ['re', 'ru', 'pr'].includes(l.et)), meta = +C.meta || 0;
+  const ver = C.ver && CRM_ET.some(e => e[0] === C.ver) ? C.ver : (CRM_ET.find(([k]) => L.some(l => l.et === k)) || CRM_ET[0])[0];
+  const lista = L.filter(l => l.et === ver).sort((a, b) => (a.sig || '') < (b.sig || '') ? -1 : 1);
+  const v = crmVencidos();
+  const llego = k => { const i = CRM_ET.findIndex(e => e[0] === k); return L.filter(l => (l.hist || []).some(h => { const j = CRM_ET.findIndex(e => e[0] === h.et); return h.et !== 'no' && j >= i; })).length; };
+  const pasos = ['co', 're', 'ru', 'pr', 'cl'].map(k => ({k, n:llego(k)})), max = Math.max(1, pasos[0].n);
+  const peor = pasos.slice(1).map((p, i) => ({de:pasos[i], a:p, r:pasos[i].n ? p.n / pasos[i].n : null})).filter(x => x.r != null && x.de.n >= 5).sort((a, b) => a.r - b.r)[0];
+  const lun = isoWeekStart(TODAY()), E = crmSemana(lun);
+  return `<div class="ah crm">
+    <section class="crm-top"><div class="p7-aro" style="--p:${meta ? Math.min(100, Math.round(mes / meta * 100)) : 0}"><b>${fmtEur0(mes)}</b></div>
+      <div><small>Al mes, de tus clientes</small><h2>${meta ? Math.round(mes / meta * 100) + ' % de ' + fmtEur0(meta) : 'Pon tu meta mensual'}</h2><p>${fmtEur0(juego)} al mes en conversaciones abiertas</p></div>
+      <button type="button" data-act="crmMeta">${meta ? 'Cambiar meta' : 'Poner meta'}</button></section>
+    <button type="button" class="ah-cerrar" data-act="crmNuevo">＋ Añadir posibles clientes</button>
+    ${v.length ? `<section class="p7-c"><h3>Toca hoy <em class="crm-hoy">${v.length}</em></h3>${v.map(crmFila).join('')}</section>` : ''}
+    <section class="p7-c"><h3>Tablero</h3><div class="pg-fil crm-fil">${CRM_ET.map(([k, n, col]) => `<button type="button" data-act="crmVer" data-v="${k}" class="${k === ver ? 'on' : ''}" style="--c:${col}">${n} <b>${L.filter(l => l.et === k).length}</b></button>`).join('')}</div>${lista.map(crmFila).join('') || '<p class="muted small">Nadie en esta columna.</p>'}</section>
+    <section class="pg ${lastView !== 'agencia' ? 'anim' : ''}"><div class="pg-cab"><h3>Tu embudo</h3></div>
+      ${pasos[0].n ? pasos.map((p, i) => `<div class="pg-bar"><span>${crmEt(p.k)[1]}${i && pasos[i-1].n ? `<small>${Math.round(p.n / pasos[i-1].n * 100)} % del paso anterior</small>` : ''}</span><i><s style="width:${p.n / max * 100}%;background:${crmEt(p.k)[2]}"></s></i><b>${p.n}</b></div>`).join('')
+        + (peor ? `<p class="pg-frase">Donde más se te cae: de <b class="menos">${crmEt(peor.de.k)[1]}</b> a <b class="menos">${crmEt(peor.a.k)[1]}</b>.</p>` : '<small class="pg-nota">Con al menos 5 en un paso te diré dónde se te cae.</small>') : '<p class="pg-falta">Se dibuja cuando marques tu primer contacto.</p>'}
+      <h4 class="pg-h4">Esta semana</h4><div class="crm-sem">${PL_EMB.map(([k, l]) => `<div><b>${E[k]}</b><small>${l}</small></div>`).join('')}</div></section>
+    <section class="p7-c"><h3>Mensajes</h3>${C.tpl.map(t => `<button type="button" class="crm-tpl" data-act="crmTpl" data-id="${t.id}"><b>${esc(t.n)}</b><small>${esc(t.t)}</small></button>`).join('')}</section>
+  </div>`;
+}
+function crmNuevoHoja(){
+  coHoja(`${coCab('Posibles clientes')}<p class="muted small" style="margin:-4px 0 8px">Uno por línea. Si quieres, pon tras una coma su Instagram, teléfono o correo.</p>
+    <div class="fields"><div class="field"><textarea id="crmVarios" rows="7" placeholder="Panadería Ejemplo, @panaderiaejemplo&#10;Cafetería Modelo, 600 000 000" aria-label="Posibles clientes, uno por línea"></textarea></div>
+    <div class="field"><label for="crmValor">Cuánto sería al mes cada uno (opcional)</label><input id="crmValor" inputmode="decimal" placeholder="€"></div></div>
+    <div class="sheet-f"><button type="button" class="btn ghost" data-act="closeSheet">Cancelar</button><button type="button" class="btn" data-act="crmNuevoOk">Añadir</button></div>`, 'co-ed sl-sheet');
+}
+function crmFicha(id){
+  const l = crm().l.find(x => x.id === id); if (!l) return;
+  coHoja(`${coCab(esc(l.n))}<div class="fields"><div class="field"><label for="crmN">Nombre</label><input id="crmN" value="${esc(l.n)}"></div>
+    <div class="field"><label for="crmD">Instagram, teléfono o correo</label><input id="crmD" value="${esc(l.dato || '')}" autocomplete="off"></div>
+    <div class="field half"><label for="crmV">€ al mes</label><input id="crmV" inputmode="decimal" value="${l.valor || ''}"></div>
+    <div class="field half"><label for="crmE">Estado</label><select id="crmE">${CRM_ET.map(([k, n]) => `<option value="${k}" ${k === l.et ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
+    <div class="field half"><label for="crmQ">Próximo paso</label><input id="crmQ" value="${esc(l.que || '')}" placeholder="${esc((CRM_PASO[l.et] || [''])[0])}"></div>
+    <div class="field half"><label for="crmS">Cuándo</label><input id="crmS" type="date" value="${esc(l.sig || '')}"></div>
+    <div class="field"><label for="crmNo">Notas</label><textarea id="crmNo" rows="3">${esc(l.nota || '')}</textarea></div></div>
+    ${(l.hist || []).length ? `<p class="muted small">${l.hist.map(h => crmEt(h.et)[1] + ' · ' + fmtShort(h.d)).join(' → ')}</p>` : ''}
+    <div class="sheet-f"><button type="button" class="btn ghost" data-act="crmBorrar" data-id="${l.id}">Borrar</button><button type="button" class="btn" data-act="crmGuardar" data-id="${l.id}">Guardar</button></div>`, 'co-ed sl-sheet');
+}
+function crmPasoHoja(id){
+  const l = crm().l.find(x => x.id === id); if (!l) return;
+  const i = CRM_ET.findIndex(e => e[0] === l.et), sigEt = CRM_ET[i + 1];
+  const b = (a, t, s, cls) => `<button type="button" class="crm-op ${cls || ''}" data-act="crmResultado" data-id="${l.id}" data-v="${a}"><b>${t}</b><small>${s}</small></button>`;
+  coHoja(`${coCab(esc(l.n))}<p class="muted small" style="margin:-4px 0 8px">¿Qué ha pasado?</p>
+    ${l.et === 'pc' ? b('co', 'Le he escrito', 'Si no contesta, te lo recuerdo en 3 días', 'si') : b(sigEt[0], sigEt[0] === 'cl' ? '¡Ha dicho que sí!' : 'Avanza: ' + sigEt[1], sigEt[0] === 'cl' ? 'Pasa a Cliente' : 'Siguiente paso: ' + CRM_PASO[sigEt[0]][0].toLowerCase(), 'si')}
+    ${l.et === 'pc' ? '' : b('igual', 'Aún nada: vuelvo a intentarlo', 'En ' + Math.max(2, CRM_PASO[l.et][1]) + ' días')}
+    ${b('no', 'No le interesa', 'Sale de tu lista de pendientes')}
+    <div class="fields"><div class="field"><label for="crmF">¿Otra fecha para el próximo paso? (opcional)</label><input id="crmF" type="date"></div></div>`, 'co-ed sl-sheet');
+}
+function crmMover(l, et, fecha){
+  if (et !== l.et){ (l.hist = l.hist || []).push({d:TODAY(), et}); l.et = et; l.que = ''; }
+  l.sig = CRM_PASO[et] ? fecha || crmMas(TODAY(), CRM_PASO[et][1]) : '';
+}
+const crmTexto = (t, l) => t.replace(/\{nombre\}/g, l ? l.n : '');
+function crmEnlace(l, txt){
+  const d = (l.dato || '').trim(); if (!d) return null;
+  if (/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(d)) return ['Abrir correo', 'mailto:' + d + '?body=' + encodeURIComponent(txt)];
+  const num = d.replace(/[\s().-]/g, '');
+  if (/^\+?\d{9,15}$/.test(num)) return ['Abrir WhatsApp', 'https://wa.me/' + (num.length === 9 ? '34' + num : num.replace('+', '')) + '?text=' + encodeURIComponent(txt)];
+  const u = d.replace(/^@/, '').replace(/^.*instagram\.com\//i, '').replace(/[/?].*$/, '');
+  return /^[\w.]{2,30}$/.test(u) ? ['Abrir Instagram', 'https://instagram.com/' + u] : null;
+}
+function crmMensajeHoja(id){
+  const l = crm().l.find(x => x.id === id); if (!l) return;
+  const T = crm().tpl, pre = l.et === 'ru' || l.et === 'pr' ? 2 : l.et === 'pc' ? 0 : 1;
+  coHoja(`${coCab('Mensaje a ' + esc(l.n))}<div class="pg-fil crm-fil">${T.map((t, i) => `<button type="button" data-act="crmElige" data-id="${l.id}" data-v="${t.id}" class="${i === pre ? 'on' : ''}">${esc(t.n)}</button>`).join('')}</div>
+    <div class="fields"><div class="field"><textarea id="crmTxt" rows="6" aria-label="Texto del mensaje">${esc(crmTexto((T[pre] || T[0] || {t:''}).t, l))}</textarea></div></div>
+    <p class="muted small">Lo envías tú: copia el texto o ábrelo en la app.</p>
+    <div class="sheet-f"><button type="button" class="btn ghost" data-act="crmCopiar">Copiar</button>${crmEnlace(l, '') ? `<button type="button" class="btn" data-act="crmAbrirApp" data-id="${l.id}">${crmEnlace(l, '')[0]}</button>` : '<span></span>'}</div>`, 'co-ed sl-sheet');
+}
+const crmGuarda = () => { crmAuto(); save(); scheduleSync(); render(); };
+const CRM_ACTS = {
+  crmNuevo(){ crmNuevoHoja(); },
+  crmNuevoOk(){ const valor = numES($('#crmValor').value) || 0; const nuevos = $('#crmVarios').value.split('\n').map(s => s.trim()).filter(Boolean).map(s => { const i = s.indexOf(','); return {id:'cl' + uid(), n:(i < 0 ? s : s.slice(0, i)).trim(), dato:i < 0 ? '' : s.slice(i + 1).trim(), valor, nota:'', et:'pc', sig:TODAY(), que:'', hist:[]}; }).filter(x => x.n);
+    if (!nuevos.length){ toast('Escribe al menos un nombre'); return; } crm().l.push(...nuevos); crm().ver = 'pc'; closeSheet(); crmGuarda(); toast(nuevos.length === 1 ? 'Añadido' : 'Añadidos: ' + nuevos.length); },
+  crmAbrir(el){ crmFicha(el.dataset.id); },
+  crmVer(el){ crm().ver = el.dataset.v; save(); render(); },
+  crmGuardar(el){ const l = crm().l.find(x => x.id === el.dataset.id); if (!l) return;
+    l.n = $('#crmN').value.trim() || l.n; l.dato = $('#crmD').value.trim(); l.valor = numES($('#crmV').value) || 0; l.nota = $('#crmNo').value.trim();
+    const et = $('#crmE').value, f = $('#crmS').value, q = $('#crmQ').value.trim();
+    if (et !== l.et) crmMover(l, et, f !== l.sig ? f : ''); else if (CRM_PASO[et]) l.sig = f || TODAY();
+    l.que = q; closeSheet(); crmGuarda(); },
+  crmBorrar(el){ const C = crm(), l = C.l.find(x => x.id === el.dataset.id); if (!l || !confirm('¿Borrar «' + l.n + '»? No se puede deshacer.')) return; C.l = C.l.filter(x => x !== l); closeSheet(); crmGuarda(); },
+  crmPaso(el){ crmPasoHoja(el.dataset.id); },
+  crmResultado(el){ const l = crm().l.find(x => x.id === el.dataset.id); if (!l) return; const v = el.dataset.v, f = $('#crmF').value;
+    if (v === 'igual'){ l.sig = f || crmMas(TODAY(), Math.max(2, CRM_PASO[l.et][1])); } else crmMover(l, v, f);
+    closeSheet(); crmGuarda();
+    if (v !== 'cl'){ toast(l.sig ? 'Próximo paso: ' + crmCuando(l.sig) : 'Descartado'); return; }
+    confetti(); coHoja(`${coCab('¡Cliente nuevo! 🎉')}<p>${esc(l.n)}${l.valor ? ' · ' + fmtEur0(l.valor) + ' al mes' : ''}</p><p class="muted small">Cuando cobres, apúntalo en Finanzas.</p>
+      <div class="sheet-f"><button type="button" class="btn ghost" data-act="closeSheet">Luego</button><button type="button" class="btn" data-act="crmCobro" data-id="${l.id}">Apuntar cobro</button></div>`, 'co-ed sl-sheet'); },
+  crmCobro(el){ const l = crm().l.find(x => x.id === el.dataset.id); if (!l) return; closeSheet(); S.ui.view = 'dinero'; S.ui.dnTab = 'cuentas'; render();
+    const hay = dnD().cuentas.length; dnMovEditar(null, 'ingreso'); if (hay && dnEd){ Object.assign(dnEd.obj, {imp:+l.valor || 0, cat:'i-trab', nota:l.n}); dnMovHoja(); } },
+  crmMensaje(el){ crmMensajeHoja(el.dataset.id); },
+  crmElige(el){ const l = crm().l.find(x => x.id === el.dataset.id), t = crm().tpl.find(x => x.id === el.dataset.v); if (!l || !t) return; $('#crmTxt').value = crmTexto(t.t, l); el.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === el)); },
+  crmCopiar(){ const t = $('#crmTxt').value; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Copiado'), () => { $('#crmTxt').select(); toast('Selecciona y copia el texto'); }); },
+  crmAbrirApp(el){ const l = crm().l.find(x => x.id === el.dataset.id), t = $('#crmTxt').value, e = l && crmEnlace(l, t); if (!e) return;
+    if (/instagram/.test(e[1]) && navigator.clipboard) navigator.clipboard.writeText(t).then(() => toast('Texto copiado: pégalo en el chat'), () => {});
+    const a = document.createElement('a'); a.href = e[1]; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); },
+  crmTpl(el){ const t = crm().tpl.find(x => x.id === el.dataset.id); if (!t) return; coHoja(`${coCab(esc(t.n))}<p class="muted small" style="margin:-4px 0 8px">Escribe {nombre} donde quieras que salga el nombre del negocio.</p><div class="fields"><div class="field"><textarea id="crmT" rows="7" aria-label="Plantilla">${esc(t.t)}</textarea></div></div><div class="sheet-f"><button type="button" class="btn ghost" data-act="closeSheet">Cancelar</button><button type="button" class="btn" data-act="crmTplOk" data-id="${t.id}">Guardar</button></div>`, 'co-ed sl-sheet'); },
+  crmTplOk(el){ const t = crm().tpl.find(x => x.id === el.dataset.id); if (t) t.t = $('#crmT').value.trim(); closeSheet(); crmGuarda(); },
+  crmMeta(){ coHoja(`${coCab('Meta mensual')}<div class="fields"><div class="field"><label for="crmM">¿Cuánto quieres facturar al mes?</label><input id="crmM" inputmode="decimal" value="${crm().meta || ''}" placeholder="€"></div></div><div class="sheet-f"><button type="button" class="btn ghost" data-act="closeSheet">Cancelar</button><button type="button" class="btn" data-act="crmMetaOk">Guardar</button></div>`, 'co-ed sl-sheet'); },
+  crmMetaOk(){ crm().meta = numES($('#crmM').value) || 0; closeSheet(); crmGuarda(); },
+};
 
 const PLAN_ACTS = {
   consDia(el){ consSel = el.dataset.d; render(); },
@@ -14502,7 +14660,7 @@ const actions = {
 Object.assign(actions, COMIDA_ACTS);
 Object.assign(actions, DINERO_ACTS);
 Object.assign(actions, SALA_MAS);
-Object.assign(actions, PLAN_ACTS, PLAN7_ACTS);
+Object.assign(actions, PLAN_ACTS, PLAN7_ACTS, CRM_ACTS);
 Object.assign(actions, SALA3_ACTS);
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]');
