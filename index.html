@@ -1653,6 +1653,77 @@ body.v-sala .sl-win.t-hucha .sl-seg3{margin-bottom:0}
 .crm-sem{display:grid;grid-template-columns:repeat(5,1fr);gap:5px} .crm-sem div{background:#f4f6fa;border-radius:10px;padding:7px 2px;text-align:center;min-width:0} .crm-sem b{display:block;font-size:19px} .crm-sem small{display:block;font-size:9px;font-weight:800;color:#7d86a3;overflow:hidden;text-overflow:ellipsis}
 .crm-tpl,.crm-op{display:block;width:100%;text-align:left;border:0;border-radius:12px;padding:11px 13px;margin-bottom:8px;background:rgba(128,128,160,.14);color:inherit;font:inherit;cursor:pointer} .crm-tpl b,.crm-op b{display:block;font-size:14px} .crm-tpl small,.crm-op small{display:block;opacity:.65;font-size:12px} .crm-tpl small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .crm-op.si{background:#1a9d57;color:#fff} .crm-op.si small{opacity:.85}
 @media (prefers-reduced-motion:reduce){.crm-c{animation:none}}
+/* ---------- MOVIMIENTO (meta 26) ---------- */
+:root{--e-muelle:cubic-bezier(.3,1.35,.4,1);--e-sale:cubic-bezier(.2,.8,.2,1)}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.topbar{border-bottom-color:transparent;transition:border-color .3s,box-shadow .3s}
+body.scrolled .topbar{border-bottom-color:var(--line);box-shadow:0 8px 22px rgba(0,0,0,.28)}
+#toast{transform:translate(-50%,18px) scale(.9)} #toast.show{transform:translate(-50%,0) scale(1)}
+/* barra de abajo */
+#tabbar{display:none}
+@media (max-width:899px){
+  #tabbar{position:fixed;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:calc(8px + env(safe-area-inset-bottom));z-index:44;display:flex;height:62px;padding:0;border-radius:22px;
+    background:color-mix(in srgb,#141824 80%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);border:1px solid rgba(255,255,255,.08);box-shadow:0 14px 34px rgba(0,0,0,.5);
+    transition:transform .5s var(--e-muelle),opacity .3s}
+  body.tb-oculta #tabbar,body.tecleando #tabbar{transform:translateY(calc(100% + 24px));opacity:.4}
+  .tb-i{flex:1;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;color:var(--muted);font-size:10.5px;font-weight:700;letter-spacing:.01em;transition:color .3s}
+  .tb-i span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tb-i svg{width:23px;height:23px;transition:transform .5s var(--e-muelle)}
+  .tb-i:active svg{transform:scale(.82)}
+  .tb-i.on{color:#fff} .tb-i.on svg{transform:translateY(-1px) scale(1.1)}
+  .tb-i.salta svg > *{stroke-dasharray:1;animation:tbDibuja .75s cubic-bezier(.3,.7,.2,1) both}
+  .tb-i.salta svg{animation:tbSalta .6s var(--e-muelle)}
+  .tb-ind{position:absolute;left:0;top:5px;bottom:5px;width:60px;border-radius:17px;background:linear-gradient(150deg,#4b93ff,#2747d0);box-shadow:0 6px 18px rgba(61,139,255,.45),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .55s var(--e-muelle),width .55s var(--e-muelle)}
+  .tb-i em{position:absolute;top:6px;left:calc(50% + 6px);min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#ff5a36;color:#fff;font:800 10px/17px Inter,system-ui,sans-serif;font-style:normal;display:none;box-shadow:0 0 0 2px #141824}
+  .tb-i em.si{display:block;animation:checkPop .45s var(--e-muelle)} .tb-i em.punto{min-width:9px;width:9px;height:9px;padding:0;top:9px;left:calc(50% + 9px);background:#2bd47d;animation:tbPunto 1.6s ease-in-out infinite}
+  #fab{bottom:calc(84px + env(safe-area-inset-bottom))}
+  body.v-sala #view{padding-bottom:0} body.v-sala .s3-abajo{bottom:calc(80px + env(safe-area-inset-bottom))} /* el 3D sigue detrás de la barra translúcida; los controles quedan por encima */
+  #toast{bottom:calc(150px + env(safe-area-inset-bottom))}
+}
+@keyframes tbDibuja{from{stroke-dashoffset:1}} @keyframes tbSalta{0%{transform:scale(1)}35%{transform:translateY(-4px) scale(1.2)}100%{transform:translateY(-1px) scale(1.1)}} @keyframes tbPunto{50%{box-shadow:0 0 0 2px #141824,0 0 0 6px rgba(43,212,125,.25)}}
+/* transiciones entre pantallas */
+html[data-vt] #view{view-transition-name:vista} html[data-vt] .topbar .t{view-transition-name:titulo} html[data-vt] #tabbar{view-transition-name:barra}
+::view-transition-group(vista){animation:none}
+::view-transition-old(vista){animation:vtSale .2s cubic-bezier(.4,0,1,1) both} ::view-transition-new(vista){animation:vtEntra .46s cubic-bezier(.16,1,.3,1) both}
+html[data-vt=atr]::view-transition-old(vista){animation-name:vtSaleAtr} html[data-vt=atr]::view-transition-new(vista){animation-name:vtEntraAtr}
+html[data-vt=mis]::view-transition-new(vista){animation-name:vtSube}
+::view-transition-old(titulo){animation:vtTitSale .18s ease-in both} ::view-transition-new(titulo){animation:vtTitEntra .4s cubic-bezier(.16,1,.3,1) both}
+@keyframes vtSale{to{opacity:0;transform:translateX(-30px) scale(.985)}} @keyframes vtEntra{from{opacity:0;transform:translateX(40px)}}
+@keyframes vtSaleAtr{to{opacity:0;transform:translateX(30px) scale(.985)}} @keyframes vtEntraAtr{from{opacity:0;transform:translateX(-40px)}}
+@keyframes vtSube{from{opacity:0;transform:translateY(18px) scale(.98)}} @keyframes vtTitSale{to{opacity:0;transform:translateY(-10px)}} @keyframes vtTitEntra{from{opacity:0;transform:translateY(10px)}}
+/* hojas: suben con muelle y su contenido entra en cascada */
+.sheet-bg{-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+@media (max-width:699px){ #sheet:not(.re) .sheet{animation:sheetSube .56s cubic-bezier(.16,1.12,.3,1)} }
+@media (min-width:700px){ #sheet:not(.re):not(.has-pv) .sheet{animation:sheetAparece .34s var(--e-muelle)} }
+@keyframes sheetSube{from{transform:translateY(100%)}} @keyframes sheetAparece{from{opacity:0;transform:translate(-50%,-45%) scale(.95)}}
+#sheet:not(.re) .sheet > :not(.grab):not(.sheet-h):not(.sheet-f){animation:sheetHijo .5s var(--e-sale) both;animation-delay:.04s}
+#sheet:not(.re) .sheet > :nth-child(4){animation-delay:.08s} #sheet:not(.re) .sheet > :nth-child(5){animation-delay:.12s} #sheet:not(.re) .sheet > :nth-child(n+6){animation-delay:.16s}
+@keyframes sheetHijo{from{opacity:0;translate:0 14px}}
+/* pestañas: un fondo que se desliza */
+.seg.con-luz > button{position:relative;z-index:1} .seg.con-luz > button.on{background:transparent!important;box-shadow:none!important}
+.seg-luz{position:absolute;left:0;top:0;z-index:0;border-radius:10px;pointer-events:none;background:#232A3E;box-shadow:inset 0 0 0 1px rgba(61,139,255,.38),0 4px 14px rgba(5,11,31,.45);transition:transform .5s var(--e-muelle),width .5s var(--e-muelle)}
+/* marcar: salto */
+.p7-acc.pop i,.tf-ok.pop,.p7-h > button.pop,.crm-c button.ok.pop{animation:checkPop .45s var(--e-muelle)}
+.p7-acc i{transition:background .25s,color .25s,transform .3s var(--e-muelle)} .p7-acc:active i{transform:scale(.85)}
+.p7-aro.lleno{animation:aroLleno 1.4s ease-out}
+@keyframes aroLleno{0%{box-shadow:0 0 0 0 rgba(61,220,132,.6)}100%{box-shadow:0 0 0 22px rgba(61,220,132,0)}}
+/* deslizar para marcar */
+.task,.p7-h,.crm-c,.tf-r{touch-action:pan-y}
+.sw-mueve{position:relative;overflow:hidden;border-radius:12px;background:linear-gradient(90deg,#1a9d57 var(--swx,0px),var(--swbg) var(--swx,0px))!important}
+.sw-mueve > *{transform:translateX(var(--swx,0px))!important;transition:none!important}
+.sw-mueve.sw-suelta > *{transition:transform .38s cubic-bezier(.2,1.15,.4,1)!important}
+.sw-mueve::before{content:'✓';position:absolute;left:14px;top:50%;width:30px;height:30px;margin-top:-15px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.22);color:#fff;font-weight:900;font-size:15px;z-index:0;transform:scale(calc(.45 + var(--swp,0) * .55));transition:background .2s,color .2s}
+.sw-mueve.listo::before{background:#fff;color:#1a9d57}
+/* tarjetas protagonistas: se inclinan y brillan */
+.ah-now,.crm-top,.p7-top{position:relative;overflow:hidden;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .7s var(--e-muelle)}
+.ah-now.tilt,.crm-top.tilt,.p7-top.tilt{transition:transform .14s ease-out}
+.ah-now::after,.crm-top::after,.p7-top::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.2),transparent 55%);opacity:0;transition:opacity .45s}
+.tilt::after{opacity:1}
+.ah-now{background-size:180% 180%;animation:ahEntra .5s var(--e-sale) both,ahFondo 16s ease-in-out infinite alternate}
+@keyframes ahEntra{from{opacity:0;translate:0 14px;scale:.97}} @keyframes ahFondo{to{background-position:100% 100%}}
+.p7-c,.crm-c,.pg{transition:box-shadow .3s,border-color .3s}
+@media (hover:hover) and (pointer:fine){ .p7-c:hover{border-color:color-mix(in srgb,var(--brand) 35%,var(--line))} .tb-i:hover{color:var(--text)} }
+@media (prefers-reduced-motion:reduce){ .ah-now{animation:none} .tb-i.salta svg,.tb-i.salta svg > *{animation:none} }
 .p7-ver{flex:1 1 100%;border:0;background:none;color:#aeb8de;font:inherit;font-weight:700;font-size:13px;cursor:pointer;padding:2px}
 .p7-ajus{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px} .p7-ajus label{flex:1 1 140px;font-size:12px;font-weight:700} .p7-ajus input{display:block;width:100%;box-sizing:border-box;margin-top:4px}
 .p7-ed{display:grid;grid-template-columns:1fr 34px;gap:6px;margin-bottom:12px} .p7-ed input{min-width:0;box-sizing:border-box;width:100%} .p7-ed>button{border:0;border-radius:9px;background:rgba(128,128,160,.18);color:inherit;cursor:pointer} .p7-ed>div{grid-column:1/-1;display:flex;gap:4px} .p7-ed>div button{flex:1;border:0;border-radius:8px;padding:8px 0;background:rgba(128,128,160,.16);color:inherit;font:inherit;font-weight:800;cursor:pointer} .p7-ed>div button.on{background:#4a63e7;color:#fff}
@@ -3114,13 +3185,18 @@ ICONS.columns = '<rect x="3" y="4" width="7.5" height="16" rx="1.5"/><rect x="13
 ICONS.trash = '<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/>';
 ICONS.sidebar = '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>';
 ICONS.scale = '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 9a5 5 0 0 1 8 0"/><path d="M12 9l1.5-2"/>';
+ICONS.hoy = '<path d="M2.5 19h19"/><path d="M6 19a6 6 0 0 1 12 0"/><path d="M12 5.5V3M5.6 9.6 3.9 7.9M18.4 9.6l1.7-1.7M8.5 15.5h7"/>';
+ICONS.agencia = '<rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/><path d="M7 16.5l3-3 2.5 2 4.5-4.5"/>';
+ICONS.plan2 = '<circle cx="11" cy="13" r="8"/><circle cx="11" cy="13" r="4"/><path d="M11 13l8.5-8.5M15.5 4.5h4v4"/>';
+ICONS.edificio = '<path d="M5 21V6.5l7-3.5 7 3.5V21"/><path d="M2.5 21h19M10 21v-4h4v4M9 9h1.5M13.5 9H15M9 13h1.5M13.5 13H15"/>';
+ICONS.mas = '<rect x="4" y="4" width="7" height="7" rx="2.2"/><rect x="13" y="4" width="7" height="7" rx="2.2"/><rect x="4" y="13" width="7" height="7" rx="2.2"/><circle cx="16.5" cy="16.5" r="3.5"/>';
 ICONS.wallet = '<path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5"/><path d="M17 14h.01"/>';
 const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
 // Apartados de la barra lateral (el orden por defecto es este)
 const NAV_DEFS = {
-  ahora:{l:'HOY', i:'sun'},
-  agencia:{l:'AGENCIA', i:'users'},
-  plan:{l:'PLAN 2027', i:'target'},
+  ahora:{l:'HOY', i:'hoy'},
+  agencia:{l:'AGENCIA', i:'agencia'},
+  plan:{l:'PLAN 2027', i:'plan2'},
   calendario:{l:'CALENDARIO', i:'cal'},
   contenido:{l:'CONTENIDO', i:'layers'},
   habitos:{l:'HÁBITOS', i:'flame'},
@@ -3658,9 +3734,9 @@ function sideHTML(){
   // Los apartados salen en el orden y con la visibilidad de Configuración → Barra
   const last = lastWeight();
   const item = {
-    ahora: () => navItem('ahora', 'HOY', 'sun'),
-    agencia: () => navItem('agencia', 'AGENCIA', 'users', (() => { const n = crmVencidos().length; return n ? `<span class="count">${n}</span>` : ''; })()),
-    plan: () => navItem('plan', 'PLAN 2027', 'target', (() => { const l = accDe(TODAY()); return l.length ? `<span class="count">${l.filter(a => hecha(a, TODAY())).length}/${l.length}</span>` : ''; })()),
+    ahora: () => navItem('ahora', 'HOY', 'hoy'),
+    agencia: () => navItem('agencia', 'AGENCIA', 'agencia', (() => { const n = crmVencidos().length; return n ? `<span class="count">${n}</span>` : ''; })()),
+    plan: () => navItem('plan', 'PLAN 2027', 'plan2', (() => { const l = accDe(TODAY()); return l.length ? `<span class="count">${l.filter(a => hecha(a, TODAY())).length}/${l.length}</span>` : ''; })()),
     calendario: () => navItem('calendario', 'CALENDARIO', 'cal', upcoming ? `<span class="count">${upcoming}</span>` : ''),
     contenido: () => navItem('contenido', 'CONTENIDO', 'layers'),
     habitos: () => navItem('habitos', 'HÁBITOS', 'flame', (() => { const td = habitList().filter(h => scheduled(h.r, new Date())); return td.length ? `<span class="count">${td.filter(h => h.log.has(TODAY())).length}/${td.length}</span>` : ''; })()),
@@ -3709,7 +3785,7 @@ function taskRow(t, o = {}){
       ${isPh ? '' : `<button data-act="move" data-n="-1" data-id="${t.id}" title="Subir" aria-label="Subir">${ic('up')}</button>
       <button data-act="move" data-n="1" data-id="${t.id}" title="Bajar" aria-label="Bajar">${ic('down')}</button>`}
     </div>`;
-  return `<div class="task ${t.done ? 'done' : ''} ${o.tree ? 'tree' : ''} ${o.lvl ? 'child' : ''} ${isPh ? 'is-phase' : ''}" style="--lvl:${o.lvl || 0}">
+  return `<div class="task ${t.done ? 'done' : ''} ${o.tree ? 'tree' : ''} ${o.lvl ? 'child' : ''} ${isPh ? 'is-phase' : ''}" data-flip="t${t.id}" style="--lvl:${o.lvl || 0}">
     ${tw}
     <button class="cb" data-act="toggleTask" data-id="${t.id}" aria-label="Marcar como hecha">${ic('check')}</button>
     <div class="tmain" data-act="editTask" data-id="${t.id}"><div class="ttl">${esc(t.title)}</div><div class="tmeta">${meta.join('')}</div></div>
@@ -10472,9 +10548,9 @@ const fueraFila = t => `<div class="tf-r fuera" data-fi="${t.id}">${asaHTML(t.id
 function hoyListaHTML(){
   const T = salaTopD().ids.map(task), pend = T.filter(t => !t.done), uno = pend[0], paso = salaD().paso || {};
   const ok = t => `<button type="button" class="tf-ok" data-act="salaTopHecha" data-id="${t.id}" aria-label="${t.done ? 'Desmarcar' : 'Marcar hecha'}: ${esc(t.title)}">${t.done ? '✓' : ''}</button>`;
-  const grande = uno ? `<div class="tf-main" data-di="${uno.id}" style="--pc:${slPcol(uno.projectId)}"><small class="tf-k">Ahora, solo esta ${asaHTML(uno.id)}</small><b>${esc(uno.title)}</b><span class="tf-d">${deTxt(uno)}</span>${paso[uno.id] ? `<span class="tf-paso">→ ${esc(paso[uno.id])}</span>` : ''}
+  const grande = uno ? `<div class="tf-main" data-di="${uno.id}" data-flip="h${uno.id}" style="--pc:${slPcol(uno.projectId)}"><small class="tf-k">Ahora, solo esta ${asaHTML(uno.id)}</small><b>${esc(uno.title)}</b><span class="tf-d">${deTxt(uno)}</span>${paso[uno.id] ? `<span class="tf-paso">→ ${esc(paso[uno.id])}</span>` : ''}
       <div class="tf-b"><button type="button" class="tf-go" data-act="salaTopYa" data-id="${uno.id}">▶ Empezar</button><button type="button" class="tf-h" data-act="salaTopHecha" data-id="${uno.id}">✓ Hecha</button></div></div>` : '';
-  const resto = pend.slice(1).map(t => `<div class="tf-r" data-di="${t.id}">${asaHTML(t.id)}${ok(t)}<button type="button" class="tf-t" data-act="salaTopPrimero" data-id="${t.id}" title="Ponerla primera"><b>${esc(t.title)}</b><small>${deTxt(t)}</small></button></div>`).join('');
+  const resto = pend.slice(1).map(t => `<div class="tf-r" data-di="${t.id}" data-flip="h${t.id}">${asaHTML(t.id)}${ok(t)}<button type="button" class="tf-t" data-act="salaTopPrimero" data-id="${t.id}" title="Ponerla primera"><b>${esc(t.title)}</b><small>${deTxt(t)}</small></button></div>`).join('');
   const listas = T.filter(t => t.done).map(t => `<div class="tf-r hecha">${ok(t)}<span class="tf-t"><b>${esc(t.title)}</b></span></div>`).join('');
   return `<div class="tf-zona" data-dz="hoy">${!T.length ? '<div class="tf-vacio"><b>¿Qué tiene que salir hoy?</b><p>Arrastra aquí tareas, o toca ＋.</p></div>' : !uno ? '<div class="tf-vacio ok"><b>✓ Lo de hoy, hecho</b><p>Lo que venga ahora es extra.</p></div>' : ''}${grande}${resto}${listas}</div>`;
 }
@@ -11250,7 +11326,7 @@ function sala3Monta(){
 let ruedaT = 0, ruedaIr = 0, ruedaIgn = 0, ruedaAc = null;
 function ruedaAudio(){ try { ruedaAc = ruedaAc || new (window.AudioContext || window.webkitAudioContext)(); if (ruedaAc.state === 'suspended') ruedaAc.resume(); } catch (e) {} return ruedaAc; }
 function ruedaClic(){
-  if (navigator.vibrate) navigator.vibrate(7);
+  haptic();
   const a = ruedaAudio(); if (!a) return;
   const t = a.currentTime, o = a.createOscillator(), g = a.createGain();
   o.type = 'square'; o.frequency.setValueAtTime(2100, t); o.frequency.exponentialRampToValueAtTime(700, t + .018);
@@ -12267,7 +12343,7 @@ let enterKey = '', enterTimer;
 function enterAnim(){
   const u = S.ui, k = u.view + '|' + (u.view === 'proyecto' ? u.projectId + '|' + u.mode : u.view === 'ajustes' ? u.setTab : u.view === 'health' ? S.health.tab : '');
   if (k === enterKey) return; enterKey = k;
-  if (calmMotion()) return;
+  if (calmMotion() || vtEnCurso) return; // con transición de pantalla no hace falta la cascada
   const v = $('#view'); v.classList.remove('enter'); void v.offsetWidth; v.classList.add('enter');
   // las filas de las listas entran en cascada
   [...v.querySelectorAll('.crow,.task,.ph,.hb-card,.hb-hist,.rm-mini,.lib-card,.pcard,.dt-proj,.hl-row,.navcfg')].slice(0, 16).forEach((el, i) => {
@@ -13115,7 +13191,7 @@ function plGuionHTML(){ // el día ya decidido anoche: solo hay que seguirlo
   const M = plan().man, hoy = TODAY(); if (!M || M.d !== hoy || !(M.h || []).length) return '';
   const ahora = slHM(Date.now());
   return `<section class="p7-c p7-guion"><h3>Hoy solo sigue esto</h3>${M.h.map(x => { const t = x.tid && task(x.tid), ok = t && t.done;
-    return `<div class="p7-h ${ok ? 'ok' : ''} ${!ok && x.ini <= ahora && ahora < x.fin ? 'ya' : ''}"><time>${x.ini}</time><span>${esc(t ? t.title : x.t)}</span>${t ? `<button type="button" data-act="salaTopHecha" data-id="${t.id}" aria-label="Marcar hecha: ${esc(t.title)}">${ok ? '✓' : ''}</button>` : '<em>fijo</em>'}</div>`; }).join('')}</section>`;
+    return `<div class="p7-h ${ok ? 'ok' : ''} ${!ok && x.ini <= ahora && ahora < x.fin ? 'ya' : ''}" data-flip="g${x.tid || x.ini}"><time>${x.ini}</time><span>${esc(t ? t.title : x.t)}</span>${t ? `<button type="button" data-act="salaTopHecha" data-id="${t.id}" aria-label="Marcar hecha: ${esc(t.title)}">${ok ? '✓' : ''}</button>` : '<em>fijo</em>'}</div>`; }).join('')}</section>`;
 }
 function viewPlan(){
   const P = plan(), hoy = TODAY(), L = accDe(hoy), n = L.filter(a => hecha(a, hoy)).length, lun = isoWeekStart(hoy), antes = iso(addDays(parseISO(lun), -7));
@@ -13501,7 +13577,7 @@ function crmAuto(){ // cinco contactos hoy marcan solos la acción del plan
 const crmCuando = d => !d ? '' : d < TODAY() ? 'atrasado' : d === TODAY() ? 'hoy' : d === crmMas(TODAY(), 1) ? 'mañana' : fmtShort(d);
 function crmFila(l){
   const [, et, col] = crmEt(l.et);
-  return `<article class="crm-c" style="--c:${col}"><button type="button" class="crm-t" data-act="crmAbrir" data-id="${l.id}"><b>${esc(l.n)}</b><small>${esc([l.dato, l.valor ? fmtEur0(l.valor) + '/mes' : ''].filter(Boolean).join(' · ') || et)}</small>
+  return `<article class="crm-c" data-flip="c${l.id}" style="--c:${col}"><button type="button" class="crm-t" data-act="crmAbrir" data-id="${l.id}"><b>${esc(l.n)}</b><small>${esc([l.dato, l.valor ? fmtEur0(l.valor) + '/mes' : ''].filter(Boolean).join(' · ') || et)}</small>
       ${crmVivo(l) ? `<span class="${l.sig <= TODAY() ? 'ya' : ''}">${esc(l.que || CRM_PASO[l.et][0])} · ${crmCuando(l.sig)}</span>` : ''}</button>
     ${crmVivo(l) ? `<div><button type="button" data-act="crmMensaje" data-id="${l.id}">✉ Mensaje</button><button type="button" class="ok" data-act="crmPaso" data-id="${l.id}">✓ Hecho</button></div>` : ''}</article>`;
 }
@@ -13616,6 +13692,159 @@ const CRM_ACTS = {
   crmMeta(){ coHoja(`${coCab('Meta mensual')}<div class="fields"><div class="field"><label for="crmM">¿Cuánto quieres facturar al mes?</label><input id="crmM" inputmode="decimal" value="${crm().meta || ''}" placeholder="€"></div></div><div class="sheet-f"><button type="button" class="btn ghost" data-act="closeSheet">Cancelar</button><button type="button" class="btn" data-act="crmMetaOk">Guardar</button></div>`, 'co-ed sl-sheet'); },
   crmMetaOk(){ crm().meta = numES($('#crmM').value) || 0; closeSheet(); crmGuarda(); },
 };
+
+/* ---------- MOVIMIENTO (meta 26): barra inferior, transiciones entre pantallas, gestos, vibración y cifras que se mueven.
+   Todo se apaga con «reducir movimiento». ---------- */
+/* vibración: Android con vibrate; iPhone (iOS 18+) con el truco del interruptor nativo, que vibra al pulsarlo */
+function haptic(){
+  try {
+    if (navigator.vibrate && navigator.userActivation && navigator.userActivation.isActive){ navigator.vibrate(9); return; }
+    if (!/iP(hone|ad|od)/.test(navigator.userAgent) && !(navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) return;
+    const l = document.createElement('label'); l.dataset.hap = '1'; l.setAttribute('aria-hidden', 'true'); l.style.display = 'none';
+    const i = document.createElement('input'); i.type = 'checkbox'; i.setAttribute('switch', ''); l.appendChild(i);
+    document.head.appendChild(l); l.click(); l.remove();
+  } catch (e) {}
+}
+const HAP_SEL = '.tb-i,.cb,.ritual,.p7-acc,.tf-ok,.tf-go,.tf-h,.p7-h > button,.crm-c button,.crm-op,.ah-go,.acc-go,.hb-card,.hb-dot,.pg-tabs button,.pg-fil button,.seg button,.fab';
+/* barra de abajo (móvil) */
+const TB_ICO = {ahora:'hoy', agencia:'agencia', plan:'plan2', sala:'edificio', calendario:'cal', dinero:'wallet', habitos:'flame', health:'heart', contenido:'layers'};
+const TB_NOM = {ahora:'Hoy', agencia:'Agencia', plan:'Plan', sala:'Sala', calendario:'Calendario', dinero:'Finanzas', habitos:'Hábitos', health:'Health', contenido:'Contenido'};
+const icTb = n => '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[n] || '').replace(/<(path|circle|rect|line|polyline)\b/g, '<$1 pathLength="1"') + '</svg>';
+const tbLista = () => ['ahora', 'agencia', 'plan', 'sala', 'calendario', 'dinero'].filter(k => NAV_DEFS[k] && navOn(k)).slice(0, 4);
+function tabbarPinta(){
+  let t = $('#tabbar'); const L = tbLista(), key = L.join();
+  if (!t){ t = document.createElement('nav'); t.id = 'tabbar'; t.setAttribute('aria-label', 'Secciones'); document.body.appendChild(t); }
+  if (t._k !== key){ t._k = key;
+    t.innerHTML = '<i class="tb-ind" aria-hidden="true"></i>' + L.map(k => `<button type="button" class="tb-i" data-act="go" data-v="${k}" data-tb="${k}">${icTb(TB_ICO[k])}<span>${TB_NOM[k]}</span><em></em></button>`).join('')
+      + `<button type="button" class="tb-i" data-act="menu" data-tb="mas" aria-label="Más apartados">${icTb('mas')}<span>Más</span><em></em></button>`; }
+  const v = S.ui.view, act = t.querySelector(`[data-tb="${L.includes(v) ? v : 'mas'}"]`);
+  t.querySelectorAll('.tb-i').forEach(b => { const on = b === act;
+    if (b.classList.contains('on') !== on){ b.classList.toggle('on', on); if (on && !calmMotion()){ b.classList.remove('salta'); void b.offsetWidth; b.classList.add('salta'); } }
+    b.setAttribute('aria-current', on ? 'page' : 'false'); });
+  const marca = (k, n, punto) => { const e = t.querySelector(`[data-tb="${k}"] em`); if (!e) return; const txt = punto ? '' : n ? String(n) : '';
+    if (e.textContent !== txt || e.classList.contains('si') !== !!(n || punto)){ e.textContent = txt; e.className = n || punto ? 'si' + (punto ? ' punto' : '') : ''; } };
+  marca('agencia', window.crmVencidos ? crmVencidos().length : 0); marca('ahora', 0, !!crono());
+  const ind = t.querySelector('.tb-ind'), pon = () => { if (!act || !act.offsetWidth) return; ind.style.width = (act.offsetWidth - 8) + 'px'; ind.style.transform = `translateX(${act.offsetLeft + 4}px)`; };
+  if (!t._listo){ t._listo = 1; ind.style.transition = 'none'; pon(); requestAnimationFrame(() => { ind.style.transition = ''; }); } else pon();
+}
+addEventListener('resize', () => { const t = $('#tabbar'); if (t) tabbarPinta(); });
+/* al bajar se esconde la barra y al subir vuelve; la cabecera marca su borde al despegarse */
+let yAnt = 0, rafScroll = 0;
+addEventListener('scroll', () => { if (rafScroll) return; rafScroll = requestAnimationFrame(() => { rafScroll = 0;
+  const y = scrollY, d = y - yAnt, b = document.body; b.classList.toggle('scrolled', y > 6);
+  if (Math.abs(d) > 8){ b.classList.toggle('tb-oculta', d > 0 && y > 140 && innerHeight + y < document.documentElement.scrollHeight - 40); yAnt = y; } }); }, {passive:true});
+document.addEventListener('focusin', e => { if (e.target.matches && e.target.matches('input:not([type=checkbox]):not([type=radio]),textarea,select')) document.body.classList.add('tecleando'); });
+document.addEventListener('focusout', () => setTimeout(() => { const a = document.activeElement; if (!a || !a.matches || !a.matches('input,textarea,select')) document.body.classList.remove('tecleando'); }, 60));
+/* cambiar de pantalla: la nueva entra desde el lado hacia el que vas (View Transitions, iOS 18 / Chrome) */
+let vtEnCurso = false;
+function vtGo(go){
+  return el => {
+    const a = el.dataset.v, de = S.ui.view;
+    if (a === de){ closeNav(); scrollTo({top:0, behavior:calmMotion() ? 'auto' : 'smooth'}); return; }
+    document.body.classList.remove('tb-oculta');
+    if (!document.startViewTransition || calmMotion() || document.body.classList.contains('nav-open') || document.body.classList.contains('locked')){ go(el); return; }
+    const orden = S.navCfg.map(x => x.k), i = orden.indexOf(de), j = orden.indexOf(a);
+    document.documentElement.dataset.vt = i < 0 || j < 0 ? 'mis' : j > i ? 'ade' : 'atr';
+    vtEnCurso = true;
+    let t; try { t = document.startViewTransition(() => go(el)); } catch (e) { vtEnCurso = false; delete document.documentElement.dataset.vt; go(el); return; }
+    t.finished.finally(() => { vtEnCurso = false; delete document.documentElement.dataset.vt; });
+  };
+}
+/* cifras y anillos: al cambiar de pantalla suben desde cero; si cambian en la misma pantalla, pasan del valor viejo al nuevo */
+const CIF_SEL = '#view :is(.p7-aro b,.crm-sem b,.p7-emb b,.p7-pil h3 em,.hl-big,.sl-hnum b)';
+const NUM_RE = /\d{1,3}(?:\.\d{3})+|\d+(?:,\d+)?/;
+function cuentaTxt(b, desdeTxt, dur){
+  const fin = b.textContent, m = fin.match(NUM_RE); if (!m) return;
+  const num = s => +String(s).replace(/\./g, '').replace(',', '.'), objetivo = num(m[0]), dec = (m[0].split(',')[1] || '').length, miles = m[0].includes('.');
+  let desde = 0; if (desdeTxt != null){ const n = String(desdeTxt).match(NUM_RE); if (n) desde = num(n[0]); }
+  if (desde === objetivo) return;
+  const pre = fin.slice(0, m.index), post = fin.slice(m.index + m[0].length);
+  const fmt = v => pre + (miles ? Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') : v.toFixed(dec).replace('.', ',')) + post;
+  const t0 = performance.now(), paso = t => { if (!b.isConnected) return; const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); b.textContent = k < 1 ? fmt(desde + (objetivo - desde) * e) : fin; if (k < 1) requestAnimationFrame(paso); };
+  b.textContent = fmt(desde); requestAnimationFrame(paso);
+}
+function movCaptura(){
+  const v = $('#view'); if (!v) return null;
+  const aros = [...v.querySelectorAll('.p7-aro')].map(e => parseFloat(e.style.getPropertyValue('--p')) || 0);
+  const cif = [...document.querySelectorAll(CIF_SEL)].map(e => e.textContent);
+  const flip = new Map(); v.querySelectorAll('[data-flip]').forEach(e => flip.set(e.dataset.flip, e.getBoundingClientRect()));
+  const seg = [...v.querySelectorAll('.seg')].map(s => { const o = s.querySelector('button.on'); return o ? [o.offsetLeft, o.offsetWidth] : null; });
+  return {vista:S.ui.view, aros, cif, flip, seg, y:scrollY};
+}
+function movAnima(a){
+  if (!a) return; const misma = a.vista === S.ui.view, quieto = calmMotion(), v = $('#view');
+  if (!quieto){
+    v.querySelectorAll('.p7-aro').forEach((e, i) => { const fin = parseFloat(e.style.getPropertyValue('--p')) || 0, ini = misma ? a.aros[i] : 0;
+      if (ini == null || ini === fin) return;
+      try { e.animate([{'--p':ini}, {'--p':fin}], {duration:misma ? 750 : 1100, easing:'cubic-bezier(.2,.8,.2,1)'}); } catch (x) {}
+      if (misma && ini < 100 && fin >= 100){ e.classList.add('lleno'); if (S.ui.view === 'ahora') confetti(); } });
+    document.querySelectorAll(CIF_SEL).forEach((e, i) => { if (!misma) cuentaTxt(e, null, 900); else if (a.cif[i] != null && a.cif[i] !== e.textContent) cuentaTxt(e, a.cif[i], 600); });
+    if (misma && Math.abs(scrollY - a.y) < 2) v.querySelectorAll('[data-flip]').forEach(e => { const o = a.flip.get(e.dataset.flip);
+      if (!o){ e.animate([{opacity:0, transform:'scale(.96)'}, {opacity:1, transform:'none'}], {duration:320, easing:'cubic-bezier(.2,.8,.2,1)'}); return; }
+      const n = e.getBoundingClientRect(), dx = o.left - n.left, dy = o.top - n.top;
+      if (Math.abs(dx) > 1 || Math.abs(dy) > 1) e.animate([{transform:`translate(${dx}px,${dy}px)`}, {transform:'none'}], {duration:460, easing:'cubic-bezier(.2,1.15,.3,1)'}); });
+  }
+  if (!document.body.classList.contains('v-sala')) v.querySelectorAll('.seg').forEach((s, i) => { // un fondo que se desliza bajo la pestaña elegida
+    const o = s.querySelector('button.on'); if (!o) return;
+    if (getComputedStyle(s).position === 'static') s.style.position = 'relative';
+    let l = s.querySelector(':scope > .seg-luz'); if (!l){ l = document.createElement('i'); l.className = 'seg-luz'; l.setAttribute('aria-hidden', 'true'); s.prepend(l); s.classList.add('con-luz'); }
+    const ant = misma ? a.seg[i] : null, pon = (x, w) => { l.style.width = w + 'px'; l.style.height = o.offsetHeight + 'px'; l.style.transform = `translate(${x}px,${o.offsetTop}px)`; };
+    if (ant && !quieto && ant[0] !== o.offsetLeft){ l.style.transition = 'none'; pon(ant[0], ant[1]); void l.offsetWidth; l.style.transition = ''; } else if (!ant){ l.style.transition = 'none'; pon(o.offsetLeft, o.offsetWidth); void l.offsetWidth; l.style.transition = ''; }
+    pon(o.offsetLeft, o.offsetWidth); });
+}
+const renderBase = render;
+render = function(){
+  const a = movCaptura(), vieja = S && S.ui && S.ui.view;
+  const r = renderBase.apply(this, arguments);
+  try { if (vieja !== S.ui.view) document.body.classList.remove('tb-oculta', 'scrolled'); movAnima(a); tabbarPinta(); } catch (e) { console.error(e); }
+  return r;
+};
+/* deslizar una fila a la derecha para marcarla hecha */
+const SW_FILA = '.task,.p7-h,.crm-c,.tf-r', SW_BTN = '.cb[data-act],.tf-ok,.p7-h > button[data-act="salaTopHecha"],.p7-h > button[data-act="p7Hecha"],.crm-c button.ok';
+let sw = null, swSupr = 0;
+document.addEventListener('pointerdown', e => {
+  if (sw || calmMotion() || e.button > 0 || !e.target.closest) return;
+  const fila = e.target.closest(SW_FILA); if (!fila || e.target.closest('[data-drag],input,select,textarea,.tact')) return;
+  const btn = [...fila.querySelectorAll(SW_BTN)].find(b => b.closest(SW_FILA) === fila); if (!btn) return;
+  sw = {fila, btn, x:e.clientX, y:e.clientY, id:e.pointerId, lock:'', dx:0, listo:false};
+});
+document.addEventListener('pointermove', e => {
+  if (!sw || e.pointerId !== sw.id) return;
+  const dx = e.clientX - sw.x, dy = e.clientY - sw.y;
+  if (!sw.lock){
+    if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)){ sw = null; return; }
+    if (Math.abs(dx) < 12 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
+    sw.lock = 'x'; const f = sw.fila; let p = f.parentElement, bg = '';
+    while (p && !bg){ const c = getComputedStyle(p).backgroundColor; if (c && c !== 'rgba(0, 0, 0, 0)' && c !== 'transparent') bg = c; p = p.parentElement; }
+    f.style.setProperty('--swbg', bg || 'var(--surface)'); f.classList.add('sw-mueve'); f.classList.remove('sw-suelta');
+    sw.w = f.offsetWidth; sw.umbral = Math.min(110, sw.w * .34); try { f.setPointerCapture(e.pointerId); } catch (x) {}
+  }
+  e.preventDefault();
+  const u = sw.umbral, x = dx < 0 ? dx * .15 : dx < u ? dx : u + (dx - u) * .45;
+  sw.dx = x; const f = sw.fila; f.style.setProperty('--swx', Math.round(x) + 'px'); f.style.setProperty('--swp', Math.min(1, Math.max(0, x / u)).toFixed(2));
+  const listo = x >= u; if (listo !== sw.listo){ sw.listo = listo; f.classList.toggle('listo', listo); if (listo) haptic(); }
+}, {passive:false});
+const swFin = e => {
+  if (!sw || e.pointerId !== sw.id) return; const s = sw; sw = null; if (!s.lock) return;
+  swSupr = Date.now(); const f = s.fila; f.classList.add('sw-suelta');
+  if (s.listo && e.type === 'pointerup'){ f.style.setProperty('--swx', s.w + 'px'); setTimeout(() => { swSupr = 0; s.btn.click(); }, 200); setTimeout(() => { if (f.isConnected){ f.style.setProperty('--swx', '0px'); f.style.setProperty('--swp', '0'); setTimeout(() => f.classList.remove('sw-mueve', 'sw-suelta', 'listo'), 380); } }, 420); } // si la fila sigue (abrió una hoja), vuelve a su sitio
+  else { f.style.setProperty('--swx', '0px'); f.style.setProperty('--swp', '0'); setTimeout(() => f.classList.remove('sw-mueve', 'sw-suelta', 'listo'), 380); }
+};
+document.addEventListener('pointerup', swFin); document.addEventListener('pointercancel', swFin);
+document.addEventListener('click', e => { if (swSupr && Date.now() - swSupr < 450 && !(e.target.closest && e.target.closest('[data-hap]'))){ e.stopPropagation(); e.preventDefault(); } }, true);
+/* las tarjetas protagonistas se inclinan hacia el dedo, con un brillo que lo sigue */
+const TILT = '.ah-now,.crm-top,.p7-top'; let tiltEl = null;
+const tiltSuelta = () => { if (tiltEl){ tiltEl.classList.remove('tilt'); tiltEl.style.setProperty('--rx', '0deg'); tiltEl.style.setProperty('--ry', '0deg'); tiltEl = null; } };
+const tiltMueve = e => {
+  if (calmMotion() || !e.target.closest) return; const el = e.target.closest(TILT);
+  if (tiltEl && tiltEl !== el) tiltSuelta(); if (!el || (e.pointerType !== 'mouse' && !e.buttons)) return;
+  const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+  el.style.setProperty('--rx', ((.5 - y) * 7).toFixed(2) + 'deg'); el.style.setProperty('--ry', ((x - .5) * 9).toFixed(2) + 'deg');
+  el.style.setProperty('--mx', (x * 100).toFixed(1) + '%'); el.style.setProperty('--my', (y * 100).toFixed(1) + '%'); el.classList.add('tilt'); tiltEl = el;
+};
+document.addEventListener('pointerdown', tiltMueve, {passive:true}); document.addEventListener('pointermove', tiltMueve, {passive:true});
+['pointerup', 'pointercancel'].forEach(t => document.addEventListener(t, e => { if (e.pointerType !== 'mouse') tiltSuelta(); }, {passive:true}));
+document.documentElement.addEventListener('mouseleave', tiltSuelta);
 
 const PLAN_ACTS = {
   consDia(el){ consSel = el.dataset.d; render(); },
@@ -14662,13 +14891,14 @@ Object.assign(actions, DINERO_ACTS);
 Object.assign(actions, SALA_MAS);
 Object.assign(actions, PLAN_ACTS, PLAN7_ACTS, CRM_ACTS);
 Object.assign(actions, SALA3_ACTS);
+actions.go = vtGo(actions.go);
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]');
   if (!el) return;
   const fn = actions[el.dataset.act];
   if (fn && PAC && ['exportData', 'importData', 'resetData', 'healthAndroid', 'healthHistory', 'sparkyForm', 'sparkySync', 'sparkyOff', 'fzEmpezar', 'fzIniciar'].includes(el.dataset.act)){ e.preventDefault(); e.stopPropagation(); toast('Estás en el perfil de otra persona: vuelve a «Yo» primero'); return; }
   if (fn && VIS && VIS_RO.has(el.dataset.act)){ e.preventDefault(); e.stopPropagation(); toast('Es un visor: solo lectura'); return; }
-  if (fn){ e.preventDefault(); e.stopPropagation(); tapFx(e, el); fn(el, el.dataset.id); popAfter(el); }
+  if (fn){ e.preventDefault(); e.stopPropagation(); if (el.matches(HAP_SEL)) haptic(); tapFx(e, el); fn(el, el.dataset.id); popAfter(el); }
 });
 /* Respuesta visual a cada toque */
 function tapFx(e, el){
@@ -14682,7 +14912,7 @@ function swapDay(dir){ // el panel del día entra desde el lado hacia el que ava
   p.style.setProperty('--sx', (dir > 0 ? 18 : dir < 0 ? -18 : 0) + 'px');
   p.classList.remove('swap'); void p.offsetWidth; p.classList.add('swap');
 }
-const POP_SEL ='.cb,.ritual,.calchip,.set-tabs button,.seg button,.dv-switch button,.pill,.pchip,.cell';
+const POP_SEL ='.cb,.ritual,.calchip,.set-tabs button,.seg button,.dv-switch button,.pill,.pchip,.cell,.p7-acc,.tf-ok,.p7-h > button,.crm-c button.ok';
 function popAfter(old){ // tras repintar, busca el mismo botón y le da un pequeño salto; si una fila pasa a hecha, destella en verde
   const d = old.dataset, q = `[data-act="${d.act}"]` + ['id', 'p', 'd', 't', 'v', 'm'].filter(k => d[k] != null).map(k => `[data-${k}="${CSS.escape(d[k])}"]`).join('');
   const el = old.isConnected ? old : document.querySelector(q);
