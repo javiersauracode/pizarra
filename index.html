@@ -1677,6 +1677,9 @@ body.scrolled .topbar{border-bottom-color:var(--line);box-shadow:0 8px 22px rgba
   .tb-i em{position:absolute;top:6px;left:calc(50% + 6px);min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#ff5a36;color:#fff;font:800 10px/17px Inter,system-ui,sans-serif;font-style:normal;display:none;box-shadow:0 0 0 2px #141824}
   .tb-i em.si{display:block;animation:checkPop .45s var(--e-muelle)} .tb-i em.punto{min-width:9px;width:9px;height:9px;padding:0;top:9px;left:calc(50% + 9px);background:#2bd47d;animation:tbPunto 1.6s ease-in-out infinite}
   #fab{bottom:calc(84px + env(safe-area-inset-bottom))}
+  body:has(.dn-fbar) #fab{bottom:calc(150px + env(safe-area-inset-bottom))} body:has(.dn-fbar) #dnLista,body:has(.dn-selbar) #dnLista{padding-bottom:170px}
+  .dn-fbar,.dn-selbar,.co-selbar.flota,.plan-barra,.fz-undo{bottom:calc(80px + env(safe-area-inset-bottom))!important;transition:bottom .5s var(--e-muelle)} /* las barras propias de cada apartado quedan encima de la de abajo */
+  body.tb-oculta :is(.dn-fbar,.dn-selbar,.co-selbar.flota,.plan-barra,.fz-undo),body.tecleando :is(.dn-fbar,.dn-selbar,.co-selbar.flota,.plan-barra,.fz-undo){bottom:calc(12px + env(safe-area-inset-bottom))!important}
   body.v-sala #view{padding-bottom:0} body.v-sala .s3-abajo{bottom:calc(80px + env(safe-area-inset-bottom))} /* el 3D sigue detrás de la barra translúcida; los controles quedan por encima */
   #toast{bottom:calc(150px + env(safe-area-inset-bottom))}
 }
