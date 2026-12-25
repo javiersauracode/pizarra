@@ -1678,8 +1678,8 @@ body.scrolled .topbar{border-bottom-color:var(--line);box-shadow:0 8px 22px rgba
   .tb-i em.si{display:block;animation:checkPop .45s var(--e-muelle)} .tb-i em.punto{min-width:9px;width:9px;height:9px;padding:0;top:9px;left:calc(50% + 9px);background:#2bd47d;animation:tbPunto 1.6s ease-in-out infinite}
   #fab{bottom:calc(84px + env(safe-area-inset-bottom))}
   body:has(.dn-fbar) #fab{bottom:calc(166px + env(safe-area-inset-bottom))} body:has(.dn-fbar) #dnLista,body:has(.dn-selbar) #dnLista{padding-bottom:190px}
-  .dn-fbar,.dn-selbar,.co-selbar.flota,.plan-barra,.fz-undo{bottom:calc(96px + env(safe-area-inset-bottom))!important;transition:bottom .5s var(--e-muelle)} /* las barras propias de cada apartado quedan encima de la de abajo */
-  body.tb-oculta :is(.dn-fbar,.dn-selbar,.co-selbar.flota,.plan-barra,.fz-undo),body.tecleando :is(.dn-fbar,.dn-selbar,.co-selbar.flota,.plan-barra,.fz-undo){bottom:calc(12px + env(safe-area-inset-bottom))!important}
+  .plan-barra,.fz-undo{bottom:calc(96px + env(safe-area-inset-bottom))!important;transition:bottom .5s var(--e-muelle)} /* las barras propias de cada apartado quedan encima de la de abajo */
+  body.tb-oculta :is(.plan-barra,.fz-undo),body.tecleando :is(.plan-barra,.fz-undo){bottom:calc(12px + env(safe-area-inset-bottom))!important}
   body.v-sala #view{padding-bottom:0} body.v-sala .s3-abajo{bottom:calc(80px + env(safe-area-inset-bottom))} /* el 3D sigue detrás de la barra translúcida; los controles quedan por encima */
   #toast{bottom:calc(150px + env(safe-area-inset-bottom))}
 }
@@ -1727,6 +1727,47 @@ html[data-vt=mis]::view-transition-new(vista){animation-name:vtSube}
 .p7-c,.crm-c,.pg{transition:box-shadow .3s,border-color .3s}
 @media (hover:hover) and (pointer:fine){ .p7-c:hover{border-color:color-mix(in srgb,var(--brand) 35%,var(--line))} .tb-i:hover{color:var(--text)} }
 @media (prefers-reduced-motion:reduce){ .ah-now{animation:none} .tb-i.salta svg,.tb-i.salta svg > *{animation:none} }
+/* barra de abajo como navegación principal (sin barra lateral en el móvil) */
+@media (max-width:899px){ #menuBtn{display:none} #side,#scrim{display:none!important} .topbar{padding-left:18px} }
+.tb-i.fuera::after{content:'';position:absolute;top:9px;left:calc(50% + 10px);width:9px;height:9px;background:radial-gradient(circle,currentColor 1.3px,transparent 1.7px) 0 0/4.5px 4.5px;opacity:.85}
+.mh-ayuda{margin:-4px 0 12px}
+.mh-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.mh-t{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:92px;padding:12px 6px;border-radius:18px;background:var(--surface2);border:1px solid var(--line);color:var(--text);font-size:12.5px;animation:mhT .5s var(--e-muelle) both;animation-delay:var(--d);transition:transform .25s var(--e-muelle),background .25s,border-color .25s}
+.mh-t svg{width:28px;height:28px;color:var(--brand);stroke-dasharray:1;animation:tbDibuja .9s cubic-bezier(.3,.7,.2,1) both;animation-delay:var(--d)}
+.mh-t svg > *{stroke-dasharray:1;animation:tbDibuja .9s cubic-bezier(.3,.7,.2,1) both;animation-delay:calc(var(--d) + 80ms)}
+.mh-t b{font-weight:700;text-align:center;line-height:1.15}
+.mh-t:active{transform:scale(.93)}
+.mh-t.on{background:linear-gradient(150deg,#4b93ff,#2747d0);border-color:transparent;box-shadow:0 8px 22px rgba(61,139,255,.35)} .mh-t.on svg{color:#fff}
+.mh-t em{position:absolute;top:7px;right:7px;font:800 10.5px/1 Inter,system-ui,sans-serif;font-style:normal;padding:4px 6px;border-radius:9px;background:rgba(255,255,255,.1);color:var(--text)}
+.mh-t.ed{border-style:dashed} .mh-t.ed.fijo{border-style:solid;border-color:var(--brand);background:color-mix(in srgb,var(--brand) 14%,var(--surface2))}
+.mh-num{position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:800 11px/1 Inter,system-ui,sans-serif;font-style:normal;background:var(--line);color:var(--muted)} .mh-t.fijo .mh-num{background:var(--brand);color:#fff;animation:checkPop .4s var(--e-muelle)}
+.mh-acts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px} .mh-acts .btn .i{width:15px;height:15px}
+.mh-zh{margin-top:10px}
+.mh-proj{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.mh-p{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:var(--surface2);border:1px solid var(--line);color:var(--text);text-align:left;animation:mhT .45s var(--e-sale) both}
+.mh-p i{width:10px;height:10px;border-radius:50%;flex:none} .mh-p span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600} .mh-p small{color:var(--muted)}
+.mh-p u{position:absolute;left:0;bottom:0;height:3px;background:var(--brand);text-decoration:none;border-radius:0 2px 2px 0}
+.mh-p.on{border-color:var(--brand)}
+#sheet.re :is(.mh-t,.mh-t svg,.mh-t svg > *,.mh-p){animation:none} /* al fijar uno no se vuelve a animar toda la hoja */
+@keyframes mhT{from{opacity:0;transform:translateY(12px) scale(.92)}}
+@media (prefers-reduced-motion:reduce){ .mh-t,.mh-t svg,.mh-t svg > *,.mh-p{animation:none} }
+/* Finanzas: filtros como fichas arriba; la selección ocupa el sitio de la barra de abajo */
+.dn-fil{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px} .dn-fil .dn-chip{gap:5px}
+.dn-fil::-webkit-scrollbar{display:none}
+.dn-chip{flex:none;position:relative;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 10px;border-radius:18px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:12.5px;font-weight:600;white-space:nowrap;transition:background .25s,border-color .25s,transform .25s var(--e-muelle)}
+.dn-chip:active{transform:scale(.94)} .dn-chip svg{width:16px;height:16px;flex:none} .dn-chip .car{font-style:normal;opacity:.55;font-size:10px}
+.dn-chip.on{background:color-mix(in srgb,var(--brand) 24%,var(--surface));border-color:var(--brand);color:#fff}
+.dn-chip.quita{color:var(--muted);border-style:dashed}
+.dn-chip .dn-mbad,.dn-link .dn-mbad{position:static;margin:0 0 0 2px}
+.dn-herr{display:flex;gap:2px;justify-content:flex-end;flex-wrap:wrap;margin:2px -6px 4px}
+.dn-link{display:inline-flex;align-items:center;gap:5px;padding:7px 9px;border-radius:10px;color:var(--brand);font-size:12.5px;font-weight:700;background:transparent} .dn-link svg{width:15px;height:15px} .dn-link:active{background:var(--surface2)}
+#view .dn-selbar{left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:calc(8px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;gap:4px;padding:7px 7px 7px 12px;border-radius:22px;z-index:45;animation:selSube .45s var(--e-muelle)}
+.dn-selinfo{flex:1;min-width:0} .dn-selinfo b#dnSelN{font-size:12.5px;line-height:1.2} .dn-selinfo .dn-selsum b{font-size:15px} .dn-selinfo small{font-size:11px;line-height:1.2}
+#view .dn-sb{width:auto;min-width:42px;height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0 4px;border-radius:14px} #view .dn-sb svg{width:18px;height:18px} .dn-sb small{font-size:9.5px;font-weight:700;line-height:1;color:inherit}
+#view .dn-selpop{right:0}
+@keyframes selSube{from{transform:translateY(130%)}}
+body.modo-sel #tabbar{transform:translateY(calc(100% + 24px));opacity:0;pointer-events:none}
+body.modo-sel .co-selbar.flota{bottom:calc(8px + env(safe-area-inset-bottom))}
 .p7-ver{flex:1 1 100%;border:0;background:none;color:#aeb8de;font:inherit;font-weight:700;font-size:13px;cursor:pointer;padding:2px}
 .p7-ajus{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px} .p7-ajus label{flex:1 1 140px;font-size:12px;font-weight:700} .p7-ajus input{display:block;width:100%;box-sizing:border-box;margin-top:4px}
 .p7-ed{display:grid;grid-template-columns:1fr 34px;gap:6px;margin-bottom:12px} .p7-ed input{min-width:0;box-sizing:border-box;width:100%} .p7-ed>button{border:0;border-radius:9px;background:rgba(128,128,160,.18);color:inherit;cursor:pointer} .p7-ed>div{grid-column:1/-1;display:flex;gap:4px} .p7-ed>div button{flex:1;border:0;border-radius:8px;padding:8px 0;background:rgba(128,128,160,.16);color:inherit;font:inherit;font-weight:800;cursor:pointer} .p7-ed>div button.on{background:#4a63e7;color:#fff}
@@ -7576,14 +7617,10 @@ function viewDnMovs(){
     <div class="dn-navper">${dnPerSeg()}</div>
     <div class="dn-res"><span><small>Ingresos</small><b class="ok">${fmtEur(M.ing)}</b></span><span><small>Gastos</small><b>${fmtEur(M.gas)}</b></span><span><small>Balance</small><b class="${M.ing - M.gas >= 0 ? 'ok' : 'off'}">${fmtEur(M.ing - M.gas, true)}</b></span></div>
     <div class="dn-busca-w"><input class="co-busca" id="dnBusca" placeholder="Buscar en nota, categoría o cuenta…" value="${esc(S.ui.dnBusca || '')}" autocomplete="off"></div>
-    ${dnSelOn ? `<div class="dn-selbar"><div class="dn-selinfo"><b id="dnSelN">${dnSelSet.size} seleccionado${dnSelSet.size === 1 ? '' : 's'}</b><span id="dnSelSum">${dnSelResumen()}</span></div><div class="dn-selbar-b"><button class="dn-sb" data-act="dnSelTodo" aria-label="Seleccionar o quitar todos" title="Todos">${DN_BAR.todos}</button><button class="dn-sb" data-act="dnSelCatHoja" aria-label="Cambiar categoría" title="Categoría">${DN_BAR.cat}</button><span class="dn-selmas"><button class="dn-sb" data-act="dnSelMas" aria-label="Más acciones" title="Más">${ic('more')}</button><div class="co-pop dn-selpop" id="dnSelPop" hidden><button type="button" data-act="dnSelPend" data-v="0">${ic('check')} Marcar cobrado / pagado</button><button type="button" data-act="dnSelPend" data-v="1">${ic('clock')} Dejar pendiente</button><button type="button" data-act="dnRemSel">${ic('list')} Meter en una remesa</button></div></span><button class="dn-sb danger" data-act="dnSelBorrar" aria-label="Borrar los seleccionados" title="Borrar">${ic('trash')}</button><button class="dn-sb cerrar" data-act="dnSel" aria-label="Salir de la selección" title="Listo">${ic('x')}</button></div></div>` : ''}
+    ${dnFilHTML(fl, cf, pf, np, D)}
+    ${dnSelOn ? `<div class="dn-selbar"><div class="dn-selinfo"><b id="dnSelN">${dnSelSet.size} seleccionado${dnSelSet.size === 1 ? '' : 's'}</b><span id="dnSelSum">${dnSelResumen()}</span></div><div class="dn-selbar-b"><button class="dn-sb" data-act="dnSelTodo" aria-label="Seleccionar o quitar todos" title="Todos">${DN_BAR.todos}<small>Todos</small></button><button class="dn-sb" data-act="dnSelCatHoja" aria-label="Cambiar categoría" title="Categoría">${DN_BAR.cat}<small>Categoría</small></button><span class="dn-selmas"><button class="dn-sb" data-act="dnSelMas" aria-label="Más acciones" title="Más">${ic('more')}<small>Más</small></button><div class="co-pop dn-selpop" id="dnSelPop" hidden><button type="button" data-act="dnSelPend" data-v="0">${ic('check')} Marcar cobrado / pagado</button><button type="button" data-act="dnSelPend" data-v="1">${ic('clock')} Dejar pendiente</button><button type="button" data-act="dnRemSel">${ic('list')} Meter en una remesa</button></div></span><button class="dn-sb danger" data-act="dnSelBorrar" aria-label="Borrar los seleccionados" title="Borrar">${ic('trash')}<small>Borrar</small></button><button class="dn-sb cerrar" data-act="dnSel" aria-label="Salir de la selección" title="Listo">${ic('check')}<small>Listo</small></button></div></div>` : ''}
     <div id="dnLista">${dnListaHTML()}</div>
-    ${dnSelOn ? '' : `<div class="dn-fbar" role="toolbar" aria-label="Filtros de movimientos">
-      <button type="button" class="${fl.length ? 'on' : ''}" data-act="dnFiltroHoja" aria-label="Cuentas">${dnCatSvg({ic:'tarjeta'})}<small>${fl.length ? (fl.length === 1 ? esc((dnCta(fl[0]) || {}).n || 'Cuenta') : fl.length + ' cuentas') : 'Cuentas'}</small></button>
-      <button type="button" class="${cf ? 'on' : ''}" data-act="dnCatFHoja" aria-label="Categorías">${dnCatSvg({ic:'etiqueta'})}<small>${cf ? esc(cf === '_' ? 'Sin categoría' : (dnCat(cf) || {}).n || 'Categoría') : 'Categoría'}</small></button>
-      <button type="button" class="${pf ? 'on' : ''}" data-act="dnPendF" data-v="${pf ? 0 : 1}" aria-label="Pendientes">${np ? `<i class="dn-mbad">${np}</i>` : ''}${ic('clock')}<small>Pendientes</small></button>
-      ${D.remesas.length ? `<button type="button" data-act="dnRemesas" aria-label="Remesas">${D.remesas.filter(r => !r.fc).length ? `<i class="dn-mbad">${D.remesas.filter(r => !r.fc).length}</i>` : ''}${ic('layers')}<small>Remesas</small></button>` : ''}
-      <button type="button" data-act="dnRecLista" aria-label="Pagos recurrentes">${ic('refresh')}<small>Recurrentes</small></button></div>`}`;
+    `;
 }
 function dnFiltroHoja(){
   const D = dnD(), fl = dnFilCtas();
@@ -13710,16 +13747,17 @@ function haptic(){
 }
 const HAP_SEL = '.tb-i,.cb,.ritual,.p7-acc,.tf-ok,.tf-go,.tf-h,.p7-h > button,.crm-c button,.crm-op,.ah-go,.acc-go,.hb-card,.hb-dot,.pg-tabs button,.pg-fil button,.seg button,.fab';
 /* barra de abajo (móvil) */
-const TB_ICO = {ahora:'hoy', agencia:'agencia', plan:'plan2', sala:'edificio', calendario:'cal', dinero:'wallet', habitos:'flame', health:'heart', contenido:'layers'};
-const TB_NOM = {ahora:'Hoy', agencia:'Agencia', plan:'Plan', sala:'Sala', calendario:'Calendario', dinero:'Finanzas', habitos:'Hábitos', health:'Health', contenido:'Contenido'};
+const TB_ICO = {ahora:'hoy', agencia:'agencia', plan:'plan2', sala:'edificio', calendario:'cal', dinero:'wallet', habitos:'flame', health:'heart', contenido:'layers', proyecto:'route', ajustes:'gear'};
+const TB_NOM = {ahora:'Hoy', agencia:'Agencia', plan:'Plan', sala:'Sala', calendario:'Calendario', dinero:'Finanzas', habitos:'Hábitos', health:'Health', contenido:'Contenido', proyecto:'Proyecto', ajustes:'Ajustes'};
 const icTb = n => '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[n] || '').replace(/<(path|circle|rect|line|polyline)\b/g, '<$1 pathLength="1"') + '</svg>';
-const tbLista = () => ['ahora', 'agencia', 'plan', 'sala', 'calendario', 'dinero'].filter(k => NAV_DEFS[k] && navOn(k)).slice(0, 4);
+const tbDef = () => ['ahora', 'agencia', 'plan', navOn('sala') ? 'sala' : 'dinero'];
+const tbLista = () => (Array.isArray(S.tbFijos) && S.tbFijos.length ? S.tbFijos : tbDef()).filter((k, i, a) => NAV_DEFS[k] && k !== 'proyectos' && navOn(k) && a.indexOf(k) === i).slice(0, 4);
 function tabbarPinta(){
-  let t = $('#tabbar'); const L = tbLista(), key = L.join();
+  let t = $('#tabbar'); const L = tbLista(), v0 = S.ui.view, fuera = !L.includes(v0) && !!(TB_NOM[v0]), masIco = fuera ? TB_ICO[v0] || 'mas' : 'mas', masNom = fuera ? TB_NOM[v0] : 'Más', key = L.join() + '|' + masIco + masNom;
   if (!t){ t = document.createElement('nav'); t.id = 'tabbar'; t.setAttribute('aria-label', 'Secciones'); document.body.appendChild(t); }
   if (t._k !== key){ t._k = key;
     t.innerHTML = '<i class="tb-ind" aria-hidden="true"></i>' + L.map(k => `<button type="button" class="tb-i" data-act="go" data-v="${k}" data-tb="${k}">${icTb(TB_ICO[k])}<span>${TB_NOM[k]}</span><em></em></button>`).join('')
-      + `<button type="button" class="tb-i" data-act="menu" data-tb="mas" aria-label="Más apartados">${icTb('mas')}<span>Más</span><em></em></button>`; }
+      + `<button type="button" class="tb-i ${fuera ? 'fuera' : ''}" data-act="masHoja" data-tb="mas" aria-label="Más apartados">${icTb(masIco)}<span>${masNom}</span><em></em></button>`; }
   const v = S.ui.view, act = t.querySelector(`[data-tb="${L.includes(v) ? v : 'mas'}"]`);
   t.querySelectorAll('.tb-i').forEach(b => { const on = b === act;
     if (b.classList.contains('on') !== on){ b.classList.toggle('on', on); if (on && !calmMotion()){ b.classList.remove('salta'); void b.offsetWidth; b.classList.add('salta'); } }
@@ -13799,7 +13837,7 @@ const renderBase = render;
 render = function(){
   const a = movCaptura(), vieja = S && S.ui && S.ui.view;
   const r = renderBase.apply(this, arguments);
-  try { if (vieja !== S.ui.view) document.body.classList.remove('tb-oculta', 'scrolled'); movAnima(a); tabbarPinta(); } catch (e) { console.error(e); }
+  try { if (vieja !== S.ui.view) document.body.classList.remove('tb-oculta', 'scrolled'); movAnima(a); tabbarPinta(); document.body.classList.toggle('modo-sel', !!document.querySelector('.dn-selbar,.co-selbar.flota')); } catch (e) { console.error(e); }
   return r;
 };
 /* deslizar una fila a la derecha para marcarla hecha */
@@ -13849,6 +13887,57 @@ document.addEventListener('pointerdown', tiltMueve, {passive:true}); document.ad
 ['pointerup', 'pointercancel'].forEach(t => document.addEventListener(t, e => { if (e.pointerType !== 'mouse') tiltSuelta(); }, {passive:true}));
 document.documentElement.addEventListener('mouseleave', tiltSuelta);
 
+/* «Más»: todos los apartados en una hoja, y cuáles van fijos en la barra de abajo (S.tbFijos, se sincroniza) */
+const MH_NOM = {ahora:'Hoy', agencia:'Agencia', plan:'Plan 2027', calendario:'Calendario', contenido:'Contenido', habitos:'Hábitos', health:'Health', dinero:'Finanzas', sala:'Sala de mando'};
+function navCuenta(k){
+  try {
+    if (k === 'agencia'){ const n = crmVencidos().length; return n ? String(n) : ''; }
+    if (k === 'plan'){ const l = accDe(TODAY()); return l.length ? l.filter(a => hecha(a, TODAY())).length + '/' + l.length : ''; }
+    if (k === 'calendario'){ const wk = iso(addDays(new Date(), 7)), n = S.contents.filter(c => visible(c) && c.date && c.date >= TODAY() && c.date <= wk && c.status !== 'publicado').length; return n ? String(n) : ''; }
+    if (k === 'habitos'){ const td = habitList().filter(h => scheduled(h.r, new Date())); return td.length ? td.filter(h => h.log.has(TODAY())).length + '/' + td.length : ''; }
+    if (k === 'health'){ const l = lastWeight(); return l ? fmtKg(l.kg) : ''; }
+    if (k === 'sala'){ const n = ((S.sala || {}).bichos || []).filter(b => b.est !== 'libre').length; return n ? String(n) : ''; }
+  } catch (e) {}
+  return '';
+}
+let mhEd = false;
+function masHoja(){
+  const L = tbLista(), v = S.ui.view;
+  const secs = navLista().filter(x => navOn(x.k) && x.k !== 'proyectos' && NAV_DEFS[x.k]);
+  const tile = (x, i) => { const k = x.k, n = navCuenta(k), pin = L.indexOf(k);
+    return `<button type="button" class="mh-t ${v === k && !mhEd ? 'on' : ''} ${mhEd ? 'ed' : ''} ${pin >= 0 ? 'fijo' : ''}" data-act="${mhEd ? 'mhPin' : 'mhIr'}" data-v="${k}" data-k="${k}" style="--d:${i * 30}ms">${icTb(TB_ICO[k] || NAV_DEFS[k].i)}<b>${MH_NOM[k] || k}</b>${n && !mhEd ? `<em>${esc(n)}</em>` : ''}${mhEd ? `<i class="mh-num">${pin >= 0 ? pin + 1 : '+'}</i>` : ''}</button>`; };
+  const projs = navOn('proyectos') ? S.projects.filter(p => projVisible(p.id)) : null;
+  coHoja(`${coCab(mhEd ? 'Elige tu barra' : 'Apartados')}
+    <p class="muted small mh-ayuda">${mhEd ? 'Toca los apartados para ponerlos o quitarlos de la barra de abajo. Caben 4, en el orden en que los toques; «Más» siempre está.' : 'Todo AXIS desde aquí. Los numerados en «Elegir barra» también están abajo.'}</p>
+    <div class="mh-grid">${secs.map(tile).join('')}</div>
+    <div class="mh-acts"><button type="button" class="btn ${mhEd ? '' : 'ghost'} sm" data-act="mhEditar">${mhEd ? 'Listo' : '✎ Elegir barra'}</button>${mhEd ? '' : `<button type="button" class="btn ghost sm" data-act="mhIr" data-v="ajustes">${ic('gear')} Configuración</button>`}</div>
+    ${projs && !mhEd ? `<div class="co-zh mh-zh"><b>PROYECTOS</b><small>${projs.length}</small><span class="dn-zacts"><button type="button" class="co-add" data-act="newProject" aria-label="Nuevo proyecto" title="Nuevo proyecto">${ic('plus')}</button></span></div>
+      <div class="mh-proj">${projs.map(p => { const {done, total} = progress(p.id);
+        return `<button type="button" class="mh-p ${v === 'proyecto' && S.ui.projectId === p.id ? 'on' : ''}" data-act="mhProj" data-id="${p.id}"><i style="background:${p.color || pColor(p.profileId)}"></i><span>${esc(p.name)}</span><small>${done}/${total}</small><u style="width:${total ? Math.round(done / total * 100) : 0}%"></u></button>`; }).join('') || '<p class="hint">Aún no hay proyectos</p>'}</div>` : ''}`, 'mh-sheet');
+}
+const MH_ACTS = {
+  masHoja(){ const sh = $('#sheet'); if (sh.classList.contains('open') && sh.querySelector('.mh-sheet')){ closeSheet(); return; } mhEd = false; masHoja(); },
+  mhEditar(){ mhEd = !mhEd; salaRepinta(masHoja); },
+  mhIr(el){ mhEd = false; closeSheet(true); document.body.classList.remove('locked'); actions.go(el); },
+  mhProj(el){ closeSheet(true); document.body.classList.remove('locked'); actions.openProject(el, el.dataset.id); },
+  mhPin(el){
+    const k = el.dataset.k; let f = tbLista();
+    if (f.includes(k)){ if (f.length === 1){ toast('Deja al menos uno'); return; } f = f.filter(x => x !== k); }
+    else { if (f.length >= 4){ toast('Caben 4: quita uno antes'); return; } f = [...f, k]; }
+    S.tbFijos = f; save(); tabbarPinta(); salaRepinta(masHoja);
+  },
+};
+/* Finanzas: filtros arriba, como fichas; herramientas aparte */
+function dnFilHTML(fl, cf, pf, np, D){
+  const alguno = fl.length || cf || pf;
+  return `<div class="dn-fil" role="toolbar" aria-label="Filtrar movimientos">
+      <button type="button" class="dn-chip ${fl.length ? 'on' : ''}" data-act="dnFiltroHoja">${dnCatSvg({ic:'tarjeta'})}<span>${fl.length ? (fl.length === 1 ? esc((dnCta(fl[0]) || {}).n || 'Cuenta') : fl.length + ' cuentas') : 'Cuentas'}</span><i class="car">▾</i></button>
+      <button type="button" class="dn-chip ${cf ? 'on' : ''}" data-act="dnCatFHoja">${dnCatSvg({ic:'etiqueta'})}<span>${cf ? esc(cf === '_' ? 'Sin categoría' : (dnCat(cf) || {}).n || 'Categoría') : 'Categoría'}</span><i class="car">▾</i></button>
+      <button type="button" class="dn-chip ${pf ? 'on' : ''}" data-act="dnPendF" data-v="${pf ? 0 : 1}">${ic('clock')}<span>Pendientes</span>${np ? `<i class="dn-mbad">${np}</i>` : ''}</button>
+      ${alguno ? `<button type="button" class="dn-chip quita" data-act="dnFilQuita">${ic('x')}<span>Quitar filtros</span></button>` : ''}
+    </div>
+    ${dnSelOn ? '' : `<div class="dn-herr"><button type="button" class="dn-link" data-act="dnSel">${ic('check')} Seleccionar</button>${D.remesas.length ? `<button type="button" class="dn-link" data-act="dnRemesas">${ic('layers')} Remesas${D.remesas.filter(r => !r.fc).length ? ` <i class="dn-mbad">${D.remesas.filter(r => !r.fc).length}</i>` : ''}</button>` : ''}<button type="button" class="dn-link" data-act="dnRecLista">${ic('refresh')} Recurrentes</button></div>`}`;
+}
 const PLAN_ACTS = {
   consDia(el){ consSel = el.dataset.d; render(); },
   planIr(){ const P = planPend(); if (!P) return; P.va = 1; P.pos = 0; closeSheet(); closeNav();
@@ -14895,6 +14984,9 @@ Object.assign(actions, SALA_MAS);
 Object.assign(actions, PLAN_ACTS, PLAN7_ACTS, CRM_ACTS);
 Object.assign(actions, SALA3_ACTS);
 actions.go = vtGo(actions.go);
+Object.assign(actions, MH_ACTS);
+{ const menuBase = actions.menu; actions.menu = el => matchMedia('(max-width:899px)').matches ? actions.masHoja(el) : menuBase(el); } // en el móvil no hay barra lateral: todo está en «Más»
+actions.dnFilQuita = () => { S.ui.dnCtas = []; delete S.ui.dnCta; S.ui.dnCatF = ''; S.ui.dnPendF = false; dnSelSet.clear(); render(); };
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]');
   if (!el) return;
