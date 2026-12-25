@@ -1621,6 +1621,21 @@ body.v-sala .sl-win.t-hucha .sl-seg3{margin-bottom:0}
 .p7-mapa{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;max-width:420px} .p7-mapa i{aspect-ratio:1;border-radius:3px;background:rgba(128,128,160,.18)} .p7-mapa i.n1{background:#b9ecce} .p7-mapa i.n2{background:#5fd393} .p7-mapa i.n3{background:#149a55} .p7-mapa i.fut{opacity:.3}
 .p7-h{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid rgba(128,128,160,.18)} .p7-h time{flex:none;width:44px;font-weight:800;font-size:12.5px} .p7-h>span{flex:1;min-width:0;overflow-wrap:anywhere} .p7-h>span small{display:block;font-size:11px;opacity:.6} .p7-h em{font-size:11px;opacity:.55;font-style:normal} .p7-h>button{flex:none;width:32px;height:32px;border-radius:10px;border:1.5px solid rgba(128,128,160,.45);background:none;color:inherit;font:inherit;font-weight:800;cursor:pointer}
 .p7-h.ok span{opacity:.5;text-decoration:line-through} .p7-h.ok>button{background:#1aa85c;border-color:#1aa85c;color:#fff} .p7-h.ya{background:rgba(74,99,231,.14);border-radius:10px;padding-left:8px;padding-right:8px} .p7-guion{border-color:#4a63e7}
+.pg{background:#fff;color:#1c2340;border-radius:20px;padding:14px;min-width:0;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+.pg-cab{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:10px} .pg-cab h3{margin:0;font-size:16.5px}
+.pg-tabs{display:flex;gap:2px;margin-left:auto} .pg-tabs button{border:0;background:none;color:#8089a6;font:inherit;font-weight:700;font-size:13.5px;padding:7px 9px;border-bottom:3px solid transparent;cursor:pointer;transition:color .2s,border-color .2s} .pg-tabs button.on{color:#1c2340;border-color:#93c455}
+.pg-fil{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;margin-bottom:10px} .pg-fil button{flex:1 0 auto;border:0;border-radius:99px;padding:7px 10px;background:#eef0f6;color:#4a5270;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;transition:background .2s,color .2s} .pg-fil button span{display:none;margin-left:4px} .pg-fil button.on{background:#1c2340;color:#fff} .pg-fil button.on span{display:inline}
+.pg-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px} .pg-nums div{background:#f4f6fa;border-radius:12px;padding:8px;min-width:0} .pg-nums b{display:block;font-size:21px;font-variant-numeric:tabular-nums} .pg-nums small{display:block;font-size:10.5px;color:#7d86a3;font-weight:700;line-height:1.2}
+.pg-cv{display:block;width:100%;border-radius:14px;touch-action:pan-y} #pgMapa{cursor:pointer;background:#66713f} .pg-cv.serie{background:#fff}
+.pg-ley{display:flex;align-items:center;justify-content:center;gap:3px;margin-top:8px;font-size:11px;color:#7d86a3;font-weight:700} .pg-ley i{width:17px;height:9px;border-radius:2px} .pg-ley span{margin:0 5px} .pg-ley.dos{flex-wrap:wrap;gap:4px 8px} .pg-ley.dos span{display:flex;align-items:center;gap:6px} .pg-ley.dos i{height:4px} .pg-ley i.raya{background:repeating-linear-gradient(90deg,#8d96ae 0 5px,transparent 5px 8px)}
+.pg-det{margin:9px 0 0;padding:9px 11px;border-radius:10px;background:#f4f6fa;font-size:12.5px;overflow-wrap:anywhere} .pg-det em{display:block;color:#5a9a3f;margin-top:3px} .pg .pg-det.muted{color:#7d86a3}
+.pg-h4{margin:16px 0 8px;font-size:13.5px} .pg-emb{display:grid;grid-template-columns:repeat(5,1fr);gap:6px} .pg-emb>div{display:flex;flex-direction:column;align-items:center;gap:3px;background:#f4f6fa;border-radius:12px;padding:8px 4px;min-width:0} .pg-emb span{font-size:9.5px;font-weight:800;color:#7d86a3;max-width:100%;overflow:hidden;text-overflow:ellipsis} .pg-emb i{display:flex;align-items:flex-end;gap:2px;height:46px;width:100%;justify-content:center} .pg-emb s{width:6px;border-radius:3px 3px 1px 1px;background:#93c455;transform-origin:bottom} .pg-emb s:last-child{background:#3f7d35} .pg-emb s.cero{background:#d9dde8} .pg-emb b{font-size:18px}
+.pg-cmp{border-top:1px solid #eceef5;padding:12px 0} .pg-cmp h4{margin:0 0 8px;font-size:14px} .pg-bar{display:grid;grid-template-columns:96px 1fr 46px;align-items:center;gap:8px;margin:6px 0;font-size:12px;font-weight:700} .pg-bar small{display:block;font-size:10px;color:#8a92ab} .pg-bar i{height:16px;border-radius:8px;background:#eef0f6;overflow:hidden} .pg-bar s{display:block;height:100%;border-radius:8px;transform-origin:left;background:linear-gradient(90deg,#a9d46a,#4c8c3c)} .pg-bar.b s{background:#b4bbce} .pg-bar b{text-align:right;font-size:14px}
+.pg-frase{margin:8px 0 0;font-size:13.5px} .pg-frase b{color:#3f7d35} .pg-frase b.menos{color:#c0462c} .pg-falta{margin:0;font-size:12.5px;color:#8a92ab} .pg-nota{display:block;margin-top:6px;font-size:11px;color:#8a92ab}
+.pg.anim.espera s{animation-play-state:paused} .pg.anim .pg-bar s{animation:pgAncho 1.1s cubic-bezier(.2,.8,.2,1) both} .pg.anim .pg-emb s{animation:pgAlto .8s cubic-bezier(.3,1.5,.5,1) backwards} .pg.anim .pg-cmp,.pg.anim .pg-nums div{animation:pgSube .5s ease both} .pg.anim .pg-cmp:nth-of-type(2),.pg.anim .pg-nums div:nth-child(2){animation-delay:.1s} .pg.anim .pg-cmp:nth-of-type(3),.pg.anim .pg-nums div:nth-child(3){animation-delay:.2s}
+@keyframes pgAncho{from{transform:scaleX(0)}} @keyframes pgAlto{from{transform:scaleY(0)}} @keyframes pgSube{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){.pg *{animation:none!important;transition:none!important}}
+.p7-ver{flex:1 1 100%;border:0;background:none;color:#aeb8de;font:inherit;font-weight:700;font-size:13px;cursor:pointer;padding:2px}
 .p7-ajus{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px} .p7-ajus label{flex:1 1 140px;font-size:12px;font-weight:700} .p7-ajus input{display:block;width:100%;box-sizing:border-box;margin-top:4px}
 .p7-ed{display:grid;grid-template-columns:1fr 34px;gap:6px;margin-bottom:12px} .p7-ed input{min-width:0;box-sizing:border-box;width:100%} .p7-ed>button{border:0;border-radius:9px;background:rgba(128,128,160,.18);color:inherit;cursor:pointer} .p7-ed>div{grid-column:1/-1;display:flex;gap:4px} .p7-ed>div button{flex:1;border:0;border-radius:8px;padding:8px 0;background:rgba(128,128,160,.16);color:inherit;font:inherit;font-weight:800;cursor:pointer} .p7-ed>div button.on{background:#4a63e7;color:#fff}
 .p7-paso{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 6px;font-weight:800} .p7-paso b{width:22px;height:22px;border-radius:50%;background:#4a63e7;color:#fff;display:grid;place-items:center;font-size:12px} .p7-paso small{flex-basis:100%;font-weight:500;opacity:.65}
@@ -13090,17 +13105,15 @@ function viewPlan(){
       ${L.filter(x => x.p === k).map(x => plMarca(x, hoy)).join('') || '<p class="muted small">Hoy no toca nada aquí.</p>'}
       ${emb}
       <div class="p7-sem">${puntos}<small>Semana: ${s.n}/${s.de}${a.n ? ' · anterior ' + a.n + '/' + a.de : ''}</small></div></section>`; }).join('');
-  const mon = addDays(parseISO(lun), -11 * 7); let celdas = '', dias = 0;
-  for (let i = 0; i < 84; i++){ const d = iso(addDays(mon, i)), p = d > hoy ? -1 : pctDia(d); if (p > 0) dias++; celdas += `<i class="${p < 0 ? 'fut' : p >= .8 ? 'n3' : p >= .5 ? 'n2' : p > 0 ? 'n1' : ''}" title="${fmtShort(d)}${p >= 0 ? ' · ' + Math.round(p * 100) + ' %' : ''}"></i>`; }
   const fij = P.fijos.map(f => `<div class="p7-h"><time>${f.ini}</time><span>${esc(f.t)}<small>${DIAS_L.filter(([v]) => f.dias.includes(v)).map(x => x[1]).join(' ')} · hasta ${f.fin}</small></span><button type="button" data-act="p7FijoQuitar" data-id="${f.id}" aria-label="Quitar ${esc(f.t)}">×</button></div>`).join('');
   const av = (S.recordatorios || []).find(r => r.id === 'planificar');
   return `<div class="p7">
     <section class="p7-top"><div class="p7-aro" style="--p:${L.length ? Math.round(n / L.length * 100) : 0}"><b>${n}/${L.length}</b></div>
-      <div><h2>${!L.length ? 'Hoy toca descansar' : n === L.length ? 'Día completo' : n ? 'Vas avanzando' : 'Empieza por una'}</h2><p>${dias} día${dias === 1 ? '' : 's'} con avance en 12 semanas</p></div>
-      <button type="button" class="p7-cerrar" data-act="p7Cerrar">${listo ? '✓ Mañana listo · revisar' : '🌙 Cerrar el día'}</button></section>
+      <div><h2>${!L.length ? 'Hoy toca descansar' : n === L.length ? 'Día completo' : n ? 'Vas avanzando' : 'Empieza por una'}</h2><p>${pgResumen('').con} día${pgResumen('').con === 1 ? '' : 's'} con avance desde que empezaste</p></div>
+      <button type="button" class="p7-cerrar" data-act="p7Cerrar">${listo ? '✓ Mañana listo · revisar' : '🌙 Cerrar el día'}</button><button type="button" class="p7-ver" data-act="pgVer">Ver mi progreso ↓</button></section>
     ${plGuionHTML()}
     <div class="p7-pils">${pil}</div>
-    <section class="p7-c"><h3>Tu avance</h3><div class="p7-mapa">${celdas}</div><p class="muted small">Cada cuadro es un día: cuanto más verde, más de tu plan hiciste.</p></section>
+    ${pgHTML()}
     <section class="p7-c"><h3>Mis horarios fijos</h3>${fij || '<p class="muted small">Lo que no se mueve (gimnasio, clases…). Se reserva solo al preparar cada día.</p>'}
       <button type="button" class="btn ghost sm" data-act="p7Fijo">＋ Añadir horario fijo</button>
       ${av ? `<div class="p7-ajus"><label>Aviso para cerrar el día<input type="time" data-p7="aviso" value="${av.h}"></label><label>Mi mañana empieza a las<input type="time" data-p7="desde" value="${P.desde}"></label></div>` : ''}</section>
@@ -13185,6 +13198,181 @@ const PLAN7_ACTS = {
     S.ui.recVisto = {...(S.ui.recVisto || {}), planificar:TODAY()}; if (S.ui.planPend && S.ui.planPend.ir === 'plan') S.ui.planPend = null;
     p7C = null; save(); scheduleSync(); closeSheet(); render(); toast('Hecho. Mañana solo tienes que seguirlo'); },
 };
+/* ---------- Progreso (estilo mapa de parcela): Mapa (un cuadro por día), Series (tú contra el ritmo) y Comparar (qué te funciona).
+   Se dibuja en canvas; las animaciones arrancan al verse y se saltan con «reducir movimiento». ---------- */
+const PG = {t0:0, sel:'', celdas:[], raf:0};
+const pgQuieto = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pgTab = () => ['mapa', 'series', 'comp'].includes(S.ui.pgTab) ? S.ui.pgTab : 'mapa';
+const pgFil = () => S.ui.pgFil || '';
+function pgDia(d, fil, sin){ const l = accDe(d).filter(a => (!fil || a.p === fil) && a.id !== sin); return l.length ? {n:l.filter(a => hecha(a, d)).length, de:l.length} : null; }
+function pgRango(){
+  const hoy = TODAY(), dias = Object.keys(plan().log).filter(d => Object.keys(plan().log[d]).length).sort();
+  const ini = [dias[0] || hoy, hoy].sort()[0], fin = (hoy < '2027-12-31' ? '2027' : hoy.slice(0, 4)) + '-12-31';
+  const L = []; for (let d = ini; d <= fin && L.length < 500; d = iso(addDays(parseISO(d), 1))) L.push(d);
+  return {ini, fin, L, pas:L.filter(d => d <= hoy)};
+}
+const PG_COL = [[0,'#a83a24'], [.2,'#cf6a2c'], [.4,'#e79c38'], [.6,'#efd257'], [.75,'#cfe06a'], [.9,'#93c455'], [1,'#5a9a3f'], [2,'#2f6b34']];
+const pgColor = p => (PG_COL.find(([t]) => p <= t) || PG_COL[7])[1];
+const pgRuido = i => { const x = Math.sin(i * 127.1 + 31.7) * 43758.5453; return x - Math.floor(x); };
+function pgResumen(fil){
+  const R = pgRango(), v = R.pas.map(d => pgDia(d, fil)).filter(Boolean), media = l => { const n = l.reduce((s, x) => s + x.n, 0), de = l.reduce((s, x) => s + x.de, 0); return de ? Math.round(n / de * 100) : 0; };
+  return {con:v.filter(x => x.n).length, media:media(v), sem:media(v.slice(-7))};
+}
+function pgDetalle(){
+  const d = PG.sel; if (!d) return '<p class="pg-det muted">Toca un cuadro para ver ese día.</p>';
+  if (d > TODAY()) return `<p class="pg-det"><b>${fmtShort(d)}</b> · aún por sembrar</p>`;
+  const l = accDe(d).filter(a => !pgFil() || a.p === pgFil()), ok = l.filter(a => hecha(a, d));
+  return `<p class="pg-det"><b>${fmtShort(d)}</b> · ${ok.length} de ${l.length}${ok.length ? ': ' + ok.map(a => esc(a.t)).join(' · ') : ''}${plan().bien[d] ? `<em>«${esc(plan().bien[d])}»</em>` : ''}</p>`;
+}
+/* Comparar: media de cumplimiento de los días ya terminados, con y sin cada cosa. */
+function pgComparar(){
+  const R = pgRango(), pas = R.pas.filter(d => d < TODAY()), P = plan();
+  const media = (l, sin) => { let n = 0, de = 0; l.forEach(d => { const x = pgDia(d, '', sin); if (x){ n += x.n; de += x.de; } }); return de ? Math.round(n / de * 100) : 0; };
+  const ent = (P.acc.find(a => a.p === 'fis' && /entren|gim|gym/i.test(a.t)) || {}).id;
+  const casos = [
+    {t:'Cerrar el día la noche antes', con:'Con cierre', sin:'Sin cierre', f:d => !!P.cerr[iso(addDays(parseISO(d), -1))], frase:'Cuando cierras la noche antes'},
+    ...(ent ? [{t:'Entrenar', con:'Entrenando', sin:'Sin entrenar', f:d => !!(P.log[d] || {})[ent], frase:'Los días que entrenas', sinId:ent, solo:d => toca(P.acc.find(a => a.id === ent), d), nota:'El propio entreno no cuenta en la media.'}] : []),
+    {t:'Entre semana o fin de semana', con:'Lunes a viernes', sin:'Sábado y domingo', f:d => ![0, 6].includes(parseISO(d).getDay()), frase:'Entre semana'},
+  ];
+  return casos.map(c => { const base = c.solo ? pas.filter(c.solo) : pas, A = base.filter(c.f), B = base.filter(d => !c.f(d));
+    if (A.length < 3 || B.length < 3) return `<div class="pg-cmp"><h4>${c.t}</h4><p class="pg-falta">Faltan datos para comparar: ${c.con.toLowerCase()} ${Math.min(A.length, 3)}/3 días, ${c.sin.toLowerCase()} ${Math.min(B.length, 3)}/3 días.</p></div>`;
+    const a = media(A, c.sinId), b = media(B, c.sinId), dif = a - b;
+    const barra = (l, v, n, k) => `<div class="pg-bar ${k}"><span>${l}<small>${n} días</small></span><i><s style="width:${v}%"></s></i><b data-n="${v}" data-s=" %">${v} %</b></div>`;
+    return `<div class="pg-cmp"><h4>${c.t}</h4>${barra(c.con, a, A.length, 'a')}${barra(c.sin, b, B.length, 'b')}
+      <p class="pg-frase">${Math.abs(dif) < 5 ? 'De momento no se nota diferencia.' : `${c.frase} cumples <b class="${dif < 0 ? 'menos' : ''}">${Math.abs(dif)} puntos ${dif > 0 ? 'más' : 'menos'}</b>.`}</p>${c.nota ? `<small class="pg-nota">${c.nota}</small>` : ''}</div>`; }).join('')
+    + '<small class="pg-nota">Con pocas semanas, tómalo como una pista, no como una prueba.</small>';
+}
+function pgEmbudo(){
+  const lun = isoWeekStart(TODAY()), sem = Array.from({length:6}, (_, i) => plan().emb[iso(addDays(parseISO(lun), (i - 5) * 7))] || {});
+  return `<h4 class="pg-h4">Agencia, semana a semana</h4><div class="pg-emb">${PL_EMB.map(([k, l]) => { const v = sem.map(s => s[k] || 0), max = Math.max(1, ...v);
+    return `<div><span>${l}</span><i>${v.map((n, i) => `<s style="height:${n ? Math.max(12, n / max * 100) : 4}%;animation-delay:${i * 70}ms" class="${n ? '' : 'cero'}" title="${n}"></s>`).join('')}</i><b data-n="${v[5]}">${v[5]}</b></div>`; }).join('')}</div><small class="pg-nota">Las 6 últimas semanas; el número es el de esta.</small>`;
+}
+function pgDentro(){
+  const tab = pgTab(), fil = pgFil(), r = pgResumen(fil), col = fil ? PIL.find(x => x[0] === fil)[3] : '#5a9a3f';
+  const chips = `<div class="pg-fil"><button type="button" data-act="pgFil" data-v="" class="${fil ? '' : 'on'}">Todo</button>${PIL.map(([k, n, i]) => `<button type="button" data-act="pgFil" data-v="${k}" class="${fil === k ? 'on' : ''}" aria-label="${n}">${i}<span>${n.split(' ').pop()}</span></button>`).join('')}</div>`;
+  const num = (v, s, l) => `<div><b data-n="${v}" data-s="${s}">${v}${s}</b><small>${l}</small></div>`;
+  return `<div class="pg-cab"><h3>Tu progreso</h3><div class="pg-tabs" role="tablist">${[['mapa', 'Mapa'], ['series', 'Series'], ['comp', 'Comparar']].map(([k, l]) => `<button type="button" role="tab" aria-selected="${tab === k}" class="${tab === k ? 'on' : ''}" data-act="pgTab" data-v="${k}">${l}</button>`).join('')}</div></div>
+    ${tab === 'comp' ? pgComparar() : `${chips}<div class="pg-nums">${num(r.con, '', 'días con avance')}${num(r.media, ' %', 'media cumplida')}${num(r.sem, ' %', 'últimos 7 días')}</div>`}
+    ${tab === 'mapa' ? `<canvas id="pgMapa" class="pg-cv" role="img" aria-label="Mapa del año: ${r.con} días con avance, ${r.media} por ciento de media"></canvas>
+      <div class="pg-ley"><span>menos</span>${PG_COL.slice(0, 7).map(c => `<i style="background:${c[1]}"></i>`).join('')}<span>más cumplido</span></div>${pgDetalle()}` : ''}
+    ${tab === 'series' ? `<canvas id="pgSerie" class="pg-cv serie" data-col="${col}" role="img" aria-label="Tu avance acumulado frente al ritmo marcado"></canvas>
+      <div class="pg-ley dos"><span><i style="background:${col}"></i>Lo que has hecho</span><span><i class="raya"></i>Ritmo marcado (80 % del plan)</span></div>${!fil || fil === 'pro' ? pgEmbudo() : ''}` : ''}`;
+}
+function pgHTML(){
+  if (lastView !== 'plan'){ PG.t0 = 0; PG.sel = ''; }
+  queueMicrotask(pgArranca);
+  return `<section class="pg ${lastView !== 'plan' ? 'anim' : ''}" id="pg">${pgDentro()}</section>`;
+}
+function pgRepinta(anima){ const e = $('#pg'); if (!e) return; e.classList.remove('anim'); e.innerHTML = pgDentro(); if (anima){ PG.t0 = 0; void e.offsetWidth; e.classList.add('anim'); } pgArranca(); }
+function pgLienzo(c, alto){
+  const w = c.clientWidth, h = Math.round(alto(w)), r = Math.min(2, window.devicePixelRatio || 1);
+  if (c.width !== Math.round(w * r) || c.height !== Math.round(h * r)){ c.width = Math.round(w * r); c.height = Math.round(h * r); c.style.height = h + 'px'; }
+  const g = c.getContext('2d'); g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, h); return {g, w, h};
+}
+const PG_FORMA = [[.07,.07], [.36,.02], [.77,.05], [.97,.21], [.94,.7], [.83,.93], [.5,.98], [.23,.94], [.12,.72], [.03,.24]];
+function pgDentroForma(x, y){ let d = false; for (let i = 0, j = PG_FORMA.length - 1; i < PG_FORMA.length; j = i++){ const [a, b] = PG_FORMA[i], [c, e] = PG_FORMA[j]; if ((b > y) !== (e > y) && x < (c - a) * (y - b) / (e - b) + a) d = !d; } return d; }
+let pgFondo = null; // el terreno de alrededor se pinta una vez por tamaño
+function pgTerreno(w, h){
+  if (pgFondo && pgFondo.width === w && pgFondo.height === h) return pgFondo;
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
+  g.fillStyle = '#66713f'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 26; i++){ g.save(); g.translate(pgRuido(i) * w, pgRuido(i + 40) * h); g.rotate(pgRuido(i + 80) * 3.14); g.fillStyle = ['#74804a', '#5a6637', '#857d52', '#6d7a45'][i % 4]; g.globalAlpha = .65; g.fillRect(-60, -28, 60 + pgRuido(i + 7) * 90, 30 + pgRuido(i + 9) * 46); g.restore(); }
+  for (let i = 0; i < w * h / 55; i++){ g.fillStyle = pgRuido(i + 3) > .5 ? 'rgba(255,255,220,.09)' : 'rgba(20,30,0,.13)'; g.fillRect(pgRuido(i) * w, pgRuido(i + 1000) * h, 2, 2); }
+  return pgFondo = c;
+}
+function pgRejilla(n, w, h){ // el lado de cuadro más grande que deja sitio para todos los días dentro de la parcela
+  let lo = 4, hi = 80, mejor = null;
+  for (let k = 0; k < 22; k++){ const s = (lo + hi) / 2, L = [];
+    for (let y = 0, f = 0; y < h; y += s, f++) for (let x = 0, c = 0; x < w; x += s, c++) L.push({x, y, f, c, d:[[.12,.12], [.88,.12], [.12,.88], [.88,.88]].every(([a, b]) => pgDentroForma((x + s * a) / w, (y + s * b) / h))}); // solo cuadros enteros
+    if (L.filter(q => q.d).length >= n){ lo = s; mejor = {s, L}; } else hi = s; }
+  return mejor;
+}
+const pgSuave = t => t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 3);
+const pgRebote = t => t <= 0 ? 0 : t >= 1 ? 1 : 1 + 2.2 * Math.pow(t - 1, 3) + 1.2 * Math.pow(t - 1, 2);
+function pgMapa(cv, t, ahora){
+  const {g, w, h} = pgLienzo(cv, w => Math.min(w * 1.08, 520)), R = pgRango(), hoy = TODAY(), fil = pgFil();
+  const M = pgRejilla(R.L.length, w, h); if (!M) return;
+  g.drawImage(pgTerreno(w, h), 0, 0);
+  const camino = () => { g.beginPath(); PG_FORMA.forEach(([x, y], i) => g[i ? 'lineTo' : 'moveTo'](x * w, y * h)); g.closePath(); };
+  g.save(); g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 14; g.shadowOffsetY = 4; camino(); g.fillStyle = '#b3bd92'; g.fill(); g.restore();
+  g.save(); camino(); g.clip();
+  const s = M.s, maxOnda = Math.max(...M.L.map(q => q.f + q.c)); let k = 0; PG.celdas = []; const semana = isoWeekStart(hoy), marcas = []; let deHoy = null;
+  M.L.forEach((q, i) => {
+    g.fillStyle = ['#b9c597', '#b1bd8e', '#c0ca9f', '#aab783'][Math.floor(pgRuido(i) * 4)]; g.fillRect(q.x, q.y, s + .6, s + .6);
+    if (!q.d || k >= R.L.length) return;
+    const d = R.L[k++]; PG.celdas.push({x:q.x, y:q.y, s, d});
+    if (d >= semana && d <= iso(addDays(parseISO(semana), 6))) marcas.push(q);
+    if (d === hoy) deHoy = q;
+    if (d > hoy) return;
+    const x = pgDia(d, fil), p = x ? x.n / x.de : null, a = pgRebote((t * 1.7 - (q.f + q.c) / maxOnda * 1.0) / .5);
+    if (a <= 0) return;
+    const lado = s * a; g.globalAlpha = Math.min(1, a); g.fillStyle = p == null ? '#d6dac6' : d === hoy && !p ? '#f7f9ef' : pgColor(p); g.fillRect(q.x + (s - lado) / 2, q.y + (s - lado) / 2, lado + .4, lado + .4); g.globalAlpha = 1;
+  });
+  g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 1; M.L.forEach(q => g.strokeRect(q.x + .5, q.y + .5, s, s));
+  // barrido de satélite al entrar
+  if (t > 0 && t < 1){ const y = pgSuave(t) * h * 1.15 - h * .075, gr = g.createLinearGradient(0, y - 50, 0, y); gr.addColorStop(0, 'rgba(120,230,255,0)'); gr.addColorStop(1, 'rgba(120,230,255,.45)'); g.fillStyle = gr; g.fillRect(0, y - 50, w, 50); g.fillStyle = '#d8fbff'; g.fillRect(0, y, w, 1.5); }
+  g.restore();
+  camino(); g.strokeStyle = '#e8e2c2'; g.lineWidth = 2.5; g.stroke();
+  const listo = pgSuave((t - .7) / .3); if (!listo) return;
+  g.globalAlpha = listo; g.strokeStyle = '#fff'; g.lineWidth = 2; g.setLineDash([5, 4]); g.lineDashOffset = pgQuieto() ? 0 : -ahora / 60;
+  const filas = {}; // recuadro de la semana, solo si cabe en una fila (partido queda raro)
+  if (marcas.length > 1 && marcas.every(q => q.f === marcas[0].f)) filas[0] = marcas;
+  Object.values(filas).forEach(l => g.strokeRect(l[0].x - 1, l[0].y - 1, l[l.length - 1].x - l[0].x + s + 2, s + 2)); g.setLineDash([]);
+  const sel = PG.celdas.find(q => q.d === PG.sel); if (sel){ g.strokeStyle = '#141a33'; g.lineWidth = 2.5; g.strokeRect(sel.x - 1, sel.y - 1, s + 2, s + 2); }
+  if (deHoy){ const cx = deHoy.x + s / 2, cy = deHoy.y + s / 2, pulso = pgQuieto() ? .5 : (ahora % 1500) / 1500;
+    g.strokeStyle = 'rgba(94,220,240,' + (1 - pulso) * listo + ')'; g.lineWidth = 3; g.beginPath(); g.arc(cx, cy, s * (.8 + pulso * 1.5), 0, 6.29); g.stroke();
+    g.font = '800 11px system-ui'; const tw = g.measureText('Hoy').width + 16, bx = Math.max(4, Math.min(w - tw - 4, cx - tw / 2)), by = cy - s - 24 < 4 ? cy + s + 6 : cy - s - 22;
+    g.fillStyle = '#6fdcee'; g.beginPath(); g.roundRect ? g.roundRect(bx, by, tw, 18, 9) : g.rect(bx, by, tw, 18); g.fill(); g.fillStyle = '#0c3440'; g.fillText('Hoy', bx + 8, by + 13); }
+  g.globalAlpha = 1;
+}
+function pgSerie(cv, t, ahora){
+  const {g, w, h} = pgLienzo(cv, w => Math.min(w * .66, 320)), R = pgRango(), fil = pgFil(), col = cv.dataset.col;
+  const largo = Math.max(14, R.pas.length), dias = Array.from({length:largo}, (_, i) => iso(addDays(parseISO(R.ini), i)));
+  let a = 0, b = 0; const yo = [0], ritmo = [0];
+  dias.forEach(d => { const x = pgDia(d, fil); b += x ? x.de * .8 : 0; ritmo.push(b); if (d <= TODAY()){ a += x ? x.n : 0; yo.push(a); } });
+  const max = Math.max(4, b, a) * 1.08, iz = 30, ab = 22, arr = 14, der = 12;
+  const X = i => iz + (w - iz - der) * i / largo, Y = v => h - ab - (h - ab - arr) * v / max;
+  g.font = '10px system-ui'; g.fillStyle = '#8a92ab'; g.strokeStyle = '#eceef5'; g.lineWidth = 1;
+  for (let k = 0; k <= 4; k++){ const v = max * k / 4; g.beginPath(); g.moveTo(iz, Y(v)); g.lineTo(w - der, Y(v)); g.stroke(); g.fillText(String(Math.round(v)), 4, Y(v) + 3); }
+  [0, .5, 1].forEach(f => { const i = Math.round((largo - 1) * f), s = fmtShort(dias[i]), tw = g.measureText(s).width; g.fillText(s, Math.max(iz, Math.min(w - der - tw, X(i + 1) - tw / 2)), h - 6); });
+  const linea = l => { g.beginPath(); l.forEach((v, i) => { if (!i) g.moveTo(X(0), Y(v)); else { const px = X(i - 1), m = (px + X(i)) / 2; g.bezierCurveTo(m, Y(l[i - 1]), m, Y(v), X(i), Y(v)); } }); };
+  const p = pgSuave(t);
+  g.save(); g.beginPath(); g.rect(0, 0, iz + (w - iz) * p, h); g.clip();
+  g.setLineDash([6, 5]); g.strokeStyle = '#8d96ae'; g.lineWidth = 2; linea(ritmo); g.stroke(); g.setLineDash([]);
+  const gr = g.createLinearGradient(0, arr, 0, h - ab); gr.addColorStop(0, col + '55'); gr.addColorStop(1, col + '00');
+  linea(yo); g.lineTo(X(yo.length - 1), Y(0)); g.lineTo(X(0), Y(0)); g.closePath(); g.fillStyle = gr; g.fill();
+  linea(yo); g.strokeStyle = col; g.lineWidth = 3.5; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke(); g.restore();
+  if (p >= (X(yo.length - 1) - iz) / (w - iz)){ const x = X(yo.length - 1), y = Y(yo[yo.length - 1]), q = pgQuieto() ? 0 : (ahora % 1500) / 1500;
+    g.strokeStyle = col; g.globalAlpha = 1 - q; g.lineWidth = 2; g.beginPath(); g.arc(x, y, 5 + q * 10, 0, 6.29); g.stroke(); g.globalAlpha = 1;
+    g.fillStyle = '#fff'; g.beginPath(); g.arc(x, y, 5.5, 0, 6.29); g.fill(); g.lineWidth = 3; g.stroke(); }
+}
+function pgArranca(){
+  cancelAnimationFrame(PG.raf); PG.raf = 0;
+  const paso = ahora => {
+    const sec = $('#pg'); if (!sec){ PG.raf = 0; return; }
+    const cv = sec.querySelector('.pg-cv'), ref = cv || sec, q = ref.getBoundingClientRect();
+    if (!PG.t0 && q.top < innerHeight - 90 && q.bottom > 90) PG.t0 = ahora;
+    const t = pgQuieto() ? 1 : PG.t0 ? Math.min(1, (ahora - PG.t0) / 1500) : 0;
+    if (!PG.t0 && !pgQuieto()) sec.classList.add('espera'); else sec.classList.remove('espera');
+    if (cv && cv.id === 'pgMapa') pgMapa(cv, t, ahora); else if (cv) pgSerie(cv, t, ahora);
+    sec.querySelectorAll('[data-n]').forEach(e => { const s = Math.round(+e.dataset.n * pgSuave(t)) + (e.dataset.s || ''); if (e.textContent !== s) e.textContent = s; });
+    if (t >= 1 && (!cv || pgQuieto())){ PG.raf = 0; return; }
+    PG.raf = requestAnimationFrame(paso);
+  };
+  PG.raf = requestAnimationFrame(paso);
+}
+document.addEventListener('pointerup', e => {
+  if (!e.target || e.target.id !== 'pgMapa') return;
+  const r = e.target.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+  const q = PG.celdas.find(q => x >= q.x && x < q.x + q.s && y >= q.y && y < q.y + q.s); if (!q) return;
+  PG.sel = q.d; const d = $('#pg .pg-det'); if (d) d.outerHTML = pgDetalle(); if (pgQuieto()) pgArranca();
+});
+Object.assign(PLAN7_ACTS, {
+  pgTab(el){ S.ui.pgTab = el.dataset.v; save(); pgRepinta(true); },
+  pgFil(el){ S.ui.pgFil = el.dataset.v; save(); pgRepinta(true); },
+  pgVer(){ const e = $('#pg'); if (e) scrollTo({top:e.getBoundingClientRect().top + scrollY - $('.topbar').offsetHeight - 8, behavior:pgQuieto() ? 'auto' : 'smooth'}); },
+});
+
 document.addEventListener('change', e => {
   const k = e.target.dataset && e.target.dataset.p7; if (!k) return;
   if (k === 'sel'){ if (e.target.value && p7C){ p7C.ids.push(e.target.value); p7Re(); } return; }
